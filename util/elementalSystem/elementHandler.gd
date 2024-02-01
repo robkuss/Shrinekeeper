@@ -56,19 +56,27 @@ func _get_resource(element: Elements.ElementType):
 
 
 # Returns a value indicating the effectiveness against the given opponent.
-func calculate_effectiveness_against_opponent(opponent: ElementHandler) -> float:
-	var effectiveness = 1.0
-	var opponents_elements = opponent.get_elements_values()
-	var my_elements = get_elements_values()
-	# Search my element's strengths for opponent's elements
-	for e in elements:
-		for strength in e.strength:
-			if opponents_elements.has(strength):
-				effectiveness *= 2
-	# Search opponents elements for my weaknesses
-	for e in opponent.elements:
-		for strength in e.strength:
-			if my_elements.has(strength):
-				effectiveness *= 0.5
-	# Return overall effectiveness
-	return effectiveness
+func calculate_effectiveness(opponent: ElementHandler) -> float:
+	# Calculate element's strength
+	var strength = elements.map(
+			func(e): return _calc(e, opponent.get_elements_values(), 1.0)
+			).reduce(_mul, 1.0)
+	# Calculate opponent's element's strength
+	var weakness = opponent.elements.map(
+			func(e): return _calc(e, get_elements_values(), 1.0)
+			).reduce(_mul, 1.0)
+	# Return overall effectiveness of elements
+	return strength * (1 / weakness)
+
+
+# Returns (only!) the strength of a single element compared to an Array of elemental values. 
+func _calc(element: Element, opponents_elements: Array, value: float) -> float:
+	for s in element.strength:
+		if opponents_elements.has(s):
+			value *= 2
+	return value
+
+
+# Basic multiply function.
+func _mul(value1: float, value2: float) -> float:
+	return value1 * value2
