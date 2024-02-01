@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Element" load_steps=2 format=3 uid="uid://csj7xt53kh3tp"]
+
+[ext_resource type="Script" path="res://data/models/element.gd" id="1_g7237"]
+
+[resource]
+script = ExtResource("1_g7237")
+value = 4
+strength = Array[int]([5, 1])
