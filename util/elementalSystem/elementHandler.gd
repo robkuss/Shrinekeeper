@@ -53,3 +53,22 @@ func remove_element(element: Elements.ElementType):
 func _get_resource(element: Elements.ElementType):
 	return load("res://data/resources/elements/" +
 		Elements.get_element_string(element).to_lower() + ".tres")
+
+
+# Returns a value indicating the effectiveness against the given opponent.
+func calculate_effectiveness_against_opponent(opponent: ElementHandler) -> float:
+	var effectiveness = 1.0
+	var opponents_elements = opponent.get_elements_values()
+	var my_elements = get_elements_values()
+	# Search my element's strengths for opponent's elements
+	for e in elements:
+		for strength in e.strength:
+			if opponents_elements.has(strength):
+				effectiveness *= 2
+	# Search opponents elements for my weaknesses
+	for e in opponent.elements:
+		for strength in e.strength:
+			if my_elements.has(strength):
+				effectiveness *= 0.5
+	# Return overall effectiveness
+	return effectiveness
