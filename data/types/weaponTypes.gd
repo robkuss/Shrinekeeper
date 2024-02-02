@@ -10,3 +10,7 @@ const StatBoundaries = {
 }
 
 const MAX_COOLDOWN_SEC : int = 3
+
+
+static func get_weapon_string(value: WeaponType):
+	return WeaponType.keys()[value]
