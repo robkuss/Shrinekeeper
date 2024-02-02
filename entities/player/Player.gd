@@ -1,0 +1,68 @@
+extends CharacterBody2D
+
+const SPEED = 300.0
+#speeding up or slowing down from 0 to SPEED takes this many frames
+const INERTIA = 6
+
+const DASH_DURATION = 0.1
+const DASH_BOOST = 5
+const DASH_COOLDOWN = 0.1
+
+var dashing = false
+var dash_blocked = false
+
+func _physics_process(delta):
+	
+	var direction_lr = Input.get_axis("ui_left", "ui_right")
+	var direction_ud = Input.get_axis("ui_up", "ui_down")
+	
+	if Input.is_action_just_pressed("ui_accept") and not dash_blocked:
+		
+		dashing = true
+		dash_blocked = true
+		velocity.x = direction_lr * SPEED * DASH_BOOST / (1.414 if direction_ud else 1)
+		velocity.y = direction_ud * SPEED * DASH_BOOST / (1.414 if direction_lr else 1)
+		#$AnimatedSprite2D.play("fall")
+		#$AnimatedSprite2D.flip_h = direction_lr < 0
+		$DashTimer.start(DASH_DURATION)
+	
+	if not dashing:
+		
+		if direction_ud:
+			if direction_ud > 0:
+				velocity.y = min(direction_ud * SPEED, (direction_ud * SPEED / INERTIA) + velocity.y);
+			else:
+				velocity.y = max(direction_ud * SPEED, (direction_ud * SPEED / INERTIA) + velocity.y);
+		else:
+			#cap at SPEED in case a dash just finished
+			if (velocity.y > SPEED if velocity.y > 0 else velocity.y < -SPEED):
+				velocity.y = SPEED if velocity.y > 0 else -SPEED
+			velocity.y = move_toward(velocity.y, 0, SPEED / INERTIA)
+		
+		if direction_lr:
+			if direction_lr > 0:
+				velocity.x = min(direction_lr * SPEED, (direction_lr * SPEED / INERTIA) + velocity.x);
+			else:
+				velocity.x = max(direction_lr * SPEED, (direction_lr * SPEED / INERTIA) + velocity.x);
+		else:
+			#cap at SPEED in case a dash just finished
+			if (velocity.x > SPEED if velocity.x > 0 else velocity.x < -SPEED):
+				velocity.x = SPEED if velocity.x > 0 else -SPEED
+			velocity.x = move_toward(velocity.x, 0, SPEED / INERTIA)
+	
+		#if Input.is_action_just_pressed("ui_left"):
+		#	$AnimatedSprite2D.flip_h = true
+		
+		#if Input.is_action_just_pressed("ui_right"):
+		#	$AnimatedSprite2D.flip_h = false
+		
+		#$AnimatedSprite2D.play("idle" if velocity.x == 0 and velocity.y == 0 else "run")
+	
+	move_and_slide()
+
+func _on_dash_timer_timeout():
+	if dashing:
+		dashing = false
+		$DashTimer.start(DASH_COOLDOWN)
+	else:
+		dash_blocked = false
