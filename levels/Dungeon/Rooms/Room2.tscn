@@ -1,0 +1,208 @@
+[gd_scene load_steps=14 format=3 uid="uid://spkbgst238q5"]
+
+[ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_5731c"]
+[ext_resource type="Texture2D" uid="uid://cer4032dfncyb" path="res://assets/Tiles/CaveTiles/Dirt.png" id="2_abn6u"]
+[ext_resource type="Texture2D" uid="uid://d0eohqs6ekdmg" path="res://assets/Tiles/CaveTiles/DirtGrassTransition2.png" id="3_njpic"]
+[ext_resource type="Texture2D" uid="uid://bmxmmrlxn20uu" path="res://assets/Tiles/CaveTiles/DirtGrassTransition.png" id="4_d77wb"]
+[ext_resource type="Texture2D" uid="uid://og7n3vdchaq1" path="res://assets/Tiles/CaveTiles/Grass.png" id="5_i1qum"]
+[ext_resource type="Texture2D" uid="uid://crklkav2rv7d3" path="res://assets/Tiles/CaveTiles/RockTransitions.png" id="6_ri6id"]
+[ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal.tscn" id="7_0b7ou"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j01y4"]
+texture = ExtResource("2_abn6u")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p2r5n"]
+texture = ExtResource("3_njpic")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:1/0 = 0
+2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_0/angular_velocity = 0.0
+1:1/0 = 0
+1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_0/angular_velocity = 0.0
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_0/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i03cn"]
+texture = ExtResource("4_d77wb")
+texture_region_size = Vector2i(32, 32)
+1:2/0 = 0
+1:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:2/0/physics_layer_0/angular_velocity = 0.0
+4:2/0 = 0
+4:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:2/0/physics_layer_0/angular_velocity = 0.0
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_0/angular_velocity = 0.0
+2:3/0 = 0
+2:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:3/0/physics_layer_0/angular_velocity = 0.0
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+4:0/0 = 0
+4:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:0/0/physics_layer_0/angular_velocity = 0.0
+4:1/0 = 0
+4:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:1/0/physics_layer_0/angular_velocity = 0.0
+3:2/0 = 0
+3:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:2/0/physics_layer_0/angular_velocity = 0.0
+2:2/0 = 0
+2:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:2/0/physics_layer_0/angular_velocity = 0.0
+0:2/0 = 0
+0:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:2/0/physics_layer_0/angular_velocity = 0.0
+1:1/0 = 0
+1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_0/angular_velocity = 0.0
+2:1/0 = 0
+2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_0/angular_velocity = 0.0
+3:1/0 = 0
+3:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_0/angular_velocity = 0.0
+4:3/0 = 0
+4:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:3/0/physics_layer_0/angular_velocity = 0.0
+3:3/0 = 0
+3:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:3/0/physics_layer_0/angular_velocity = 0.0
+1:3/0 = 0
+1:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:3/0/physics_layer_0/angular_velocity = 0.0
+0:3/0 = 0
+0:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:3/0/physics_layer_0/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aryru"]
+texture = ExtResource("5_i1qum")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l05bo"]
+texture = ExtResource("6_ri6id")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7.875, -12.25, 1.375, -16, 11.375, -11.5, 16, -1.25, 14.5841, 14.3189, -2.03293, 16, -13.875, 13.5, -13.125, -2.25)
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -6, 16, -6, 16, 16, -16, 16)
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -16, 16, -16, 16, 16, -6.25, 16)
+4:0/0 = 0
+4:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:0/0/physics_layer_0/angular_velocity = 0.0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 6, -16, 6)
+5:0/0 = 0
+5:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+5:0/0/physics_layer_0/angular_velocity = 0.0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 5.75, -16, 6.25, 16, 16, 16, -16, 16)
+6:0/0 = 0
+6:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+6:0/0/physics_layer_0/angular_velocity = 0.0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 13.25, -16, 13.5, 4.5, 10.75, 10.25, 3, 14, -16, 13)
+7:0/0 = 0
+7:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+7:0/0/physics_layer_0/angular_velocity = 0.0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -13.5, 3, -14, 10.5, -11, 14, 9.5, 13, 16, -16, 16)
+8:0/0 = 0
+8:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+8:0/0/physics_layer_0/angular_velocity = 0.0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-11.5, -11.5, -3.5, -14, 16, -13, 16, 16, -14, 16, -13.5, -3.5)
+9:0/0 = 0
+9:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+9:0/0/physics_layer_0/angular_velocity = 0.0
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-13.5, -16, 16, -16, 16, 13.5, -3.5, 14, -10, 12, -13.5, 3.5)
+10:0/0 = 0
+10:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+10:0/0/physics_layer_0/angular_velocity = 0.0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+11:0/0 = 0
+11:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+11:0/0/physics_layer_0/angular_velocity = 0.0
+11:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+12:0/0 = 0
+12:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+12:0/0/physics_layer_0/angular_velocity = 0.0
+12:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+13:0/0 = 0
+13:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+13:0/0/physics_layer_0/angular_velocity = 0.0
+13:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_s05i4"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_j01y4")
+sources/1 = SubResource("TileSetAtlasSource_p2r5n")
+sources/2 = SubResource("TileSetAtlasSource_i03cn")
+sources/3 = SubResource("TileSetAtlasSource_aryru")
+sources/4 = SubResource("TileSetAtlasSource_l05bo")
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("goal")]
+script = ExtResource("1_5731c")
+goal = NodePath("EnemyGoal")
+has_top_exit = true
+
+[node name="TileMap" type="TileMap" parent="."]
+position = Vector2(0, 4)
+tile_set = SubResource("TileSet_s05i4")
+cell_quadrant_size = 32
+format = 2
+layer_0/name = "Ground"
+layer_0/tile_data = PackedInt32Array(10, 3, 0, 11, 3, 0, 12, 3, 0, 0, 3, 0, 1, 3, 0, 2, 3, 0, 3, 3, 0, 4, 3, 0, 5, 3, 0, 6, 3, 0, 7, 3, 0, 8, 3, 0, 9, 3, 0, 13, 3, 0, 65549, 3, 0, 131085, 3, 0, 196621, 3, 0, 262157, 3, 0, 393229, 3, 0, 458765, 3, 0, 327693, 3, 0, 458764, 3, 0, 458763, 3, 0, 458762, 3, 0, 458761, 3, 0, 458760, 3, 0, 458759, 3, 0, 458758, 3, 0, 458757, 3, 0, 458756, 3, 0, 458755, 3, 0, 458752, 3, 0, 65536, 3, 0, 65537, 3, 0, 65538, 3, 0, 65539, 3, 0, 65540, 3, 0, 65541, 3, 0, 65542, 3, 0, 65543, 3, 0, 65544, 3, 0, 65545, 3, 0, 65546, 3, 0, 65547, 3, 0, 65548, 3, 0, 131084, 3, 0, 196620, 3, 0, 262156, 3, 0, 327692, 3, 0, 393228, 3, 0, 393227, 3, 0, 393226, 3, 0, 393225, 3, 0, 393224, 3, 0, 393223, 3, 0, 393222, 3, 0, 393221, 3, 0, 393220, 3, 0, 393217, 3, 0, 393216, 3, 0, 131072, 3, 0, 196608, 3, 0, 262144, 3, 0, 327680, 3, 0, 131073, 131074, 0, 262145, 3, 0, 327681, 3, 0, 131074, 65538, 0, 196610, 131074, 2, 262146, 196610, 0, 327682, 3, 0, 131075, 3, 0, 196611, 65538, 0, 262147, 2, 0, 327683, 3, 0, 327684, 3, 0, 262148, 3, 0, 196612, 3, 0, 131076, 3, 0, 196613, 3, 0, 131077, 3, 0, 262149, 3, 0, 327685, 3, 0, 131078, 3, 0, 196614, 3, 0, 262150, 3, 0, 327686, 3, 0, 196615, 3, 0, 131079, 3, 0, 262151, 3, 0, 131080, 3, 0, 196616, 3, 0, 262152, 3, 0, 327688, 3, 0, 327687, 3, 0, 262153, 3, 0, 327689, 3, 0, 196617, 3, 0, 131081, 3, 0, 196618, 3, 0, 131082, 3, 0, 262154, 3, 0, 327690, 3, 0, 131083, 3, 0, 196619, 3, 0, 262155, 3, 0, 327691, 3, 0, 196609, 196610, 0, 458753, 3, 0, 458754, 3, 0, 393218, 3, 0, 393219, 3, 0, 524288, 3, 0, 524289, 3, 0, 524290, 3, 0, 524291, 3, 0, 524292, 3, 0, 524293, 3, 0, 524294, 3, 0, 524295, 3, 0, 524296, 3, 0, 524297, 3, 0, 524298, 3, 0, 458766, 3, 0, 524302, 3, 0, 524301, 3, 0, 524300, 3, 0, 524299, 3, 0, 524303, 3, 0, 524304, 3, 0, 524305, 3, 0, 589841, 3, 0, 589840, 3, 0, 589839, 3, 0, 589838, 3, 0, 589837, 3, 0, 589836, 3, 0, 589835, 3, 0, 589834, 3, 0, 589833, 3, 0, 589832, 3, 0, 589831, 3, 0, 589830, 3, 0, 589829, 3, 0, 589828, 3, 0, 589827, 3, 0, 589826, 3, 0, 589825, 3, 0, 589824, 3, 0, 18, 3, 0, 65554, 3, 0, 131090, 3, 0, 196626, 3, 0, 262162, 3, 0, 327698, 3, 0, 393234, 3, 0, 458770, 3, 0, 524306, 3, 0, 589842, 3, 0, 458769, 3, 0, 393233, 3, 0, 327697, 3, 0, 262161, 3, 0, 196625, 3, 0, 131089, 3, 0, 65553, 3, 0, 17, 3, 0, 16, 3, 0, 15, 3, 0, 14, 3, 0, 65551, 3, 0, 65550, 3, 0, 65552, 3, 0, 131086, 3, 0, 131087, 3, 0, 131088, 3, 0, 196623, 3, 0, 196622, 3, 0, 262158, 3, 0, 262159, 3, 0, 262160, 3, 0, 196624, 3, 0, 327696, 3, 0, 393231, 3, 0, 458767, 3, 0, 393230, 3, 0, 327694, 3, 0, 327695, 3, 0, 393232, 3, 0, 458768, 3, 0, 655360, 3, 0, 655361, 3, 0, 655362, 3, 0, 655363, 3, 0, 655364, 3, 0, 655365, 3, 0, 655366, 3, 0, 655367, 3, 0, 655368, 3, 0, 655369, 3, 0, 655370, 3, 0, 655371, 3, 0, 655372, 3, 0, 655373, 3, 0, 655374, 3, 0, 655375, 3, 0, 655376, 3, 0, 655377, 3, 0, 655378, 3, 0, 655379, 3, 0, 589843, 3, 0, 524307, 3, 0, 458771, 3, 0, 393235, 3, 0, 327699, 3, 0, 262163, 3, 0, 196627, 3, 0, 131091, 3, 0, 65555, 3, 0, 19, 3, 0)
+layer_1/name = "Decoration"
+layer_1/enabled = true
+layer_1/modulate = Color(1, 1, 1, 1)
+layer_1/y_sort_enabled = false
+layer_1/y_sort_origin = 0
+layer_1/z_index = 1
+layer_1/tile_data = PackedInt32Array(327682, 65538, 3, 393219, 262146, 3, 5, 196610, 3, 524295, 131074, 3, 65545, 196610, 3, 458761, 262146, 3, 131085, 65538, 3, 458767, 196610, 3, 131089, 196610, 3, 262161, 262146, 3)
+layer_2/name = "WallsAndObjects"
+layer_2/enabled = true
+layer_2/modulate = Color(1, 1, 1, 1)
+layer_2/y_sort_enabled = false
+layer_2/y_sort_origin = 0
+layer_2/z_index = 2
+layer_2/tile_data = PackedInt32Array(655360, 655364, 0, 655361, 262148, 0, 655362, 262148, 0, 655363, 262148, 0, 655364, 262148, 0, 655365, 262148, 0, 655366, 262148, 0, 655367, 262148, 0, 655368, 262148, 0, 655369, 262148, 0, 655370, 262148, 0, 655371, 262148, 0, 655372, 262148, 0, 655373, 262148, 0, 655374, 262148, 0, 655375, 262148, 0, 655376, 262148, 0, 655377, 262148, 0, 655378, 262148, 0, 655379, 720900, 0, 589843, 327684, 0, 524307, 327684, 0, 458771, 327684, 0, 393235, 327684, 0, 327699, 327684, 0, 262163, 327684, 0, 196627, 327684, 0, 131091, 327684, 0, 65555, 327684, 0, 19, 786436, 0, 589824, 196612, 0, 524288, 196612, 0, 458752, 196612, 0, 393216, 196612, 0, 327680, 196612, 0, 262144, 196612, 0, 196608, 196612, 0, 131072, 196612, 0, 65536, 196612, 0, 0, 851972, 0, 1, 131076, 0, 2, 131076, 0, 3, 131076, 0, 4, 131076, 0, 5, 131076, 0, 6, 131076, 0, 7, 131076, 0, 8, 131076, 0, 9, 131076, 0, 10, 131076, 0, 11, 131076, 0, 12, 131076, 0, 13, 131076, 0, 14, 131076, 0, 15, 131076, 0, 16, 131076, 0, 17, 131076, 0, 18, 131076, 0, 720915, 4, 0, 720914, 4, 0, 720913, 4, 0, 720912, 4, 0, 720911, 4, 0, 720910, 4, 0, 720909, 4, 0, 720908, 4, 0, 720907, 4, 0, 720906, 4, 0, 720905, 4, 0, 720904, 4, 0, 720903, 4, 0, 720902, 4, 0, 720901, 4, 0, 720900, 4, 0, 720899, 4, 0, 720898, 4, 0, 720897, 4, 0, 720896, 4, 0, -65536, 4, 0, -65535, 4, 0, -65534, 4, 0, -65533, 4, 0, -65532, 4, 0, -65531, 4, 0, -65530, 4, 0, -65529, 4, 0, -65528, 4, 0, -65527, 4, 0, -65526, 4, 0, -65525, 4, 0, -65524, 4, 0, -65523, 4, 0, -65522, 4, 0, -65521, 4, 0, -65520, 4, 0, -65519, 4, 0, -65518, 4, 0, -65517, 4, 0, -65516, 4, 0, 20, 4, 0, 65556, 4, 0, 131092, 4, 0, 196628, 4, 0, 262164, 4, 0, 327700, 4, 0, 393236, 4, 0, 458772, 4, 0, 524308, 4, 0, 589844, 4, 0, 655380, 4, 0, 720916, 4, 0, 786431, 4, 0, 720895, 4, 0, 655359, 4, 0, 589823, 4, 0, 524287, 4, 0, 458751, 4, 0, 393215, 4, 0, 327679, 4, 0, 262143, 4, 0, 196607, 4, 0, 131071, 4, 0, 65535, 4, 0, -1, 4, 0, 262156, 65540, 0, 458758, 65540, 0)
+
+[node name="EnemyGoal" parent="." node_paths=PackedStringArray("enemys") instance=ExtResource("7_0b7ou")]
+enemys = []

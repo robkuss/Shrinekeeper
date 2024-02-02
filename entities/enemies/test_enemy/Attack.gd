@@ -1,0 +1,31 @@
+extends State
+
+var collision_shape : CollisionShape2D
+var direction: Vector2 = Vector2.ZERO
+var timer: Timer
+
+func enter():
+	collision_shape = get_node(str(enemy.get_path()) + "/HitBox/CollisionShape2D")
+	attack()
+	timer = Timer.new()
+	add_child(timer)
+	timer.timeout.connect(attack)
+	timer.start(1.0)
+	#print("entered: ", name)
+	
+func exit():
+	get_node(timer.get_path()).queue_free()
+	collision_shape.disabled = true
+	#print("exited: ", name)
+	
+func update():
+	#print(timer.time_left)
+	if timer.is_stopped():
+		timer.start(enemy.attack_speed)
+	collision_shape.disabled = true
+	direction = enemy.global_position - player.global_position
+	enemy.velocity = -direction.normalized() * enemy.movement_speed
+	enemy.move_and_slide()
+	
+func attack():
+	collision_shape.disabled = false
