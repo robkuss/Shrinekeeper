@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://vvk1iegn3eu3"]
+
+[ext_resource type="PackedScene" uid="uid://dde7o0dvhsr0o" path="res://entities/player/player.tscn" id="1_u7spp"]
+
+[node name="Main" type="Node"]
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+scale = Vector2(3.295, 3.295)
+polygon = PackedVector2Array(-141.123, -71.6237, -142.64, 70.1062, -78.9074, 84.3703, -80.7284, -9.1047)
+
+[node name="Player" parent="." instance=ExtResource("1_u7spp")]
