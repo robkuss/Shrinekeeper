@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bkcl7kojtix7s"]
+
+[ext_resource type="PackedScene" uid="uid://8wovt1cteijd" path="res://util/weaponSystem/weaponUtils.tscn" id="1_pf5gc"]
+
+[node name="EquippedWeapon" type="Node2D"]
+
+[node name="WeaponUtils" parent="." instance=ExtResource("1_pf5gc")]
+unique_name_in_owner = true
