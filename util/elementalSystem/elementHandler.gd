@@ -28,7 +28,7 @@ func get_elements_values() -> Array:
 func add_element(element: Elements.ElementType):
 	# Exception handling
 	assert(Elements.is_valid_element(element), "Provided invalid element!")
-	assert(elements.size() < limit, "Max number of elements reached!")
+	#assert(elements.size() < limit, "Max number of elements reached!")
 	# Load resource
 	var resource = _get_resource(element)
 	# Exception handling
