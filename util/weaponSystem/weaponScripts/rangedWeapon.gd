@@ -1,0 +1,13 @@
+class_name RangedWeapon extends BaseWeapon
+
+############################## DECLARATIONS ##############################
+
+
+############################## FUNCTIONS ##############################
+
+func _ready():
+	super._ready()
+
+# Perform an attack.
+func perform_attack():
+	pass
