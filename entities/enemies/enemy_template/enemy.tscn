@@ -19,7 +19,6 @@ motion_mode = 1
 script = ExtResource("1_neyko")
 
 [node name="HitBox" type="Area2D" parent="."]
-position = Vector2(-2, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
 shape = SubResource("CircleShape2D_rjfo4")

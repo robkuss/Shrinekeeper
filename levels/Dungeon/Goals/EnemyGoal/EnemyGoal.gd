@@ -20,7 +20,6 @@ func _ready():
 
 func enemy_died():
 	enemy_count = get_child_count()-1
-	print(enemy_count)
 	if enemy_count <= 0:
 		room_cleared.emit()
 

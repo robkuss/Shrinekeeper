@@ -33,7 +33,6 @@ var is_cleared = false
 @onready var player = get_tree().get_first_node_in_group("Player")
 
 func _ready():
-	print(player == null)
 	# load goal
 	for c in get_children():
 		if c is Goal:
