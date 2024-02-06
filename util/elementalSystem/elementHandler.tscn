@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7m1tysx3fc6r"]
+
+[ext_resource type="Script" path="res://util/elementalSystem/elementHandler.gd" id="1_pynk2"]
+
+[node name="ElementHandler" type="Node"]
+script = ExtResource("1_pynk2")

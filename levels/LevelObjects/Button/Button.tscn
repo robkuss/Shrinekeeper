@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://dchwkycpuxpch"]
+
+[ext_resource type="Script" path="res://levels/LevelObjects/Button/ButtonObject.gd" id="1_p4d1o"]
+[ext_resource type="Texture2D" uid="uid://o5q2j28hfiyr" path="res://levels/LevelObjects/Button/GroundButton.png" id="2_epllx"]
+[ext_resource type="Texture2D" uid="uid://cicx3xvmvpatm" path="res://levels/LevelObjects/Button/GroundButton2.png" id="2_yq8sb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1be3"]
+size = Vector2(16, 16)
+
+[node name="ButtonObject" type="Node2D"]
+script = ExtResource("1_p4d1o")
+activated_sprite = ExtResource("2_yq8sb")
+deactivated_sprite = ExtResource("2_epllx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_epllx")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_p1be3")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

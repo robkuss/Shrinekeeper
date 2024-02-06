@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dbyeu1ubq757j"]
+
+[ext_resource type="Script" path="res://entities/enemies/test_enemy/BasicMovement.gd" id="1_0mal6"]
+
+[node name="BasicMovement" type="Node"]
+script = ExtResource("1_0mal6")

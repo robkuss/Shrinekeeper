@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://8wovt1cteijd"]
+
+[ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="1_jxuw7"]
+[ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="2_6aox8"]
+
+[node name="WeaponUtils" type="Node"]
+
+[node name="CombatSpeed" type="Timer" parent="."]
+unique_name_in_owner = true
+
+[node name="ElementHandler" parent="." instance=ExtResource("1_jxuw7")]
+unique_name_in_owner = true
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("2_6aox8")])

@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://dde7o0dvhsr0o"]
+
+[ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2f3hs"]
+radius = 6.38051
+
+[node name="Player" type="CharacterBody2D"]
+scale = Vector2(3.295, 3.295)
+collision_layer = 3
+script = ExtResource("1_0gyog")
+
+[node name="DashTimer" type="Timer" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_2f3hs")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0.0745098, 0.345098, 0.282353, 1)
+polygon = PackedVector2Array(2, -6, 8, 2, 2, 7, -7, 4, -4, -7)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]
