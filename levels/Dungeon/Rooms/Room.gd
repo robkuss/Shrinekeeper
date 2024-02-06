@@ -30,8 +30,10 @@ var exit_path = "res://levels/Dungeon/Exit/Exit.tscn"
 
 var is_cleared = false
 
+@onready var player = get_tree().get_first_node_in_group("Player")
 
 func _ready():
+	print(player == null)
 	# load goal
 	for c in get_children():
 		if c is Goal:
@@ -92,16 +94,16 @@ func enter_room(exit_position):
 	else:
 		goal.queue_free()
 		room_cleared()
-	if $Player != null:
+	if player != null:
 		match exit_position:
 			Exit.ExitPosition.BOT:
-				$Player.position = top_exit_pos
+				player.position = top_exit_pos
 			Exit.ExitPosition.TOP:
-				$Player.position = bot_exit_pos
+				player.position = bot_exit_pos
 			Exit.ExitPosition.LEFT:
-				$Player.position = right_exit_pos
+				player.position = right_exit_pos
 			Exit.ExitPosition.RIGHT:
-				$Player.position = left_exit_pos
+				player.position = left_exit_pos
 
 func room_cleared():
 	is_cleared = true

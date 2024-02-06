@@ -2,13 +2,14 @@ extends Node
 class_name StateMachine
 
 @onready var state_to_state_table :Dictionary = {}
-@onready var player: Node2D = get_node("../../../Player")
+@onready var player: Node2D = get_tree().get_first_node_in_group("Player")
 @export var enemy: CharacterBody2D
 var current_state: State
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	print(player == null)
 	setup()
 	current_state.enter()
 
