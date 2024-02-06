@@ -5,7 +5,7 @@ extends Node2D
 @export var dungeon_height = 7
 @export var dungeon_width = 7
 @export var room_amount = 9
-@export var different_room_count = 5
+@export var different_room_count = 1
 @export var rooms_path = "res://levels/Dungeon/Rooms/"
 
 var new_room : Room
@@ -167,10 +167,10 @@ func print_2D_array(array: Array):
 	print(array.size())
 	print(array[0].size())
 	for i in range(array.size()):
-		var str = ""
+		var stri = ""
 		for j in range(array[i].size()):
 			if array[i][j]:
-				str += "X"
+				stri += "X"
 			else:
-				str += "O"
-		print(str)
+				stri += "O"
+		print(stri)

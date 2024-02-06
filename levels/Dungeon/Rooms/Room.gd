@@ -1,7 +1,7 @@
 class_name Room extends Node2D
 
 # just check the marks in the editor and the exits will spawn on its own
-@export var goal: Node
+var goal: Goal
 @export_group("Exits")
 @export var has_top_exit : bool
 @export var has_bot_exit : bool
@@ -10,10 +10,10 @@ class_name Room extends Node2D
 
 #paths to the rooms the exits lead
 @export_group("Exit paths")
-@export var top_exit_path : String = "res://levels/Dungeon/Rooms/Room1.tscn"
-@export var bot_exit_path : String = "res://levels/Dungeon/Rooms/Room1.tscn"
-@export var left_exit_path : String = "res://levels/Dungeon/Rooms/Room1.tscn"
-@export var right_exit_path : String = "res://levels/Dungeon/Rooms/Room1.tscn"
+@export var top_exit_path : String
+@export var bot_exit_path : String
+@export var left_exit_path : String
+@export var right_exit_path : String
 
 var top_exit_pos
 var bot_exit_pos
@@ -32,6 +32,12 @@ var is_cleared = false
 
 
 func _ready():
+	# load goal
+	for c in get_children():
+		if c is Goal:
+			goal = c
+			break
+	goal.room_cleared.connect(get_tree().get_root().get_node("Main/Dungeon").room_cleared)
 	# set the positions of the exits
 	var view_port_x = get_viewport_rect().size.x
 	var view_port_y = get_viewport_rect().size.y

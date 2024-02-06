@@ -1,7 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://dmvcxjnmcnqcx"]
-
-[ext_resource type="Script" path="res://levels/Dungeon/Goals/EnemyGoal.gd" id="1_4vgvs"]
-
-[node name="EnemyGoal" type="Node2D" node_paths=PackedStringArray("enemys")]
-script = ExtResource("1_4vgvs")
-enemys = [null]

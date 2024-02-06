@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://4bcf1div7orr"]
+
+[ext_resource type="Script" path="res://levels/Dungeon/Goals/Goal.gd" id="1_4ffqr"]
+
+[node name="Goal" type="Node2D"]
+script = ExtResource("1_4ffqr")

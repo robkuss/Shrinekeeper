@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://br4i0x1dr522l"]
+
+[ext_resource type="Script" path="res://levels/Dungeon/Goals/SequenceGoal/SequenceGoal.gd" id="1_xbftm"]
+
+[node name="SequenceGoal" type="Node2D"]
+script = ExtResource("1_xbftm")

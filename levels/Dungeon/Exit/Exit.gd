@@ -2,12 +2,27 @@ class_name Exit extends Node2D
 
 @export var next_room : String
 @export var exit_pos : ExitPosition
+@export var open_door : Texture
+@export var closed_door : Texture
+
 var is_active = false
 enum ExitPosition {TOP,BOT,LEFT,RIGHT}
 
 signal change_room(next_room_path,exit_pos)
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	match(exit_pos):
+		ExitPosition.TOP:
+			$ExitSprite.position.y = -26
+		ExitPosition.BOT:
+			$ExitSprite.rotation = PI
+			$ExitSprite.position.y = 26
+		ExitPosition.RIGHT:
+			$ExitSprite.rotation = PI/2
+			$ExitSprite.position.x = 30
+		ExitPosition.LEFT:
+			$ExitSprite.rotation = -PI/2
+			$ExitSprite.position.x = -30
 	change_room.connect(get_tree().get_root().get_node("Main/Dungeon").change_room)
 	pass
 
@@ -32,9 +47,11 @@ func exit():
 	
 func activate():
 	is_active = true
-	$ExitSprite/AnimationPlayer.play("activate")
+	$ExitSprite.texture = open_door
+	#$ExitSprite/AnimationPlayer.play("activate")
 
 func deactivate():
 	is_active = false
-	$ExitSprite/AnimationPlayer.play("deactivate")
+	$ExitSprite.texture = closed_door
+	#$ExitSprite/AnimationPlayer.play("deactivate")
 	

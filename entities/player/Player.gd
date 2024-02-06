@@ -11,6 +11,8 @@ const DASH_COOLDOWN = 0.1
 var dashing = false
 var dash_blocked = false
 
+signal interact
+
 func _physics_process(delta):
 	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
@@ -57,7 +59,8 @@ func _physics_process(delta):
 		#	$AnimatedSprite2D.flip_h = false
 		
 		#$AnimatedSprite2D.play("idle" if velocity.x == 0 and velocity.y == 0 else "run")
-	
+	if Input.is_action_just_pressed("interact"):
+		interact.emit()
 	move_and_slide()
 
 func _on_dash_timer_timeout():

@@ -1,17 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://vvk1iegn3eu3"]
+[gd_scene load_steps=2 format=3 uid="uid://vvk1iegn3eu3"]
 
 [ext_resource type="PackedScene" uid="uid://6333trjjmbgv" path="res://levels/Dungeon/Dungeon.tscn" id="1_332fu"]
-[ext_resource type="PackedScene" uid="uid://dde7o0dvhsr0o" path="res://entities/player/player.tscn" id="1_u7spp"]
-[ext_resource type="PackedScene" uid="uid://dlobn080amdiw" path="res://entities/enemies/test_enemy/test_enemy.tscn" id="3_br0wx"]
 
 [node name="Main" type="Node"]
 
 [node name="Dungeon" parent="." instance=ExtResource("1_332fu")]
-
-[node name="Player" parent="." groups=["Player"] instance=ExtResource("1_u7spp")]
-position = Vector2(542, 326)
-collision_layer = 2
-
-[node name="Enemy" parent="." instance=ExtResource("3_br0wx")]
-position = Vector2(406, 256)
-collision_layer = 2

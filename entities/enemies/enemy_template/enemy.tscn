@@ -1,7 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://b662fpvd0anci"]
+[gd_scene load_steps=6 format=3 uid="uid://b662fpvd0anci"]
 
 [ext_resource type="Script" path="res://entities/enemies/enemy_template/Enemy.gd" id="1_neyko"]
-[ext_resource type="Texture2D" uid="uid://bfah3an84r5ak" path="res://icon.svg" id="2_jtpul"]
+[ext_resource type="Texture2D" uid="uid://b0ihpfbl0ldqm" path="res://icon.svg" id="2_jtpul"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rjfo4"]
 radius = 200.0
@@ -9,12 +9,17 @@ radius = 200.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_clhal"]
 radius = 83.863
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_3128e"]
+radius = 146.492
+
 [node name="Enemy" type="CharacterBody2D"]
+z_index = 4
 scale = Vector2(0.5, 0.5)
 motion_mode = 1
 script = ExtResource("1_neyko")
 
 [node name="HitBox" type="Area2D" parent="."]
+position = Vector2(-2, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
 shape = SubResource("CircleShape2D_rjfo4")
@@ -26,3 +31,10 @@ texture = ExtResource("2_jtpul")
 shape = SubResource("CircleShape2D_clhal")
 
 [node name="StateMachine" type="Node" parent="."]
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_3128e")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
