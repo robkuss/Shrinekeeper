@@ -1,11 +1,11 @@
 extends CharacterBody2D
 
-const SPEED = 300.0
+const SPEED = 250.0
 #speeding up or slowing down from 0 to SPEED takes this many frames
 const INERTIA = 6
 
 const DASH_DURATION = 0.1
-const DASH_BOOST = 5
+const DASH_BOOST = 3
 const DASH_COOLDOWN = 0.1
 
 var dashing = false
@@ -13,23 +13,22 @@ var dash_blocked = false
 
 signal interact
 
+func _ready():
+	position.x = 320
+	position.y = 180
+
 func _physics_process(delta):
-	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
 	var direction_ud = Input.get_axis("ui_up", "ui_down")
 	
 	if Input.is_action_just_pressed("ui_accept") and not dash_blocked:
-		
 		dashing = true
 		dash_blocked = true
 		velocity.x = direction_lr * SPEED * DASH_BOOST / (1.414 if direction_ud else 1)
 		velocity.y = direction_ud * SPEED * DASH_BOOST / (1.414 if direction_lr else 1)
-		#$AnimatedSprite2D.play("fall")
-		#$AnimatedSprite2D.flip_h = direction_lr < 0
 		$DashTimer.start(DASH_DURATION)
 	
 	if not dashing:
-		
 		if direction_ud:
 			if direction_ud > 0:
 				velocity.y = min(direction_ud * SPEED, (direction_ud * SPEED / INERTIA) + velocity.y);
@@ -52,15 +51,16 @@ func _physics_process(delta):
 				velocity.x = SPEED if velocity.x > 0 else -SPEED
 			velocity.x = move_toward(velocity.x, 0, SPEED / INERTIA)
 	
-		#if Input.is_action_just_pressed("ui_left"):
-		#	$AnimatedSprite2D.flip_h = true
+		if Input.is_action_just_pressed("ui_left"):
+			$AnimatedSprite2D.flip_h = true
 		
-		#if Input.is_action_just_pressed("ui_right"):
-		#	$AnimatedSprite2D.flip_h = false
+		if Input.is_action_just_pressed("ui_right"):
+			$AnimatedSprite2D.flip_h = false
 		
-		#$AnimatedSprite2D.play("idle" if velocity.x == 0 and velocity.y == 0 else "run")
+		$AnimatedSprite2D.play("idle" if velocity.x == 0 and velocity.y == 0 else "run")
 	if Input.is_action_just_pressed("interact"):
 		interact.emit()
+		
 	move_and_slide()
 
 func _on_dash_timer_timeout():
