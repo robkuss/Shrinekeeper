@@ -4,8 +4,11 @@ class_name Exit extends Node2D
 @export var exit_pos : ExitPosition
 @export var open_door : Texture
 @export var closed_door : Texture
+@export var open_door_gold : Texture
+@export var closed_door_gold : Texture
 
 var is_active = false
+var exit_type: Room.RoomTypes
 enum ExitPosition {TOP,BOT,LEFT,RIGHT}
 
 signal change_room(next_room_path,exit_pos)
@@ -25,10 +28,6 @@ func _ready():
 			$ExitSprite.position.x = -30
 	change_room.connect(get_tree().get_root().get_node("Main/Dungeon").change_room)
 	pass
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
 	
 
 func _on_area_2d_body_entered(body):
@@ -47,11 +46,17 @@ func exit():
 	
 func activate():
 	is_active = true
-	$ExitSprite.texture = open_door
+	if exit_type == Room.RoomTypes.BASIC:
+		$ExitSprite.texture = open_door
+	elif exit_type == Room.RoomTypes.BOSS:
+		$ExitSprite.texture = open_door_gold
 	#$ExitSprite/AnimationPlayer.play("activate")
 
 func deactivate():
 	is_active = false
-	$ExitSprite.texture = closed_door
+	if exit_type == Room.RoomTypes.BASIC:
+		$ExitSprite.texture = closed_door
+	elif exit_type == Room.RoomTypes.BOSS:
+		$ExitSprite.texture = closed_door_gold
 	#$ExitSprite/AnimationPlayer.play("deactivate")
 	

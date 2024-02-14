@@ -2,11 +2,12 @@ class_name Room extends Node2D
 
 # just check the marks in the editor and the exits will spawn on its own
 var goal: Goal
+@export var room_type : Room.RoomTypes = RoomTypes.BASIC
 @export_group("Exits")
-@export var has_top_exit : bool
-@export var has_bot_exit : bool
-@export var has_left_exit : bool
-@export var has_right_exit : bool
+@export var top_exit_type : Room.RoomTypes
+@export var bot_exit_type :  Room.RoomTypes
+@export var left_exit_type :  Room.RoomTypes
+@export var right_exit_type :  Room.RoomTypes
 
 #paths to the rooms the exits lead
 @export_group("Exit paths")
@@ -14,6 +15,7 @@ var goal: Goal
 @export var bot_exit_path : String
 @export var left_exit_path : String
 @export var right_exit_path : String
+
 
 var top_exit_pos
 var bot_exit_pos
@@ -27,10 +29,13 @@ var bot_exit
 var right_exit
 
 var exit_path = "res://levels/Dungeon/Exit/Exit.tscn"
+var floor_exit_path = "res://levels/Dungeon/FloorExit/FloorExit.tscn"
 
 var is_cleared = false
 
 @onready var player = get_tree().get_first_node_in_group("Player")
+
+enum RoomTypes {BASIC, BOSS, ITEM, EMPTY}
 
 func _ready():
 	# load goal
@@ -49,32 +54,36 @@ func _ready():
 	right_exit_pos = Vector2(view_port_x - view_port_x / 14, view_port_y / 2)
 	
 	# spawn the exits if the bool is set
-	if has_top_exit:
+	if top_exit_type != Room.RoomTypes.EMPTY:
 		top_exit = load(exit_path).instantiate()
 		top_exit.position = top_exit_pos
 		top_exit.next_room = top_exit_path
 		top_exit.exit_pos = Exit.ExitPosition.TOP
+		top_exit.exit_type = top_exit_type
 		top_exit.set_process(false)
 		add_child(top_exit)
-	if has_left_exit:
+	if left_exit_type != Room.RoomTypes.EMPTY:
 		left_exit = load(exit_path).instantiate()
 		left_exit.position = left_exit_pos
 		left_exit.next_room = left_exit_path
 		left_exit.exit_pos = Exit.ExitPosition.LEFT
+		left_exit.exit_type = left_exit_type
 		left_exit.set_process(false)
 		add_child(left_exit)
-	if has_bot_exit:
+	if bot_exit_type != Room.RoomTypes.EMPTY:
 		bot_exit = load(exit_path).instantiate()
 		bot_exit.position = bot_exit_pos
 		bot_exit.next_room = bot_exit_path
 		bot_exit.exit_pos = Exit.ExitPosition.BOT
+		bot_exit.exit_type = bot_exit_type
 		bot_exit.set_process(false)
 		add_child(bot_exit)
-	if has_right_exit:
+	if right_exit_type != Room.RoomTypes.EMPTY:
 		right_exit = load(exit_path).instantiate()
 		right_exit.position = right_exit_pos
 		right_exit.next_room = right_exit_path
 		right_exit.exit_pos = Exit.ExitPosition.RIGHT
+		right_exit.exit_type = right_exit_type
 		right_exit.set_process(false)
 		add_child(right_exit)
 		pass
@@ -82,13 +91,13 @@ func _ready():
 #called when room is entered
 func enter_room(exit_position):
 	if !is_cleared:
-		if has_top_exit:
+		if top_exit_type != Room.RoomTypes.EMPTY:
 			top_exit.deactivate()
-		if has_bot_exit:
+		if bot_exit_type != Room.RoomTypes.EMPTY:
 			bot_exit.deactivate()
-		if has_left_exit:
+		if left_exit_type != Room.RoomTypes.EMPTY:
 			left_exit.deactivate()
-		if has_right_exit:
+		if right_exit_type != Room.RoomTypes.EMPTY:
 			right_exit.deactivate()
 	else:
 		goal.queue_free()
@@ -106,12 +115,20 @@ func enter_room(exit_position):
 
 func room_cleared():
 	is_cleared = true
-	if has_top_exit:
-		top_exit.activate()
-	if has_bot_exit:
-		bot_exit.activate()
-	if has_left_exit:
-		left_exit.activate()
-	if has_right_exit:
-		right_exit.activate()
+	if top_exit_type != Room.RoomTypes.EMPTY:
+			top_exit.activate()
+	if bot_exit_type != Room.RoomTypes.EMPTY:
+			bot_exit.activate()
+	if left_exit_type != Room.RoomTypes.EMPTY:
+			left_exit.activate()
+	if right_exit_type != Room.RoomTypes.EMPTY:
+			right_exit.activate()
+	if room_type == RoomTypes.BOSS:
+		boss_cleared()
+	
+func boss_cleared():
+	var floor_exit = load(floor_exit_path).instantiate()
+	var screen_size = get_viewport_rect().size
+	floor_exit.position = Vector2(screen_size.x / 2, screen_size.y / 2)
+	add_child(floor_exit)
 	

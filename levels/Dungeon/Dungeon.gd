@@ -1,12 +1,13 @@
 extends Node2D
 
 #################### Declarations ####################
-
-@export var dungeon_height = 7
-@export var dungeon_width = 7
-@export var room_amount = 9
-@export var different_room_count = 1
-@export var rooms_path = "res://levels/Dungeon/Rooms/"
+@export var dungeon_settings : DungeonSettings
+var current_floor = 0
+var current_floor_height
+var current_floor_width
+var current_room_count
+var basic_room_count
+var boss_room_count
 
 var new_room : Room
 var current_room : Room
@@ -20,15 +21,15 @@ var _temp_exit_pos
 #################### Godot Functions ####################
 
 func _ready():
-	
-	current_pos = [int(dungeon_width/2),int(dungeon_height/2)] # start pos always in the middle of the array
+	load_floor_settings()
+	current_pos = [int(current_floor_width/2),int(current_floor_height/2)] # start pos always in the middle of the array
 	generate_layout()
-	current_room = load(rooms_path + "/Room" + str(dungeon_array[current_pos[0]][current_pos[1]]) + ".tscn").instantiate()
+	current_room = load(dungeon_settings.room_path + "/BasicRooms/Room" + str(dungeon_array[current_pos[0]][current_pos[1]]) + ".tscn").instantiate()
 	load_current_room()
 	cleared_array = []
-	for i in range(dungeon_width):
+	for i in range(current_floor_width):
 		cleared_array.append([])
-		for j in dungeon_height:
+		for j in current_floor_height:
 			cleared_array[i].append(false)
 	
 	current_room.enter_room(0)
@@ -50,11 +51,28 @@ func _on_animation_player_animation_finished(anim_name):
 	
 #################### Functions ####################
 
+func load_floor_settings():
+	current_floor_height = dungeon_settings.get_current_floor_height(current_floor)
+	current_floor_width = dungeon_settings.get_current_floor_width(current_floor)
+	current_room_count = dungeon_settings.get_current_room_count(current_floor)
+	print("current_floor " + str(current_floor))
+	print("current_room_count " + str(current_room_count))
+	print("current_floor_width " + str(current_floor_width))
+	print("current_floor_height " + str(current_floor_height))
+	var dir = DirAccess.open(dungeon_settings.room_path + "/BasicRooms")
+	var files = dir.get_files()
+	basic_room_count = files.size()
+	dir = DirAccess.open(dungeon_settings.room_path + "/BossRooms")
+	files = dir.get_files()
+	boss_room_count = files.size()
+	
+	
 # Called when room is changed.
 # Connected to all Exits of the current Room
 # changes current positon abd loads in the new room
 
 func change_room(new_room_path,exit_pos):
+	
 	
 	get_tree().paused = true
 	new_room = load(new_room_path).instantiate()
@@ -71,34 +89,54 @@ func change_room(new_room_path,exit_pos):
 			current_pos[1] += 1
 	new_room.is_cleared = cleared_array[current_pos[0]][current_pos[1]]
 	$ColorRect/AnimationPlayer.play("fade_out")
+
+# Called when floor is exited.
+# Connected to floor exits of the current Room
+func exit_floor():
+	if current_floor < dungeon_settings.total_floor_count:
+		current_floor = current_floor + 1
+		for n in get_children():
+			if n.name != "ColorRect":
+				remove_child(n)
+				n.queue_free()
+		layout_array.clear()
+		cleared_array.clear()
+		dungeon_array.clear()
+		_ready()
+	else:
+		print("gz")
 	
 
 # loads current room and sets the correct exits
 func load_current_room():
 	# if there is a room above
 	if check_room_above():
-		current_room.has_top_exit = true
-		current_room.top_exit_path = rooms_path + "/Room" + str(dungeon_array[current_pos[0] - 1 ][current_pos[1]]) + ".tscn"
+		current_room.top_exit_type = layout_array[current_pos[0] - 1 ][current_pos[1]]
+		var room_folder_path = get_folder_path(-1,0)
+		current_room.top_exit_path = dungeon_settings.room_path + room_folder_path + str(dungeon_array[current_pos[0] - 1 ][current_pos[1]]) + ".tscn"
 	else:
-		current_room.has_top_exit = false
+		current_room.top_exit_type = Room.RoomTypes.EMPTY
 	# if there is a room below
 	if check_room_below():
-		current_room.has_bot_exit = true
-		current_room.bot_exit_path = rooms_path + "/Room" + str(dungeon_array[current_pos[0] + 1 ][current_pos[1]]) + ".tscn"
+		current_room.bot_exit_type = layout_array[current_pos[0] + 1 ][current_pos[1]]
+		var room_folder_path = get_folder_path(+1,0)
+		current_room.bot_exit_path = dungeon_settings.room_path + room_folder_path + str(dungeon_array[current_pos[0] + 1 ][current_pos[1]]) + ".tscn"
 	else:
-		current_room.has_bot_exit = false
+		current_room.bot_exit_type = Room.RoomTypes.EMPTY
 	# if there is a room left
 	if check_room_left():
-		current_room.has_left_exit = true
-		current_room.left_exit_path = rooms_path + "/Room" + str(dungeon_array[current_pos[0]][current_pos[1] - 1]) + ".tscn"
+		current_room.left_exit_type = layout_array[current_pos[0]][current_pos[1] - 1]
+		var room_folder_path = get_folder_path(0,-1)
+		current_room.left_exit_path = dungeon_settings.room_path + room_folder_path + str(dungeon_array[current_pos[0] ][current_pos[1] - 1]) + ".tscn"
 	else:
-		current_room.has_left_exit = false
+		current_room.left_exit_type = Room.RoomTypes.EMPTY
 	# if there is a room right
 	if check_room_right():
-		current_room.has_right_exit = true
-		current_room.right_exit_path = rooms_path + "/Room" + str(dungeon_array[current_pos[0]][current_pos[1] + 1]) + ".tscn"
+		current_room.right_exit_type = layout_array[current_pos[0]][current_pos[1]+1]
+		var room_folder_path = get_folder_path(0,+1)
+		current_room.right_exit_path = dungeon_settings.room_path + room_folder_path + str(dungeon_array[current_pos[0]][current_pos[1] + 1]) + ".tscn"
 	else:
-		current_room.has_right_exit = false
+		current_room.right_exit_type = Room.RoomTypes.EMPTY
 	add_child(current_room)
 
 # functions to check if a room is next to the current room
@@ -114,63 +152,78 @@ func check_room_left():
 func check_room_right():
 	return current_pos[1] < dungeon_array[0].size() - 1  && dungeon_array[current_pos[0]][current_pos[1] + 1 ] != null
 
+func get_folder_path(x_offset : int, y_offset : int):
+	match layout_array[current_pos[0] + x_offset ][current_pos[1] + y_offset]:
+			Room.RoomTypes.BASIC:
+				return "/BasicRooms/Room"
+			Room.RoomTypes.BOSS:
+				return "/BossRooms/BossRoom"
+				
 func room_cleared():
 	current_room.room_cleared()
 	cleared_array[current_pos[0]][current_pos[1]] = true
 	
 func generate_layout():
 	layout_array = []
-	for i in range(dungeon_width):
+	for i in range(current_floor_width):
 		layout_array.append([])
-		for j in dungeon_height:
-			layout_array[i].append(false)
-	layout_array[current_pos[0]][current_pos[1]] = true
-	for i in room_amount:
-		var possible_rooms = get_possible_rooms()
-		var random_room = possible_rooms[randi_range(0,possible_rooms.size()-1)]
-		layout_array[random_room[0]][random_room[1]] = true
+		for j in current_floor_height:
+			layout_array[i].append(Room.RoomTypes.EMPTY)
+	layout_array[current_pos[0]][current_pos[1]] = Room.RoomTypes.BASIC
+	for i in current_room_count:
+		add_room(Room.RoomTypes.BASIC)
+	add_room(Room.RoomTypes.BOSS)
+	
 	print_2D_array(layout_array)
 	
 	fill_random_rooms()
+	print(dungeon_array)
 	
-	
+
+func add_room(room_type : Room.RoomTypes):
+	var possible_rooms = get_possible_rooms()
+	var random_room = possible_rooms[randi_range(0,possible_rooms.size()-1)]
+	layout_array[random_room[0]][random_room[1]] = room_type
+		
 func get_possible_rooms():
 	var possible_rooms = []
-	for i in range(dungeon_width):
-		for j in range(dungeon_height):
-			if !layout_array[i][j] && has_neighbour(i,j):
+	for i in range(current_floor_width):
+		for j in range(current_floor_height):
+			if (layout_array[i][j] == Room.RoomTypes.EMPTY) && has_neighbour(i,j):
 				possible_rooms.append([i,j])
 	return possible_rooms
 	
 func has_neighbour(i,j):
-	if i < dungeon_width - 1 && layout_array[i + 1][j]:
+	if i < current_floor_width - 1 && layout_array[i + 1][j] == Room.RoomTypes.BASIC:
 		return true
-	if i > 0 && layout_array[i - 1][j]:
+	if i > 0 && layout_array[i - 1][j] == Room.RoomTypes.BASIC:
 		return true
-	if j < dungeon_height - 1 && layout_array[i][j + 1]:
+	if j < current_floor_height - 1 && layout_array[i][j + 1] == Room.RoomTypes.BASIC:
 		return true
-	if j > 0 && layout_array[i][j - 1]:
+	if j > 0 && layout_array[i][j - 1] == Room.RoomTypes.BASIC:
 		return true
 	return false
 	
 func fill_random_rooms():
 	dungeon_array = []
-	for i in range(dungeon_width):
+	for i in range(current_floor_width):
 		dungeon_array.append([])
-		for j in dungeon_height:
-			if layout_array[i][j]:
-				dungeon_array[i].append(randi_range(1,different_room_count))
+		for j in current_floor_height:
+			if layout_array[i][j] == Room.RoomTypes.BASIC:
+				dungeon_array[i].append(randi_range(1,basic_room_count))
+			elif layout_array[i][j] == Room.RoomTypes.BOSS:
+				dungeon_array[i].append(randi_range(1,boss_room_count))
 			else:
 				dungeon_array[i].append(null)
 	
 func print_2D_array(array: Array):
-	print(array.size())
-	print(array[0].size())
 	for i in range(array.size()):
 		var stri = ""
 		for j in range(array[i].size()):
-			if array[i][j]:
+			if array[i][j] == Room.RoomTypes.BASIC:
 				stri += "X"
+			elif array[i][j] == Room.RoomTypes.BOSS:
+				stri += "B"
 			else:
 				stri += "O"
 		print(stri)

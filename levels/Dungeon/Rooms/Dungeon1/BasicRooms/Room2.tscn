@@ -180,7 +180,6 @@ sources/4 = SubResource("TileSetAtlasSource_l05bo")
 
 [node name="Room" type="Node2D"]
 script = ExtResource("1_5731c")
-has_top_exit = true
 
 [node name="TileMap" type="TileMap" parent="."]
 position = Vector2(0, 4)

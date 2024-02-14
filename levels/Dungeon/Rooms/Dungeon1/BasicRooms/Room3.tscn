@@ -1,26 +1,23 @@
-[gd_scene load_steps=18 format=3 uid="uid://dq5neqygj8kqb"]
+[gd_scene load_steps=15 format=3 uid="uid://l5haxrgs0o36"]
 
-[ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_w3j2c"]
-[ext_resource type="Texture2D" uid="uid://cer4032dfncyb" path="res://assets/Tiles/CaveTiles/Dirt.png" id="2_nxurr"]
-[ext_resource type="Texture2D" uid="uid://d0eohqs6ekdmg" path="res://assets/Tiles/CaveTiles/DirtGrassTransition2.png" id="3_htiwj"]
-[ext_resource type="Texture2D" uid="uid://bmxmmrlxn20uu" path="res://assets/Tiles/CaveTiles/DirtGrassTransition.png" id="4_d0jk5"]
-[ext_resource type="Texture2D" uid="uid://og7n3vdchaq1" path="res://assets/Tiles/CaveTiles/Grass.png" id="5_okgfs"]
-[ext_resource type="Texture2D" uid="uid://crklkav2rv7d3" path="res://assets/Tiles/CaveTiles/RockTransitions.png" id="6_m2fru"]
-[ext_resource type="PackedScene" uid="uid://rjf7t02ngxc5" path="res://levels/Dungeon/Goals/CombinationGoal/CombinationGoal.tscn" id="7_3vqa5"]
-[ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="7_o7vem"]
-[ext_resource type="PackedScene" uid="uid://dlobn080amdiw" path="res://entities/enemies/test_enemy/test_enemy.tscn" id="9_ghw16"]
-[ext_resource type="PackedScene" uid="uid://cpyu4l50h07eb" path="res://levels/Dungeon/Goals/ButtonGoal/ButtonGoal.tscn" id="10_wlj3q"]
-[ext_resource type="PackedScene" uid="uid://dchwkycpuxpch" path="res://levels/LevelObjects/Button/Button.tscn" id="11_7e1io"]
+[ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_p65bq"]
+[ext_resource type="Texture2D" uid="uid://cer4032dfncyb" path="res://assets/Tiles/CaveTiles/Dirt.png" id="2_30oid"]
+[ext_resource type="Texture2D" uid="uid://d0eohqs6ekdmg" path="res://assets/Tiles/CaveTiles/DirtGrassTransition2.png" id="3_oxqbh"]
+[ext_resource type="Texture2D" uid="uid://bmxmmrlxn20uu" path="res://assets/Tiles/CaveTiles/DirtGrassTransition.png" id="4_ohj3g"]
+[ext_resource type="Texture2D" uid="uid://og7n3vdchaq1" path="res://assets/Tiles/CaveTiles/Grass.png" id="5_h35b1"]
+[ext_resource type="Texture2D" uid="uid://crklkav2rv7d3" path="res://assets/Tiles/CaveTiles/RockTransitions.png" id="6_6e3vu"]
+[ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="7_l11r0"]
+[ext_resource type="PackedScene" uid="uid://dlobn080amdiw" path="res://entities/enemies/test_enemy/test_enemy.tscn" id="9_mgqeb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j01y4"]
-texture = ExtResource("2_nxurr")
+texture = ExtResource("2_30oid")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:0/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p2r5n"]
-texture = ExtResource("3_htiwj")
+texture = ExtResource("3_oxqbh")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
@@ -42,7 +39,7 @@ texture_region_size = Vector2i(32, 32)
 0:1/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i03cn"]
-texture = ExtResource("4_d0jk5")
+texture = ExtResource("4_ohj3g")
 texture_region_size = Vector2i(32, 32)
 1:2/0 = 0
 1:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
@@ -106,14 +103,14 @@ texture_region_size = Vector2i(32, 32)
 0:3/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aryru"]
-texture = ExtResource("5_okgfs")
+texture = ExtResource("5_h35b1")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:0/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l05bo"]
-texture = ExtResource("6_m2fru")
+texture = ExtResource("6_6e3vu")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
@@ -182,8 +179,7 @@ sources/3 = SubResource("TileSetAtlasSource_aryru")
 sources/4 = SubResource("TileSetAtlasSource_l05bo")
 
 [node name="Room" type="Node2D"]
-script = ExtResource("1_w3j2c")
-has_right_exit = true
+script = ExtResource("1_p65bq")
 
 [node name="TileMap" type="TileMap" parent="."]
 position = Vector2(0, 4)
@@ -205,16 +201,9 @@ layer_2/modulate = Color(1, 1, 1, 1)
 layer_2/y_sort_enabled = false
 layer_2/y_sort_origin = 0
 layer_2/z_index = 2
-layer_2/tile_data = PackedInt32Array(655360, 655364, 0, 655361, 262148, 0, 655362, 262148, 0, 655363, 262148, 0, 655364, 262148, 0, 655365, 262148, 0, 655366, 262148, 0, 655367, 262148, 0, 655368, 262148, 0, 655369, 262148, 0, 655370, 262148, 0, 655371, 262148, 0, 655372, 262148, 0, 655373, 262148, 0, 655374, 262148, 0, 655375, 262148, 0, 655376, 262148, 0, 655377, 262148, 0, 655378, 262148, 0, 655379, 720900, 0, 589843, 327684, 0, 524307, 327684, 0, 458771, 327684, 0, 393235, 327684, 0, 327699, 327684, 0, 262163, 327684, 0, 196627, 327684, 0, 131091, 327684, 0, 65555, 327684, 0, 19, 786436, 0, 589824, 196612, 0, 524288, 196612, 0, 458752, 196612, 0, 393216, 196612, 0, 327680, 196612, 0, 262144, 196612, 0, 196608, 196612, 0, 131072, 196612, 0, 65536, 196612, 0, 0, 851972, 0, 1, 131076, 0, 2, 131076, 0, 3, 131076, 0, 4, 131076, 0, 5, 131076, 0, 6, 131076, 0, 7, 131076, 0, 8, 131076, 0, 9, 131076, 0, 10, 131076, 0, 11, 131076, 0, 12, 131076, 0, 13, 131076, 0, 14, 131076, 0, 15, 131076, 0, 16, 131076, 0, 17, 131076, 0, 18, 131076, 0, 720915, 4, 0, 720914, 4, 0, 720913, 4, 0, 720912, 4, 0, 720911, 4, 0, 720910, 4, 0, 720909, 4, 0, 720908, 4, 0, 720907, 4, 0, 720906, 4, 0, 720905, 4, 0, 720904, 4, 0, 720903, 4, 0, 720902, 4, 0, 720901, 4, 0, 720900, 4, 0, 720899, 4, 0, 720898, 4, 0, 720897, 4, 0, 720896, 4, 0, -65536, 4, 0, -65535, 4, 0, -65534, 4, 0, -65533, 4, 0, -65532, 4, 0, -65531, 4, 0, -65530, 4, 0, -65529, 4, 0, -65528, 4, 0, -65527, 4, 0, -65526, 4, 0, -65525, 4, 0, -65524, 4, 0, -65523, 4, 0, -65522, 4, 0, -65521, 4, 0, -65520, 4, 0, -65519, 4, 0, -65518, 4, 0, -65517, 4, 0, -65516, 4, 0, 20, 4, 0, 65556, 4, 0, 131092, 4, 0, 196628, 4, 0, 262164, 4, 0, 327700, 4, 0, 393236, 4, 0, 458772, 4, 0, 524308, 4, 0, 589844, 4, 0, 655380, 4, 0, 720916, 4, 0, 786431, 4, 0, 720895, 4, 0, 655359, 4, 0, 589823, 4, 0, 524287, 4, 0, 458751, 4, 0, 393215, 4, 0, 327679, 4, 0, 262143, 4, 0, 196607, 4, 0, 131071, 4, 0, 65535, 4, 0, -1, 4, 0, 327682, 65540, 0, 196611, 65540, 0, 131081, 65540, 0, 327690, 65540, 0, 458767, 65540, 0)
+layer_2/tile_data = PackedInt32Array(655360, 655364, 0, 655361, 262148, 0, 655362, 262148, 0, 655363, 262148, 0, 655364, 262148, 0, 655365, 262148, 0, 655366, 262148, 0, 655367, 262148, 0, 655368, 262148, 0, 655369, 262148, 0, 655370, 262148, 0, 655371, 262148, 0, 655372, 262148, 0, 655373, 262148, 0, 655374, 262148, 0, 655375, 262148, 0, 655376, 262148, 0, 655377, 262148, 0, 655378, 262148, 0, 655379, 720900, 0, 589843, 327684, 0, 524307, 327684, 0, 458771, 327684, 0, 393235, 327684, 0, 327699, 327684, 0, 262163, 327684, 0, 196627, 327684, 0, 131091, 327684, 0, 65555, 327684, 0, 19, 786436, 0, 589824, 196612, 0, 524288, 196612, 0, 458752, 196612, 0, 393216, 196612, 0, 327680, 196612, 0, 262144, 196612, 0, 196608, 196612, 0, 131072, 196612, 0, 65536, 196612, 0, 0, 851972, 0, 1, 131076, 0, 2, 131076, 0, 3, 131076, 0, 4, 131076, 0, 5, 131076, 0, 6, 131076, 0, 7, 131076, 0, 8, 131076, 0, 9, 131076, 0, 10, 131076, 0, 11, 131076, 0, 12, 131076, 0, 13, 131076, 0, 14, 131076, 0, 15, 131076, 0, 16, 131076, 0, 17, 131076, 0, 18, 131076, 0, 720915, 4, 0, 720914, 4, 0, 720913, 4, 0, 720912, 4, 0, 720911, 4, 0, 720910, 4, 0, 720909, 4, 0, 720908, 4, 0, 720907, 4, 0, 720906, 4, 0, 720905, 4, 0, 720904, 4, 0, 720903, 4, 0, 720902, 4, 0, 720901, 4, 0, 720900, 4, 0, 720899, 4, 0, 720898, 4, 0, 720897, 4, 0, 720896, 4, 0, -65536, 4, 0, -65535, 4, 0, -65534, 4, 0, -65533, 4, 0, -65532, 4, 0, -65531, 4, 0, -65530, 4, 0, -65529, 4, 0, -65528, 4, 0, -65527, 4, 0, -65526, 4, 0, -65525, 4, 0, -65524, 4, 0, -65523, 4, 0, -65522, 4, 0, -65521, 4, 0, -65520, 4, 0, -65519, 4, 0, -65518, 4, 0, -65517, 4, 0, -65516, 4, 0, 20, 4, 0, 65556, 4, 0, 131092, 4, 0, 196628, 4, 0, 262164, 4, 0, 327700, 4, 0, 393236, 4, 0, 458772, 4, 0, 524308, 4, 0, 589844, 4, 0, 655380, 4, 0, 720916, 4, 0, 786431, 4, 0, 720895, 4, 0, 655359, 4, 0, 589823, 4, 0, 524287, 4, 0, 458751, 4, 0, 393215, 4, 0, 327679, 4, 0, 262143, 4, 0, 196607, 4, 0, 131071, 4, 0, 65535, 4, 0, -1, 4, 0, 196620, 65540, 0, 131076, 65540, 0, 524301, 65540, 0)
 
-[node name="CombinationGoal" parent="." instance=ExtResource("7_3vqa5")]
+[node name="EnemyGoal" parent="." instance=ExtResource("7_l11r0")]
 
-[node name="EnemyGoal" parent="CombinationGoal" instance=ExtResource("7_o7vem")]
-
-[node name="Enemy" parent="CombinationGoal/EnemyGoal" instance=ExtResource("9_ghw16")]
-position = Vector2(163, 135)
-
-[node name="ButtonGoal" parent="CombinationGoal" instance=ExtResource("10_wlj3q")]
-
-[node name="ButtonObject" parent="CombinationGoal/ButtonGoal" instance=ExtResource("11_7e1io")]
-position = Vector2(439, 127)
+[node name="Enemy" parent="EnemyGoal" instance=ExtResource("9_mgqeb")]
+position = Vector2(405, 146)
