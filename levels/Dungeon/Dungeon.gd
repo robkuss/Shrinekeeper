@@ -1,4 +1,5 @@
 extends Node2D
+class_name Dungeon
 
 #################### Declarations ####################
 @export var dungeon_settings : DungeonSettings
@@ -8,6 +9,7 @@ var current_floor_width
 var current_room_count
 var basic_room_count
 var boss_room_count
+var item_room_count
 
 var new_room : Room
 var current_room : Room
@@ -15,8 +17,10 @@ var layout_array : Array
 var dungeon_array : Array
 var cleared_array : Array
 var current_pos : Array[int]
+var layout_rng : RandomNumberGenerator
 
 var _temp_exit_pos 
+
 
 #################### Godot Functions ####################
 
@@ -34,7 +38,7 @@ func _ready():
 	
 	current_room.enter_room(0)
 	
-
+	
 func _on_animation_player_animation_finished(anim_name):
 	# starts fade in animation when fade out animation ends
 	# and loads and prepares the new room
@@ -51,6 +55,17 @@ func _on_animation_player_animation_finished(anim_name):
 	
 #################### Functions ####################
 
+
+func set_rng(seed: String):
+	layout_rng = RandomNumberGenerator.new()
+	layout_rng.seed = hash(seed)
+	
+static func generate_random_seed(possible_chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890", length = 8 ) -> String:
+	var seed : String
+	for i in range(length):
+		seed += possible_chars[randi() % len(possible_chars)]
+	return seed
+	
 func load_floor_settings():
 	current_floor_height = dungeon_settings.get_current_floor_height(current_floor)
 	current_floor_width = dungeon_settings.get_current_floor_width(current_floor)
@@ -65,6 +80,9 @@ func load_floor_settings():
 	dir = DirAccess.open(dungeon_settings.room_path + "/BossRooms")
 	files = dir.get_files()
 	boss_room_count = files.size()
+	dir = DirAccess.open(dungeon_settings.room_path + "/ItemRooms")
+	files = dir.get_files()
+	item_room_count = files.size()
 	
 	
 # Called when room is changed.
@@ -158,6 +176,8 @@ func get_folder_path(x_offset : int, y_offset : int):
 				return "/BasicRooms/Room"
 			Room.RoomTypes.BOSS:
 				return "/BossRooms/BossRoom"
+			Room.RoomTypes.ITEM:
+				return "/ItemRooms/ItemRoom"
 				
 func room_cleared():
 	current_room.room_cleared()
@@ -173,7 +193,7 @@ func generate_layout():
 	for i in current_room_count:
 		add_room(Room.RoomTypes.BASIC)
 	add_room(Room.RoomTypes.BOSS)
-	
+	add_room(Room.RoomTypes.ITEM)
 	print_2D_array(layout_array)
 	
 	fill_random_rooms()
@@ -182,27 +202,28 @@ func generate_layout():
 
 func add_room(room_type : Room.RoomTypes):
 	var possible_rooms = get_possible_rooms()
-	var random_room = possible_rooms[randi_range(0,possible_rooms.size()-1)]
+	var random_room = possible_rooms[layout_rng.randi_range(0,possible_rooms.size()-1)]
 	layout_array[random_room[0]][random_room[1]] = room_type
 		
 func get_possible_rooms():
 	var possible_rooms = []
 	for i in range(current_floor_width):
 		for j in range(current_floor_height):
-			if (layout_array[i][j] == Room.RoomTypes.EMPTY) && has_neighbour(i,j):
+			if (layout_array[i][j] == Room.RoomTypes.EMPTY) && count_neighbours(i,j) == 1:
 				possible_rooms.append([i,j])
 	return possible_rooms
 	
-func has_neighbour(i,j):
+func count_neighbours(i,j):
+	var neighbours = 0
 	if i < current_floor_width - 1 && layout_array[i + 1][j] == Room.RoomTypes.BASIC:
-		return true
+		neighbours += 1
 	if i > 0 && layout_array[i - 1][j] == Room.RoomTypes.BASIC:
-		return true
+		neighbours += 1
 	if j < current_floor_height - 1 && layout_array[i][j + 1] == Room.RoomTypes.BASIC:
-		return true
+		neighbours += 1
 	if j > 0 && layout_array[i][j - 1] == Room.RoomTypes.BASIC:
-		return true
-	return false
+		neighbours += 1
+	return neighbours
 	
 func fill_random_rooms():
 	dungeon_array = []
@@ -210,9 +231,11 @@ func fill_random_rooms():
 		dungeon_array.append([])
 		for j in current_floor_height:
 			if layout_array[i][j] == Room.RoomTypes.BASIC:
-				dungeon_array[i].append(randi_range(1,basic_room_count))
+				dungeon_array[i].append(layout_rng.randi_range(1,basic_room_count))
 			elif layout_array[i][j] == Room.RoomTypes.BOSS:
-				dungeon_array[i].append(randi_range(1,boss_room_count))
+				dungeon_array[i].append(layout_rng.randi_range(1,boss_room_count))
+			elif layout_array[i][j] == Room.RoomTypes.ITEM:
+				dungeon_array[i].append(layout_rng.randi_range(1,item_room_count))
 			else:
 				dungeon_array[i].append(null)
 	
@@ -224,6 +247,8 @@ func print_2D_array(array: Array):
 				stri += "X"
 			elif array[i][j] == Room.RoomTypes.BOSS:
 				stri += "B"
+			elif array[i][j] == Room.RoomTypes.ITEM:
+				stri += "I"
 			else:
 				stri += "O"
 		print(stri)

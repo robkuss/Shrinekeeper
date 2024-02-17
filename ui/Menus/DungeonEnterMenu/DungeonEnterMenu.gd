@@ -1,0 +1,54 @@
+extends Node2D
+var seed_length = 8
+var allowed_chars = "[A-Za-z0-9]"
+var seed_input_field
+var dungeon = preload("res://levels/Dungeon/Dungeon.tscn")
+@onready var player: Node2D = get_tree().get_first_node_in_group("Player")
+
+@export var dungeon_settings : DungeonSettings
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	get_tree().paused = true
+	seed_input_field = $VBoxContainer/MarginContainer2/SeedInput
+	seed_input_field.set_text(Dungeon.generate_random_seed())
+
+
+func _on_seed_input_text_changed(new_text):
+	
+	var cursor_pos = seed_input_field.caret_column
+	var line = ""
+	var regex = RegEx.new()
+	regex.compile(allowed_chars)
+	for char in regex.search_all(new_text):
+		line += char.get_string()
+	line = line.to_upper()
+	seed_input_field.set_text(line)	
+	seed_input_field.caret_column = cursor_pos
+	if len(line) == seed_length:
+		$VBoxContainer/Buttons/StartButton.disabled = false
+	else: 
+		$VBoxContainer/Buttons/StartButton.disabled = true
+	
+	
+
+
+func _on_random_seed_button_button_up():
+	seed_input_field.set_text(Dungeon.generate_random_seed())
+	$VBoxContainer/Buttons/StartButton.disabled = false
+
+
+func _on_cancel_button_pressed():
+	get_tree().paused = false
+	queue_free()
+
+
+func _on_start_button_pressed():
+	var dungeon_scene : Dungeon = dungeon.instantiate()
+	dungeon_scene.dungeon_settings = dungeon_settings
+	dungeon_scene.set_rng(seed_input_field.text)
+	player.get_parent().remove_child(player)
+	dungeon_scene.add_child(player)
+	get_tree().get_root().get_node("Main").add_child(dungeon_scene)
+	get_tree().paused = false
+	queue_free()
+	

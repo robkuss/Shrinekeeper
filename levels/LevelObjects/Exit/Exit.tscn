@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://dv47ggfyq0b3w"]
+
+[ext_resource type="Script" path="res://levels/LevelObjects/Exit/Exit.gd" id="1_egq0x"]
+[ext_resource type="Texture2D" uid="uid://brdgkf7rnqgvh" path="res://levels/LevelObjects/Exit/door_frame.png" id="2_l1htr"]
+[ext_resource type="Texture2D" uid="uid://1ssjdv8828bc" path="res://levels/LevelObjects/Exit/door_iron.png" id="3_vr6mn"]
+[ext_resource type="Texture2D" uid="uid://cdhd3ecxj76n2" path="res://levels/LevelObjects/Exit/door_frame_gold.png" id="4_d4oqa"]
+[ext_resource type="Texture2D" uid="uid://daevlw83322ny" path="res://levels/LevelObjects/Exit/door_gold.png" id="5_1g157"]
+[ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="6_h3y5o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u6s5x"]
+size = Vector2(16, 16)
+
+[node name="Exit" type="Node2D"]
+z_index = 4
+script = ExtResource("1_egq0x")
+open_door = ExtResource("2_l1htr")
+closed_door = ExtResource("3_vr6mn")
+open_door_gold = ExtResource("4_d4oqa")
+closed_door_gold = ExtResource("5_1g157")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_u6s5x")
+
+[node name="ExitSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_vr6mn")
+
+[node name="InteractionSymbol" parent="." instance=ExtResource("6_h3y5o")]
+visible = false
+z_index = 5
+position = Vector2(0, 0)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
