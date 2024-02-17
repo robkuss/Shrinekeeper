@@ -1,0 +1,27 @@
+[gd_scene load_steps=7 format=3 uid="uid://dyhf33w1lh1rk"]
+
+[ext_resource type="PackedScene" uid="uid://b662fpvd0anci" path="res://entities/enemies/enemy_template/enemy.tscn" id="1_xc35e"]
+[ext_resource type="Script" path="res://entities/enemies/test_enemy/test_enemy.gd" id="2_jjbbc"]
+[ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/TestStateMachineRanged.gd" id="3_o0bp0"]
+[ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="4_7j8h4"]
+[ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="5_df7v3"]
+[ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="6_hrb6w"]
+
+[node name="Enemy" instance=ExtResource("1_xc35e")]
+script = ExtResource("2_jjbbc")
+follow_distance = 250.0
+movement_speed = 100.0
+attack_speed = 0.5
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+disabled = true
+
+[node name="StateMachine" parent="." index="3"]
+script = ExtResource("3_o0bp0")
+
+[node name="FollowPlayer" parent="StateMachine" index="0" instance=ExtResource("4_7j8h4")]
+
+[node name="BasicMovement" parent="StateMachine" index="1" instance=ExtResource("5_df7v3")]
+
+[node name="Attack" type="Node" parent="StateMachine" index="2"]
+script = ExtResource("6_hrb6w")

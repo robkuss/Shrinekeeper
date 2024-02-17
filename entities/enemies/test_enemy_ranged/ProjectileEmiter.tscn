@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bd5md61w7maib"]
+
+[ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/EmitProjectile.gd" id="1_ngc8f"]
+
+[node name="ProjectileEmiter" type="Node"]
+script = ExtResource("1_ngc8f")
