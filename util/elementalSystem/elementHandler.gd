@@ -2,8 +2,6 @@ class_name ElementHandler extends Node
 
 ############################## DECLARATIONS ##############################
 
-#const neutral : Element = preload("res://data/elements/neutral.tres")
-
 # Properties
 @export_range(0, 10) var limit : int = 1
 @export var elements : Array[Element] = []
@@ -16,6 +14,8 @@ func _ready():
 
 # Returns an array containing all elements as strings.
 func get_elements_string() -> Array:
+	if elements.is_empty():
+		return ["NEUTRAL"]
 	return elements.map(func(x): return Elements.get_element_string(x.value))
 
 
