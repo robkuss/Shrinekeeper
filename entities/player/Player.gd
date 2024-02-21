@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 const SPEED = 250.0
+const BASE_ATK = 30
 #speeding up or slowing down from 0 to SPEED takes this many frames
 const INERTIA = 6
 
@@ -11,6 +12,7 @@ const DASH_COOLDOWN = 0.1
 var dashing = false
 var dash_blocked = false
 
+signal attack
 signal interact
 
 func _ready():
@@ -18,6 +20,9 @@ func _ready():
 	position.y = 180
 
 func _physics_process(delta):
+	if Input.is_action_just_pressed("attack"):
+		attack.emit(BASE_ATK)
+	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
 	var direction_ud = Input.get_axis("ui_up", "ui_down")
 	

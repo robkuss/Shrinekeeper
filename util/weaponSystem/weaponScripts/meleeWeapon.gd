@@ -18,6 +18,7 @@ func _ready():
 
 
 # Perform an attack.
-func perform_attack():
+func perform_attack(base_dmg):
 	print("Attack performed!")
+	print("Total damage: ", damage + base_dmg)
 	hit.emit()

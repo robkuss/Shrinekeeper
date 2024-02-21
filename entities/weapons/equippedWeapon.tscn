@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="3_pvv8o"]
 
-[node name="EquippedWeapon" type="Node2D"]
+[node name="EquippedWeapon" type="Node2D" groups=["Weapon"]]
 visible = false
 
 [node name="WeaponUtils" type="Node" parent="."]

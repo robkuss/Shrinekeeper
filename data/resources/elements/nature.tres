@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_g7237")
-value = 4
-strength = Array[int]([5, 1])
+value = 3
+strength = Array[int]([4, 0])
