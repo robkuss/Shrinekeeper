@@ -22,7 +22,7 @@ var weapon_instance : Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	# Exception handling
-	assert(weapon, "Missing required weapon!")
+	assert(weapon, "Missing required weapon node!")
 	assert(combat_speed_timer && element_handler, "Missing required nodes!")
 	# Initialize specific weapon instance
 	_initialize_weapon()
@@ -31,12 +31,12 @@ func _ready():
 
 
 func _initialize_weapon():
-	var distance_to_holder : float = 10
+	var distance_to_holder : float = 45
 	# Instantiate weapon scene
 	weapon_instance = weapon.scene.instantiate()
 	# Adjust position
 	weapon_instance.set_rotation_degrees(45)
-	weapon_instance.position.x = 25 + distance_to_holder
+	weapon_instance.position.x = 10 + distance_to_holder
 	# Add to tree
 	add_child(weapon_instance)
 	# Set weapon stats
@@ -57,6 +57,7 @@ func _update_weapon_sprite(element_string : String):
 	# Get element image from weapon resource
 	var img = weapon.get(element_string.to_lower() + "_img")
 	# Set new sprite
+	#get_node(weapon.name.to_lower()).get_node("Sprite2D").set_texture(img)
 	weapon_instance.get_node("Sprite2D").set_texture(img)
 
 
