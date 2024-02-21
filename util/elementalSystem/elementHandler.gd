@@ -10,10 +10,10 @@ var element_stacks = { }
 ############################## FUNCTIONS ##############################
 
 func _ready():
-	initialize_element_stacks()
+	_initialize_element_stacks()
 
 
-func initialize_element_stacks():
+func _initialize_element_stacks():
 	if !elements.is_empty():
 		for e in elements:
 			if element_stacks.has(e):
