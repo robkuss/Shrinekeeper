@@ -178,6 +178,7 @@ sources/3 = SubResource("TileSetAtlasSource_aryru")
 sources/4 = SubResource("TileSetAtlasSource_l05bo")
 
 [node name="Room" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_1u5m7")
 
 [node name="TileMap" type="TileMap" parent="."]

@@ -28,8 +28,8 @@ var left_exit
 var bot_exit
 var right_exit
 
-var exit_path = "res://levels/Dungeon/Exit/Exit.tscn"
-var floor_exit_path = "res://levels/Dungeon/FloorExit/FloorExit.tscn"
+var exit_path = "res://levels/LevelObjects/Exit/Exit.tscn"
+var floor_exit_path = "res://levels/LevelObjects/FloorExit/FloorExit.tscn"
 
 var is_cleared = false
 
@@ -48,8 +48,8 @@ func _ready():
 	var view_port_x = get_viewport_rect().size.x
 	var view_port_y = get_viewport_rect().size.y
  
-	top_exit_pos = Vector2(view_port_x / 2, view_port_y / 8)
-	bot_exit_pos = Vector2(view_port_x / 2, view_port_y - view_port_y / 8)
+	top_exit_pos = Vector2(view_port_x / 2, view_port_y / 6)
+	bot_exit_pos = Vector2(view_port_x / 2, view_port_y - view_port_y / 6)
 	left_exit_pos = Vector2(view_port_x / 14, view_port_y / 2)
 	right_exit_pos = Vector2(view_port_x - view_port_x / 14, view_port_y / 2)
 	
@@ -125,10 +125,19 @@ func room_cleared():
 			right_exit.activate()
 	if room_type == RoomTypes.BOSS:
 		boss_cleared()
+	elif room_type == RoomTypes.ITEM:
+		item_room_cleared()
 	
 func boss_cleared():
 	var floor_exit = load(floor_exit_path).instantiate()
 	var screen_size = get_viewport_rect().size
 	floor_exit.position = Vector2(screen_size.x / 2, screen_size.y / 2)
 	add_child(floor_exit)
+	
+func item_room_cleared():
+	var item_statue = load("res://levels/LevelObjects/ItemStatue/ItemStatue.tscn").instantiate()
+	var screen_size = get_viewport_rect().size
+	item_statue.position = Vector2(screen_size.x / 2, screen_size.y / 2)
+	add_child(item_statue)
+	pass
 	
