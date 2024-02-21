@@ -1,4 +1,5 @@
 extends Node2D
+class_name ItemStatue
 var upgrade_menu = preload("res://ui/Menus/UpgradeMenu/UpgradeMenu.tscn")
 var is_used = false
 @export var used_sprite: Texture
@@ -27,3 +28,8 @@ func use():
 		is_used = true
 		$Sprite.texture = used_sprite
 		$InteractionSymbol.visible = false
+
+func look_used():
+	is_used = true
+	$Sprite.texture = used_sprite
+	$InteractionSymbol.visible = false

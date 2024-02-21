@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3 uid="uid://cf8lnlrpeiv5u"]
+
+[ext_resource type="Script" path="res://levels/Dungeon/Minimap/Minimap.gd" id="1_yoewp"]
+[ext_resource type="Script" path="res://levels/Dungeon/Minimap/PlayerCircle.gd" id="2_n5y4f"]
+
+[node name="Minimap" type="Control"]
+process_mode = 3
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 60.0
+offset_bottom = 60.0
+script = ExtResource("1_yoewp")
+
+[node name="RoomContainer" type="Node2D" parent="."]
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 60.0
+color = Color(1, 1, 1, 0.231373)
+
+[node name="PlayerCircle" type="Control" parent="Background"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_n5y4f")

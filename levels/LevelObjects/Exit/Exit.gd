@@ -1,6 +1,5 @@
 class_name Exit extends Node2D
 
-@export var next_room : String
 @export var exit_pos : ExitPosition
 @export var open_door : Texture
 @export var closed_door : Texture
@@ -46,7 +45,7 @@ func _on_area_2d_body_exited(body):
 		body.interact.disconnect(exit)
 
 func exit():
-	change_room.emit(next_room, exit_pos)
+	change_room.emit(exit_pos)
 	
 func activate():
 	is_active = true

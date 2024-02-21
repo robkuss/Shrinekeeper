@@ -207,7 +207,9 @@ layer_2/tile_data = PackedInt32Array(655360, 655364, 0, 655361, 262148, 0, 65536
 [node name="ButtonGoal" parent="." instance=ExtResource("8_yaxxt")]
 
 [node name="ButtonObject" parent="ButtonGoal" instance=ExtResource("9_g0ft6")]
+z_index = 2
 position = Vector2(171, 123)
 
 [node name="ButtonObject2" parent="ButtonGoal" instance=ExtResource("9_g0ft6")]
+z_index = 2
 position = Vector2(337, 99)

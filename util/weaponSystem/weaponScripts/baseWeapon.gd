@@ -61,11 +61,11 @@ func _update_weapon_sprite(element_string : String):
 
 
 # Executed by WeaponHandler if active weapon.
-func handle_attack():
+func handle_attack(base_dmg):
 	# Check if the weapon is on Combat Speed cooldown
 	if !is_on_cooldown:
 		# Perform an attack
-		perform_attack()
+		perform_attack(base_dmg)
 		# Start cooldown timer
 		is_on_cooldown = true
 		combat_speed_timer.start(
@@ -75,7 +75,7 @@ func handle_attack():
 
 
 # Overwritten by child scripts.
-func perform_attack():
+func perform_attack(base_dmg):
 	pass
 
 ############################## SIGNAL HANDLING ##############################
