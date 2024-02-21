@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_xkjoc")
-value = 2
-strength = Array[int]([3, 5])
+value = 1
+strength = Array[int]([2, 4])
