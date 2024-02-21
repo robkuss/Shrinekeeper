@@ -3,15 +3,14 @@ class_name WeaponHandler extends Node2D
 ############################## DECLARATIONS ##############################
 
 # Properties
-@export var weapons : Array[Weapon] = []
-var weapon_instances = { }
-var active_weapon : Weapon
+@export var weapons: Array[Weapon] = []
+var active_weapon: Weapon
 
 # Required scenes
 const weapon_scene = preload("res://entities/weapons/equippedWeapon.tscn")
 
 # Required nodes
-@onready var holder = get_parent()
+@onready var holder: Node2D = get_parent()
 
 ############################## FUNCTIONS ##############################
 
@@ -25,7 +24,8 @@ func _ready():
 		# Set active weapon
 		_set_weapon_as_active(weapons.front())
 	# Connect signal
-	holder.attack.connect(_on_holder_attack)
+	if holder.has_signal("attack"):
+		holder.attack.connect(_on_holder_attack)
 
 
 # Create and add a new EquippedWeapon instance.
@@ -34,15 +34,16 @@ func _initialize_weapon(weapon: Weapon):
 	# Assign the script of the weapon's type (e.g. melee/ranged)
 	instance.set_script(_get_weapon_script(weapon))
 	instance.weapon = weapon
+	# Set node name
+	instance.set_name(weapon.name)
 	# Add to tree
-	weapon_instances[weapon] = instance
 	add_child(instance, true)
 
 
 # Update movement of active weapon.
 func _physics_process(delta):
 	if (active_weapon):
-		weapon_instances[active_weapon].look_at(get_global_mouse_position())
+		_get_active_weapon_node().look_at(get_global_mouse_position())
 
 
 # Switch to another weapon.
@@ -50,7 +51,7 @@ func switch_weapon(weapon: Weapon):
 	# Exception handling
 	assert(weapons.has(weapon), "Cannot switch to non-present weapon!")
 	# Hide current weapon
-	weapon_instances[active_weapon].hide()
+	_get_active_weapon_node().hide()
 	# Set new active weapon
 	_set_weapon_as_active(weapon)
 
@@ -73,16 +74,14 @@ func remove_weapon(weapon: Weapon):
 		_set_weapon_as_active(weapons.front())
 	# Remove weapon
 	weapons.erase(weapon)
-	remove_child(weapon_instances[weapon])
-	weapon_instances[weapon].queue_free()
-	weapon_instances.erase(weapon)
+	_get_weapon_node(weapon).queue_free()
 
 
 # Executed when the holder emits an attack.
 # Perform an attck by the active weapon.
-func _on_holder_attack():
+func _on_holder_attack(player_dmg: float):
 	print("Received attack signal")
-	weapon_instances[active_weapon].handle_attack()
+	_get_active_weapon_node().handle_attack(player_dmg)
 
 
 # Return the weapon type script of the given weapon.
@@ -92,6 +91,16 @@ func _get_weapon_script(weapon: Weapon):
 
 
 # Set the given weapon as active and show node.
-func _set_weapon_as_active(weapon):
+func _set_weapon_as_active(weapon: Weapon):
 	active_weapon = weapon
-	weapon_instances[active_weapon].show()
+	_get_active_weapon_node().show()
+
+
+# Return the child node of the given weapon.
+func _get_weapon_node(weapon: Weapon):
+	return get_node(weapon.name)
+
+
+# Return the child node of the active weapon.
+func _get_active_weapon_node():
+	return _get_weapon_node(active_weapon)
