@@ -64,7 +64,7 @@ func remove_element(element: Elements.ElementType):
 
 
 # Returns Element resource for given element.
-func _get_resource(element: Elements.ElementType):
+func _get_resource(element: Elements.ElementType) -> Element:
 	return load("res://data/resources/elements/" +
 		Elements.get_element_string(element).to_lower() + ".tres")
 

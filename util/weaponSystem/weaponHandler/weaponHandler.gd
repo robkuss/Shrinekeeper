@@ -7,7 +7,7 @@ class_name WeaponHandler extends Node2D
 var active_weapon: Weapon
 
 # Required scenes
-const weapon_scene = preload("res://entities/weapons/equippedWeapon.tscn")
+const weapon_scene: PackedScene = preload("res://entities/weapons/equippedWeapon.tscn")
 
 # Required nodes
 @onready var holder: Node2D = get_parent()
@@ -69,23 +69,22 @@ func add_weapon(new_weapon: Weapon):
 func remove_weapon(weapon: Weapon):
 	# Exception handling
 	assert(weapons.has(weapon), "Weapon is not included!")
-	# Update active weapon
-	if active_weapon == weapon:
-		_set_weapon_as_active(weapons.front())
 	# Remove weapon
 	weapons.erase(weapon)
 	_get_weapon_node(weapon).queue_free()
+	# Update active weapon
+	if active_weapon == weapon:
+		_set_weapon_as_active(weapons.front())
 
 
 # Executed when the holder emits an attack.
 # Perform an attck by the active weapon.
 func _on_holder_attack(player_dmg: float):
-	print("Received attack signal")
 	_get_active_weapon_node().handle_attack(player_dmg)
 
 
 # Return the weapon type script of the given weapon.
-func _get_weapon_script(weapon: Weapon):
+func _get_weapon_script(weapon: Weapon) -> Script:
 	return load("res://util/weaponSystem/weaponScripts/" + 
 		Weapons.get_weapon_string(weapon.type).to_lower() + "Weapon.gd")
 
@@ -97,10 +96,10 @@ func _set_weapon_as_active(weapon: Weapon):
 
 
 # Return the child node of the given weapon.
-func _get_weapon_node(weapon: Weapon):
+func _get_weapon_node(weapon: Weapon) -> Node2D:
 	return get_node(weapon.name)
 
 
 # Return the child node of the active weapon.
-func _get_active_weapon_node():
+func _get_active_weapon_node() -> Node2D:
 	return _get_weapon_node(active_weapon)
