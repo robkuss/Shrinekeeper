@@ -2,12 +2,9 @@ class_name BaseWeapon extends Node2D
 
 ############################## DECLARATIONS ##############################
 
-# Specific weapon represented (e.g. Sword)
+# Specific weapon represented (e.g. Sword).
+# Contains all required Weapon Stats as well as Sprites.
 var weapon : Weapon
-
-# Weapon Stats
-var damage : int
-var combat_speed : float
 
 # Weapon States
 var is_on_cooldown : bool = false
@@ -23,7 +20,7 @@ var weapon_instance : Node2D
 func _ready():
 	# Exception handling
 	assert(weapon, "Missing required weapon node!")
-	assert(combat_speed_timer && element_handler, "Missing required nodes!")
+	assert(combat_speed_timer && element_handler, "Missing required weapon utils!")
 	# Initialize specific weapon instance
 	_initialize_weapon()
 	# Connect signal
@@ -39,9 +36,6 @@ func _initialize_weapon():
 	weapon_instance.position.x = 10 + distance_to_holder
 	# Add to tree
 	add_child(weapon_instance)
-	# Set weapon stats
-	damage = weapon.damage
-	combat_speed = weapon.combat_speed
 
 
 # Infuse the weapon with new elemental energy.
@@ -49,15 +43,7 @@ func infuse_with_elemental_energy(element : Elements.ElementType):
 	# Add new element to ElementHandler
 	element_handler.add_element(element)
 	# Update weapon sprite to new element
-	_update_weapon_sprite(Elements.get_element_string(element))
-
-
-# Update weapon sprite.
-func _update_weapon_sprite(element_string : String):
-	# Get element image from weapon resource
-	var img = weapon.get(element_string.to_lower() + "_img")
-	# Set new sprite
-	#get_node(weapon.name.to_lower()).get_node("Sprite2D").set_texture(img)
+	var img = weapon.get_element_img(element)
 	weapon_instance.get_node("Sprite2D").set_texture(img)
 
 
@@ -70,7 +56,7 @@ func handle_attack(base_dmg):
 		# Start cooldown timer
 		is_on_cooldown = true
 		combat_speed_timer.start(
-			(Weapons.StatBoundaries.MAX_COMBAT_SPEED - combat_speed) /
+			(Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed) /
 			Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC
 		)
 
