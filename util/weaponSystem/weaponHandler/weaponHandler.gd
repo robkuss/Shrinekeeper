@@ -26,6 +26,8 @@ func _ready():
 	# Connect signal
 	if holder.has_signal("attack"):
 		holder.attack.connect(_on_holder_attack)
+	if holder.has_signal("add_element"):
+		holder.add_element.connect(_on_holder_add_element)
 
 
 # Create and add a new EquippedWeapon instance.
@@ -34,7 +36,7 @@ func _initialize_weapon(weapon: Weapon):
 	# Assign the script of the weapon's type (e.g. melee/ranged)
 	instance.set_script(_get_weapon_script(weapon))
 	instance.weapon = weapon
-	# Set node name
+	# Set node name for future identification
 	instance.set_name(weapon.name)
 	# Add to tree
 	add_child(instance, true)
@@ -81,6 +83,12 @@ func remove_weapon(weapon: Weapon):
 # Perform an attck by the active weapon.
 func _on_holder_attack(player_dmg: float):
 	_get_active_weapon_node().handle_attack(player_dmg)
+
+
+# Executed when the holder picks up an element stone.
+# Add the provided element to the currently active weapon.
+func _on_holder_add_element(element: Elements.ElementType):
+	_get_active_weapon_node().infuse_with_elemental_energy(element)
 
 
 # Return the weapon type script of the given weapon.
