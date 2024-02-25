@@ -12,11 +12,11 @@ var hitbox : Area2D
 
 func _ready():
 	super._ready()
-	hitbox = get_node(weapon.name).get_node("Hitbox")
+	hitbox = get_node(weapon.name + "/Hitbox")
 	# Exception handling
 	assert(hitbox, "Missing required hitbox!")
 
 
 # Perform an attack.
-func perform_attack(base_dmg):
+func perform_attack(base_dmg: float):
 	hit.emit({ "damage": weapon.damage + base_dmg, "elements": element_handler })
