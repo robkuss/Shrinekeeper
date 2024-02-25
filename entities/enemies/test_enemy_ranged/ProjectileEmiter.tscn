@@ -1,15 +1,11 @@
 [gd_scene load_steps=3 format=3 uid="uid://bd5md61w7maib"]
 
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/EmitProjectile.gd" id="1_ngc8f"]
-[ext_resource type="PackedScene" uid="uid://dh2hurjbae4mm" path="res://entities/enemies/test_enemy_ranged/test_projectile.tscn" id="2_hatin"]
+[ext_resource type="Resource" uid="uid://cohghjy661fxt" path="res://data/resources/projectile_configurations/test_projectile_config.tres" id="2_0aad2"]
 
 [node name="ProjectileEmiter" type="Node2D"]
 position = Vector2(303, 187)
 script = ExtResource("1_ngc8f")
-test_projectile = ExtResource("2_hatin")
-fire_mode = 2
-fire_rate = 2.0
-projectile_count = 1
-angle = 10.0
+test_projectile = ExtResource("2_0aad2")
 
 [node name="Timer" type="Timer" parent="."]
