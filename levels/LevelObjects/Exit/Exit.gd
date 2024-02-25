@@ -1,6 +1,5 @@
 class_name Exit extends Node2D
 
-@export var next_room : String
 @export var exit_pos : ExitPosition
 @export var open_door : Texture
 @export var closed_door : Texture
@@ -16,16 +15,20 @@ signal change_room(next_room_path,exit_pos)
 func _ready():
 	match(exit_pos):
 		ExitPosition.TOP:
-			$ExitSprite.position.y = -26
+			$ExitSprite.position.y = -42
+			$InteractionSymbol.position.y = -42
 		ExitPosition.BOT:
 			$ExitSprite.rotation = PI
-			$ExitSprite.position.y = 26
+			$ExitSprite.position.y = 42
+			$InteractionSymbol.position.y = 42
 		ExitPosition.RIGHT:
 			$ExitSprite.rotation = PI/2
 			$ExitSprite.position.x = 30
+			$InteractionSymbol.position.x = 30
 		ExitPosition.LEFT:
 			$ExitSprite.rotation = -PI/2
 			$ExitSprite.position.x = -30
+			$InteractionSymbol.position.x = -30
 	change_room.connect(get_tree().get_root().get_node("Main/Dungeon").change_room)
 	pass
 	
@@ -42,13 +45,15 @@ func _on_area_2d_body_exited(body):
 		body.interact.disconnect(exit)
 
 func exit():
-	change_room.emit(next_room, exit_pos)
+	change_room.emit(exit_pos)
 	
 func activate():
 	is_active = true
 	if exit_type == Room.RoomTypes.BASIC:
 		$ExitSprite.texture = open_door
 	elif exit_type == Room.RoomTypes.BOSS:
+		$ExitSprite.texture = open_door_gold
+	elif exit_type == Room.RoomTypes.ITEM:
 		$ExitSprite.texture = open_door_gold
 	#$ExitSprite/AnimationPlayer.play("activate")
 
@@ -57,6 +62,8 @@ func deactivate():
 	if exit_type == Room.RoomTypes.BASIC:
 		$ExitSprite.texture = closed_door
 	elif exit_type == Room.RoomTypes.BOSS:
+		$ExitSprite.texture = closed_door_gold
+	elif exit_type == Room.RoomTypes.ITEM:
 		$ExitSprite.texture = closed_door_gold
 	#$ExitSprite/AnimationPlayer.play("deactivate")
 	

@@ -1,0 +1,94 @@
+[gd_scene load_steps=6 format=3 uid="uid://btd6xhvpah2o8"]
+
+[ext_resource type="Script" path="res://ui/Menus/UpgradeMenu/UpgradeMenu.gd" id="1_d7ekj"]
+[ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="1_yi1gy"]
+[ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="2_dqxrl"]
+[ext_resource type="PackedScene" uid="uid://ciu1fwjwyxvu4" path="res://ui/Menus/UpgradeMenu/UpgradeOption.tscn" id="3_71b7r"]
+[ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="5_gt1ym"]
+
+[node name="UpgradeMenu" type="Node2D"]
+process_mode = 3
+z_index = 10
+script = ExtResource("1_d7ekj")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -96.0
+offset_right = 64.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5708
+pivot_offset = Vector2(64, 96)
+texture = ExtResource("1_yi1gy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -64.0
+offset_right = 96.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(64, 96)
+theme_override_constants/separation = 10
+
+[node name="Header" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = -1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Header"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+texture = ExtResource("2_dqxrl")
+
+[node name="Label" type="Label" parent="VBoxContainer/Header/TextureRect"]
+layout_mode = 2
+offset_right = 156.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "Select your Power"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Option1" parent="VBoxContainer/HBoxContainer" instance=ExtResource("3_71b7r")]
+layout_mode = 2
+
+[node name="Option2" parent="VBoxContainer/HBoxContainer" instance=ExtResource("3_71b7r")]
+layout_mode = 2
+
+[node name="Option3" parent="VBoxContainer/HBoxContainer" instance=ExtResource("3_71b7r")]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+
+[node name="Control" type="Control" parent="VBoxContainer/CenterContainer"]
+layout_mode = 2
+
+[node name="SkipButton" parent="VBoxContainer/CenterContainer" instance=ExtResource("5_gt1ym")]
+layout_mode = 2
+text = "Skip
+"
+
+[connection signal="option_pressed" from="VBoxContainer/HBoxContainer/Option1" to="." method="_on_option_1_option_pressed"]
+[connection signal="option_pressed" from="VBoxContainer/HBoxContainer/Option2" to="." method="_on_option_2_option_pressed"]
+[connection signal="option_pressed" from="VBoxContainer/HBoxContainer/Option3" to="." method="_on_option_3_option_pressed"]

@@ -2,7 +2,7 @@ class_name Elements
 
 ############################## DECLARATIONS ##############################
 
-enum ElementType { NEUTRAL, ELECTRO, ICE, FIRE, NATURE, WIND, POISON }
+enum ElementType { ELECTRO, ICE, FIRE, NATURE, WIND, POISON }
 
 ############################## FUNCTIONS ##############################
 

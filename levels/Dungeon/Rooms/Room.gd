@@ -9,12 +9,6 @@ var goal: Goal
 @export var left_exit_type :  Room.RoomTypes
 @export var right_exit_type :  Room.RoomTypes
 
-#paths to the rooms the exits lead
-@export_group("Exit paths")
-@export var top_exit_path : String
-@export var bot_exit_path : String
-@export var left_exit_path : String
-@export var right_exit_path : String
 
 
 var top_exit_pos
@@ -28,10 +22,11 @@ var left_exit
 var bot_exit
 var right_exit
 
-var exit_path = "res://levels/Dungeon/Exit/Exit.tscn"
-var floor_exit_path = "res://levels/Dungeon/FloorExit/FloorExit.tscn"
+var exit_path = "res://levels/LevelObjects/Exit/Exit.tscn"
+var floor_exit_path = "res://levels/LevelObjects/FloorExit/FloorExit.tscn"
 
 var is_cleared = false
+var is_visited = false
 
 @onready var player = get_tree().get_first_node_in_group("Player")
 
@@ -48,8 +43,8 @@ func _ready():
 	var view_port_x = get_viewport_rect().size.x
 	var view_port_y = get_viewport_rect().size.y
  
-	top_exit_pos = Vector2(view_port_x / 2, view_port_y / 8)
-	bot_exit_pos = Vector2(view_port_x / 2, view_port_y - view_port_y / 8)
+	top_exit_pos = Vector2(view_port_x / 2, view_port_y / 6)
+	bot_exit_pos = Vector2(view_port_x / 2, view_port_y - view_port_y / 6)
 	left_exit_pos = Vector2(view_port_x / 14, view_port_y / 2)
 	right_exit_pos = Vector2(view_port_x - view_port_x / 14, view_port_y / 2)
 	
@@ -57,7 +52,6 @@ func _ready():
 	if top_exit_type != Room.RoomTypes.EMPTY:
 		top_exit = load(exit_path).instantiate()
 		top_exit.position = top_exit_pos
-		top_exit.next_room = top_exit_path
 		top_exit.exit_pos = Exit.ExitPosition.TOP
 		top_exit.exit_type = top_exit_type
 		top_exit.set_process(false)
@@ -65,7 +59,6 @@ func _ready():
 	if left_exit_type != Room.RoomTypes.EMPTY:
 		left_exit = load(exit_path).instantiate()
 		left_exit.position = left_exit_pos
-		left_exit.next_room = left_exit_path
 		left_exit.exit_pos = Exit.ExitPosition.LEFT
 		left_exit.exit_type = left_exit_type
 		left_exit.set_process(false)
@@ -73,7 +66,6 @@ func _ready():
 	if bot_exit_type != Room.RoomTypes.EMPTY:
 		bot_exit = load(exit_path).instantiate()
 		bot_exit.position = bot_exit_pos
-		bot_exit.next_room = bot_exit_path
 		bot_exit.exit_pos = Exit.ExitPosition.BOT
 		bot_exit.exit_type = bot_exit_type
 		bot_exit.set_process(false)
@@ -81,7 +73,6 @@ func _ready():
 	if right_exit_type != Room.RoomTypes.EMPTY:
 		right_exit = load(exit_path).instantiate()
 		right_exit.position = right_exit_pos
-		right_exit.next_room = right_exit_path
 		right_exit.exit_pos = Exit.ExitPosition.RIGHT
 		right_exit.exit_type = right_exit_type
 		right_exit.set_process(false)
@@ -90,18 +81,6 @@ func _ready():
 
 #called when room is entered
 func enter_room(exit_position):
-	if !is_cleared:
-		if top_exit_type != Room.RoomTypes.EMPTY:
-			top_exit.deactivate()
-		if bot_exit_type != Room.RoomTypes.EMPTY:
-			bot_exit.deactivate()
-		if left_exit_type != Room.RoomTypes.EMPTY:
-			left_exit.deactivate()
-		if right_exit_type != Room.RoomTypes.EMPTY:
-			right_exit.deactivate()
-	else:
-		goal.queue_free()
-		room_cleared()
 	if player != null:
 		match exit_position:
 			Exit.ExitPosition.BOT:
@@ -112,9 +91,9 @@ func enter_room(exit_position):
 				player.position = right_exit_pos
 			Exit.ExitPosition.RIGHT:
 				player.position = left_exit_pos
+	is_visited = true
 
 func room_cleared():
-	is_cleared = true
 	if top_exit_type != Room.RoomTypes.EMPTY:
 			top_exit.activate()
 	if bot_exit_type != Room.RoomTypes.EMPTY:
@@ -125,10 +104,20 @@ func room_cleared():
 			right_exit.activate()
 	if room_type == RoomTypes.BOSS:
 		boss_cleared()
+	elif room_type == RoomTypes.ITEM:
+		item_room_cleared()
+	is_cleared = true
 	
 func boss_cleared():
 	var floor_exit = load(floor_exit_path).instantiate()
 	var screen_size = get_viewport_rect().size
 	floor_exit.position = Vector2(screen_size.x / 2, screen_size.y / 2)
 	add_child(floor_exit)
+	
+func item_room_cleared():
+	var item_statue: ItemStatue = load("res://levels/LevelObjects/ItemStatue/ItemStatue.tscn").instantiate()
+	var screen_size = get_viewport_rect().size
+	item_statue.position = Vector2(screen_size.x / 2, screen_size.y / 2)
+	add_child(item_statue)
+	pass
 	

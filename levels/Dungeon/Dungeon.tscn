@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://6333trjjmbgv"]
+[gd_scene load_steps=7 format=3 uid="uid://6333trjjmbgv"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Dungeon.gd" id="1_ie4o2"]
 [ext_resource type="Resource" uid="uid://heurv62uptvc" path="res://levels/Dungeon/DungeonSettings/Dungeon1Settings.tres" id="2_hny60"]
+[ext_resource type="PackedScene" uid="uid://cf8lnlrpeiv5u" path="res://levels/Dungeon/Minimap/Minimap.tscn" id="3_0c0kl"]
 
 [sub_resource type="Animation" id="Animation_7jrok"]
 resource_name = "fade_in"
@@ -42,15 +43,23 @@ _data = {
 }
 
 [node name="Dungeon" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_ie4o2")
 dungeon_settings = ExtResource("2_hny60")
 
+[node name="Minimap" parent="." instance=ExtResource("3_0c0kl")]
+z_index = 15
+offset_left = 576.0
+offset_top = 3.0
+offset_right = 636.0
+offset_bottom = 63.0
+
 [node name="ColorRect" type="ColorRect" parent="."]
 z_index = 10
-offset_left = -304.0
-offset_top = -352.0
-offset_right = -264.0
-offset_bottom = -312.0
+offset_left = -68.0
+offset_top = -362.0
+offset_right = -28.0
+offset_bottom = -322.0
 scale = Vector2(46.949, 34.16)
 color = Color(0, 0, 0, 0)
 

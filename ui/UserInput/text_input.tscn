@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://ivqxchx60j4j"]
+
+[ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="1_k2k46"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1rcn3"]
+texture = ExtResource("1_k2k46")
+
+[node name="TextInput" type="LineEdit"]
+custom_minimum_size = Vector2(128, 24)
+theme_override_constants/minimum_character_width = 0
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_1rcn3")
+theme_override_styles/focus = SubResource("StyleBoxTexture_1rcn3")
+text = "WWWWWWW"
+alignment = 1
+max_length = 8

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://1swkiuv3jqdi"]
+
+[ext_resource type="PackedScene" uid="uid://dde7o0dvhsr0o" path="res://entities/player/player.tscn" id="2_6yhpw"]
+[ext_resource type="PackedScene" uid="uid://q1ymqkx5u8jx" path="res://levels/LevelObjects/ItemStatue/ItemStatue.tscn" id="3_2dmis"]
+
+[node name="testing" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("2_6yhpw")]
+z_index = 2
+y_sort_enabled = false
+position = Vector2(287, 132)
+
+[node name="ItemStatue" parent="." instance=ExtResource("3_2dmis")]
+y_sort_enabled = false
+position = Vector2(278, 107)
