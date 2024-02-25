@@ -11,9 +11,8 @@ class_name Weapon extends Resource
 
 @export_group("Resources")
 @export var scene : PackedScene
-#@export var icon : Texture2D
 
-@export_subgroup("Element Images")
+@export_subgroup("Sprites")
 @export var neutral_img : Texture2D
 @export var electro_img : Texture2D
 @export var ice_img : Texture2D
@@ -21,3 +20,11 @@ class_name Weapon extends Resource
 @export var nature_img : Texture2D
 @export var wind_img : Texture2D
 @export var poison_img : Texture2D
+
+
+func get_element_img(element: Elements.ElementType) -> Texture2D:
+	return get(Elements.get_element_string(element).to_lower() + "_img")
+
+
+func get_neutral_img() -> Texture2D:
+	return neutral_img
