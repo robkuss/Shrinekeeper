@@ -10,11 +10,13 @@
 [node name="Main" type="Node"]
 
 [node name="DungeonEnterMenu" parent="." instance=ExtResource("1_fbajw")]
+texture_filter = 1
 position = Vector2(313, 167)
 dungeon_settings = ExtResource("2_66hcn")
 
 [node name="Player" parent="." groups=["Player"] instance=ExtResource("1_u7spp")]
 z_index = 2
+texture_filter = 1
 
 [node name="WeaponHandler" parent="Player" instance=ExtResource("4_yec4r")]
 weapons = Array[Resource("res://data/models/weapon.gd")]([ExtResource("5_s3d2t")])

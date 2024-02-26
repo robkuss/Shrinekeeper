@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TestItem" load_steps=5 format=3 uid="uid://bt25d12irlmge"]
+
+[ext_resource type="Script" path="res://items/_items/testItem/TestItem.gd" id="1_glo0b"]
+[ext_resource type="Texture2D" uid="uid://b0ihpfbl0ldqm" path="res://icon.svg" id="2_ev3x7"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="2_ftj3x"]
+
+[sub_resource type="Resource" id="Resource_m57rs"]
+script = ExtResource("2_ftj3x")
+stat_type = 0
+value = 5.0
+
+[resource]
+script = ExtResource("1_glo0b")
+item_name = "Test"
+description = "testing stuff "
+stats = Array[ExtResource("2_ftj3x")]([SubResource("Resource_m57rs")])
+rarity = 0
+sprite = ExtResource("2_ev3x7")

@@ -1,14 +1,19 @@
-[gd_scene load_steps=3 format=3 uid="uid://ivqxchx60j4j"]
+[gd_scene load_steps=4 format=3 uid="uid://ivqxchx60j4j"]
 
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="1_a6xwk"]
 [ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="1_k2k46"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1rcn3"]
 texture = ExtResource("1_k2k46")
 
 [node name="TextInput" type="LineEdit"]
+texture_filter = 1
 custom_minimum_size = Vector2(128, 24)
+offset_right = 148.0
+offset_bottom = 26.0
 theme_override_constants/minimum_character_width = 0
-theme_override_font_sizes/font_size = 16
+theme_override_fonts/font = ExtResource("1_a6xwk")
+theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_1rcn3")
 theme_override_styles/focus = SubResource("StyleBoxTexture_1rcn3")
 text = "WWWWWWW"

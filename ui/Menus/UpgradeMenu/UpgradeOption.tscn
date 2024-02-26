@@ -1,7 +1,28 @@
-[gd_scene load_steps=3 format=3 uid="uid://ciu1fwjwyxvu4"]
+[gd_scene load_steps=10 format=3 uid="uid://ciu1fwjwyxvu4"]
 
 [ext_resource type="Texture2D" uid="uid://cmspdegs74vcy" path="res://assets/ui/UpgradeSelectionBackground.png" id="1_i5cbo"]
 [ext_resource type="Script" path="res://ui/Menus/UpgradeMenu/UpgradeOption.gd" id="1_xksyn"]
+[ext_resource type="Texture2D" uid="uid://cta4hcit8yeyo" path="res://assets/ui/UpgradeSelectionPaper.png" id="3_vqcl7"]
+[ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="4_os614"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="5_5s8sv"]
+[ext_resource type="FontFile" uid="uid://cgppl6gn36s7f" path="res://assets/fonts/m3x6.ttf" id="6_ry2ex"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6h287"]
+bg_color = Color(0.960784, 0.807843, 0.741176, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sd806"]
+texture = ExtResource("4_os614")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3jwcu"]
+bg_color = Color(0.180392, 0.105882, 0.0117647, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="Option" type="Control"]
 custom_minimum_size = Vector2(48, 48)
@@ -12,26 +33,127 @@ offset_bottom = 48.0
 script = ExtResource("1_xksyn")
 
 [node name="Background" type="TextureRect" parent="."]
+texture_filter = 1
 layout_mode = 2
 offset_right = 64.0
 offset_bottom = 64.0
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("1_i5cbo")
 
-[node name="Description" type="Label" parent="."]
-layout_mode = 2
+[node name="Paper" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_vqcl7")
+
+[node name="ItemIcon" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
 offset_left = 3.0
 offset_top = 3.0
 offset_right = 45.0
 offset_bottom = 45.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_constants/line_spacing = -4
-theme_override_font_sizes/font_size = 10
-text = "+3 Damage
-"
+
+[node name="HoverBox" type="Control" parent="."]
+visible = false
+z_index = 11
+anchors_preset = 0
+offset_left = -35.0
+offset_top = 50.0
+offset_right = 93.0
+offset_bottom = 120.0
+
+[node name="BackGround" type="Panel" parent="HoverBox"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6h287")
+
+[node name="HeaderBG" type="Panel" parent="HoverBox/BackGround"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -66.0
+offset_right = 66.0
+offset_bottom = 12.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_sd806")
+
+[node name="Title" type="Label" parent="HoverBox/BackGround/HeaderBG"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.5
+offset_top = -2.0
+offset_right = 65.5
+offset_bottom = 14.0
+grow_horizontal = 2
+theme_override_constants/line_spacing = -7
+theme_override_fonts/font = ExtResource("5_5s8sv")
+theme_override_font_sizes/font_size = 16
+text = "Rough Gem of Muscilinity"
 horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
+
+[node name="Description" type="Label" parent="HoverBox/BackGround"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -58.0
+offset_right = 64.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1.00216, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -5
+theme_override_fonts/font = ExtResource("6_ry2ex")
+theme_override_font_sizes/font_size = 16
+text = "Ein kleiner shard um sie alle yu knechten. man sp[rt nicht mehr alles aber doch das allermeisete naja musst du wissen wie viel text du hier reinpacken willlst mal sehen "
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel" type="Panel" parent="HoverBox"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = 36.0
+offset_bottom = 112.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3jwcu")
+
+[node name="MarginContainer" type="MarginContainer" parent="HoverBox/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_right = 2
+
+[node name="Stats" type="GridContainer" parent="HoverBox/Panel/MarginContainer"]
+layout_mode = 2
+columns = 2
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

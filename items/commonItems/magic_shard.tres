@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://cc5tr128141e3"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_iywt7"]
+[ext_resource type="Texture2D" uid="uid://bnewunfl4wgwi" path="res://assets/InRunItems/magic_shard.png" id="2_7hacs"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="2_ytua0"]
+
+[sub_resource type="Resource" id="Resource_ibajp"]
+script = ExtResource("2_ytua0")
+stat_type = 3
+value = 5.0
+
+[resource]
+script = ExtResource("1_iywt7")
+item_name = "Shard of Wizardry"
+description = "A small shard of a gemstone. Most of its power is lost, but you can still feel its magical energy...."
+stats = Array[ExtResource("2_ytua0")]([SubResource("Resource_ibajp")])
+rarity = 0
+sprite = ExtResource("2_7hacs")

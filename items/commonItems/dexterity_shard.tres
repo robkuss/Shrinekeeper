@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://csw0w6ndraa7y"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_57yml"]
+[ext_resource type="Texture2D" uid="uid://cyodekb6ta5v0" path="res://assets/InRunItems/dexterity_shard.png" id="2_2fjfn"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_0ol1o"]
+
+[sub_resource type="Resource" id="Resource_d0ell"]
+script = ExtResource("3_0ol1o")
+stat_type = 2
+value = 5.0
+
+[resource]
+script = ExtResource("1_57yml")
+item_name = "Shard of Expertise"
+description = "A small shard of a gemstone. Most of its power is lost, but you can still feel its dexterous energy...."
+stats = Array[ExtResource("3_0ol1o")]([SubResource("Resource_d0ell")])
+rarity = 0
+sprite = ExtResource("2_2fjfn")

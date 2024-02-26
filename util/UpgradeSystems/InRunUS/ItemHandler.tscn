@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bl16qq0ntuwen"]
+
+[ext_resource type="Script" path="res://util/UpgradeSystems/InRunUS/ItemHandler.gd" id="1_bretr"]
+
+[node name="ItemHandler" type="Node2D"]
+script = ExtResource("1_bretr")

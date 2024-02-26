@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://6333trjjmbgv"]
+[gd_scene load_steps=8 format=3 uid="uid://6333trjjmbgv"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Dungeon.gd" id="1_ie4o2"]
 [ext_resource type="Resource" uid="uid://heurv62uptvc" path="res://levels/Dungeon/DungeonSettings/Dungeon1Settings.tres" id="2_hny60"]
 [ext_resource type="PackedScene" uid="uid://cf8lnlrpeiv5u" path="res://levels/Dungeon/Minimap/Minimap.tscn" id="3_0c0kl"]
+[ext_resource type="PackedScene" uid="uid://deths10ddiw54" path="res://ui/ItemDisplay/ItemDisplay.tscn" id="4_nd208"]
 
 [sub_resource type="Animation" id="Animation_7jrok"]
 resource_name = "fade_in"
@@ -61,6 +62,7 @@ offset_top = -362.0
 offset_right = -28.0
 offset_bottom = -322.0
 scale = Vector2(46.949, 34.16)
+mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect"]
@@ -68,5 +70,8 @@ process_mode = 3
 libraries = {
 "": SubResource("AnimationLibrary_csewr")
 }
+
+[node name="ItemDisplay" parent="." instance=ExtResource("4_nd208")]
+z_index = 15
 
 [connection signal="animation_finished" from="ColorRect/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
