@@ -1,6 +1,5 @@
-extends Resource
-class_name DungeonSettings
-@export_category("Floor Settings")
+class_name DungeonSettings extends Resource
+
 @export var total_floor_count = 5
 @export var start_room_count = 7
 @export var room_increase = 2

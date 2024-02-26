@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="DungeonSettings" load_steps=2 format=3 uid="uid://heurv62uptvc"]
 
-[ext_resource type="Script" path="res://levels/Dungeon/DungeonSettings/DungeonSettings.gd" id="1_vpcnl"]
+[ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="1_vpcnl"]
 
 [resource]
 script = ExtResource("1_vpcnl")
