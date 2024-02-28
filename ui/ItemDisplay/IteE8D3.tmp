@@ -1,0 +1,116 @@
+[gd_scene load_steps=12 format=3 uid="uid://deths10ddiw54"]
+
+[ext_resource type="Texture2D" uid="uid://c11wqva2jy5br" path="res://assets/ui/left_arrow.png" id="1_3o66s"]
+[ext_resource type="Texture2D" uid="uid://kkuq84pgt40t" path="res://assets/ui/Button.png" id="1_crmif"]
+[ext_resource type="Script" path="res://ui/ItemDisplay/ItemDisplay.gd" id="1_hwprc"]
+[ext_resource type="Script" path="res://ui/ItemDisplay/ArrowButton.gd" id="2_udfst"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8324n"]
+bg_color = Color(0.419608, 0.286275, 0.0588235, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.184314, 0.109804, 0.0117647, 1)
+corner_radius_top_left = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="ImageTexture" id="ImageTexture_e3kll"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dyol5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2yooe"]
+texture = ExtResource("1_crmif")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o5mdn"]
+content_margin_left = 0.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+draw_center = false
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3krs"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="Theme" id="Theme_srfpe"]
+HScrollBar/icons/decrement = SubResource("ImageTexture_e3kll")
+HScrollBar/icons/decrement_highlight = SubResource("ImageTexture_e3kll")
+HScrollBar/icons/decrement_pressed = SubResource("ImageTexture_e3kll")
+HScrollBar/icons/increment = SubResource("ImageTexture_e3kll")
+HScrollBar/icons/increment_highlight = SubResource("ImageTexture_e3kll")
+HScrollBar/icons/increment_pressed = SubResource("ImageTexture_e3kll")
+HScrollBar/styles/grabber = SubResource("StyleBoxEmpty_dyol5")
+HScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_2yooe")
+HScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_2yooe")
+HScrollBar/styles/scroll = SubResource("StyleBoxFlat_o5mdn")
+HScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_c3krs")
+
+[node name="ItemDisplay" type="Control"]
+z_index = 10
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_left = 619.0
+offset_top = 316.0
+offset_right = 619.0
+offset_bottom = 316.0
+mouse_filter = 1
+script = ExtResource("1_hwprc")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 0
+offset_left = -3.0
+offset_right = 438.0
+offset_bottom = 42.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_8324n")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Arrow" type="TextureRect" parent="Background/HBoxContainer"]
+z_index = 5
+custom_minimum_size = Vector2(21, 42)
+layout_mode = 2
+texture = ExtResource("1_3o66s")
+script = ExtResource("2_udfst")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Background/HBoxContainer"]
+custom_minimum_size = Vector2(420, 42)
+layout_mode = 2
+theme = SubResource("Theme_srfpe")
+
+[node name="Items" type="HBoxContainer" parent="Background/HBoxContainer/ScrollContainer"]
+layout_mode = 2
+
+[connection signal="button_pressed" from="Background/HBoxContainer/Arrow" to="." method="_on_arrow_button_pressed"]
+[connection signal="mouse_entered" from="Background/HBoxContainer/Arrow" to="Background/HBoxContainer/Arrow" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Background/HBoxContainer/Arrow" to="Background/HBoxContainer/Arrow" method="_on_mouse_exited"]

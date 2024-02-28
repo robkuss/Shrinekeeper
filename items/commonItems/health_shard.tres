@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://lq40mggjq1ia"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_0sg8o"]
+[ext_resource type="Texture2D" uid="uid://dc8k204wihfh2" path="res://assets/InRunItems/health_shard.png" id="2_jscch"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_oaxuw"]
+
+[sub_resource type="Resource" id="Resource_33p4e"]
+script = ExtResource("3_oaxuw")
+stat_type = 0
+value = 5.0
+
+[resource]
+script = ExtResource("1_0sg8o")
+item_name = "Shard of Sturdiness"
+description = "A small shard of a gemstone. Most of its power is lost, but you can still feel its healing energy...."
+stats = Array[ExtResource("3_oaxuw")]([SubResource("Resource_33p4e")])
+rarity = 0
+sprite = ExtResource("2_jscch")

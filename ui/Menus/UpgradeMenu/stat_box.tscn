@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://qwv0f6jq5ht7"]
+
+[ext_resource type="FontFile" uid="uid://cgppl6gn36s7f" path="res://assets/fonts/m3x6.ttf" id="1_s03wb"]
+
+[node name="StatBox2" type="HBoxContainer"]
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="StatName" type="Label" parent="."]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_s03wb")
+theme_override_font_sizes/font_size = 16
+text = "Attackspeed"
+vertical_alignment = 1
+
+[node name="StatValue" type="Label" parent="."]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+theme_override_fonts/font = ExtResource("1_s03wb")
+theme_override_font_sizes/font_size = 16
+text = "10"

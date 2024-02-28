@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://bhi5sxr6u4ul3"]
+
+[ext_resource type="Texture2D" uid="uid://dfi5rj5bjx55s" path="res://assets/InRunItems/armor_shard.png" id="1_pr6rr"]
+[ext_resource type="Script" path="res://ui/ItemDisplay/item_texture.gd" id="2_8tjlf"]
+[ext_resource type="FontFile" uid="uid://cgppl6gn36s7f" path="res://assets/fonts/m3x6.ttf" id="3_mu1hi"]
+
+[node name="ItemTexture" type="TextureRect"]
+texture_filter = 1
+custom_minimum_size = Vector2(16, 16)
+texture = ExtResource("1_pr6rr")
+script = ExtResource("2_8tjlf")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -5.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = -6
+theme_override_fonts/font = ExtResource("3_mu1hi")
+theme_override_font_sizes/font_size = 16
+text = "Very Long Name of very much doom test another"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

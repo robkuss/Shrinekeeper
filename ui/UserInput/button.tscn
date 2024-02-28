@@ -1,5 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://dgbrqott1f7h"]
+[gd_scene load_steps=8 format=3 uid="uid://dgbrqott1f7h"]
 
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="1_ld631"]
 [ext_resource type="Texture2D" uid="uid://bnam71n3mg5u3" path="res://assets/ui/Button2.png" id="1_ra0u8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ld5w3"]
@@ -20,13 +21,15 @@ modulate_color = Color(0.2, 0.2, 0.2, 1)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r4r37"]
 
 [node name="Button" type="Button"]
+texture_filter = 1
 custom_minimum_size = Vector2(64, 20)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("1_ld631")
+theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_ld5w3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_fgv5v")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3f5o5")

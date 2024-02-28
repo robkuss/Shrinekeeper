@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=4 format=3 uid="uid://bytk3gh01ifl7"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_ylwcm"]
+
+[sub_resource type="Gradient" id="Gradient_dj4t5"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3c3qq"]
+gradient = SubResource("Gradient_dj4t5")
+width = 42
+height = 42
+fill_from = Vector2(1, 1)
+
+[resource]
+script = ExtResource("1_ylwcm")
+item_name = "Legendary Test"
+description = "testig"
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 2
+sprite = SubResource("GradientTexture2D_3c3qq")

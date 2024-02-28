@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://bishdsyu3r1tr"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_55oa3"]
+[ext_resource type="Texture2D" uid="uid://l1du0m2ohnv4" path="res://assets/InRunItems/strength_shard.png" id="2_u5xju"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="2_untl8"]
+
+[sub_resource type="Resource" id="Resource_rc8ti"]
+script = ExtResource("2_untl8")
+stat_type = 1
+value = 5.0
+
+[resource]
+script = ExtResource("1_55oa3")
+item_name = "Shard of Muscularity"
+description = "A small shard of a gemstone. Most of its power is lost, but you can still feel its strenghtening energy...."
+stats = Array[ExtResource("2_untl8")]([SubResource("Resource_rc8ti")])
+rarity = 0
+sprite = ExtResource("2_u5xju")

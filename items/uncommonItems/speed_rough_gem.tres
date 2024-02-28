@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://bxo0bakq1106b"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_1sscx"]
+[ext_resource type="Texture2D" uid="uid://bshdiqcgjsjbf" path="res://assets/InRunItems/rough_gem6.png" id="2_68i15"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_bu0xr"]
+
+[sub_resource type="Resource" id="Resource_hyxqm"]
+script = ExtResource("3_bu0xr")
+stat_type = 6
+value = 10.0
+
+[resource]
+script = ExtResource("1_1sscx")
+item_name = "Rough Gem of Agility"
+description = "A Raw Gemstone. With some work this could become a powerfull Relic. But even now you can feel its speeding power...."
+stats = Array[ExtResource("3_bu0xr")]([SubResource("Resource_hyxqm")])
+rarity = 1
+sprite = ExtResource("2_68i15")
