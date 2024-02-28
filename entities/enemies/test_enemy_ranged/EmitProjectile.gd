@@ -20,11 +20,12 @@ class_name ProjectileEmiter extends Node2D
 #	}
 #}
 @export var test_projectile : projectile_config
-@export var test_projectiles : Dictionary
-
+@export var projectile_configs : Array[projectile_config]
+var test_projectiles : Dictionary
 func _ready():
 	timer.timeout.connect(timer.stop)
-	insert_key_in_dictionary(test_projectile)
+	create_dictionary()
+	#insert_key_in_dictionary(test_projectile)
 
 func insert_key_in_dictionary(projectile_conf : projectile_config):# will change dictionary to array
 	var temp_dict : Dictionary
@@ -33,23 +34,26 @@ func insert_key_in_dictionary(projectile_conf : projectile_config):# will change
 	}
 	test_projectiles.merge(temp_dict)
 
-func shoot_projectile(projectile_name : String) :
+func create_dictionary():
+	for conf in projectile_configs:
+		insert_key_in_dictionary(conf)
+
+func shoot_projectile(projectile_name : String, direction : Vector2) :
 	if test_projectiles.has(projectile_name):
 		var projectile_conf : projectile_config = test_projectiles[projectile_name]
 		if timer.is_stopped():
 			print(projectile_conf.name)
 			timer.start(1 / projectile_conf.fire_rate)
 			if projectile_conf.fire_mode == projectile_config.FireModes.SINGLE:
-				spawn_singular(projectile_conf)
+				spawn_singular(projectile_conf, direction)
 			if projectile_conf.fire_mode == projectile_config.FireModes.BURST:
-				spawn_burst(projectile_conf)
+				spawn_burst(projectile_conf, direction)
 			if projectile_conf.fire_mode == projectile_config.FireModes.CIRCLE:
 				spawn_circle(projectile_conf)
 		
 
-func spawn_singular(projectile_conf : projectile_config):
+func spawn_singular(projectile_conf : projectile_config, direction : Vector2):
 	var projectile_node : Node2D
-	var direction = get_local_mouse_position().normalized()
 	var new_direction : Vector2
 	var degree = projectile_conf.angle
 	var count = projectile_conf.projectile_count
@@ -62,11 +66,12 @@ func spawn_singular(projectile_conf : projectile_config):
 		new_direction = get_new_direction(direction, count, degree, i)#direction.rotated(deg_to_rad(degree))
 		projectile_node = projectile_conf.projectile_scene.instantiate()
 		projectile_node.global_position = global_position + new_direction * projectile_conf.spawn_distance
-		if !projectile_node.has_method("direction"):
+		if projectile_node.has_method("set_direction"):
 			projectile_node.set_direction(new_direction)
-		get_tree().root.add_child(projectile_node)
+		get_node("../../../").add_child(projectile_node)#TODO: better solutions
+		#get_tree().root.add_child(projectile_node) #Test for Emiter itself
 	
-func spawn_burst(projectile : projectile_config):## unfinished might scrap it
+func spawn_burst(projectile : projectile_config, direction : Vector2):## unfinished might scrap it
 #	var projectile_node : Node2D
 #	var direction = get_local_mouse_position().normalized()
 #	var new_direction : Vector2
@@ -91,9 +96,10 @@ func spawn_circle(projectile : projectile_config):
 		new_direction = get_new_direction(direction, count, degree, i)#direction.rotated(deg_to_rad(degree))
 		projectile_node = projectile.instantiate()
 		projectile_node.position = position + new_direction * test_projectiles[projectile].spawn_distance
-		if !projectile_node.has_method("direction"):
+		if projectile_node.has_method("set_direction"):
 			projectile_node.set_direction(new_direction)
-		get_tree().root.add_child(projectile_node)
+		get_node("../../../").add_child(projectile_node)#TODO: better solutions
+		#get_tree().root.add_child(projectile_node) #Test for Emiter itself
 	
 func get_new_direction(old_direction : Vector2, count : int, angle : float,index : int) -> Vector2:
 	var new_direction : Vector2
@@ -108,7 +114,7 @@ func get_new_direction(old_direction : Vector2, count : int, angle : float,index
 
 func _process(delta):
 	if Input.is_action_just_pressed("ui_accept"):
-		shoot_projectile("test_projectile")
+		shoot_projectile("test_projectile", get_local_mouse_position().normalized())
 
 func _input(event):
 	if event is InputEventMouseButton:

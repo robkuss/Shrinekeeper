@@ -106,7 +106,7 @@ func use_flask():
 
 func receive_healing(heal : float):
 	health = min(health + heal, max_health)
-	print("healed: ", heal, "health\n ", "Health: ", health)
+	print("healed: ", heal, " health\n ", "Health: ", health)
 		
 func take_damage(dmg : float):
 	health -= dmg

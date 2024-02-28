@@ -31,6 +31,10 @@ func drops():
 		print("I dropped my Element")
 	rand = randf()
 	if randf() <= heart_dc:
+		var heart_scene : PackedScene = load("res://entities/drops/heart/heart.tscn")
+		var heart_node : Node2D = heart_scene.instantiate()
+		heart_node.global_position = global_position
+		get_node("../../").add_child(heart_node)#Proof of concept
 		print("I dropped a heart")
 
 func _on_weapon_hit(properties: Dictionary):
