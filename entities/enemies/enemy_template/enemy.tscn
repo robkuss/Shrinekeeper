@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://b662fpvd0anci"]
 
 [ext_resource type="Script" path="res://entities/enemies/enemy_template/Enemy.gd" id="1_neyko"]
-[ext_resource type="Texture2D" uid="uid://c5u8sfb40npfl" path="res://icon.svg" id="2_jtpul"]
+[ext_resource type="Texture2D" uid="uid://bbk843e311f3t" path="res://icon.svg" id="2_jtpul"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="3_j4emo"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rjfo4"]
@@ -13,12 +13,12 @@ radius = 83.863
 [sub_resource type="CircleShape2D" id="CircleShape2D_3128e"]
 radius = 146.492
 
-[node name="Enemy" type="CharacterBody2D" node_paths=PackedStringArray("element") groups=["Enemy"]]
+[node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
 z_index = 4
 scale = Vector2(0.5, 0.5)
 motion_mode = 1
 script = ExtResource("1_neyko")
-element = NodePath("ElementHandler")
+heart_dc = 0.2
 
 [node name="HitBox" type="Area2D" parent="."]
 

@@ -20,6 +20,7 @@ size = Vector2(65, 64)
 [node name="test_projectile" type="Node2D"]
 scale = Vector2(0.495, 0.495)
 script = ExtResource("1_b243h")
+damage = 25.0
 speed = 100.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

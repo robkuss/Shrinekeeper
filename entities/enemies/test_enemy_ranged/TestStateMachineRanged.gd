@@ -8,36 +8,25 @@ extends  StateMachine
 
 func setup():
 	#player = get_tree().get_first_node_in_group("Player")
-	current_state = $BasicMovement
+	current_state = $Range_Attack
 	state_to_state_table = {
-	$BasicMovement : {
-		"is_in_sight" : $FollowPlayer
+	$Keep_Distance : {
+		"is_far_away" : $Range_Attack
 	},
-	$FollowPlayer : {
-		"is_far_away" : $BasicMovement,
-		"is_in_attack_range" : $Attack
-	},
-	$Attack : {
-		"is_far_away" : $BasicMovement,
-		"is_in_sight" : $FollowPlayer
+	$Range_Attack : {
+		"is_close" : $Keep_Distance
 	}
 }
 
-func is_in_sight() -> bool:
+func is_close() -> bool:
 	var direction = player.global_position - enemy.global_position
-	if direction.length() < enemy.follow_distance && direction.length() > enemy.attack_range:
+	if direction.length() < enemy.min_distance:
 		return true
 	return false
 	
 func is_far_away() -> bool:
 	var direction = player.global_position - enemy.global_position
-	if direction.length() > enemy.follow_distance:
-		return true
-	return false
-	
-func is_in_attack_range() -> bool:
-	var direction = player.global_position - enemy.global_position
-	if direction.length() < enemy.attack_range:
+	if direction.length() > enemy.min_distance:
 		return true
 	return false
 	

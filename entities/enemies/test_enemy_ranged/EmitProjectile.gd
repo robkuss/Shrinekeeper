@@ -34,11 +34,10 @@ func insert_key_in_dictionary(projectile_conf : projectile_config):# will change
 	test_projectiles.merge(temp_dict)
 
 func shoot_projectile(projectile_name : String) :
-	print(test_projectiles.keys(), test_projectiles.values())
 	if test_projectiles.has(projectile_name):
 		var projectile_conf : projectile_config = test_projectiles[projectile_name]
-		print(projectile_conf.name)
 		if timer.is_stopped():
+			print(projectile_conf.name)
 			timer.start(1 / projectile_conf.fire_rate)
 			if projectile_conf.fire_mode == projectile_config.FireModes.SINGLE:
 				spawn_singular(projectile_conf)
@@ -62,7 +61,7 @@ func spawn_singular(projectile_conf : projectile_config):
 	for i in range(count):
 		new_direction = get_new_direction(direction, count, degree, i)#direction.rotated(deg_to_rad(degree))
 		projectile_node = projectile_conf.projectile_scene.instantiate()
-		projectile_node.position = position + new_direction * projectile_conf.spawn_distance
+		projectile_node.global_position = global_position + new_direction * projectile_conf.spawn_distance
 		if !projectile_node.has_method("direction"):
 			projectile_node.set_direction(new_direction)
 		get_tree().root.add_child(projectile_node)
