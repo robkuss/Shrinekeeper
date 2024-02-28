@@ -22,6 +22,7 @@ func _ready():
 	assert(combat_speed_timer && element_handler, "Missing required weapon utils!")
 	# Initialize specific weapon instance
 	_initialize_weapon()
+	weapon.initialize(weapon.get_neutral_img(), element_handler)
 	# Connect signal
 	combat_speed_timer.timeout.connect(_on_combat_speed_timer_timeout)
 
@@ -43,7 +44,8 @@ func infuse_with_elemental_energy(element: Elements.ElementType):
 	# Add new element to ElementHandler
 	element_handler.add_element(element)
 	# Update weapon sprite to new element
-	get_node(weapon.name + "/Sprite2D").set_texture(weapon.get_element_img(element))
+	weapon.set_current_sprite(weapon.get_element_img(element))
+	get_node(weapon.name + "/Sprite2D").set_texture(weapon.get_current_sprite())
 
 
 # Executed by WeaponHandler if active weapon.

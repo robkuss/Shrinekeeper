@@ -21,6 +21,10 @@ class_name Weapon extends Resource
 @export var wind_img : Texture2D
 @export var poison_img : Texture2D
 
+var _current_sprite: Texture2D
+var _elements: ElementHandler
+
+############################## FUNCTIONS ##############################
 
 func get_element_img(element: Elements.ElementType) -> Texture2D:
 	return get(Elements.get_element_string(element).to_lower() + "_img")
@@ -28,3 +32,20 @@ func get_element_img(element: Elements.ElementType) -> Texture2D:
 
 func get_neutral_img() -> Texture2D:
 	return neutral_img
+
+
+func initialize(sprite: Texture2D, element_handler: ElementHandler):
+	_current_sprite = sprite
+	_elements = element_handler
+
+
+func get_current_sprite() -> Texture2D:
+	return _current_sprite
+
+
+func set_current_sprite(sprite: Texture2D):
+	_current_sprite = sprite
+
+
+func get_elements() -> ElementHandler:
+	return _elements

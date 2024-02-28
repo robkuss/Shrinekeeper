@@ -8,6 +8,7 @@ class_name RangedWeapon extends BaseWeapon
 func _ready():
 	super._ready()
 
+
 # Perform an attack.
-func perform_attack():
+func perform_attack(base_atk):
 	pass
