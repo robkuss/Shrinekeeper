@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://cgg538q6bmtiv"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_18o7s"]
+[ext_resource type="Texture2D" uid="uid://c3k1d6lyagibm" path="res://assets/InRunItems/rough_gem4.png" id="2_ox1hi"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_cj4is"]
+
+[sub_resource type="Resource" id="Resource_hyxqm"]
+script = ExtResource("3_cj4is")
+stat_type = 3
+value = 10.0
+
+[resource]
+script = ExtResource("1_18o7s")
+item_name = "Rough Gem of Wizardry"
+description = "A Raw Gemstone. With some work this could become a powerfull Relic. But even now you can feel its magical power...."
+stats = Array[ExtResource("3_cj4is")]([SubResource("Resource_hyxqm")])
+rarity = 1
+sprite = ExtResource("2_ox1hi")

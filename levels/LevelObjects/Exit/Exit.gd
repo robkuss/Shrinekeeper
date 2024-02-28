@@ -30,8 +30,13 @@ func _ready():
 			$ExitSprite.position.x = -30
 			$InteractionSymbol.position.x = -30
 	change_room.connect(get_tree().get_root().get_node("Main/Dungeon").change_room)
-	pass
-	
+	match exit_type:
+		Room.RoomTypes.BASIC:
+			$ExitSprite.texture = closed_door
+		Room.RoomTypes.BOSS:
+			$ExitSprite.texture = closed_door_gold
+		Room.RoomTypes.ITEM:
+			$ExitSprite.texture = closed_door_gold
 
 func _on_area_2d_body_entered(body):
 	if body.name == "Player" && is_active:

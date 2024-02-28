@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://dbor1eh6tvewk"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_d4cxr"]
+[ext_resource type="Texture2D" uid="uid://bbnti4hua8152" path="res://assets/InRunItems/rough_gem5.png" id="2_2e884"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_cs4ny"]
+
+[sub_resource type="Resource" id="Resource_hyxqm"]
+script = ExtResource("3_cs4ny")
+stat_type = 4
+value = 10.0
+
+[resource]
+script = ExtResource("1_d4cxr")
+item_name = "Rough Gem of Charge"
+description = "A Raw Gemstone. With some work this could become a powerfull Relic. But even now you can feel its dashing power...."
+stats = Array[ExtResource("3_cs4ny")]([SubResource("Resource_hyxqm")])
+rarity = 1
+sprite = ExtResource("2_2e884")

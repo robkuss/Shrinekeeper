@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://bj3rv2lcc1hdu"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_lyyau"]
+[ext_resource type="Texture2D" uid="uid://djnxsj45tx05e" path="res://assets/InRunItems/rough_gem2.png" id="2_ec6ln"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_q7ly6"]
+
+[sub_resource type="Resource" id="Resource_hyxqm"]
+script = ExtResource("3_q7ly6")
+stat_type = 7
+value = 10.0
+
+[resource]
+script = ExtResource("1_lyyau")
+item_name = "Rough Gem of Resistance"
+description = "A Raw Gemstone. With some work this could become a powerfull Relic. But even now you can feel its hardening power...."
+stats = Array[ExtResource("3_q7ly6")]([SubResource("Resource_hyxqm")])
+rarity = 1
+sprite = ExtResource("2_ec6ln")
