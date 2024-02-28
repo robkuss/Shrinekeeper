@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3 uid="uid://dyhf33w1lh1rk"]
+
+[ext_resource type="PackedScene" uid="uid://b662fpvd0anci" path="res://entities/enemies/enemy_template/enemy.tscn" id="1_xc35e"]
+[ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/test_enemy_ranged.gd" id="2_s5raf"]
+[ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="3_efseu"]
+[ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/TestStateMachineRanged.gd" id="3_o0bp0"]
+[ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/simple_range_attack.gd" id="5_splsv"]
+[ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/keep_distance_simple.gd" id="6_b7fcs"]
+
+[node name="Enemy" instance=ExtResource("1_xc35e")]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("2_s5raf")
+min_distance = 200.0
+movement_speed = 50.0
+element_dc = 0.85
+
+[node name="ProjectileEmiter" parent="." index="0" instance=ExtResource("3_efseu")]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+disabled = true
+
+[node name="StateMachine" parent="." index="4" node_paths=PackedStringArray("enemy")]
+script = ExtResource("3_o0bp0")
+enemy = NodePath("..")
+
+[node name="Range_Attack" type="Node" parent="StateMachine" index="0"]
+script = ExtResource("5_splsv")
+
+[node name="Keep_Distance" type="Node" parent="StateMachine" index="1"]
+script = ExtResource("6_b7fcs")
