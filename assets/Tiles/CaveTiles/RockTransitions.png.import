@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crklkav2rv7d3"
-path="res://.godot/imported/RockTransitions.png-56452e319910d5db08eca63e417b6002.ctex"
+path="res://.godot/imported/RockTransitions.png-ca4b9c60436c11b11bfb8bac10299e16.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Tiles/CaveTiles/RockTransitions.png"
-dest_files=["res://.godot/imported/RockTransitions.png-56452e319910d5db08eca63e417b6002.ctex"]
+source_file="res://assets/tiles/CaveTiles/RockTransitions.png"
+dest_files=["res://.godot/imported/RockTransitions.png-ca4b9c60436c11b11bfb8bac10299e16.ctex"]
 
 [params]
 
