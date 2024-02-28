@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://csw0w6ndraa7y"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_57yml"]
+[ext_resource type="Texture2D" uid="uid://d241xlfd4io5q" path="res://assets/InRunItems/perfect_gem3.png" id="2_0g0lx"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_0ol1o"]
+
+[sub_resource type="Resource" id="Resource_d0ell"]
+script = ExtResource("3_0ol1o")
+stat_type = 2
+value = 20.0
+
+[resource]
+script = ExtResource("1_57yml")
+item_name = "Top Gem of Expertise"
+description = "A perfect gemstone. Its dexterous energy is pulsating through the stone. Its overwhelming...."
+stats = Array[ExtResource("3_0ol1o")]([SubResource("Resource_d0ell")])
+rarity = 3
+sprite = ExtResource("2_0g0lx")

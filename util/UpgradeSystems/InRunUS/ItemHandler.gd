@@ -3,6 +3,7 @@ class_name ItemHandler
 
 signal item_equipped(item:InRunItem)
 signal item_unequipped(item:InRunItem)
+var items: Array[InRunItem]
 enum StatType{
 	HEALTH, STRENGTH, DEXTERITY, MAGIC, DASHCD, ATTACKSPEED, SPEED, ARMOR
 }
@@ -27,7 +28,7 @@ static func get_stat_name(type: StatType) -> String:
 	return ""
 			
 
-var items: Array[InRunItem]
+
 
 	
 func equip_item(item: InRunItem):

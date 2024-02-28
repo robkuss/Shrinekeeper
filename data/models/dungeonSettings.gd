@@ -1,5 +1,5 @@
 class_name DungeonSettings extends Resource
-
+@export_category("Floor Settings")
 @export var total_floor_count = 5
 @export var start_room_count = 7
 @export var room_increase = 2
@@ -15,6 +15,10 @@ class_name DungeonSettings extends Resource
 @export var uncommon_chance_grow = 15
 @export var rare_chance_grow = 10
 @export var legendary_chance_grow = 5
+
+@export_category("Material Drop Settings")
+@export var basic_room_amount = 100
+@export var boss_room_amount = 150
 
 func get_current_floor_width(current_floor: int):
 	return int(pow(get_current_room_count(current_floor), 1.0/2.0)*2)

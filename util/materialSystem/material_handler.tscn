@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=3 uid="uid://dfd0keysud6tx"]
+
+[ext_resource type="Script" path="res://util/materialSystem/material_handler.gd" id="1_pnslo"]
+[ext_resource type="Texture2D" uid="uid://ds4dg2tyeoot2" path="res://assets/objects/Materials/materials.png" id="2_ga6dc"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="3_lauqx"]
+
+[sub_resource type="Animation" id="Animation_tsujl"]
+resource_name = "show"
+length = 0.25
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y2dr7"]
+_data = {
+"show": SubResource("Animation_tsujl")
+}
+
+[node name="material_handler" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_pnslo")
+
+[node name="Display" type="HBoxContainer" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite" type="TextureRect" parent="Display"]
+layout_mode = 2
+texture = ExtResource("2_ga6dc")
+
+[node name="Amount" type="Label" parent="Display"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lauqx")
+theme_override_font_sizes/font_size = 32
+text = "999999
+"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Display"]
+libraries = {
+"": SubResource("AnimationLibrary_y2dr7")
+}
+
+[node name="Timer" type="Timer" parent="Display"]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="Display/Timer" to="." method="_on_timer_timeout"]

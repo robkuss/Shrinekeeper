@@ -1,11 +1,13 @@
-[gd_scene load_steps=15 format=3 uid="uid://bymuqigt6eovc"]
+[gd_scene load_steps=19 format=3 uid="uid://bymuqigt6eovc"]
 
-[ext_resource type="Texture2D" uid="uid://cer4032dfncyb" path="res://assets/Tiles/CaveTiles/Dirt.png" id="1_xw4pu"]
+[ext_resource type="Texture2D" uid="uid://cer4032dfncyb" path="res://assets/tiles/CaveTiles/Dirt.png" id="1_xw4pu"]
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_yjrfh"]
-[ext_resource type="Texture2D" uid="uid://d0eohqs6ekdmg" path="res://assets/Tiles/CaveTiles/DirtGrassTransition2.png" id="2_oa7q7"]
-[ext_resource type="Texture2D" uid="uid://bmxmmrlxn20uu" path="res://assets/Tiles/CaveTiles/DirtGrassTransition.png" id="3_hmhsw"]
-[ext_resource type="Texture2D" uid="uid://og7n3vdchaq1" path="res://assets/Tiles/CaveTiles/Grass.png" id="4_be3y5"]
-[ext_resource type="Texture2D" uid="uid://crklkav2rv7d3" path="res://assets/Tiles/CaveTiles/RockTransitions.png" id="5_uem36"]
+[ext_resource type="Texture2D" uid="uid://d0eohqs6ekdmg" path="res://assets/tiles/CaveTiles/DirtGrassTransition2.png" id="2_oa7q7"]
+[ext_resource type="Texture2D" uid="uid://bmxmmrlxn20uu" path="res://assets/tiles/CaveTiles/DirtGrassTransition.png" id="3_hmhsw"]
+[ext_resource type="Texture2D" uid="uid://og7n3vdchaq1" path="res://assets/tiles/CaveTiles/Grass.png" id="4_be3y5"]
+[ext_resource type="Texture2D" uid="uid://bdbjh0v1chtx" path="res://assets/tiles/RiverTiles/Tree.png" id="4_dwbdy"]
+[ext_resource type="Texture2D" uid="uid://crklkav2rv7d3" path="res://assets/tiles/CaveTiles/RockTransitions.png" id="5_uem36"]
+[ext_resource type="Texture2D" uid="uid://b001us4euyg84" path="res://assets/tiles/RiverTiles/RiverTiles.png" id="8_neimb"]
 [ext_resource type="PackedScene" uid="uid://cpyu4l50h07eb" path="res://levels/Dungeon/Goals/ButtonGoal/ButtonGoal.tscn" id="8_yaxxt"]
 [ext_resource type="PackedScene" uid="uid://dchwkycpuxpch" path="res://levels/LevelObjects/Button/Button.tscn" id="9_g0ft6"]
 
@@ -37,6 +39,21 @@ texture_region_size = Vector2i(32, 32)
 0:1/0 = 0
 0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:1/0/physics_layer_0/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_buedo"]
+texture = ExtResource("4_dwbdy")
+texture_region_size = Vector2i(64, 96)
+0:0/animation_columns = 6
+0:0/animation_speed = 6.0
+0:0/animation_frame_0/duration = 1.0
+0:0/animation_frame_1/duration = 1.0
+0:0/animation_frame_2/duration = 1.0
+0:0/animation_frame_3/duration = 1.0
+0:0/animation_frame_4/duration = 1.0
+0:0/animation_frame_5/duration = 1.0
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i03cn"]
 texture = ExtResource("3_hmhsw")
@@ -169,6 +186,235 @@ texture_region_size = Vector2i(32, 32)
 13:0/0/physics_layer_0/angular_velocity = 0.0
 13:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ogftm"]
+texture = ExtResource("8_neimb")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+1:1/0 = 0
+1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_0/angular_velocity = 0.0
+1:2/0 = 0
+1:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:2/0/physics_layer_0/angular_velocity = 0.0
+2:2/0 = 0
+2:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:2/0/physics_layer_0/angular_velocity = 0.0
+2:3/animation_columns = 6
+2:3/animation_separation = Vector2i(4, 0)
+2:3/animation_speed = 6.0
+2:3/animation_frame_0/duration = 1.0
+2:3/animation_frame_1/duration = 1.0
+2:3/animation_frame_2/duration = 1.0
+2:3/animation_frame_3/duration = 1.0
+2:3/animation_frame_4/duration = 1.0
+2:3/animation_frame_5/duration = 1.0
+2:3/0 = 0
+2:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:3/0/physics_layer_0/angular_velocity = 0.0
+2:4/animation_columns = 6
+2:4/animation_separation = Vector2i(4, 0)
+2:4/animation_speed = 6.0
+2:4/animation_frame_0/duration = 1.0
+2:4/animation_frame_1/duration = 1.0
+2:4/animation_frame_2/duration = 1.0
+2:4/animation_frame_3/duration = 1.0
+2:4/animation_frame_4/duration = 1.0
+2:4/animation_frame_5/duration = 1.0
+2:4/0 = 0
+2:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:4/0/physics_layer_0/angular_velocity = 0.0
+3:4/animation_columns = 6
+3:4/animation_separation = Vector2i(4, 0)
+3:4/animation_speed = 6.0
+3:4/animation_frame_0/duration = 1.0
+3:4/animation_frame_1/duration = 1.0
+3:4/animation_frame_2/duration = 1.0
+3:4/animation_frame_3/duration = 1.0
+3:4/animation_frame_4/duration = 1.0
+3:4/animation_frame_5/duration = 1.0
+3:4/0 = 0
+3:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:4/0/physics_layer_0/angular_velocity = 0.0
+3:3/animation_columns = 6
+3:3/animation_separation = Vector2i(4, 0)
+3:3/animation_speed = 6.0
+3:3/animation_frame_0/duration = 1.0
+3:3/animation_frame_1/duration = 1.0
+3:3/animation_frame_2/duration = 1.0
+3:3/animation_frame_3/duration = 1.0
+3:3/animation_frame_4/duration = 1.0
+3:3/animation_frame_5/duration = 1.0
+3:3/0 = 0
+3:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:3/0/physics_layer_0/angular_velocity = 0.0
+3:2/0 = 0
+3:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:2/0/physics_layer_0/angular_velocity = 0.0
+2:1/0 = 0
+2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_0/angular_velocity = 0.0
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_0/angular_velocity = 0.0
+0:2/0 = 0
+0:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:2/0/physics_layer_0/angular_velocity = 0.0
+0:3/animation_columns = 6
+0:3/animation_separation = Vector2i(4, 0)
+0:3/animation_speed = 6.0
+0:3/animation_frame_0/duration = 1.0
+0:3/animation_frame_1/duration = 1.0
+0:3/animation_frame_2/duration = 1.0
+0:3/animation_frame_3/duration = 1.0
+0:3/animation_frame_4/duration = 1.0
+0:3/animation_frame_5/duration = 1.0
+0:3/0 = 0
+0:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:3/0/physics_layer_0/angular_velocity = 0.0
+0:4/animation_columns = 6
+0:4/animation_separation = Vector2i(4, 0)
+0:4/animation_speed = 6.0
+0:4/animation_frame_0/duration = 1.0
+0:4/animation_frame_1/duration = 1.0
+0:4/animation_frame_2/duration = 1.0
+0:4/animation_frame_3/duration = 1.0
+0:4/animation_frame_4/duration = 1.0
+0:4/animation_frame_5/duration = 1.0
+0:4/0 = 0
+0:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:4/0/physics_layer_0/angular_velocity = 0.0
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+0:5/animation_columns = 6
+0:5/animation_separation = Vector2i(4, 0)
+0:5/animation_speed = 6.0
+0:5/animation_frame_0/duration = 1.0
+0:5/animation_frame_1/duration = 1.0
+0:5/animation_frame_2/duration = 1.0
+0:5/animation_frame_3/duration = 1.0
+0:5/animation_frame_4/duration = 1.0
+0:5/animation_frame_5/duration = 1.0
+0:5/0 = 0
+0:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:5/0/physics_layer_0/angular_velocity = 0.0
+1:4/animation_columns = 6
+1:4/animation_separation = Vector2i(4, 0)
+1:4/animation_speed = 6.0
+1:4/animation_frame_0/duration = 1.0
+1:4/animation_frame_1/duration = 1.0
+1:4/animation_frame_2/duration = 1.0
+1:4/animation_frame_3/duration = 1.0
+1:4/animation_frame_4/duration = 1.0
+1:4/animation_frame_5/duration = 1.0
+1:4/0 = 0
+1:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:4/0/physics_layer_0/angular_velocity = 0.0
+3:1/0 = 0
+3:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_0/angular_velocity = 0.0
+1:5/animation_columns = 6
+1:5/animation_separation = Vector2i(4, 0)
+1:5/animation_speed = 6.0
+1:5/animation_frame_0/duration = 1.0
+1:5/animation_frame_1/duration = 1.0
+1:5/animation_frame_2/duration = 1.0
+1:5/animation_frame_3/duration = 1.0
+1:5/animation_frame_4/duration = 1.0
+1:5/animation_frame_5/duration = 1.0
+1:5/0 = 0
+1:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:5/0/physics_layer_0/angular_velocity = 0.0
+2:5/animation_columns = 6
+2:5/animation_separation = Vector2i(4, 0)
+2:5/animation_speed = 6.0
+2:5/animation_frame_0/duration = 1.0
+2:5/animation_frame_1/duration = 1.0
+2:5/animation_frame_2/duration = 1.0
+2:5/animation_frame_3/duration = 1.0
+2:5/animation_frame_4/duration = 1.0
+2:5/animation_frame_5/duration = 1.0
+2:5/0 = 0
+2:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:5/0/physics_layer_0/angular_velocity = 0.0
+1:3/animation_columns = 6
+1:3/animation_separation = Vector2i(4, 0)
+1:3/animation_speed = 6.0
+1:3/animation_frame_0/duration = 1.0
+1:3/animation_frame_1/duration = 1.0
+1:3/animation_frame_2/duration = 1.0
+1:3/animation_frame_3/duration = 1.0
+1:3/animation_frame_4/duration = 1.0
+1:3/animation_frame_5/duration = 1.0
+1:3/0 = 0
+1:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:3/0/physics_layer_0/angular_velocity = 0.0
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+3:5/animation_columns = 6
+3:5/animation_separation = Vector2i(4, 0)
+3:5/animation_speed = 6.0
+3:5/animation_frame_0/duration = 1.0
+3:5/animation_frame_1/duration = 1.0
+3:5/animation_frame_2/duration = 1.0
+3:5/animation_frame_3/duration = 1.0
+3:5/animation_frame_4/duration = 1.0
+3:5/animation_frame_5/duration = 1.0
+3:5/0 = 0
+3:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:5/0/physics_layer_0/angular_velocity = 0.0
+4:5/animation_columns = 6
+4:5/animation_separation = Vector2i(4, 0)
+4:5/animation_speed = 6.0
+4:5/animation_frame_0/duration = 1.0
+4:5/animation_frame_1/duration = 1.0
+4:5/animation_frame_2/duration = 1.0
+4:5/animation_frame_3/duration = 1.0
+4:5/animation_frame_4/duration = 1.0
+4:5/animation_frame_5/duration = 1.0
+4:5/0 = 0
+4:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:5/0/physics_layer_0/angular_velocity = 0.0
+4:4/animation_columns = 6
+4:4/animation_separation = Vector2i(4, 0)
+4:4/animation_speed = 6.0
+4:4/animation_frame_0/duration = 1.0
+4:4/animation_frame_1/duration = 1.0
+4:4/animation_frame_2/duration = 1.0
+4:4/animation_frame_3/duration = 1.0
+4:4/animation_frame_4/duration = 1.0
+4:4/animation_frame_5/duration = 1.0
+4:4/0 = 0
+4:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:4/0/physics_layer_0/angular_velocity = 0.0
+4:3/animation_columns = 6
+4:3/animation_separation = Vector2i(4, 0)
+4:3/animation_speed = 6.0
+4:3/animation_frame_0/duration = 1.0
+4:3/animation_frame_1/duration = 1.0
+4:3/animation_frame_2/duration = 1.0
+4:3/animation_frame_3/duration = 1.0
+4:3/animation_frame_4/duration = 1.0
+4:3/animation_frame_5/duration = 1.0
+4:3/0 = 0
+4:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:3/0/physics_layer_0/angular_velocity = 0.0
+4:2/0 = 0
+4:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:2/0/physics_layer_0/angular_velocity = 0.0
+4:1/0 = 0
+4:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:1/0/physics_layer_0/angular_velocity = 0.0
+4:0/0 = 0
+4:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:0/0/physics_layer_0/angular_velocity = 0.0
+
 [sub_resource type="TileSet" id="TileSet_s05i4"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
@@ -177,12 +423,15 @@ sources/1 = SubResource("TileSetAtlasSource_p2r5n")
 sources/2 = SubResource("TileSetAtlasSource_i03cn")
 sources/3 = SubResource("TileSetAtlasSource_aryru")
 sources/4 = SubResource("TileSetAtlasSource_l05bo")
+sources/8 = SubResource("TileSetAtlasSource_ogftm")
+sources/10 = SubResource("TileSetAtlasSource_buedo")
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_yjrfh")
 
 [node name="TileMap" type="TileMap" parent="."]
+texture_filter = 1
 position = Vector2(0, 4)
 tile_set = SubResource("TileSet_s05i4")
 cell_quadrant_size = 32

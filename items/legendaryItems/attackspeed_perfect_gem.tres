@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://c8dmh6061ifa5"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_5ymd8"]
+[ext_resource type="Texture2D" uid="uid://l6k0adlgwg1h" path="res://assets/InRunItems/perfect_gem8.png" id="2_dwyo8"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_qvv10"]
+
+[sub_resource type="Resource" id="Resource_7a2gg"]
+script = ExtResource("3_qvv10")
+stat_type = 5
+value = 20.0
+
+[resource]
+script = ExtResource("1_5ymd8")
+item_name = "Shard Top Gem of Fury"
+description = "A perfect gemstone. Its enraging energy is pulsating through the stone. Its overwhelming...."
+stats = Array[ExtResource("3_qvv10")]([SubResource("Resource_7a2gg")])
+rarity = 3
+sprite = ExtResource("2_dwyo8")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://cc5tr128141e3"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_iywt7"]
+[ext_resource type="Texture2D" uid="uid://b576lihxxlng6" path="res://assets/InRunItems/perfect_gem4.png" id="2_u1u40"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="2_ytua0"]
+
+[sub_resource type="Resource" id="Resource_ibajp"]
+script = ExtResource("2_ytua0")
+stat_type = 3
+value = 20.0
+
+[resource]
+script = ExtResource("1_iywt7")
+item_name = "Top Gem of Wizardry"
+description = "A perfect gemstone. Its magical energy is pulsating through the stone. Its overwhelming...."
+stats = Array[ExtResource("2_ytua0")]([SubResource("Resource_ibajp")])
+rarity = 3
+sprite = ExtResource("2_u1u40")

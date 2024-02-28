@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://drbt5dwnw6vmn"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_1hnd0"]
+[ext_resource type="Texture2D" uid="uid://bc0snvkgiryhi" path="res://assets/InRunItems/smooth_gem6.png" id="2_3m0qd"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_nxa5u"]
+
+[sub_resource type="Resource" id="Resource_87kpu"]
+script = ExtResource("3_nxa5u")
+stat_type = 6
+value = 15.0
+
+[resource]
+script = ExtResource("1_1hnd0")
+item_name = "Smooth Gem of Agility"
+description = "A polished Gemstone. Its not perfect yet. But its strong speeding power is flowing through the stone...."
+stats = Array[ExtResource("3_nxa5u")]([SubResource("Resource_87kpu")])
+rarity = 2
+sprite = ExtResource("2_3m0qd")
