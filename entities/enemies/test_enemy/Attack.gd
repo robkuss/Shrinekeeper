@@ -28,4 +28,6 @@ func update():
 	enemy.move_and_slide()
 	
 func attack():
+	if (enemy.position - player.position).length() <= enemy.attack_range / 2:
+		player.take_damage(enemy.attack_power)
 	collision_shape.disabled = false

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://dib8pgflgpwmy"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_uxjsp"]
+[ext_resource type="Texture2D" uid="uid://ctrdfp7pebb3p" path="res://assets/InRunItems/smooth_gem1.png" id="2_2f3uy"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_7joos"]
+
+[sub_resource type="Resource" id="Resource_4tp46"]
+script = ExtResource("3_7joos")
+stat_type = 0
+value = 15.0
+
+[resource]
+script = ExtResource("1_uxjsp")
+item_name = "Smooth Gem of Sturdiness"
+description = "A polished Gemstone. Its not perfect yet. But its strong healing power is flowing through the stone...."
+stats = Array[ExtResource("3_7joos")]([SubResource("Resource_4tp46")])
+rarity = 2
+sprite = ExtResource("2_2f3uy")

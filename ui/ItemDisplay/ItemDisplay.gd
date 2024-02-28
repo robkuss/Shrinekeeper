@@ -45,7 +45,6 @@ func reload_items():
 		$Background/HBoxContainer/ScrollContainer/Items.remove_child(n)
 		n.queue_free()
 	for item in item_handler.items:
-		print(item.item_name)
 		add_item(item)
 
 

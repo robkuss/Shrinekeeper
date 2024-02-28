@@ -10,6 +10,23 @@ const DASH_DURATION = 0.1
 const DASH_BOOST = 3
 const DASH_COOLDOWN = 0.1
 
+var max_health = 100.0
+var health = 100.0
+
+#variables for healing flask
+var flask_level = 1
+var flasks = {
+	1 : {
+		"heals" : 50,
+		"uses" : 1
+	},
+	2 : {
+		"heals" : 75,
+		"uses" : 2
+	}
+	
+}
+
 var dashing = false
 var dash_blocked = false
 
@@ -67,6 +84,9 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("interact"):
 		interact.emit()
 		
+	if Input.is_action_just_pressed("heal"):
+		use_flask()
+		
 	move_and_slide()
 
 func _on_dash_timer_timeout():
@@ -75,3 +95,21 @@ func _on_dash_timer_timeout():
 		$DashTimer.start(DASH_COOLDOWN)
 	else:
 		dash_blocked = false
+		
+
+func use_flask():
+	if flasks[flask_level]["uses"] > 0:
+		receive_healing(flasks[flask_level]["heals"])
+		flasks[flask_level]["uses"] -= 1
+	else:
+		print("flask is empty")
+
+func receive_healing(heal : float):
+	health = min(health + heal, max_health)
+	print("healed: ", heal, " health\n ", "Health: ", health)
+		
+func take_damage(dmg : float):
+	health -= dmg
+	print("Health Left: ", health)
+	if health <= 0:
+		print("I guess I died")

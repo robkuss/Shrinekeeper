@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://ds4hqvvnoa83b"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_568sp"]
+[ext_resource type="Texture2D" uid="uid://cptt5toi3nfrt" path="res://assets/InRunItems/smooth_gem3.png" id="2_c8vom"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_elu0x"]
+
+[sub_resource type="Resource" id="Resource_acpkh"]
+script = ExtResource("3_elu0x")
+stat_type = 2
+value = 15.0
+
+[resource]
+script = ExtResource("1_568sp")
+item_name = "Smooth Gem of Dexterity"
+description = "A polished Gemstone. Its not perfect yet. But its strong dextrous power is flowing through the stone...."
+stats = Array[ExtResource("3_elu0x")]([SubResource("Resource_acpkh")])
+rarity = 2
+sprite = ExtResource("2_c8vom")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://lq40mggjq1ia"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_0sg8o"]
+[ext_resource type="Texture2D" uid="uid://cppj28c3thu4i" path="res://assets/InRunItems/perfect_gem1.png" id="2_wtfqc"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_oaxuw"]
+
+[sub_resource type="Resource" id="Resource_33p4e"]
+script = ExtResource("3_oaxuw")
+stat_type = 0
+value = 20.0
+
+[resource]
+script = ExtResource("1_0sg8o")
+item_name = "Top Gem of Sturdiness"
+description = "A perfect gemstone. Its healing energy is pulsating through the stone. Its overwhelming...."
+stats = Array[ExtResource("3_oaxuw")]([SubResource("Resource_33p4e")])
+rarity = 3
+sprite = ExtResource("2_wtfqc")

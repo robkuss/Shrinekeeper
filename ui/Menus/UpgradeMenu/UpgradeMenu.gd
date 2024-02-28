@@ -9,8 +9,8 @@ extends Node2D
 
 var common_folder = "res://items/commonItems/"
 var uncommon_foler = "res://items/uncommonItems/"
-var rare_foler = "res://rare/uncommonItems/"
-var legendary_foler = "res://legendary/uncommonItems/"
+var rare_foler = "res://items/rareItems/"
+var legendary_foler = "res://items/legendaryItems/"
 	
 func _ready():
 	option_1.load_item(get_random_item())

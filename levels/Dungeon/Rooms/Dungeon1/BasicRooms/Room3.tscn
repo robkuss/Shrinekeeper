@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://og7n3vdchaq1" path="res://assets/Tiles/CaveTiles/Grass.png" id="5_h35b1"]
 [ext_resource type="Texture2D" uid="uid://crklkav2rv7d3" path="res://assets/Tiles/CaveTiles/RockTransitions.png" id="6_6e3vu"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="7_l11r0"]
-[ext_resource type="PackedScene" uid="uid://dlobn080amdiw" path="res://entities/enemies/test_enemy/test_enemy.tscn" id="9_mgqeb"]
+[ext_resource type="PackedScene" uid="uid://dyhf33w1lh1rk" path="res://entities/enemies/test_enemy_ranged/test_enemy_ranged.tscn" id="8_sr5pc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j01y4"]
 texture = ExtResource("2_30oid")
@@ -205,5 +205,6 @@ layer_2/tile_data = PackedInt32Array(655360, 655364, 0, 655361, 262148, 0, 65536
 
 [node name="EnemyGoal" parent="." instance=ExtResource("7_l11r0")]
 
-[node name="Enemy" parent="EnemyGoal" instance=ExtResource("9_mgqeb")]
-position = Vector2(405, 146)
+[node name="Enemy" parent="EnemyGoal" instance=ExtResource("8_sr5pc")]
+position = Vector2(537, 249)
+heart_dc = 0.2
