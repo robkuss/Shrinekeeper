@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://ckrti8fddtqtw"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_cjr7v"]
+[ext_resource type="Texture2D" uid="uid://c6d8tsyssvki2" path="res://assets/InRunItems/smooth_gem5.png" id="2_4ejxu"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_eonam"]
+
+[sub_resource type="Resource" id="Resource_87kpu"]
+script = ExtResource("3_eonam")
+stat_type = 4
+value = 15.0
+
+[resource]
+script = ExtResource("1_cjr7v")
+item_name = "Smooth Gem of Charge"
+description = "A polished Gemstone. Its not perfect yet. But its strong dashing power is flowing through the stone...."
+stats = Array[ExtResource("3_eonam")]([SubResource("Resource_87kpu")])
+rarity = 2
+sprite = ExtResource("2_4ejxu")

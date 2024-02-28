@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://bishdsyu3r1tr"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_55oa3"]
+[ext_resource type="Texture2D" uid="uid://c6poyskml58bm" path="res://assets/InRunItems/perfect_gem2.png" id="2_64gef"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="2_untl8"]
+
+[sub_resource type="Resource" id="Resource_rc8ti"]
+script = ExtResource("2_untl8")
+stat_type = 1
+value = 20.0
+
+[resource]
+script = ExtResource("1_55oa3")
+item_name = "Top Gem of Muscularity"
+description = "A perfect gemstone. Its strengthening energy is pulsating through the stone. Its overwhelming...."
+stats = Array[ExtResource("2_untl8")]([SubResource("Resource_rc8ti")])
+rarity = 3
+sprite = ExtResource("2_64gef")

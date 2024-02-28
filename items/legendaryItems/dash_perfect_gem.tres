@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://y4uhl8w3y0mt"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_e0rwg"]
+[ext_resource type="Texture2D" uid="uid://da3tvrs1ms8tx" path="res://assets/InRunItems/perfect_gem5.png" id="2_om0s6"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_uwy48"]
+
+[sub_resource type="Resource" id="Resource_umd81"]
+script = ExtResource("3_uwy48")
+stat_type = 4
+value = 20.0
+
+[resource]
+script = ExtResource("1_e0rwg")
+item_name = "Top Gem of Charge"
+description = "A perfect gemstone. Its dashing energy is pulsating through the stone. Its overwhelming...."
+stats = Array[ExtResource("3_uwy48")]([SubResource("Resource_umd81")])
+rarity = 3
+sprite = ExtResource("2_om0s6")

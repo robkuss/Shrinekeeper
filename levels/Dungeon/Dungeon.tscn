@@ -1,7 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://6333trjjmbgv"]
+[gd_scene load_steps=7 format=3 uid="uid://6333trjjmbgv"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Dungeon.gd" id="1_ie4o2"]
-[ext_resource type="Resource" uid="uid://heurv62uptvc" path="res://data/resources/dungeonSettings/dungeon1Settings.tres" id="2_hny60"]
 [ext_resource type="PackedScene" uid="uid://cf8lnlrpeiv5u" path="res://levels/Dungeon/Minimap/Minimap.tscn" id="3_0c0kl"]
 [ext_resource type="PackedScene" uid="uid://deths10ddiw54" path="res://ui/ItemDisplay/ItemDisplay.tscn" id="4_nd208"]
 
@@ -46,7 +45,6 @@ _data = {
 [node name="Dungeon" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_ie4o2")
-dungeon_settings = ExtResource("2_hny60")
 
 [node name="Minimap" parent="." instance=ExtResource("3_0c0kl")]
 z_index = 15
