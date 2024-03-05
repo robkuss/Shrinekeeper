@@ -1,10 +1,10 @@
 [gd_scene load_steps=7 format=3 uid="uid://bioudpu137yal"]
 
-[ext_resource type="Texture2D" uid="uid://y1u8cfr2rter" path="res://assets/ui/EmptyMenuBackGround.png" id="1_jupbw"]
+[ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="1_jupbw"]
 [ext_resource type="Script" path="res://ui/Menus/DungeonEnterMenu/DungeonEnterMenu.gd" id="1_ybokr"]
-[ext_resource type="Texture2D" uid="uid://b6ljhwril6cgq" path="res://assets/ui/HeaderBackground.png" id="2_f3fqt"]
+[ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="2_f3fqt"]
 [ext_resource type="PackedScene" uid="uid://ivqxchx60j4j" path="res://ui/UserInput/text_input.tscn" id="3_rnl37"]
-[ext_resource type="FontFile" uid="uid://c8wyjkiorepmc" path="res://assets/fonts/m5x7.ttf" id="4_l5y0p"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="4_l5y0p"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="5_en51l"]
 
 [node name="DungeonEnterMenu" type="Node2D"]
