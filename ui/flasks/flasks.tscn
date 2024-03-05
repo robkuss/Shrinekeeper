@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://dt0vxv3j2vahe"]
+
+[ext_resource type="Texture2D" uid="uid://g5sw3tlwb1uc" path="res://assets/ui/healthbar/PlayerHpBar.png" id="1_750or"]
+[ext_resource type="Texture2D" uid="uid://uw3dkfdldva2" path="res://assets/ui/healthbar/PlayerHpBarBack.png" id="2_7ammf"]
+[ext_resource type="Script" path="res://ui/flasks/flasks.gd" id="3_caadh"]
+
+[node name="flasks" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.761
+anchor_top = 0.284
+anchor_right = 1.0
+anchor_bottom = 0.591
+offset_left = -266.945
+offset_top = -51.175
+offset_right = 13.0554
+offset_bottom = 12.825
+grow_horizontal = 0
+grow_vertical = 2
+rotation = -1.5708
+scale = Vector2(0.15, 0.5)
+value = 100.0
+texture_over = ExtResource("1_750or")
+texture_progress = ExtResource("2_7ammf")
+script = ExtResource("3_caadh")
