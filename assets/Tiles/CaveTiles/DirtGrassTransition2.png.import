@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0eohqs6ekdmg"
-path="res://.godot/imported/DirtGrassTransition2.png-30fc450b0ac5d115275dd10031fa64ed.ctex"
+path="res://.godot/imported/DirtGrassTransition2.png-53953b4731477d82378dec864a124a10.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/CaveTiles/DirtGrassTransition2.png"
-dest_files=["res://.godot/imported/DirtGrassTransition2.png-30fc450b0ac5d115275dd10031fa64ed.ctex"]
+source_file="res://assets/Tiles/CaveTiles/DirtGrassTransition2.png"
+dest_files=["res://.godot/imported/DirtGrassTransition2.png-53953b4731477d82378dec864a124a10.ctex"]
 
 [params]
 

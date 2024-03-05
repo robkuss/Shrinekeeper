@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://og7n3vdchaq1"
-path="res://.godot/imported/Grass.png-0e849f7915100a7ddf134a50ba39f3ff.ctex"
+path="res://.godot/imported/Grass.png-a6e9fc9c2e22b3a3250a0666cec81770.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/CaveTiles/Grass.png"
-dest_files=["res://.godot/imported/Grass.png-0e849f7915100a7ddf134a50ba39f3ff.ctex"]
+source_file="res://assets/Tiles/CaveTiles/Grass.png"
+dest_files=["res://.godot/imported/Grass.png-a6e9fc9c2e22b3a3250a0666cec81770.ctex"]
 
 [params]
 
