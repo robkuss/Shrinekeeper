@@ -21,7 +21,7 @@ shader = ExtResource("1_pk3en")
 shader_parameter/redness = 1.0
 shader_parameter/green_blue = 0.15
 shader_parameter/darkening = null
-shader_parameter/hit_opacity = 1.0
+shader_parameter/hit_opacity = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_clhal"]
 radius = 83.863
