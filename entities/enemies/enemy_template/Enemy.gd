@@ -8,11 +8,13 @@ class_name Enemy
 @export var attack_power: float = 10.0
 @export var attack_speed: float = 1.0
 @export var attack_range: float = 200.0
+@export var element: Elements.ElementType = 1
 @export_category("DropChance")
-@export_range(0.0, 1.0) var element_dc: float = 0.05
+@export_range(0.0, 1.0) var element_dc: float = 1
 @export_range(0.0, 1.0) var heart_dc: float
 var in_weapon_range: bool = false
 @onready var element_handler: ElementHandler = %ElementHandler
+@onready var dungeon: Dungeon = get_tree().root.get_node("Main/Dungeon")
 
 signal is_killed
 
@@ -26,15 +28,17 @@ func death():
 	queue_free()
 
 func drops():
-	var rand
-	if randf() <= element_dc:
+	if element != -1 && randf() <= element_dc:
+		var element_orb: ElementalOrb = load("res://items/elementalOrb/elementalOrb.tscn").instantiate()
+		element_orb.type = element
+		element_orb.global_position = global_position
+		dungeon.current_room.add_child(element_orb)
 		print("I dropped my Element")
-	rand = randf()
 	if randf() <= heart_dc:
 		var heart_scene : PackedScene = load("res://entities/drops/heart/heart.tscn")
 		var heart_node : Node2D = heart_scene.instantiate()
 		heart_node.global_position = global_position
-		get_node("../../").add_child(heart_node)#Proof of concept
+		dungeon.current_room.add_child(heart_node)
 		print("I dropped a heart")
 
 func _on_weapon_hit(properties: Dictionary):

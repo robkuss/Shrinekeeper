@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ElementalFlask" load_steps=3 format=3 uid="uid://1xyfo8mg6dun"]
+
+[ext_resource type="Script" path="res://items/_items/flask/elemental_flask.gd" id="1_4h01u"]
+[ext_resource type="Texture2D" uid="uid://bdccgiexf8inb" path="res://assets/InRunItems/Flasks/Flasks2.png" id="2_lc33u"]
+
+[resource]
+script = ExtResource("1_4h01u")
+element = 0
+item_name = "Electric Flask"
+description = ""
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 0
+sprite = ExtResource("2_lc33u")

@@ -32,6 +32,7 @@ var dash_blocked = false
 
 signal attack
 signal interact
+signal taking_damage
 
 func _ready():
 	position.x = 320
@@ -109,6 +110,7 @@ func receive_healing(heal : float):
 	print("healed: ", heal, " health\n ", "Health: ", health)
 		
 func take_damage(dmg : float):
+	taking_damage.emit()
 	health -= dmg
 	print("Health Left: ", health)
 	if health <= 0:
