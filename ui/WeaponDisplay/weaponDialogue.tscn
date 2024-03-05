@@ -74,8 +74,11 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
 
-[node name="WeaponSelect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/ScrollContainer/WeaponList" instance=ExtResource("2_nuyt2")]
-visible = false
+[node name="WeaponSelect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/ScrollContainer/WeaponList" instance_placeholder="res://ui/WeaponDisplay/weaponSelect.tscn"]
+layout_mode = 2
+testing = true
+
+[node name="WeaponSelect2" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/ScrollContainer/WeaponList" instance_placeholder="res://ui/WeaponDisplay/weaponSelect.tscn"]
 layout_mode = 2
 testing = true
 
