@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://vvk1iegn3eu3"]
 
-[ext_resource type="PackedScene" uid="uid://bioudpu137yal" path="res://ui/Menus/DungeonEnterMenu/DungeonEnterMenu.tscn" id="1_fbajw"]
+[ext_resource type="Script" path="res://ui/Menus/DungeonEnterMenu/DungeonEnterMenu.gd" id="1_4jldn"]
 [ext_resource type="PackedScene" uid="uid://dde7o0dvhsr0o" path="res://entities/player/player.tscn" id="1_u7spp"]
 [ext_resource type="Resource" uid="uid://heurv62uptvc" path="res://data/resources/dungeonSettings/dungeon1Settings.tres" id="2_pd8jr"]
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="4_yec4r"]
@@ -9,9 +9,12 @@
 
 [node name="Main" type="Node"]
 
-[node name="DungeonEnterMenu" parent="." instance=ExtResource("1_fbajw")]
+[node name="DungeonEnterMenu" type="Node2D" parent="."]
+process_mode = 3
+z_index = 10
 texture_filter = 1
 position = Vector2(313, 167)
+script = ExtResource("1_4jldn")
 dungeon_settings = ExtResource("2_pd8jr")
 
 [node name="Player" parent="." groups=["Player"] instance=ExtResource("1_u7spp")]
