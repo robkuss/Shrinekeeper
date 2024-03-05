@@ -13,8 +13,7 @@
 [node name="Main" type="Node"]
 
 [node name="DungeonEnterMenu" parent="." instance=ExtResource("1_fbajw")]
-texture_filter = 1
-position = Vector2(313, 167)
+position = Vector2(320, 180)
 dungeon_settings = ExtResource("2_pd8jr")
 
 [node name="Player" parent="." groups=["Player"] instance=ExtResource("1_u7spp")]

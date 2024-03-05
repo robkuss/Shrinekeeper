@@ -1,8 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://6333trjjmbgv"]
+[gd_scene load_steps=10 format=3 uid="uid://6333trjjmbgv"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Dungeon.gd" id="1_ie4o2"]
 [ext_resource type="PackedScene" uid="uid://cf8lnlrpeiv5u" path="res://levels/Dungeon/Minimap/Minimap.tscn" id="3_0c0kl"]
 [ext_resource type="PackedScene" uid="uid://deths10ddiw54" path="res://ui/ItemDisplay/ItemDisplay.tscn" id="4_nd208"]
+[ext_resource type="PackedScene" uid="uid://ycd1jpkkxuxk" path="res://items/elementalOrb/elementalOrb.tscn" id="4_u5e6j"]
+[ext_resource type="PackedScene" uid="uid://dx4mok7ckdusj" path="res://ui/healthbar/healthbar.tscn" id="5_qe544"]
+[ext_resource type="PackedScene" uid="uid://dt0vxv3j2vahe" path="res://ui/flasks/flasks.tscn" id="6_xgwfd"]
 
 [sub_resource type="Animation" id="Animation_7jrok"]
 resource_name = "fade_in"
@@ -71,5 +74,12 @@ libraries = {
 
 [node name="ItemDisplay" parent="." instance=ExtResource("4_nd208")]
 z_index = 15
+
+[node name="elementalOrb" parent="." instance=ExtResource("4_u5e6j")]
+position = Vector2(301, 181)
+
+[node name="healthbar" parent="." instance=ExtResource("5_qe544")]
+
+[node name="flasks" parent="." instance=ExtResource("6_xgwfd")]
 
 [connection signal="animation_finished" from="ColorRect/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
