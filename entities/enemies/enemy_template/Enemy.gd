@@ -47,6 +47,7 @@ func _on_weapon_hit(properties: Dictionary):
 		var damage = properties["damage"] * eff
 		print("Damage: ", properties["damage"], " - Factor: ", eff, " - Damage total: ", damage)
 		health = max(0, health - damage)
+		$AnimationPlayer.play("hit_effect")
 		print("New health: ", health)
 		if health == 0:
 			death()

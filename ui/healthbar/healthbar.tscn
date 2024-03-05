@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dx4mok7ckdusj"]
+
+[ext_resource type="Texture2D" uid="uid://d2g5xg61jrpfc" path="res://assets/ui/healthbar/PlayerHpBarFront.png" id="1_6fwew"]
+[ext_resource type="Texture2D" uid="uid://g5sw3tlwb1uc" path="res://assets/ui/healthbar/PlayerHpBar.png" id="2_wcs8o"]
+[ext_resource type="Script" path="res://ui/healthbar/healthbar.gd" id="3_8b6hg"]
+
+[node name="healthbar" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer"]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.8, 0.8)
+value = 100.0
+texture_over = ExtResource("2_wcs8o")
+texture_progress = ExtResource("1_6fwew")
+script = ExtResource("3_8b6hg")
+metadata/_edit_use_anchors_ = true

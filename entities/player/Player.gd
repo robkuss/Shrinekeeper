@@ -10,18 +10,23 @@ const DASH_DURATION = 0.1
 const DASH_BOOST = 3
 const DASH_COOLDOWN = 0.1
 
-var max_health = 100.0
-var health = 100.0
+@export var max_health = 100.0
+@onready var health = max_health
+
+signal health_updated
+signal flask_update
 
 #variables for healing flask
-var flask_level = 1
+var flask_level = 2
 var flasks = {
 	1 : {
 		"heals" : 50,
+		"max_amount" : 1,
 		"uses" : 1
 	},
 	2 : {
 		"heals" : 75,
+		"max_amount" : 2,
 		"uses" : 2
 	}
 	
@@ -102,16 +107,27 @@ func use_flask():
 	if flasks[flask_level]["uses"] > 0:
 		receive_healing(flasks[flask_level]["heals"])
 		flasks[flask_level]["uses"] -= 1
+		flask_update.emit()
 	else:
 		print("flask is empty")
 
 func receive_healing(heal : float):
 	health = min(health + heal, max_health)
+	health_updated.emit()
 	print("healed: ", heal, " health\n ", "Health: ", health)
 		
 func take_damage(dmg : float):
 	taking_damage.emit()
 	health -= dmg
+	$AnimationPlayer.play("hit_effect")
+	health_updated.emit()
 	print("Health Left: ", health)
 	if health <= 0:
+		#game_over()
 		print("I guess I died")
+		
+func game_over():
+	var game_over_screen = preload("res://ui/Menus/GameOverMenu/GameOverMenu.tscn")
+	var go_node = game_over_screen.instantiate()
+	get_tree().get_root().get_node("Main").add_child(go_node)
+	#get_tree().paused = true
