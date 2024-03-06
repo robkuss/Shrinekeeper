@@ -41,16 +41,30 @@ func drops():
 		dungeon.current_room.add_child(heart_node)
 		print("I dropped a heart")
 
+func take_damage(damage : float, element : Element = null, temp_handler : ElementHandler = ElementHandler.new()):
+	if element != null:
+		temp_handler.add_element(element.value)
+	var eff = temp_handler.calculate_effectiveness(element_handler)
+	var new_damage = damage * eff
+	health = max(0, health - new_damage)
+	print("Damage: ", new_damage, " - Factor: ", eff, " - Damage total: ", damage)
+	$AnimationPlayer.play("hit_effect")
+	print("New health: ", health)
+	if health == 0:
+		death()
+
 func _on_weapon_hit(properties: Dictionary):
 	if in_weapon_range:
-		var eff = properties["elements"].calculate_effectiveness(element_handler)
-		var damage = properties["damage"] * eff
-		print("Damage: ", properties["damage"], " - Factor: ", eff, " - Damage total: ", damage)
-		health = max(0, health - damage)
-		$AnimationPlayer.play("hit_effect")
-		print("New health: ", health)
-		if health == 0:
-			death()
+		take_damage(properties["damage"], null,properties["elements"])
+		
+#		var eff = properties["elements"].calculate_effectiveness(element_handler)
+#		var damage = properties["damage"] * eff
+#		print("Damage: ", properties["damage"], " - Factor: ", eff, " - Damage total: ", damage)
+#		health = max(0, health - damage)
+#		$AnimationPlayer.play("hit_effect")
+#		print("New health: ", health)
+#		if health == 0:
+#			death()
 
 
 func _on_area_2d_area_entered(area):
