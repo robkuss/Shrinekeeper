@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://di5hexpjx63g6" path="res://entities/enemies/slime/slime.tscn" id="4_l7mvd"]
 
 [node name="Room" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_mnmw7")
 
 [node name="TileMap" type="TileMap" parent="."]
