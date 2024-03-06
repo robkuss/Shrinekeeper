@@ -9,4 +9,5 @@ func _ready():
 	update()
 	
 func update():
-	value = player.health * 100.0 / player.max_health
+	var player_max_health = player.stats_array[0]
+	value = player.health * 100.0 / player_max_health

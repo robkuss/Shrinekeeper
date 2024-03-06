@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dde7o0dvhsr0o"]
+[gd_scene load_steps=27 format=3 uid="uid://dde7o0dvhsr0o"]
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
 [ext_resource type="Texture2D" uid="uid://dq57jwoajlj27" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
@@ -164,6 +164,12 @@ _data = {
 "hit_effect": SubResource("Animation_pivfd")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trlqq"]
+bg_color = Color(0, 0, 0, 0.439216)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7034h"]
+bg_color = Color(0.909804, 0.909804, 0.909804, 1)
+
 [node name="Player" type="CharacterBody2D"]
 z_index = 5
 texture_filter = 1
@@ -199,5 +205,16 @@ libraries = {
 
 [node name="ItemGiver" parent="." instance=ExtResource("6_uprof")]
 items = Array[Resource("res://items/InRunItem.gd")]([ExtResource("7_qkcuo")])
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -24.0
+offset_top = -40.0
+offset_right = 24.0
+offset_bottom = -36.0
+theme_override_styles/background = SubResource("StyleBoxFlat_trlqq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7034h")
+value = 50.0
+show_percentage = false
 
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

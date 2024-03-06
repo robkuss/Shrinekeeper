@@ -55,7 +55,7 @@ func handle_attack(base_dmg: float):
 		# Start cooldown timer
 		is_on_cooldown = true
 		combat_speed_timer.start(
-			(Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed) /
+			(Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed) as float /
 			Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC
 		)
 
