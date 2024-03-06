@@ -2,14 +2,14 @@
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_v8fku"]
 [ext_resource type="Script" path="res://entities/enemies/slime/electro/slime_electro.gd" id="2_afkx2"]
-[ext_resource type="Texture2D" uid="uid://b3rfkx3j38eox" path="res://icon.svg" id="3_86e3y"]
+[ext_resource type="Texture2D" uid="uid://ct3od004soye3" path="res://icon.svg" id="3_86e3y"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/TestStateMachine.gd" id="4_ts5hc"]
 [ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="5_t4kv7"]
 [ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="6_bpx8k"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="7_1qfk2"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_ktf44"]
-[ext_resource type="Texture2D" uid="uid://cf8lv8of0owm6" path="res://assets/enemies/slime/slime_move_electric.png" id="9_8is55"]
-[ext_resource type="Texture2D" uid="uid://bl4crga6tqsm1" path="res://assets/objects/misc/dropshadow.png" id="10_qwxcy"]
+[ext_resource type="Texture2D" uid="uid://bsvsa7frhn5h8" path="res://assets/enemies/slime/slime_move_electric.png" id="9_8is55"]
+[ext_resource type="Texture2D" uid="uid://kgc6uhtbshs6" path="res://assets/objects/misc/dropshadow.png" id="10_qwxcy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_v8fku")
@@ -118,6 +118,9 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_cm4ki")
 motion_mode = 1
 script = ExtResource("2_afkx2")
+attack_power = 5.0
+attack_speed = 1.5
+attack_range = 100.0
 element = 0
 
 [node name="HitBox" type="Area2D" parent="."]
