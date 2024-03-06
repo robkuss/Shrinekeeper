@@ -1,0 +1,172 @@
+[gd_scene load_steps=28 format=3 uid="uid://ci27ua0wvmamj"]
+
+[ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_v8fku"]
+[ext_resource type="Script" path="res://entities/enemies/slime/electro/slime_electro.gd" id="2_afkx2"]
+[ext_resource type="Texture2D" uid="uid://b3rfkx3j38eox" path="res://icon.svg" id="3_86e3y"]
+[ext_resource type="Script" path="res://entities/enemies/test_enemy/TestStateMachine.gd" id="4_ts5hc"]
+[ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="5_t4kv7"]
+[ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="6_bpx8k"]
+[ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="7_1qfk2"]
+[ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_ktf44"]
+[ext_resource type="Texture2D" uid="uid://cf8lv8of0owm6" path="res://assets/enemies/slime/slime_move_electric.png" id="9_8is55"]
+[ext_resource type="Texture2D" uid="uid://bl4crga6tqsm1" path="res://assets/objects/misc/dropshadow.png" id="10_qwxcy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
+shader = ExtResource("1_v8fku")
+shader_parameter/redness = 1.0
+shader_parameter/green_blue = 0.192
+shader_parameter/darkening = 0.0
+shader_parameter/hit_opacity = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rjfo4"]
+radius = 30.4138
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w1pmp"]
+resource_local_to_scene = true
+shader = ExtResource("1_v8fku")
+shader_parameter/redness = 1.0
+shader_parameter/green_blue = 0.15
+shader_parameter/darkening = null
+shader_parameter/hit_opacity = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_clhal"]
+radius = 16.2788
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3128e"]
+radius = 134.134
+
+[sub_resource type="Animation" id="Animation_byb7x"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_tan0n"]
+resource_name = "hit_effect"
+length = 0.2
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d56jm"]
+_data = {
+"RESET": SubResource("Animation_byb7x"),
+"hit_effect": SubResource("Animation_tan0n")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mp4f0"]
+atlas = ExtResource("9_8is55")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62bq2"]
+atlas = ExtResource("9_8is55")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6i3b5"]
+atlas = ExtResource("9_8is55")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dj637"]
+atlas = ExtResource("9_8is55")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xcbj"]
+atlas = ExtResource("9_8is55")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnngo"]
+atlas = ExtResource("9_8is55")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_427p8"]
+atlas = ExtResource("9_8is55")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rd2tw"]
+atlas = ExtResource("9_8is55")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_224ws"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mp4f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62bq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6i3b5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dj637")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xcbj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnngo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_427p8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rd2tw")
+}],
+"loop": true,
+"name": &"move",
+"speed": 6.0
+}]
+
+[node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
+z_index = 4
+texture_filter = 1
+material = SubResource("ShaderMaterial_cm4ki")
+motion_mode = 1
+script = ExtResource("2_afkx2")
+element = 0
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CircleShape2D_rjfo4")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_w1pmp")
+texture = ExtResource("3_86e3y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_clhal")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+script = ExtResource("4_ts5hc")
+enemy = NodePath("..")
+
+[node name="FollowPlayer" parent="StateMachine" instance=ExtResource("5_t4kv7")]
+
+[node name="BasicMovement" parent="StateMachine" instance=ExtResource("6_bpx8k")]
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("7_1qfk2")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_3128e")
+
+[node name="ElementHandler" parent="." instance=ExtResource("8_ktf44")]
+unique_name_in_owner = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_d56jm")
+}
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_224ws")
+animation = &"move"
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(0, 15)
+scale = Vector2(2.28, 1)
+texture = ExtResource("10_qwxcy")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered" flags=18]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited" flags=18]
