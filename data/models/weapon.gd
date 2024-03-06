@@ -49,3 +49,9 @@ func set_current_sprite(sprite: Texture2D):
 
 func get_elements() -> ElementHandler:
 	return _elements
+
+
+func add_element(element: Elements.ElementType) -> Texture2D:
+	_elements.add_element(element)
+	set_current_sprite(get_element_img(element))
+	return get_current_sprite()
