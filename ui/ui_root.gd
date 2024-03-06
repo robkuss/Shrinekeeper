@@ -17,8 +17,10 @@ func _ready():
 func _input(event):
 	if event.is_action_pressed("openWeaponry"):
 		if !_opened_weaponry:
+			get_tree().paused = true
 			_weapon_dialogue.open(weapon_handler, element_handler)
 			_opened_weaponry = true
 		else:
+			get_tree().paused = false
 			_weapon_dialogue.close()
 			_opened_weaponry = false
