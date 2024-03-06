@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Weapon" load_steps=4 format=3 uid="uid://celo70i6ak67g"]
+
+[ext_resource type="Script" path="res://data/models/weapon.gd" id="1_gpuyb"]
+[ext_resource type="Texture2D" uid="uid://bi4wi1txnwcxl" path="res://assets/weapons/sword1/sword1_ice.png" id="1_kgouk"]
+[ext_resource type="PackedScene" uid="uid://b2gs8nbt0sx0s" path="res://entities/weapons/melee/sword.tscn" id="2_ccr44"]
+
+[resource]
+script = ExtResource("1_gpuyb")
+name = "AnotherSword"
+type = 1
+damage = 40
+combat_speed = 100
+scene = ExtResource("2_ccr44")
+neutral_img = ExtResource("1_kgouk")
