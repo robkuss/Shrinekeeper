@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @onready var weapon_handler = $"../Player/WeaponHandler"
+@onready var element_handler = $"../Player/ElementHandler"
 @export var weapon_dialogue_scene: PackedScene
 var _weapon_dialogue: WeaponDialogue
 var _opened_weaponry: bool = false
@@ -16,7 +17,7 @@ func _ready():
 func _input(event):
 	if event.is_action_pressed("openWeaponry"):
 		if !_opened_weaponry:
-			_weapon_dialogue.open(weapon_handler)
+			_weapon_dialogue.open(weapon_handler, element_handler)
 			_opened_weaponry = true
 		else:
 			_weapon_dialogue.close()

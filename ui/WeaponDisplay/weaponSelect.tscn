@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://c867fb2x8pmk1"]
 
 [ext_resource type="Script" path="res://ui/WeaponDisplay/weaponSelect.gd" id="1_xh7pc"]
-[ext_resource type="Texture2D" uid="uid://cr5pexq83afn6" path="res://assets/weapons/sword1/sword1.png" id="2_0y606"]
+[ext_resource type="Texture2D" uid="uid://cr5pexq83afn6" path="res://assets/weapons/sword1/sword1_neutral.png" id="2_0y606"]
 
 [node name="WeaponSelect" type="CenterContainer"]
 offset_right = 40.0

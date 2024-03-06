@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://b6cdb0pmc0gq5"]
 
 [ext_resource type="Script" path="res://ui/WeaponDisplay/weaponDialogue.gd" id="1_lkhyt"]
-[ext_resource type="Texture2D" uid="uid://cr5pexq83afn6" path="res://assets/weapons/sword1/sword1.png" id="1_pnm33"]
+[ext_resource type="Texture2D" uid="uid://cr5pexq83afn6" path="res://assets/weapons/sword1/sword1_neutral.png" id="1_pnm33"]
 [ext_resource type="PackedScene" uid="uid://c867fb2x8pmk1" path="res://ui/WeaponDisplay/weaponSelect.tscn" id="2_nuyt2"]
 [ext_resource type="Texture2D" uid="uid://fck7mwah7mmv" path="res://assets/ui/EmptyMenuBackGround.png" id="3_jf7q3"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="4_2esbs"]
@@ -18,7 +18,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lkhyt")
-weapon_select = ExtResource("2_nuyt2")
+_weapon_select = ExtResource("2_nuyt2")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -32,7 +32,7 @@ theme_override_constants/margin_top = 35
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 35
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer"]
+[node name="Background" type="PanelContainer" parent="MarginContainer"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_0pepq")
 
@@ -76,11 +76,9 @@ size_flags_stretch_ratio = 0.0
 
 [node name="WeaponSelect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/ScrollContainer/WeaponList" instance_placeholder="res://ui/WeaponDisplay/weaponSelect.tscn"]
 layout_mode = 2
-testing = true
 
 [node name="WeaponSelect2" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/ScrollContainer/WeaponList" instance_placeholder="res://ui/WeaponDisplay/weaponSelect.tscn"]
 layout_mode = 2
-testing = true
 
 [node name="FocusedWeaponArea" type="PanelContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content"]
 layout_mode = 2
@@ -93,15 +91,15 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer"]
+[node name="FocusedWeaponContent" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 45
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/HBoxContainer"]
+[node name="OverviewArea" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="WeaponName" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="WeaponName" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/OverviewArea"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_x6bpd")
@@ -109,7 +107,7 @@ theme_override_font_sizes/font_size = 32
 text = "Sword"
 horizontal_alignment = 1
 
-[node name="WeaponIcon" type="TextureRect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="WeaponIcon" type="TextureRect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/OverviewArea"]
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(150, 150)
@@ -118,16 +116,19 @@ texture = ExtResource("1_pnm33")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/HBoxContainer"]
+[node name="DataArea1" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="WeaponStatArea" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/HBoxContainer/VBoxContainer2"]
+[node name="WeaponStatArea" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1"]
+custom_minimum_size = Vector2(0, 159)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 40
 
-[node name="Stats" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/HBoxContainer/VBoxContainer2/WeaponStatArea"]
+[node name="Stats" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1/WeaponStatArea"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_x6bpd")
 theme_override_font_sizes/font_size = 24
@@ -135,11 +136,12 @@ text = "Damage:
 Combat Speed:
 Element:"
 
-[node name="StatValues" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/HBoxContainer/VBoxContainer2/WeaponStatArea"]
+[node name="StatValues" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1/WeaponStatArea"]
+custom_minimum_size = Vector2(78, 159)
 layout_mode = 2
 alignment = 1
 
-[node name="DamageValue" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/HBoxContainer/VBoxContainer2/WeaponStatArea/StatValues"]
+[node name="DamageValue" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1/WeaponStatArea/StatValues"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_x6bpd")
@@ -147,7 +149,7 @@ theme_override_font_sizes/font_size = 24
 text = "100"
 horizontal_alignment = 2
 
-[node name="CombatSpeedValue" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/HBoxContainer/VBoxContainer2/WeaponStatArea/StatValues"]
+[node name="CombatSpeedValue" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1/WeaponStatArea/StatValues"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_x6bpd")
@@ -155,7 +157,7 @@ theme_override_font_sizes/font_size = 24
 text = "70"
 horizontal_alignment = 2
 
-[node name="ElementValue" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/HBoxContainer/VBoxContainer2/WeaponStatArea/StatValues"]
+[node name="ElementValue" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1/WeaponStatArea/StatValues"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_x6bpd")
@@ -163,7 +165,47 @@ theme_override_font_sizes/font_size = 24
 text = "Neutral"
 horizontal_alignment = 2
 
-[node name="EnhanceButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/HBoxContainer/VBoxContainer2" instance=ExtResource("4_2esbs")]
+[node name="EnhanceButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1" instance=ExtResource("4_2esbs")]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Button"
+text = "Enhance"
+
+[node name="DataArea2" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(236, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ElementSelectionArea" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2"]
+custom_minimum_size = Vector2(0, 159)
+layout_mode = 2
+alignment = 1
+
+[node name="Headline" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2/ElementSelectionArea"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_x6bpd")
+theme_override_font_sizes/font_size = 32
+text = "Select Element"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2/ElementSelectionArea"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="ElementSelection" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2/ElementSelectionArea/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="WeaponSelect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2/ElementSelectionArea/ScrollContainer/ElementSelection" instance_placeholder="res://ui/WeaponDisplay/weaponSelect.tscn"]
+layout_mode = 2
+
+[node name="WeaponSelect2" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2/ElementSelectionArea/ScrollContainer/ElementSelection" instance_placeholder="res://ui/WeaponDisplay/weaponSelect.tscn"]
+layout_mode = 2
+
+[node name="CancelButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2" instance=ExtResource("4_2esbs")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cancel"
