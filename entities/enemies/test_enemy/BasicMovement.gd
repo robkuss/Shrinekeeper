@@ -26,3 +26,7 @@ func choose_direction():
 	direction.x = randf_range(-1.0, 1.0)
 	direction.y = randf_range(-1.0, 1.0)
 	direction = direction.normalized()
+	if (direction.x > 0):
+		$"../../AnimatedSprite2D".flip_h = true
+	else:
+		$"../../AnimatedSprite2D".flip_h = false
