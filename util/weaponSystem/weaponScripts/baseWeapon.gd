@@ -47,7 +47,7 @@ func infuse_with_elemental_energy(element: Elements.ElementType):
 
 
 # Executed by WeaponHandler if active weapon.
-func handle_attack(base_dmg: float):
+func handle_attack(base_dmg: float, attack_speed : float):
 	# Check if the weapon is on Combat Speed cooldown
 	if !is_on_cooldown:
 		# Perform an attack
@@ -55,7 +55,7 @@ func handle_attack(base_dmg: float):
 		# Start cooldown timer
 		is_on_cooldown = true
 		combat_speed_timer.start(
-			(Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed) as float /
+			(Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed * attack_speed) as float /
 			Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC
 		)
 

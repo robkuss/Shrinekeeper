@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Player
 
-const SPEED = 250.0
+const BASE_SPEED = 250.0
 const BASE_ATK = 30
 #speeding up or slowing down from 0 to SPEED takes this many frames
 const INERTIA = 6
@@ -23,6 +23,7 @@ const DASH_COOLDOWN = 0.11
 	base_health, base_strength, base_dex, base_magic, base_dash_cd, base_attack_speed, base_speed, base_armor
 	]
 @export var health = base_health
+var SPEED = BASE_SPEED
 
 signal health_updated
 signal flask_update
@@ -72,10 +73,11 @@ func _ready():
 
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack"):
-		attack.emit(BASE_ATK)
+		attack.emit(BASE_ATK, stats_array[5])
 	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
 	var direction_ud = Input.get_axis("ui_up", "ui_down")
+	var SPEED = BASE_SPEED * stats_array[6]
 	
 	if Input.is_action_just_pressed("ui_accept") and not dash_blocked:
 		dashing = true
@@ -149,7 +151,7 @@ func receive_healing(heal : float):
 		
 func take_damage(dmg : float):
 	taking_damage.emit()
-	health -= dmg * 1.0 - stats_array[7]
+	health -= dmg * 1.0 - stats_array[7] / 100.0#armor reduces damage
 	$AnimationPlayer.play("hit_effect")
 	health_updated.emit()
 	print("Health Left: ", health)
@@ -181,7 +183,7 @@ func update_weapon_cooldown_bar():
 	if weapon_node.is_on_cooldown:
 		$ProgressBar.visible = true
 		$ProgressBar.value = $ProgressBar.max_value - (weapon_node.get_node("WeaponUtils/CombatSpeed").time_left * 100 /
-		((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed) as float /
+		((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed * stats_array[5]) as float /
 		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC) as float)
 #		print((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed) as float /
 #		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC)
