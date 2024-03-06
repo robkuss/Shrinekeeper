@@ -28,6 +28,9 @@ var SPEED = BASE_SPEED
 signal health_updated
 signal flask_update
 
+@onready var dash_timer = %DashTimer
+@onready var element_handler = %ElementHandler
+
 #variables for healing flask
 var flask_level = 2
 var flasks = {
@@ -84,7 +87,7 @@ func _physics_process(delta):
 		dash_blocked = true
 		velocity.x = direction_lr * SPEED * DASH_BOOST / (1.414 if direction_ud else 1)
 		velocity.y = direction_ud * SPEED * DASH_BOOST / (1.414 if direction_lr else 1)
-		$DashTimer.start(DASH_DURATION)
+		dash_timer.start(DASH_DURATION)
 	
 	if not dashing:
 		if direction_ud:
@@ -110,12 +113,12 @@ func _physics_process(delta):
 			velocity.x = move_toward(velocity.x, 0, SPEED / INERTIA)
 	
 		if Input.is_action_just_pressed("ui_left"):
-			$AnimatedSprite2D.flip_h = true
+			%AnimatedSprite2D.flip_h = true
 		
 		if Input.is_action_just_pressed("ui_right"):
-			$AnimatedSprite2D.flip_h = false
+			%AnimatedSprite2D.flip_h = false
 		
-		$AnimatedSprite2D.play("idle" if velocity.x == 0 and velocity.y == 0 else "run")
+		%AnimatedSprite2D.play("idle" if velocity.x == 0 and velocity.y == 0 else "run")
 	if Input.is_action_just_pressed("interact"):
 		interact.emit()
 		
@@ -130,7 +133,7 @@ func _physics_process(delta):
 func _on_dash_timer_timeout():
 	if dashing:
 		dashing = false
-		$DashTimer.start(DASH_COOLDOWN - stats_array[4])
+		dash_timer.start(DASH_COOLDOWN - stats_array[4])
 	else:
 		dash_blocked = false
 		
@@ -152,7 +155,7 @@ func receive_healing(heal : float):
 func take_damage(dmg : float):
 	taking_damage.emit()
 	health -= dmg * 1.0 - stats_array[7] / 100.0#armor reduces damage
-	$AnimationPlayer.play("hit_effect")
+	%AnimationPlayer.play("hit_effect")
 	health_updated.emit()
 	print("Health Left: ", health)
 	if health <= 0:
@@ -189,3 +192,8 @@ func update_weapon_cooldown_bar():
 #		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC)
 	else:
 		$ProgressBar.visible = false
+
+
+func collect(orb: ElementalOrb):
+	element_handler.add_element(orb.type)
+

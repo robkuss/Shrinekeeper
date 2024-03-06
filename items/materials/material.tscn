@@ -30,6 +30,7 @@ _data = {
 }
 
 [node name="material" type="Node2D"]
+z_index = 4
 texture_filter = 1
 script = ExtResource("1_eaq72")
 sprites = Array[Texture]([ExtResource("1_n88xn"), ExtResource("3_86ucu"), ExtResource("4_ccw86"), ExtResource("5_r5ngn")])

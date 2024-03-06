@@ -1,16 +1,13 @@
 extends Node2D
 class_name  ElementalOrb
-var type: Elements.ElementType
-signal element_collected(element: Elements.ElementType)
+@export var type: Elements.ElementType
 
 func _ready():
 	$AnimatedSprite2D.play("default")
 	$AnimationPlayer.play("default")
-	# connect signal to element handler dings
 
 
 func _on_area_2d_body_entered(body):
-	if body.name == "Player":
-		print(Elements.get_element_string(type))
-		element_collected.emit()
+	if body.name == "Player" && body.has_method("collect"):
+		body.collect(self)
 		queue_free()

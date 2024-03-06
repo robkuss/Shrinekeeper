@@ -5,5 +5,5 @@ class_name Element extends Resource
 @export var strength : Array[Elements.ElementType]
 
 
-func get_element():
+func get_element() -> String:
 	return Elements.get_element_string(value)

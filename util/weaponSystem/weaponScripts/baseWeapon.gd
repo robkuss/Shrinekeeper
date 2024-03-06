@@ -21,6 +21,7 @@ func _ready():
 	assert(weapon, "Missing required weapon node!")
 	assert(combat_speed_timer && element_handler, "Missing required weapon utils!")
 	# Initialize specific weapon instance
+	weapon.initialize(weapon.get_neutral_img(), element_handler)
 	_initialize_weapon()
 	# Connect signal
 	combat_speed_timer.timeout.connect(_on_combat_speed_timer_timeout)
@@ -28,22 +29,21 @@ func _ready():
 
 # Create the actual weapon instance and adjust its position.
 func _initialize_weapon():
-	var distance_to_holder : float = 45
 	# Instantiate weapon scene
 	var instance = weapon.scene.instantiate()
 	# Adjust position
 	instance.set_rotation_degrees(45)
-	instance.position.x = 10 + distance_to_holder
+	instance.position.x = 55
 	# Add to tree
 	add_child(instance)
+	get_node(weapon.name + "/Sprite2D").set_texture(weapon.get_current_sprite())
 
 
 # Infuse the weapon with new elemental energy.
 func infuse_with_elemental_energy(element: Elements.ElementType):
-	# Add new element to ElementHandler
-	element_handler.add_element(element)
-	# Update weapon sprite to new element
-	get_node(weapon.name + "/Sprite2D").set_texture(weapon.get_element_img(element))
+	# Add new element to weapon resource and update sprite
+	var sprite = weapon.add_element(element)
+	get_node(weapon.name + "/Sprite2D").set_texture(sprite)
 
 
 # Executed by WeaponHandler if active weapon.

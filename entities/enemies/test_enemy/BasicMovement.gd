@@ -16,6 +16,7 @@ func exit():
 	#print("exited: ", name)
 	
 func update():
+	$"../../AnimatedSprite2D".play("move")
 	if timer.is_stopped():
 		timer.start(randf_range(0.5, 2.5))
 	enemy.velocity = direction * enemy.movement_speed
@@ -25,3 +26,7 @@ func choose_direction():
 	direction.x = randf_range(-1.0, 1.0)
 	direction.y = randf_range(-1.0, 1.0)
 	direction = direction.normalized()
+	if (direction.x > 0):
+		$"../../AnimatedSprite2D".flip_h = true
+	else:
+		$"../../AnimatedSprite2D".flip_h = false

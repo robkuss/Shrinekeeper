@@ -19,11 +19,16 @@ func exit():
 	#print("exited: ", name)
 	
 func update():
+	$"../../AnimatedSprite2D".play("attack")
 	#print(timer.time_left)
 	if timer.is_stopped():
 		timer.start(enemy.attack_speed)
 	collision_shape.disabled = true
 	direction = enemy.global_position - player.global_position
+	if (direction.x > 0):
+		$"../../AnimatedSprite2D".flip_h = true
+	else:
+		$"../../AnimatedSprite2D".flip_h = false
 	enemy.velocity = -direction.normalized() * enemy.movement_speed
 	enemy.move_and_slide()
 	

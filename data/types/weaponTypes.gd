@@ -9,7 +9,7 @@ const StatBoundaries = {
 	"MAX_COMBAT_SPEED": 100
 }
 
-const MAX_COOLDOWN_SEC : int = 3
+const MAX_COOLDOWN_SEC : int = 2
 
 
 static func get_weapon_string(value: WeaponType):

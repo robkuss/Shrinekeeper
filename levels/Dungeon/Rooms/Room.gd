@@ -46,10 +46,10 @@ func _ready():
 	var view_port_x = get_viewport_rect().size.x
 	var view_port_y = get_viewport_rect().size.y
  
-	top_exit_pos = Vector2(view_port_x / 2, view_port_y / 6)
-	bot_exit_pos = Vector2(view_port_x / 2, view_port_y - view_port_y / 6)
-	left_exit_pos = Vector2(view_port_x / 14, view_port_y / 2)
-	right_exit_pos = Vector2(view_port_x - view_port_x / 14, view_port_y / 2)
+	top_exit_pos = Vector2(view_port_x / 2, view_port_y / 27)
+	bot_exit_pos = Vector2(view_port_x / 2, view_port_y - view_port_y / 27)
+	left_exit_pos = Vector2(view_port_x / 48, view_port_y / 2)
+	right_exit_pos = Vector2(view_port_x - view_port_x / 48, view_port_y / 2)
 	
 	# spawn the exits if the bool is set
 	if top_exit_type != Room.RoomTypes.EMPTY:
@@ -87,13 +87,13 @@ func enter_room(exit_position):
 	if player != null:
 		match exit_position:
 			Exit.ExitPosition.BOT:
-				player.position = top_exit_pos
+				player.position = top_exit_pos + Vector2(0,32)
 			Exit.ExitPosition.TOP:
-				player.position = bot_exit_pos
+				player.position = bot_exit_pos + Vector2(0,-32)
 			Exit.ExitPosition.LEFT:
-				player.position = right_exit_pos
+				player.position = right_exit_pos + Vector2(-32,0)
 			Exit.ExitPosition.RIGHT:
-				player.position = left_exit_pos
+				player.position = left_exit_pos + Vector2(+32,0)
 	is_visited = true
 
 func room_cleared():
