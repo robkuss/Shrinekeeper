@@ -19,8 +19,9 @@ var room_array: Array
 var current_pos : Array[int]
 var layout_rng : RandomNumberGenerator
 
-var _temp_exit_pos 
+@onready var player = get_tree().get_first_node_in_group("Player")
 
+var _temp_exit_pos 
 
 #################### Godot Functions ####################
 
@@ -34,6 +35,7 @@ func _ready():
 	current_room.enter_room(0)
 	$Minimap.load_minimap(room_array)
 	$Minimap.update_minimap(current_pos)
+	player.find_child("ElevatorNode").current_room_tilemap = current_room.find_child("TileMap") 
 
 func _on_animation_player_animation_finished(anim_name):
 	# starts fade in animation when fade out animation ends
@@ -45,6 +47,7 @@ func _on_animation_player_animation_finished(anim_name):
 		current_room.enter_room(_temp_exit_pos)
 		$Minimap.update_minimap(current_pos)
 		current_room.z_index = 0
+		player.find_child("ElevatorNode").current_room_tilemap = current_room.find_child("TileMap") 
 		$ColorRect/AnimationPlayer.play("fade_in")
 	# unpauses game after fade in animation
 	elif anim_name == "fade_in":
@@ -82,6 +85,7 @@ func load_floor_settings():
 	item_room_count = files.size()
 	
 	
+	
 # Called when room is changed.
 # Connected to all Exits of the current Room
 # changes current positon abd loads in the new room
@@ -102,6 +106,7 @@ func change_room(exit_pos):
 	new_room = room_array[current_pos[0]][current_pos[1]]
 	new_room.z_index = -10
 	$ColorRect/AnimationPlayer.play("fade_out")
+	
 
 # Called when floor is exited.
 # Connected to floor exits of the current Room

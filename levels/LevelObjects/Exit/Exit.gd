@@ -15,20 +15,20 @@ signal change_room(next_room_path,exit_pos)
 func _ready():
 	match(exit_pos):
 		ExitPosition.TOP:
-			$ExitSprite.position.y = -42
-			$InteractionSymbol.position.y = -42
+			$ExitSprite.position.y = 0
+			$InteractionSymbol.position.y = 0
 		ExitPosition.BOT:
 			$ExitSprite.rotation = PI
-			$ExitSprite.position.y = 42
-			$InteractionSymbol.position.y = 42
+			$ExitSprite.position.y = -0
+			$InteractionSymbol.position.y = -0
 		ExitPosition.RIGHT:
 			$ExitSprite.rotation = PI/2
-			$ExitSprite.position.x = 30
-			$InteractionSymbol.position.x = 30
+			$ExitSprite.position.x = 0
+			$InteractionSymbol.position.x = 0
 		ExitPosition.LEFT:
 			$ExitSprite.rotation = -PI/2
-			$ExitSprite.position.x = -30
-			$InteractionSymbol.position.x = -30
+			$ExitSprite.position.x = -0
+			$InteractionSymbol.position.x = -0
 	change_room.connect(get_tree().get_root().get_node("Main/Dungeon").change_room)
 	match exit_type:
 		Room.RoomTypes.BASIC:
@@ -42,12 +42,14 @@ func _on_area_2d_body_entered(body):
 	if body.name == "Player" && is_active:
 		$InteractionSymbol.visible = true
 		body.interact.connect(exit)
+		#exit()
 
 
 func _on_area_2d_body_exited(body):
 	if body.name == "Player" && is_active:
 		$InteractionSymbol.visible = false
 		body.interact.disconnect(exit)
+		pass
 
 func exit():
 	change_room.emit(exit_pos)

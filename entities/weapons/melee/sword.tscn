@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://b2gs8nbt0sx0s"]
 
-[ext_resource type="Texture2D" uid="uid://dctruriuc8b5d" path="res://assets/weapons/sword1/sword1.png" id="2_jfua1"]
+[ext_resource type="Texture2D" uid="uid://ci7xr5252eh22" path="res://assets/weapons/sword1/sword1_neutral.png" id="1_k563x"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4kqh"]
 radius = 12.0208
@@ -10,7 +10,7 @@ height = 60.0082
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
-texture = ExtResource("2_jfua1")
+texture = ExtResource("1_k563x")
 
 [node name="Hitbox" type="Area2D" parent="." groups=["WeaponHitbox"]]
 unique_name_in_owner = true
