@@ -7,7 +7,8 @@ class_name WeaponHandler extends Node2D
 var active_weapon: Weapon
 
 # Required scenes
-const weapon_scene: PackedScene = preload("res://entities/weapons/equippedWeapon.tscn")
+@export_category("Required Scenes")
+@export var _weapon_scene: PackedScene
 
 # Required nodes
 @onready var holder: Node2D = get_parent()
@@ -26,13 +27,11 @@ func _ready():
 	# Connect signal
 	if holder.has_signal("attack"):
 		holder.attack.connect(_on_holder_attack)
-	if holder.has_signal("add_element"):
-		holder.add_element.connect(_on_holder_add_element)
 
 
 # Create and add a new EquippedWeapon instance.
 func _initialize_weapon(weapon: Weapon):
-	var instance = weapon_scene.instantiate()
+	var instance = _weapon_scene.instantiate()
 	# Assign the script of the weapon's type (e.g. melee/ranged)
 	instance.set_script(_get_weapon_script(weapon))
 	instance.weapon = weapon
@@ -49,7 +48,7 @@ func _physics_process(delta):
 
 
 # Switch to another weapon.
-func switch_weapon(weapon: Weapon):
+func switch_to_weapon(weapon: Weapon):
 	# Exception handling
 	assert(weapons.has(weapon), "Cannot switch to non-present weapon!")
 	# Hide current weapon
@@ -59,12 +58,12 @@ func switch_weapon(weapon: Weapon):
 
 
 # Add a new weapon to the handler.
-func add_weapon(new_weapon: Weapon):
+func add_weapon(weapon: Weapon):
 	# Exception handling
-	assert(!weapons.has(new_weapon), "Weapon is already included!")
+	assert(!weapons.has(weapon), "Weapon is already included!")
 	# Add new weapon
-	weapons.append(new_weapon)
-	_initialize_weapon(new_weapon)
+	weapons.append(weapon)
+	_initialize_weapon(weapon)
 
 
 # Remove an existing weapon from the handler.
@@ -85,10 +84,13 @@ func _on_holder_attack(player_dmg: float):
 	_get_active_weapon_node().handle_attack(player_dmg)
 
 
-# Executed when the holder picks up an element stone.
-# Add the provided element to the currently active weapon.
-func _on_holder_add_element(element: Elements.ElementType):
-	_get_active_weapon_node().infuse_with_elemental_energy(element)
+# Add the provided element to the selected weapon.
+func add_element_to_weapon(weapon: Weapon, element: Elements.ElementType):
+	# Exception handling
+	assert(weapons.has(weapon), "Provided weapon is not included!")
+	assert(Elements.is_valid_element(element), "Provided invalid element!")
+	# Add element to weapon
+	_get_weapon_node(weapon).infuse_with_elemental_energy(element)
 
 
 # Return the weapon type script of the given weapon.
