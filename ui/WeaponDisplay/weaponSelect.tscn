@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://c867fb2x8pmk1"]
+
+[ext_resource type="Script" path="res://ui/WeaponDisplay/weaponSelect.gd" id="1_xh7pc"]
+[ext_resource type="Texture2D" uid="uid://cr5pexq83afn6" path="res://assets/weapons/sword1/sword1_neutral.png" id="2_0y606"]
+
+[node name="WeaponSelect" type="CenterContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_xh7pc")
+
+[node name="Background" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("2_0y606")

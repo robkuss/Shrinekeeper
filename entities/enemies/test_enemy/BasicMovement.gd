@@ -16,6 +16,7 @@ func exit():
 	#print("exited: ", name)
 	
 func update():
+	$"../../AnimatedSprite2D".play("move")
 	if timer.is_stopped():
 		timer.start(randf_range(0.5, 2.5))
 	enemy.velocity = direction * enemy.movement_speed

@@ -19,6 +19,7 @@ func exit():
 	#print("exited: ", name)
 	
 func update():
+	$"../../AnimatedSprite2D".play("attack")
 	#print(timer.time_left)
 	if timer.is_stopped():
 		timer.start(enemy.attack_speed)

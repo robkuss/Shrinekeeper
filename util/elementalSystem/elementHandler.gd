@@ -55,7 +55,7 @@ func remove_element(element: Elements.ElementType):
 	# Load resource
 	var resource = _get_resource(element)
 	# Exception handling
-	assert(elements.has(resource), "Element is not included!")
+	assert(element_stacks.has(resource), "Element is not included!")
 	# Delete element resource. Decrease stack if present
 	if element_stacks[resource] == 1:
 		element_stacks.erase(resource)
