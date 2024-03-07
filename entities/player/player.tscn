@@ -216,6 +216,7 @@ items = Array[Resource("res://items/InRunItem.gd")]([ExtResource("7_qkcuo")])
 
 [node name="ElementHandler" parent="." instance=ExtResource("9_866w0")]
 unique_name_in_owner = true
+limit = -1
 
 [node name="WeaponHandler" parent="." instance=ExtResource("10_13fe1")]
 unique_name_in_owner = true

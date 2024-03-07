@@ -3,13 +3,14 @@ class_name ElementHandler extends Node
 ############################## DECLARATIONS ##############################
 
 # Properties
-@export_range(0, 10) var limit : int = 1
+@export_range(-1, 10) var limit : int = 1 # -1 indicating no limit, 0 indicating no adding of elements allowed
 @export var elements : Array[Element] = []
 var element_stacks = { }
 
 ############################## FUNCTIONS ##############################
 
 func _ready():
+	elements.make_read_only()
 	_initialize_element_stacks()
 
 
@@ -38,14 +39,20 @@ func get_elements_values() -> Array:
 func add_element(element: Elements.ElementType):
 	# Exception handling
 	assert(Elements.is_valid_element(element), "Provided invalid element!")
-	#assert(elements.size() < limit, "Max number of elements reached!")
-	# Load resource
-	var resource = _get_resource(element)
-	# Add element resource. Stack if already included
-	if element_stacks.has(resource):
-		element_stacks[resource] += 1
-	else:
-		element_stacks[resource] = 1
+	# Only execute when handler is allowed to add elements (limit != 0)
+	if limit != 0:
+		# Load resource
+		var resource = _get_resource(element)
+		# Add to stack if element is already included
+		if element_stacks.has(resource):
+			element_stacks[resource] += 1
+		# New element and limit reached: Remove first element to add new one
+		elif limit > 0 && element_stacks.keys().size() >= limit:
+			element_stacks.erase(element_stacks.keys().front())
+			element_stacks[resource] = 1
+		# Add new element
+		else:
+			element_stacks[resource] = 1
 
 
 # Removes an existing element from dictionary.
@@ -80,7 +87,7 @@ func calculate_effectiveness(opponent: ElementHandler) -> float:
 			func(e): return _calc(e, get_elements_values(), 1.0)
 			).reduce(_mul, 1.0)
 	# Return overall effectiveness of elements
-	return strength * (1 / weakness)
+	return strength * (1.0 / weakness)
 
 
 # Returns (only!) the strength of a single element compared to an Array of elemental values. 
