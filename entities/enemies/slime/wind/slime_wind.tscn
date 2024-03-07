@@ -1,15 +1,15 @@
-[gd_scene load_steps=28 format=3 uid="uid://omi0tpj7c4dr"]
+[gd_scene load_steps=29 format=3 uid="uid://omi0tpj7c4dr"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_ojs7p"]
 [ext_resource type="Script" path="res://entities/enemies/slime/wind/slime_wind.gd" id="2_7agc4"]
-[ext_resource type="Texture2D" uid="uid://ct3od004soye3" path="res://icon.svg" id="3_cdhxg"]
+[ext_resource type="Texture2D" uid="uid://bbk843e311f3t" path="res://icon.svg" id="3_cdhxg"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/TestStateMachine.gd" id="4_fj3ef"]
 [ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="5_la236"]
 [ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="6_kd3sl"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="7_a050a"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_iag4n"]
-[ext_resource type="Texture2D" uid="uid://c6vusbl76pm8" path="res://assets/enemies/slime/slime_move_wind.png" id="9_0y74n"]
-[ext_resource type="Texture2D" uid="uid://kgc6uhtbshs6" path="res://assets/objects/misc/dropshadow.png" id="10_y8pg0"]
+[ext_resource type="Texture2D" uid="uid://bju1d72c031dk" path="res://assets/enemies/slime/slime_move_wind.png" id="9_0y74n"]
+[ext_resource type="Texture2D" uid="uid://r56fpb6efvmi" path="res://assets/objects/misc/dropshadow.png" id="10_y8pg0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_ojs7p")
@@ -37,16 +37,47 @@ radius = 134.134
 
 [sub_resource type="Animation" id="Animation_byb7x"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/hit_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="Animation_tan0n"]
 resource_name = "hit_effect"
 length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/hit_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_d56jm"]
 _data = {
 "RESET": SubResource("Animation_byb7x"),
 "hit_effect": SubResource("Animation_tan0n")
 }
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1r0tw"]
+shader = ExtResource("1_ojs7p")
+shader_parameter/redness = 0.85
+shader_parameter/green_blue = 0.2
+shader_parameter/darkening = null
+shader_parameter/hit_opacity = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p8pxp"]
 atlas = ExtResource("9_0y74n")
@@ -162,6 +193,7 @@ libraries = {
 }
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_1r0tw")
 sprite_frames = SubResource("SpriteFrames_224ws")
 animation = &"move"
 
