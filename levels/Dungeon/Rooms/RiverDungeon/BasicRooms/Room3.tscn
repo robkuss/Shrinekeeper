@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://7p34vif7eju7" path="res://levels/Dungeon/Goals/TimerGoal/TimerGoal.tscn" id="2_t6jpq"]
 
 [node name="Room" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_o8os1")
 
 [node name="TileMap" type="TileMap" parent="."]
@@ -22,13 +23,13 @@ layer_1/modulate = Color(1, 1, 1, 1)
 layer_1/y_sort_enabled = true
 layer_1/y_sort_origin = 0
 layer_1/z_index = 2
-layer_1/tile_data = PackedInt32Array(262146, 262151, 5, 11, 262151, 5, 262162, 262151, 5, 65544, 262151, 5, 589833, 262151, 5)
+layer_1/tile_data = PackedInt32Array(262146, 262151, 5, 262162, 262151, 5, 65544, 262151, 5, 589833, 262151, 5, -65528, 8, 0, -65525, 8, 0, 655368, 8, 0, 655371, 8, 0)
 layer_2/name = "Walls"
 layer_2/enabled = true
 layer_2/modulate = Color(1, 1, 1, 1)
 layer_2/y_sort_enabled = true
 layer_2/y_sort_origin = 0
 layer_2/z_index = 1
-layer_2/tile_data = PackedInt32Array(327699, 393225, 1, 327680, 262153, 1, 262144, 262153, 0, 393216, 262153, 2, 262163, 393225, 0, 393235, 393225, 2, 655371, 393225, 2, 655370, 327689, 2, 655369, 327689, 2, 655368, 262153, 2, 8, 262153, 0, 9, 327689, 0, 10, 327689, 0, 11, 393225, 0)
+layer_2/tile_data = PackedInt32Array(327699, 393225, 1, 327680, 262153, 1, 262144, 262153, 0, 393216, 262153, 2, 262163, 393225, 0, 393235, 393225, 2, 655370, 327689, 2, 655369, 327689, 2, 9, 327689, 0, 10, 327689, 0)
 
 [node name="TimerGoal" parent="." instance=ExtResource("2_t6jpq")]

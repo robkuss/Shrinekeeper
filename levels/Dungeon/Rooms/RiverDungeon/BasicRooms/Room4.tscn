@@ -1,16 +1,19 @@
-[gd_scene load_steps=7 format=3 uid="uid://dm486v4mv6mqf"]
+[gd_scene load_steps=8 format=3 uid="uid://dm486v4mv6mqf"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_paj6x"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_71a00"]
 [ext_resource type="PackedScene" uid="uid://rjf7t02ngxc5" path="res://levels/Dungeon/Goals/CombinationGoal/CombinationGoal.tscn" id="3_rtnyp"]
-[ext_resource type="PackedScene" uid="uid://7p34vif7eju7" path="res://levels/Dungeon/Goals/TimerGoal/TimerGoal.tscn" id="4_xnsww"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="5_5bp8w"]
-[ext_resource type="PackedScene" uid="uid://di5hexpjx63g6" path="res://entities/enemies/slime/slime.tscn" id="7_htrwl"]
+[ext_resource type="PackedScene" uid="uid://b6k42ddu5hd34" path="res://entities/enemies/slime/fire/slime_fire.tscn" id="6_bdexq"]
+[ext_resource type="PackedScene" uid="uid://jo26eryc0jtk" path="res://entities/enemies/slime/ice/slime_ice.tscn" id="7_ewelt"]
+[ext_resource type="PackedScene" uid="uid://sjjalkknbrmy" path="res://entities/enemies/slime/nature/slime_nature.tscn" id="7_xuaf6"]
 
 [node name="Room" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_paj6x")
 
 [node name="TileMap" type="TileMap" parent="."]
+y_sort_enabled = true
 texture_filter = 1
 position = Vector2(0, 4)
 tile_set = ExtResource("2_71a00")
@@ -36,13 +39,13 @@ layer_2/tile_data = PackedInt32Array(1, 327689, 0, 2, 327689, 0, 3, 327689, 0, 4
 
 [node name="CombinationGoal" parent="." instance=ExtResource("3_rtnyp")]
 
-[node name="TimerGoal" parent="CombinationGoal" instance=ExtResource("4_xnsww")]
-time = 5.0
-
 [node name="EnemyGoal" parent="CombinationGoal" instance=ExtResource("5_5bp8w")]
 
-[node name="Enemy" parent="CombinationGoal/EnemyGoal" instance=ExtResource("7_htrwl")]
-position = Vector2(316, 120)
+[node name="Enemy2" parent="CombinationGoal/EnemyGoal" instance=ExtResource("6_bdexq")]
+position = Vector2(528, 256)
 
-[node name="Enemy2" parent="CombinationGoal/EnemyGoal" instance=ExtResource("7_htrwl")]
-position = Vector2(104, 180)
+[node name="Enemy" parent="CombinationGoal/EnemyGoal" instance=ExtResource("7_ewelt")]
+position = Vector2(152, 217)
+
+[node name="Enemy3" parent="CombinationGoal/EnemyGoal" instance=ExtResource("7_xuaf6")]
+position = Vector2(337, 83)

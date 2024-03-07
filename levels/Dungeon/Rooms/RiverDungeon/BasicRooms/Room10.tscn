@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://lj5xc44mjicg"]
+[gd_scene load_steps=6 format=3 uid="uid://lj5xc44mjicg"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_b3nj5"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_ry444"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_fxihn"]
-[ext_resource type="PackedScene" uid="uid://dyhf33w1lh1rk" path="res://entities/enemies/test_enemy_ranged/test_enemy_ranged.tscn" id="4_7a2bd"]
+[ext_resource type="PackedScene" uid="uid://jo26eryc0jtk" path="res://entities/enemies/slime/ice/slime_ice.tscn" id="4_r1vpw"]
+[ext_resource type="PackedScene" uid="uid://b6k42ddu5hd34" path="res://entities/enemies/slime/fire/slime_fire.tscn" id="5_tlxsb"]
 
 [node name="Room2" type="Node2D"]
 y_sort_enabled = true
@@ -43,12 +44,8 @@ layer_3/tile_data = PackedInt32Array(524300, 196617, 1, 458764, 131081, 1, 32769
 
 [node name="EnemyGoal" parent="." instance=ExtResource("3_fxihn")]
 
-[node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_7a2bd")]
-z_index = 4
-y_sort_enabled = false
-position = Vector2(174, 259)
+[node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_r1vpw")]
+position = Vector2(393, 121)
 
-[node name="Enemy2" parent="EnemyGoal" instance=ExtResource("4_7a2bd")]
-z_index = 4
-y_sort_enabled = false
-position = Vector2(427, 81)
+[node name="Enemy2" parent="EnemyGoal" instance=ExtResource("5_tlxsb")]
+position = Vector2(187, 221)
