@@ -14,6 +14,12 @@ visible = false
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 
+[node name="Highlight" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(39, 39)
+layout_mode = 2
+
 [node name="TextureButton" type="TextureButton" parent="."]
 unique_name_in_owner = true
 texture_filter = 1

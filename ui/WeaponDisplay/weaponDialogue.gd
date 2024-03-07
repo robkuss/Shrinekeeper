@@ -3,28 +3,30 @@ class_name WeaponDialogue extends Control
 ############################## DECLARATIONS ##############################
 
 # Required resources
+@export var input: StringName
 @export var _weapon_select: PackedScene
 var _element_handler: ElementHandler
 var _weapon_handler: WeaponHandler
 
 @onready var weapon_list: VBoxContainer = %WeaponList
-@onready var data_area_1 = %DataArea1
-@onready var data_area_2 = %DataArea2
+@onready var data_area_1: VBoxContainer = %DataArea1
+@onready var data_area_2: VBoxContainer = %DataArea2
 
 # Focused Weapon Area
 var _focused_weapon: WeaponSelect
 @onready var weapon_name: Label = %WeaponName
 @onready var weapon_icon: TextureRect = %WeaponIcon
 # Weapon Stats
-@onready var damage_value = %DamageValue
-@onready var combat_speed_value = %CombatSpeedValue
-@onready var element_value = %ElementValue
+@onready var damage_value: Label = %DamageValue
+@onready var combat_speed_value: Label = %CombatSpeedValue
+@onready var element_value: Label = %ElementValue
 # Element Selection
-@onready var element_selection = %ElementSelection
+@onready var select_elements_label = %SelectElementsLabel
+@onready var element_selection: HBoxContainer = %ElementSelection
 
 # Buttons
 @onready var enhance_button: Button = %EnhanceButton
-@onready var cancel_button = %CancelButton
+@onready var cancel_button: Button = %CancelButton
 
 ############################## FUNCTIONS ##############################
 
@@ -112,11 +114,14 @@ func _on_enhance_button_pressed():
 	_delete_element_choices()
 	# Element Selection Area
 	var available_elements = _element_handler.get_elements_values()
-	for element in available_elements:
-		var instance = _instantiate_weapon_select(_focused_weapon.weapon)
-		element_selection.add_child(instance)
-		instance.set_element(element)
-		instance.selected.connect(_on_elementweapon_selected.bind(instance))
+	if !available_elements.is_empty():
+		for element in available_elements:
+			var instance = _instantiate_weapon_select(_focused_weapon.weapon)
+			element_selection.add_child(instance)
+			instance.set_element(element)
+			instance.selected.connect(_on_elementweapon_selected.bind(instance))
+	else:
+		select_elements_label.text = "No available elements."
 
 
 # Executed when player presses Cancel button.
@@ -128,7 +133,8 @@ func _on_cancel_button_pressed():
 	_delete_element_choices()
 
 
-# Delete all displayed element choices.
+# Delete all displayed element choices and reset label.
 func _delete_element_choices():
+	select_elements_label.text = "Select Element"
 	for child in element_selection.get_children():
 		child.queue_free()

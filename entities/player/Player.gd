@@ -137,6 +137,8 @@ func game_over():
 	#get_tree().paused = true
 
 
-func collect(orb: ElementalOrb):
-	element_handler.add_element(orb.type)
+# Executed when player enters an ElementOrb Area.
+# Add the orb's element to Element Handler.
+func collect_element_orb(type: Elements.ElementType):
+	element_handler.add_element(type)
 

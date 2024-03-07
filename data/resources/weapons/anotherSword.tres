@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Weapon" load_steps=10 format=3 uid="uid://celo70i6ak67g"]
+
+[ext_resource type="Texture2D" uid="uid://dlaeu3ej2v16w" path="res://assets/weapons/sword1/sword1_electric.png" id="1_a1p41"]
+[ext_resource type="Script" path="res://data/models/weapon.gd" id="1_gpuyb"]
+[ext_resource type="Texture2D" uid="uid://bi4wi1txnwcxl" path="res://assets/weapons/sword1/sword1_ice.png" id="1_kgouk"]
+[ext_resource type="Texture2D" uid="uid://dwrq2o1omidvw" path="res://assets/weapons/sword1/sword1_fire.png" id="2_0ae48"]
+[ext_resource type="Texture2D" uid="uid://cyn3rt5x315vb" path="res://assets/weapons/sword1/sword1_nature.png" id="4_bcys7"]
+[ext_resource type="Texture2D" uid="uid://cr5pexq83afn6" path="res://assets/weapons/sword1/sword1_neutral.png" id="5_jon18"]
+[ext_resource type="Texture2D" uid="uid://cwkw7wqyx4iit" path="res://assets/weapons/sword1/sword1_poison.png" id="6_7sygj"]
+[ext_resource type="PackedScene" uid="uid://blt1y3udp3fut" path="res://entities/weapons/melee/anotherSword.tscn" id="7_p7cs3"]
+[ext_resource type="Texture2D" uid="uid://c4bxcf13nf5oe" path="res://assets/weapons/sword1/sword1_wind.png" id="9_xoguf"]
+
+[resource]
+script = ExtResource("1_gpuyb")
+name = "AnotherSword"
+type = 0
+damage = 40
+combat_speed = 100
+scene = ExtResource("7_p7cs3")
+neutral_img = ExtResource("5_jon18")
+electro_img = ExtResource("1_a1p41")
+ice_img = ExtResource("1_kgouk")
+fire_img = ExtResource("2_0ae48")
+nature_img = ExtResource("4_bcys7")
+wind_img = ExtResource("9_xoguf")
+poison_img = ExtResource("6_7sygj")
