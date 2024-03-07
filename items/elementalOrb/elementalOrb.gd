@@ -8,6 +8,6 @@ func _ready():
 
 
 func _on_area_2d_body_entered(body):
-	if body.name == "Player" && body.has_method("collect"):
-		body.collect(self)
+	if body.name == "Player" && body.has_method("collect_element_orb"):
+		body.collect_element_orb(type)
 		queue_free()
