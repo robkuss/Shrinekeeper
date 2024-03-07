@@ -1,15 +1,16 @@
-[gd_scene load_steps=28 format=3 uid="uid://b6k42ddu5hd34"]
+[gd_scene load_steps=29 format=3 uid="uid://b6k42ddu5hd34"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_glqa4"]
 [ext_resource type="Script" path="res://entities/enemies/slime/fire/slime_fire.gd" id="2_f17d3"]
-[ext_resource type="Texture2D" uid="uid://ct3od004soye3" path="res://icon.svg" id="3_ac63f"]
+[ext_resource type="Texture2D" uid="uid://c5u8sfb40npfl" path="res://icon.svg" id="3_ac63f"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/TestStateMachine.gd" id="4_fdqyg"]
 [ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="5_lt3au"]
 [ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="6_f4m5l"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="7_xkxdt"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_ljveu"]
-[ext_resource type="Texture2D" uid="uid://cagowtqxi44cc" path="res://assets/enemies/slime/slime_move_fire.png" id="9_4fc6t"]
-[ext_resource type="Texture2D" uid="uid://kgc6uhtbshs6" path="res://assets/objects/misc/dropshadow.png" id="10_qx0np"]
+[ext_resource type="Texture2D" uid="uid://bj4csa5ico823" path="res://assets/enemies/slime/slime_move_fire.png" id="9_4fc6t"]
+[ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="9_c1ouw"]
+[ext_resource type="Texture2D" uid="uid://3rp00l7m66jb" path="res://assets/objects/misc/dropshadow.png" id="10_qx0np"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_glqa4")
@@ -155,6 +156,7 @@ shape = SubResource("CircleShape2D_3128e")
 
 [node name="ElementHandler" parent="." instance=ExtResource("8_ljveu")]
 unique_name_in_owner = true
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("9_c1ouw")])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

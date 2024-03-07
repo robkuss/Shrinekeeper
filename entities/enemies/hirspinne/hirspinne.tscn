@@ -1,15 +1,16 @@
-[gd_scene load_steps=45 format=3 uid="uid://bf6wca41s1fgq"]
+[gd_scene load_steps=46 format=3 uid="uid://bf6wca41s1fgq"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_7vc3s"]
 [ext_resource type="Script" path="res://entities/enemies/hirspinne/hirspinne.gd" id="2_owr1c"]
-[ext_resource type="Texture2D" uid="uid://b0ihpfbl0ldqm" path="res://icon.svg" id="3_fpdix"]
+[ext_resource type="Texture2D" uid="uid://c5u8sfb40npfl" path="res://icon.svg" id="3_fpdix"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/TestStateMachine.gd" id="4_8t35e"]
 [ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="5_qaxuv"]
 [ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="6_nussi"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="7_q6jm7"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_5qg1u"]
-[ext_resource type="Texture2D" uid="uid://b3acv7w7qcpu0" path="res://assets/enemies/hirspinne/hirspinne_walk.png" id="9_3ee8j"]
-[ext_resource type="Texture2D" uid="uid://v16xg4qxodnf" path="res://assets/enemies/hirspinne/hirspinne_attack.png" id="9_bcjqi"]
+[ext_resource type="Texture2D" uid="uid://do06bgjmkdgcd" path="res://assets/enemies/hirspinne/hirspinne_walk.png" id="9_3ee8j"]
+[ext_resource type="Texture2D" uid="uid://b88xe4ibuwvhc" path="res://assets/enemies/hirspinne/hirspinne_attack.png" id="9_bcjqi"]
+[ext_resource type="Resource" uid="uid://dgjts4c01m832" path="res://data/resources/elements/poison.tres" id="9_sdvaf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_7vc3s")
@@ -284,6 +285,7 @@ shape = SubResource("CircleShape2D_3128e")
 
 [node name="ElementHandler" parent="." instance=ExtResource("8_5qg1u")]
 unique_name_in_owner = true
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("9_sdvaf")])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

@@ -20,12 +20,15 @@ signal is_killed
 
 func _ready():
 	$HitBox/CollisionShape2D.shape.radius = attack_range
+	if Elements.is_valid_element(element):
+		element_handler.add_element(element)
 
 
 func death():
 	is_killed.emit()
 	drops()
 	queue_free()
+
 
 func drops():
 	if element != -1 && randf() <= element_dc:

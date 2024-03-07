@@ -1,15 +1,16 @@
-[gd_scene load_steps=28 format=3 uid="uid://byu5wqbgung7q"]
+[gd_scene load_steps=29 format=3 uid="uid://byu5wqbgung7q"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_702i1"]
 [ext_resource type="Script" path="res://entities/enemies/slime/poison/slime_poison.gd" id="2_ritpx"]
-[ext_resource type="Texture2D" uid="uid://ct3od004soye3" path="res://icon.svg" id="3_jkby6"]
+[ext_resource type="Texture2D" uid="uid://c5u8sfb40npfl" path="res://icon.svg" id="3_jkby6"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/TestStateMachine.gd" id="4_s75tb"]
 [ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="5_f1bkg"]
 [ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="6_wexmv"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="7_2wu0i"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_5enha"]
-[ext_resource type="Texture2D" uid="uid://cg7mi2vib0jfp" path="res://assets/enemies/slime/slime_move_poison.png" id="9_fux3j"]
-[ext_resource type="Texture2D" uid="uid://kgc6uhtbshs6" path="res://assets/objects/misc/dropshadow.png" id="10_trsti"]
+[ext_resource type="Texture2D" uid="uid://bt2hhhkelssu1" path="res://assets/enemies/slime/slime_move_poison.png" id="9_fux3j"]
+[ext_resource type="Resource" uid="uid://dgjts4c01m832" path="res://data/resources/elements/poison.tres" id="9_jfqi5"]
+[ext_resource type="Texture2D" uid="uid://3rp00l7m66jb" path="res://assets/objects/misc/dropshadow.png" id="10_trsti"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_702i1")
@@ -155,6 +156,7 @@ shape = SubResource("CircleShape2D_3128e")
 
 [node name="ElementHandler" parent="." instance=ExtResource("8_5enha")]
 unique_name_in_owner = true
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("9_jfqi5")])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
