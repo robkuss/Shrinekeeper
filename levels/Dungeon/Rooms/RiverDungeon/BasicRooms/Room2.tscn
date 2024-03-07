@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://ckfyh01y12epl"]
+[gd_scene load_steps=6 format=3 uid="uid://ckfyh01y12epl"]
 
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="1_mromg"]
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_v205c"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_kfafc"]
 [ext_resource type="PackedScene" uid="uid://sjjalkknbrmy" path="res://entities/enemies/slime/nature/slime_nature.tscn" id="4_36s5w"]
+[ext_resource type="PackedScene" uid="uid://dyhf33w1lh1rk" path="res://entities/enemies/test_enemy_ranged/test_enemy_ranged.tscn" id="5_8yp6d"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -38,3 +39,6 @@ layer_2/tile_data = PackedInt32Array(0, 262153, 0, 1, 327689, 0, 2, 327689, 0, 3
 
 [node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_36s5w")]
 position = Vector2(244, 164)
+
+[node name="Enemy2" parent="EnemyGoal" instance=ExtResource("5_8yp6d")]
+position = Vector2(470, 141)
