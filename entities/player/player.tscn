@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://dde7o0dvhsr0o"]
+[gd_scene load_steps=30 format=3 uid="uid://dde7o0dvhsr0o"]
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
 [ext_resource type="Texture2D" uid="uid://dq57jwoajlj27" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://entities/player/ElevatorNode.gd" id="9_ttmhv"]
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="10_13fe1"]
 [ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="11_6xbom"]
+[ext_resource type="Resource" uid="uid://celo70i6ak67g" path="res://data/resources/weapons/anotherSword.tres" id="16_fblto"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tl38o"]
 radius = 9.0
@@ -221,11 +222,12 @@ items = Array[Resource("res://items/InRunItem.gd")]([ExtResource("7_qkcuo")])
 
 [node name="ElementHandler" parent="." instance=ExtResource("9_866w0")]
 unique_name_in_owner = true
+limit = -1
 
 [node name="WeaponHandler" parent="." instance=ExtResource("10_13fe1")]
 unique_name_in_owner = true
 position = Vector2(0, -21)
-weapons = Array[Resource("res://data/models/weapon.gd")]([ExtResource("11_6xbom")])
+weapons = Array[Resource("res://data/models/weapon.gd")]([ExtResource("11_6xbom"), ExtResource("16_fblto")])
 
 [node name="ElevatorNode" type="Node" parent="."]
 script = ExtResource("9_ttmhv")

@@ -8,7 +8,6 @@ class_name Enemy
 @export var attack_power: float = 10.0
 @export var attack_speed: float = 1.0
 @export var attack_range: float = 200.0
-@export var element: Elements.ElementType = -1
 @export_category("DropChance")
 @export_range(0.0, 1.0) var element_dc: float = 1
 @export_range(0.0, 1.0) var heart_dc: float
@@ -27,10 +26,11 @@ func death():
 	drops()
 	queue_free()
 
+
 func drops():
-	if element != -1 && randf() <= element_dc:
+	if !element_handler.get_elements_values().is_empty() && randf() <= element_dc:
 		var element_orb: ElementalOrb = load("res://items/elementalOrb/elementalOrb.tscn").instantiate()
-		element_orb.type = element
+		element_orb.type = element_handler.get_elements_values().pick_random()
 		element_orb.global_position = global_position
 		dungeon.current_room.add_child(element_orb)
 		print("I dropped my Element")

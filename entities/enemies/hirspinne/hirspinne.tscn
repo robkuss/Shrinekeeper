@@ -281,7 +281,6 @@ movement_speed = 80.0
 attack_power = 25.0
 attack_speed = 0.5
 attack_range = 100.0
-element = 5
 
 [node name="HitBox" type="Area2D" parent="."]
 

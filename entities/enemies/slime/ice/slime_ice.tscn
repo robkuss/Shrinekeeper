@@ -2,14 +2,15 @@
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_lbgdj"]
 [ext_resource type="Script" path="res://entities/enemies/slime/ice/slime_ice.gd" id="2_phr5h"]
-[ext_resource type="Texture2D" uid="uid://bbk843e311f3t" path="res://icon.svg" id="3_tv8bk"]
+[ext_resource type="Texture2D" uid="uid://c5u8sfb40npfl" path="res://icon.svg" id="3_tv8bk"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/TestStateMachine.gd" id="4_bwueg"]
 [ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="5_byxxg"]
 [ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="6_eqh68"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="7_qguvp"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_wivhy"]
-[ext_resource type="Texture2D" uid="uid://8a0uufb0supd" path="res://assets/enemies/slime/slime_move_ice.png" id="9_mgdqo"]
-[ext_resource type="Texture2D" uid="uid://r56fpb6efvmi" path="res://assets/objects/misc/dropshadow.png" id="10_qdxf6"]
+[ext_resource type="Resource" uid="uid://negheiw4hos8" path="res://data/resources/elements/ice.tres" id="9_ghxeg"]
+[ext_resource type="Texture2D" uid="uid://4gymd86ujywn" path="res://assets/enemies/slime/slime_move_ice.png" id="9_mgdqo"]
+[ext_resource type="Texture2D" uid="uid://3rp00l7m66jb" path="res://assets/objects/misc/dropshadow.png" id="10_qdxf6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_lbgdj")
@@ -185,6 +186,7 @@ shape = SubResource("CircleShape2D_3128e")
 
 [node name="ElementHandler" parent="." instance=ExtResource("8_wivhy")]
 unique_name_in_owner = true
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("9_ghxeg")])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
