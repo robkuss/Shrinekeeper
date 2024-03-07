@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://cjdjlgttbw75t"]
+[gd_scene load_steps=5 format=3 uid="uid://cjdjlgttbw75t"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_u8m3g"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_ge8gu"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_j0isl"]
+[ext_resource type="PackedScene" uid="uid://di5hexpjx63g6" path="res://entities/enemies/slime/slime.tscn" id="4_ryasn"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -34,3 +35,12 @@ layer_2/z_index = 1
 layer_2/tile_data = PackedInt32Array(4, 262153, 0, 5, 327689, 0, 6, 327689, 0, 7, 327689, 0, 8, 327689, 0, 9, 327689, 0, 10, 327689, 0, 11, 327689, 0, 12, 327689, 0, 13, 327689, 0, 14, 327689, 0, 15, 327689, 0, 16, 327689, 0, 17, 327689, 0, 18, 327689, 0, 19, 393225, 0, 65555, 393225, 1, 131091, 393225, 1, 196627, 393225, 1, 262163, 393225, 1, 327699, 393225, 1, 655376, 393225, 2, 655375, 327689, 2, 655374, 327689, 2, 655373, 327689, 2, 655372, 327689, 2, 655371, 327689, 2, 655370, 327689, 2, 655369, 327689, 2, 393216, 262153, 1, 327680, 262153, 1, 262144, 262153, 1, 655368, 327689, 2, 655367, 327689, 2, 655366, 327689, 2, 655365, 327689, 2, 655364, 327689, 2, 655363, 327689, 2, 655362, 327689, 2, 655361, 327689, 2, 655360, 262153, 2, 524288, 262153, 1, 458752, 262153, 1, 589824, 262153, 1, 196608, 262153, 0, 589840, 393225, 1, 393235, 393225, 1, 458771, 393225, 1)
 
 [node name="EnemyGoal" parent="." instance=ExtResource("3_j0isl")]
+
+[node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_ryasn")]
+position = Vector2(100, 219)
+
+[node name="Enemy2" parent="EnemyGoal" instance=ExtResource("4_ryasn")]
+position = Vector2(524, 81)
+
+[node name="Enemy3" parent="EnemyGoal" instance=ExtResource("4_ryasn")]
+position = Vector2(496, 308)

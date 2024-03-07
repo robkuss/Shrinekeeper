@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://entities/enemies/enemy_template/Enemy.gd" id="1_neyko"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_pk3en"]
-[ext_resource type="Texture2D" uid="uid://bbk843e311f3t" path="res://icon.svg" id="2_jtpul"]
+[ext_resource type="Texture2D" uid="uid://b0ihpfbl0ldqm" path="res://icon.svg" id="2_jtpul"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="3_j4emo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
@@ -21,7 +21,7 @@ shader = ExtResource("1_pk3en")
 shader_parameter/redness = 1.0
 shader_parameter/green_blue = 0.15
 shader_parameter/darkening = null
-shader_parameter/hit_opacity = 0.0
+shader_parameter/hit_opacity = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_clhal"]
 radius = 83.863
@@ -67,9 +67,12 @@ _data = {
 }
 
 [node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
-z_index = 4
+z_index = 2
+y_sort_enabled = true
 material = SubResource("ShaderMaterial_cm4ki")
 scale = Vector2(0.5, 0.5)
+collision_layer = 5
+collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_neyko")
 heart_dc = 0.8
