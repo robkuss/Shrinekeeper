@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_xw4cl"]
 [ext_resource type="PackedScene" uid="uid://sjjalkknbrmy" path="res://entities/enemies/slime/nature/slime_nature.tscn" id="4_l2i0j"]
 
-[node name="Room2" type="Node2D"]
+[node name="Room3" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_xdiqw")
 

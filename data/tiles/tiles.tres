@@ -2,16 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://cer4032dfncyb" path="res://assets/Tiles/CaveTiles/Dirt.png" id="1_5vcdi"]
 [ext_resource type="Texture2D" uid="uid://d0eohqs6ekdmg" path="res://assets/Tiles/CaveTiles/DirtGrassTransition2.png" id="2_6vxqg"]
-[ext_resource type="Texture2D" uid="uid://bqc0pep2iutx6" path="res://assets/Tiles/VolcanoTiles/VolcanoTiles.png" id="3_q3ayu"]
+[ext_resource type="Texture2D" uid="uid://c717c6f04v7o7" path="res://assets/Tiles/VolcanoTiles/VolcanoTiles.png" id="3_q3ayu"]
 [ext_resource type="Texture2D" uid="uid://bmxmmrlxn20uu" path="res://assets/Tiles/CaveTiles/DirtGrassTransition.png" id="4_t4xg6"]
-[ext_resource type="Texture2D" uid="uid://dd4pesrn3q4wi" path="res://assets/Tiles/RiverTiles/Bridge.png" id="4_yqtw1"]
+[ext_resource type="Texture2D" uid="uid://bwvq5m4w2513p" path="res://assets/Tiles/RiverTiles/Bridge.png" id="4_yqtw1"]
 [ext_resource type="Texture2D" uid="uid://og7n3vdchaq1" path="res://assets/Tiles/CaveTiles/Grass.png" id="5_0eulv"]
 [ext_resource type="Texture2D" uid="uid://crklkav2rv7d3" path="res://assets/Tiles/CaveTiles/RockTransitions.png" id="6_4mrce"]
-[ext_resource type="Texture2D" uid="uid://bp3h4j0dvw8h6" path="res://assets/Tiles/ForestTiles/ForestTiles.png" id="7_jfvt2"]
-[ext_resource type="Texture2D" uid="uid://d1vywvicqx5e7" path="res://assets/Tiles/ForestTiles/Mushroom.png" id="8_25ayi"]
-[ext_resource type="Texture2D" uid="uid://cs3yronixdsay" path="res://assets/Tiles/RiverTiles/RiverTiles.png" id="9_c6dxt"]
-[ext_resource type="Texture2D" uid="uid://d0pnaw1lcyyqw" path="res://assets/Tiles/RiverTiles/Tree.png" id="10_sjo1b"]
-[ext_resource type="Texture2D" uid="uid://bufia4nx8kkql" path="res://assets/Tiles/SwampTiles/SwampTiles.png" id="11_53dev"]
+[ext_resource type="Texture2D" uid="uid://dp5fit06vtybg" path="res://assets/Tiles/ForestTiles/ForestTiles.png" id="7_jfvt2"]
+[ext_resource type="Texture2D" uid="uid://bvl5kfilrsqew" path="res://assets/Tiles/ForestTiles/Mushroom.png" id="8_25ayi"]
+[ext_resource type="Texture2D" uid="uid://df2mkv4nvxek0" path="res://assets/Tiles/RiverTiles/RiverTiles.png" id="9_c6dxt"]
+[ext_resource type="Texture2D" uid="uid://cq21v2dmm40j" path="res://assets/Tiles/RiverTiles/Tree.png" id="10_sjo1b"]
+[ext_resource type="Texture2D" uid="uid://j8tqsyaxw8rl" path="res://assets/Tiles/SwampTiles/SwampTiles.png" id="11_53dev"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j01y4"]
 texture = ExtResource("1_5vcdi")
