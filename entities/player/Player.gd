@@ -1,17 +1,29 @@
 extends CharacterBody2D
 class_name Player
 
-const SPEED = 250.0
+const BASE_SPEED = 250.0
 const BASE_ATK = 30
 #speeding up or slowing down from 0 to SPEED takes this many frames
 const INERTIA = 6
 
 const DASH_DURATION = 0.1
 const DASH_BOOST = 3
-const DASH_COOLDOWN = 0.1
+const DASH_COOLDOWN = 0.11
 
-@export var max_health = 100.0
-@onready var health = max_health
+@export var base_health = 100.0
+@export var base_strength = 1.0
+@export var base_dex = 1.0
+@export var base_magic = 1.0
+@export var base_dash_cd = 0.01
+@export var base_attack_speed = 1.0
+@export var base_speed = 1.0
+@export var base_armor = 10.0
+
+@onready var stats_array : Array[float] = [
+	base_health, base_strength, base_dex, base_magic, base_dash_cd, base_attack_speed, base_speed, base_armor
+	]
+@export var health = base_health
+var SPEED = BASE_SPEED
 
 signal health_updated
 signal flask_update
@@ -35,23 +47,40 @@ var flasks = {
 	
 }
 
+@onready var stat_index_dict = {
+	ItemHandler.StatType.HEALTH : 0,
+	ItemHandler.StatType.STRENGTH : 1,
+	ItemHandler.StatType.DEXTERITY : 2,
+	ItemHandler.StatType.MAGIC : 3,
+	ItemHandler.StatType.DASHCD : 4,
+	ItemHandler.StatType.ATTACKSPEED : 5,
+	ItemHandler.StatType.SPEED : 6,
+	ItemHandler.StatType.ARMOR : 7
+}
+
 var dashing = false
 var dash_blocked = false
+
+#variables for Cooldown Bar
+@onready var weapon : Weapon = $WeaponHandler.active_weapon
+@onready var weapon_node : Node2D = $WeaponHandler._get_active_weapon_node()
 
 signal attack
 signal interact
 signal taking_damage
 
 func _ready():
+	$ItemHandler.item_equipped.connect(update_stats)
 	position.x = 320
 	position.y = 180
 
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack"):
-		attack.emit(BASE_ATK)
+		attack.emit(BASE_ATK, stats_array[5])
 	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
 	var direction_ud = Input.get_axis("ui_up", "ui_down")
+	var SPEED = BASE_SPEED * stats_array[6]
 	
 	if Input.is_action_just_pressed("ui_accept") and not dash_blocked:
 		dashing = true
@@ -96,12 +125,15 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("heal"):
 		use_flask()
 		
+	##Attack CoolDown Progressbar:
+	update_weapon_cooldown_bar()
+		
 	move_and_slide()
 
 func _on_dash_timer_timeout():
 	if dashing:
 		dashing = false
-		dash_timer.start(DASH_COOLDOWN)
+		dash_timer.start(DASH_COOLDOWN - stats_array[4])
 	else:
 		dash_blocked = false
 		
@@ -115,26 +147,51 @@ func use_flask():
 		print("flask is empty")
 
 func receive_healing(heal : float):
+	var max_health = stats_array[0]
 	health = min(health + heal, max_health)
 	health_updated.emit()
 	print("healed: ", heal, " health\n ", "Health: ", health)
 		
 func take_damage(dmg : float):
 	taking_damage.emit()
-	health -= dmg
+	health -= dmg * 1.0 - stats_array[7] / 100.0#armor reduces damage
 	%AnimationPlayer.play("hit_effect")
 	health_updated.emit()
 	print("Health Left: ", health)
 	if health <= 0:
 		#game_over()
 		print("I guess I died")
-
-
+		
+func update_stats(item : InRunItem):
+	var item_stats : Array[Stat] = item.stats
+	print("Collected: ", item.item_name,"With Stat: ",item.stats)
+	for stat in item_stats:
+		var index = stat_index_dict[stat.stat_type]
+		print("Old Value: ", stats_array[index])
+		if stats_array[index] == 0:
+			stats_array[index] += stat.value / 100.0
+		else:
+			stats_array[index] = stats_array[index] * 1.0 + stat.value / 100.0
+		print("New Value: ", stats_array[index])
+		print("Enhanced ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
+		
 func game_over():
 	var game_over_screen = preload("res://ui/Menus/GameOverMenu/GameOverMenu.tscn")
 	var go_node = game_over_screen.instantiate()
 	get_tree().get_root().get_node("Main").add_child(go_node)
 	#get_tree().paused = true
+	
+func update_weapon_cooldown_bar():
+	#print(weapon.combat_speed, weapon_node.get_node("WeaponUtils/CombatSpeed").time_left)
+	if weapon_node.is_on_cooldown:
+		$ProgressBar.visible = true
+		$ProgressBar.value = $ProgressBar.max_value - (weapon_node.get_node("WeaponUtils/CombatSpeed").time_left * 100 /
+		((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed * stats_array[5]) as float /
+		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC) as float)
+#		print((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed) as float /
+#		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC)
+	else:
+		$ProgressBar.visible = false
 
 
 # Executed when player enters an ElementOrb Area.

@@ -14,7 +14,7 @@ shader = ExtResource("4_7oiwp")
 shader_parameter/redness = 1.0
 shader_parameter/green_blue = 0.15
 shader_parameter/darkening = null
-shader_parameter/hit_opacity = 1.0
+shader_parameter/hit_opacity = 0.0
 
 [node name="Enemy" instance=ExtResource("1_xc35e")]
 scale = Vector2(0.25, 0.25)

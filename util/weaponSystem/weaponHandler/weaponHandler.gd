@@ -80,8 +80,8 @@ func remove_weapon(weapon: Weapon):
 
 # Executed when the holder emits an attack.
 # Perform an attck by the active weapon.
-func _on_holder_attack(player_dmg: float):
-	_get_active_weapon_node().handle_attack(player_dmg)
+func _on_holder_attack(player_dmg: float, player_attack_speed : float):
+	_get_active_weapon_node().handle_attack(player_dmg, player_attack_speed)
 
 
 # Add the provided element to the selected weapon.
