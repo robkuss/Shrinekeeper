@@ -1,14 +1,15 @@
 [gd_scene load_steps=28 format=3 uid="uid://di5hexpjx63g6"]
 
 [ext_resource type="Script" path="res://entities/enemies/slime/slime.gd" id="2_alyb1"]
-[ext_resource type="Texture2D" uid="uid://bbk843e311f3t" path="res://icon.svg" id="3_0nt10"]
+[ext_resource type="Texture2D" uid="uid://b0ihpfbl0ldqm" path="res://icon.svg" id="3_0nt10"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="3_vcvgj"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/TestStateMachine.gd" id="4_u3260"]
 [ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="5_ixvla"]
 [ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="6_48xjf"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="7_30tw4"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="7_n80hr"]
-[ext_resource type="Texture2D" uid="uid://dmxialf8prbci" path="res://assets/enemies/slime/slime_move.png" id="8_hjtyk"]
+[ext_resource type="Texture2D" uid="uid://dhjbibb7242oh" path="res://assets/enemies/slime/slime_move.png" id="8_hjtyk"]
+[ext_resource type="Texture2D" uid="uid://deh3ouba4p5ma" path="res://assets/objects/misc/dropshadow.png" id="10_1x066"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("3_vcvgj")
@@ -145,8 +146,11 @@ animations = [{
 
 [node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
 z_index = 4
+y_sort_enabled = true
 texture_filter = 1
 material = SubResource("ShaderMaterial_cm4ki")
+collision_layer = 5
+collision_mask = 5
 motion_mode = 1
 script = ExtResource("2_alyb1")
 attack_power = 5.0
@@ -195,6 +199,12 @@ libraries = {
 material = SubResource("ShaderMaterial_37x10")
 sprite_frames = SubResource("SpriteFrames_224ws")
 animation = &"move"
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(0, 15)
+scale = Vector2(2.28, 1)
+texture = ExtResource("10_1x066")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered" flags=18]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited" flags=18]

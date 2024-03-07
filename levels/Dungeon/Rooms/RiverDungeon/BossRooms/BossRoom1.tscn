@@ -6,9 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://bf6wca41s1fgq" path="res://entities/enemies/hirspinne/hirspinne.tscn" id="4_6rbkb"]
 
 [node name="Room" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_1pamn")
 
 [node name="TileMap" type="TileMap" parent="."]
+y_sort_enabled = true
 texture_filter = 1
 position = Vector2(0, 4)
 tile_set = ExtResource("2_4w872")

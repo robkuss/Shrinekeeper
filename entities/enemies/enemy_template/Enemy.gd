@@ -8,7 +8,7 @@ class_name Enemy
 @export var attack_power: float = 10.0
 @export var attack_speed: float = 1.0
 @export var attack_range: float = 200.0
-@export var element: Elements.ElementType = 1
+@export var element: Elements.ElementType = -1
 @export_category("DropChance")
 @export_range(0.0, 1.0) var element_dc: float = 1
 @export_range(0.0, 1.0) var heart_dc: float
