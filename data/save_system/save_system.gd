@@ -1,6 +1,6 @@
 class_name SaveSystem extends Node
 
-@onready var upgrade_handler = $"../Player/PermUpgradeHandler"
+@onready var upgrade_handler = get_tree().get_first_node_in_group("Player").find_child("PermUpgradeHandler")
 var current_save : Save
 signal save_loaded
 
