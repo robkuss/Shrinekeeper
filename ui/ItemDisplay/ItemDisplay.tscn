@@ -90,7 +90,9 @@ _data = {
 "blink": SubResource("Animation_fxwq8")
 }
 
-[node name="ItemDisplay" type="Control"]
+[node name="ItemDisplay" type="CanvasLayer"]
+
+[node name="ItemDisplay" type="Control" parent="."]
 process_mode = 3
 z_index = 10
 texture_filter = 1
@@ -103,25 +105,23 @@ offset_bottom = 316.0
 mouse_filter = 1
 script = ExtResource("1_hwprc")
 
-[node name="BlinkPanel" type="Panel" parent="."]
+[node name="BlinkPanel" type="Panel" parent="ItemDisplay"]
 modulate = Color(1, 1, 1, 0)
-layout_mode = 0
 offset_left = -6.0
 offset_top = -3.0
 offset_right = 441.0
 offset_bottom = 45.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_acvgt")
 
-[node name="Background" type="Panel" parent="."]
+[node name="Background" type="Panel" parent="ItemDisplay"]
 process_mode = 3
-layout_mode = 0
 offset_left = -3.0
 offset_right = 438.0
 offset_bottom = 42.0
 mouse_filter = 1
 theme_override_styles/panel = ExtResource("2_glq7d")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Background"]
+[node name="HBoxContainer" type="HBoxContainer" parent="ItemDisplay/Background"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -129,7 +129,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Arrow" type="TextureRect" parent="Background/HBoxContainer"]
+[node name="Arrow" type="TextureRect" parent="ItemDisplay/Background/HBoxContainer"]
 z_index = 5
 custom_minimum_size = Vector2(21, 42)
 layout_mode = 2
@@ -137,28 +137,28 @@ mouse_default_cursor_shape = 2
 texture = ExtResource("1_3o66s")
 script = ExtResource("2_udfst")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Background/HBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="ItemDisplay/Background/HBoxContainer"]
 custom_minimum_size = Vector2(420, 42)
 layout_mode = 2
 theme = SubResource("Theme_srfpe")
 
-[node name="Items" type="HBoxContainer" parent="Background/HBoxContainer/ScrollContainer"]
+[node name="Items" type="HBoxContainer" parent="ItemDisplay/Background/HBoxContainer/ScrollContainer"]
 layout_mode = 2
 
-[node name="InteractionSymbol" parent="." instance=ExtResource("5_tbc71")]
+[node name="InteractionSymbol" parent="ItemDisplay" instance=ExtResource("5_tbc71")]
 process_mode = 3
 position = Vector2(-13, 21)
 texture = ExtResource("6_dm1fm")
 is_clickable = true
 play_on_start = false
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ItemDisplay"]
 process_mode = 3
 libraries = {
 "": SubResource("AnimationLibrary_332ue")
 }
 
-[connection signal="button_pressed" from="Background/HBoxContainer/Arrow" to="." method="_on_arrow_button_pressed"]
-[connection signal="mouse_entered" from="Background/HBoxContainer/Arrow" to="Background/HBoxContainer/Arrow" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Background/HBoxContainer/Arrow" to="Background/HBoxContainer/Arrow" method="_on_mouse_exited"]
-[connection signal="button_pressed" from="InteractionSymbol" to="." method="_on_interaction_symbol_button_pressed"]
+[connection signal="button_pressed" from="ItemDisplay/Background/HBoxContainer/Arrow" to="ItemDisplay" method="_on_arrow_button_pressed"]
+[connection signal="mouse_entered" from="ItemDisplay/Background/HBoxContainer/Arrow" to="ItemDisplay/Background/HBoxContainer/Arrow" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ItemDisplay/Background/HBoxContainer/Arrow" to="ItemDisplay/Background/HBoxContainer/Arrow" method="_on_mouse_exited"]
+[connection signal="button_pressed" from="ItemDisplay/InteractionSymbol" to="ItemDisplay" method="_on_interaction_symbol_button_pressed"]

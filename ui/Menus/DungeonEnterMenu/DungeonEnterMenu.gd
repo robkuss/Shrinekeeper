@@ -50,5 +50,8 @@ func _on_start_button_pressed():
 	dungeon_scene.add_child(player)
 	get_tree().get_root().get_node("Main").add_child(dungeon_scene)
 	get_tree().paused = false
+	var hubworld = get_tree().get_root().get_node("Main/Hubworld")
+	if hubworld != null:
+		hubworld.queue_free()
 	queue_free()
 	

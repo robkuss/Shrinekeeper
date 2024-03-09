@@ -19,7 +19,7 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func enemy_died():
-	enemy_count = get_child_count()-1
+	enemy_count -= 1
 	if enemy_count <= 0:
 		room_cleared.emit()
 

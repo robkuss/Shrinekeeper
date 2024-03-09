@@ -1,17 +1,12 @@
-[gd_scene load_steps=7 format=3 uid="uid://vvk1iegn3eu3"]
+[gd_scene load_steps=6 format=3 uid="uid://vvk1iegn3eu3"]
 
-[ext_resource type="PackedScene" uid="uid://bioudpu137yal" path="res://ui/Menus/DungeonEnterMenu/DungeonEnterMenu.tscn" id="1_4w82g"]
 [ext_resource type="PackedScene" uid="uid://dde7o0dvhsr0o" path="res://entities/player/player.tscn" id="1_u7spp"]
-[ext_resource type="Resource" uid="uid://heurv62uptvc" path="res://data/resources/dungeonSettings/dungeon1Settings.tres" id="2_pd8jr"]
+[ext_resource type="PackedScene" uid="uid://cxbsko1rh7dao" path="res://levels/Dungeon/Hubworld/Hubworld.tscn" id="5_eoj8i"]
 [ext_resource type="PackedScene" uid="uid://b14kja8jt5n1y" path="res://util/signalHandler/signalHandler.tscn" id="6_kj7ek"]
 [ext_resource type="Script" path="res://ui/ui_root.gd" id="7_16yue"]
 [ext_resource type="PackedScene" uid="uid://b6cdb0pmc0gq5" path="res://ui/WeaponDisplay/weaponDialogue.tscn" id="8_doyxd"]
 
 [node name="Main" type="Node"]
-
-[node name="DungeonEnterMenu" parent="." instance=ExtResource("1_4w82g")]
-position = Vector2(320, 180)
-dungeon_settings = ExtResource("2_pd8jr")
 
 [node name="Player" parent="." groups=["Player"] instance=ExtResource("1_u7spp")]
 z_index = 2
@@ -26,3 +21,5 @@ expect_parameters = true
 process_mode = 3
 script = ExtResource("7_16yue")
 weapon_dialogue_scene = ExtResource("8_doyxd")
+
+[node name="Hubworld" parent="." instance=ExtResource("5_eoj8i")]
