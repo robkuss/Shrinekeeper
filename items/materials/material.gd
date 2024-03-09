@@ -27,7 +27,6 @@ func _on_area_2d_body_entered(body):
 	
 
 		var popup_text_obj = popup_text.instantiate()
-		popup_text_obj.position = player.position
 		popup_text_obj.text = str(amount)
 		popup_text_obj.color = popup_color
 		player.add_child(popup_text_obj)

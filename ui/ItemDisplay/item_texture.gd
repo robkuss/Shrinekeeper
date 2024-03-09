@@ -1,11 +1,51 @@
 extends TextureRect
+var is_new : bool = false
+var item
+var is_hovered: bool = false
+var stat_offset = 6
 
-
-
-
+func _ready():
+	$ColorRect.color = Color(1,1,1,0.3)
+	$Stats.grow_vertical = 0
+	texture = item.item.sprite
+	$NameLabel.text = item.item.item_name
+	$AmountLabel.text = str(item.amount)
+	for stat in item.item.stats:
+		var statbox = load("res://ui/Menus/UpgradeMenu/stat_box.tscn").instantiate()
+		statbox.find_child("StatName").text = ItemHandler.get_stat_name(stat.stat_type)
+		statbox.find_child("StatName").set("theme_override_colors/font_color",ItemHandler.get_stat_color(stat.stat_type))
+		statbox.find_child("StatName").set("theme_override_constants/outline_size",4)
+		statbox.find_child("StatName").set("theme_override_colors/font_out_line_color",Color.WHITE)
+		
+		statbox.find_child("StatValue").text = "+" + str(stat.value)
+		statbox.find_child("StatValue").set("theme_override_colors/font_color",Color.BLACK)
+		statbox.find_child("StatValue").set("theme_override_colors/font_color",Color.BLACK)
+		statbox.find_child("StatValue").set("theme_override_constants/outline_size",4)
+		$Stats.add_child(statbox)
+		stat_offset += 9
+	if is_new:
+		$ColorRect.visible = true
+		$AnimationPlayer.play("new_item")
+		
+func _process(delta):
+	if is_hovered:
+		$Stats.position = global_position  - Vector2(0, stat_offset)
+	
 func _on_mouse_entered():
-	$Label.visible = true
-
+	is_hovered = true
+	$Stats.visible = true
+	$NameLabel.visible = true
+	if is_new:
+		is_new = false
+		#$ColorRect.visible = false
+		$AnimationPlayer.stop()
+		$ColorRect.color = Color(1,1,1,0.3)
+		#$ColorRect.modulate = Color(255,255,255,120)
 
 func _on_mouse_exited():
-	$Label.visible = false
+	is_hovered = false
+	$Stats.visible = false
+	$NameLabel.visible = false
+
+func update_amount():
+	$AmountLabel.text = str(item.amount)

@@ -7,8 +7,7 @@ var can_be_used = true
 @export var puddle_life_time: float =  4
 var puddle = preload("res://items/_items/flask/puddle.tscn")
 func _on_equip(pl: Player):
-	super._on_equip(pl)
-	
+	super._on_equip(pl)	
 	timer = Timer.new()
 	player.taking_damage.connect(use_flask)
 	timer.wait_time = cool_down
@@ -22,7 +21,7 @@ func _on_unequip():
 	
 func use_flask():
 	if can_be_used:
-		print("flask")
+		print("flask used")
 		timer.start(cool_down)
 		can_be_used = false	
 		match element:

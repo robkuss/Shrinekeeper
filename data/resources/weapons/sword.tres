@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="Weapon" load_steps=10 format=3 uid="uid://crnfmygfm72is"]
 
 [ext_resource type="PackedScene" uid="uid://b2gs8nbt0sx0s" path="res://entities/weapons/melee/sword.tscn" id="1_6br7d"]
-[ext_resource type="Texture2D" uid="uid://6d6bqmsw08os" path="res://assets/weapons/sword1/sword1_electric.png" id="1_n484l"]
+[ext_resource type="Texture2D" uid="uid://br4wjtloj3lwy" path="res://assets/weapons/sword1/sword1_electric.png" id="1_n484l"]
 [ext_resource type="Script" path="res://data/models/weapon.gd" id="1_vouyn"]
-[ext_resource type="Texture2D" uid="uid://njxf2ywabvcv" path="res://assets/weapons/sword1/sword1_fire.png" id="2_cpke6"]
-[ext_resource type="Texture2D" uid="uid://bfrqthxxy0fld" path="res://assets/weapons/sword1/sword1_ice.png" id="3_3wlj5"]
-[ext_resource type="Texture2D" uid="uid://75o0bw4xjj0s" path="res://assets/weapons/sword1/sword1_nature.png" id="4_35hm8"]
-[ext_resource type="Texture2D" uid="uid://b7d127xjhdxmq" path="res://assets/weapons/sword1/sword1_neutral.png" id="5_wf5ys"]
-[ext_resource type="Texture2D" uid="uid://1na4mrtxydbl" path="res://assets/weapons/sword1/sword1_poison.png" id="6_vb6jw"]
-[ext_resource type="Texture2D" uid="uid://dk4geqncsno03" path="res://assets/weapons/sword1/sword1_wind.png" id="9_capwm"]
+[ext_resource type="Texture2D" uid="uid://cj16f1mg0cyyy" path="res://assets/weapons/sword1/sword1_fire.png" id="2_cpke6"]
+[ext_resource type="Texture2D" uid="uid://itugvwnw0aqn" path="res://assets/weapons/sword1/sword1_ice.png" id="3_3wlj5"]
+[ext_resource type="Texture2D" uid="uid://djsk1hk0lxpi" path="res://assets/weapons/sword1/sword1_nature.png" id="4_35hm8"]
+[ext_resource type="Texture2D" uid="uid://ci7xr5252eh22" path="res://assets/weapons/sword1/sword1_neutral.png" id="5_wf5ys"]
+[ext_resource type="Texture2D" uid="uid://belyet1yui7kn" path="res://assets/weapons/sword1/sword1_poison.png" id="6_vb6jw"]
+[ext_resource type="Texture2D" uid="uid://g63qq0hok1ci" path="res://assets/weapons/sword1/sword1_wind.png" id="9_capwm"]
 
 [resource]
 script = ExtResource("1_vouyn")

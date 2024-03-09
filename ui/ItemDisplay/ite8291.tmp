@@ -1,0 +1,84 @@
+[gd_scene load_steps=6 format=3 uid="uid://bhi5sxr6u4ul3"]
+
+[ext_resource type="Texture2D" uid="uid://dfi5rj5bjx55s" path="res://assets/InRunItems/armor_shard.png" id="1_pr6rr"]
+[ext_resource type="Script" path="res://ui/ItemDisplay/item_texture.gd" id="2_8tjlf"]
+[ext_resource type="FontFile" uid="uid://cgppl6gn36s7f" path="res://assets/fonts/m3x6.ttf" id="3_mu1hi"]
+
+[sub_resource type="Animation" id="Animation_i2m71"]
+resource_name = "new_item"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.470588)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ccux"]
+_data = {
+"new_item": SubResource("Animation_i2m71")
+}
+
+[node name="ItemTexture" type="TextureRect"]
+z_index = 1
+texture_filter = 1
+custom_minimum_size = Vector2(16, 16)
+texture = ExtResource("1_pr6rr")
+script = ExtResource("2_8tjlf")
+
+[node name="NameLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -5.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = -6
+theme_override_fonts/font = ExtResource("3_mu1hi")
+theme_override_font_sizes/font_size = 16
+text = "Very Long Name of very much doom test another"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.951872)
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.211765)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_4ccux")
+}
+
+[node name="Stats" type="VBoxContainer" parent="."]
+top_level = true
+z_index = 15
+layout_direction = 2
+theme_override_constants/separation = -8
+alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

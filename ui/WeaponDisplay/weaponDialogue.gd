@@ -5,6 +5,7 @@ class_name WeaponDialogue extends Control
 # Required resources
 @export var input: StringName
 @export var _weapon_select: PackedScene
+var _element_select = load("res://ui/WeaponDisplay/ElementSelect.tscn")
 var _element_handler: ElementHandler
 var _weapon_handler: WeaponHandler
 
@@ -27,7 +28,10 @@ var _focused_weapon: WeaponSelect
 # Buttons
 @onready var enhance_button: Button = %EnhanceButton
 @onready var cancel_button: Button = %CancelButton
+@onready var accept_button: Button = %AcceptButton
 
+#Variables
+var selected_element: ElementSelect
 ############################## FUNCTIONS ##############################
 
 # Called when the node enters the scene tree for the first time.
@@ -35,6 +39,7 @@ func _ready():
 	# Connect signal
 	enhance_button.pressed.connect(_on_enhance_button_pressed)
 	cancel_button.pressed.connect(_on_cancel_button_pressed)
+	accept_button.pressed.connect(_on_accept_button_pressed)
 
 
 # Open WeaponDialogue.
@@ -69,6 +74,10 @@ func _load_weapon_list():
 func _instantiate_weapon_select(weapon: Weapon) -> WeaponSelect:
 	var instance = _weapon_select.instantiate()
 	instance.weapon = weapon
+	if !weapon.get_elements().elements.is_empty():
+		instance.set_element(weapon.get_elements().elements[0])
+	else: 
+		instance.set_element(-1)
 	return instance
 
 
@@ -93,17 +102,35 @@ func _on_weaponselect_selected(instance: WeaponSelect):
 	_focused_weapon.unfocus()
 	_focused_weapon = instance
 	_update_focused_weapon()
+	
 
 
-# Exceuted when player selects a weapon in the element choices.
-func _on_elementweapon_selected(instance: WeaponSelect):
-	# Add element to focused weapon
-	_weapon_handler.add_element_to_weapon(_focused_weapon.weapon, instance.get_element())
-	# Remove element from player's handler
-	_element_handler.remove_element(instance.get_element())
-	# Update appearance of focused weapon
-	_update_focused_weapon()
+# Exceuted when player selects an element to enhance with
+func _on_elementweapon_selected(instance: ElementSelect):
+	selected_element = instance
+	if Elements.is_valid_element(_focused_weapon.get_element()):
+		print(Elements.get_element_string(_focused_weapon.get_element()))
+	else:
+		print("NEUTRAL")
+	
+	if _focused_weapon.get_element() != instance.get_element():
+		accept_button.disabled = false
+		accept_button.text = "Use 1 " + instance._el_name
+	else:
+		accept_button.text = "NOT POSSIBLE"
+		accept_button.disabled = true
+	for element in element_selection.get_children():
+		if element != instance:
+			element.unfocus()
+			
 
+#executed when element is unselected (clicked when selected)
+func _on_elementweapon_unselected():
+	selected_element = null
+	accept_button.disabled = true
+	accept_button.text = "Enhance"
+	
+	
 
 # Executed when player presses Enhance button.
 # Display element menu for focused weapon.
@@ -113,13 +140,17 @@ func _on_enhance_button_pressed():
 	data_area_2.show()
 	_delete_element_choices()
 	# Element Selection Area
-	var available_elements = _element_handler.get_elements_values()
+	var available_elements = _element_handler.element_stacks
 	if !available_elements.is_empty():
 		for element in available_elements:
-			var instance = _instantiate_weapon_select(_focused_weapon.weapon)
-			element_selection.add_child(instance)
-			instance.set_element(element)
+			print(_element_handler.element_stacks[element])
+			var instance: ElementSelect = _element_select.instantiate()
+			instance.set_element(element.value)
+			instance.set_amount(_element_handler.element_stacks[element])
+			instance.set_el_name(Elements.get_element_string(element.value))
 			instance.selected.connect(_on_elementweapon_selected.bind(instance))
+			instance.unselected.connect(_on_elementweapon_unselected)
+			element_selection.add_child(instance)
 	else:
 		select_elements_label.text = "No available elements."
 
@@ -132,6 +163,18 @@ func _on_cancel_button_pressed():
 	data_area_2.hide()
 	_delete_element_choices()
 
+#Executed when player presses Accept button
+#Enhances Weapon with selected Element
+func _on_accept_button_pressed():
+	# Add element to focused weapon
+	_weapon_handler.add_element_to_weapon(_focused_weapon.weapon, selected_element.get_element())
+	# Remove element from player's handler
+	_element_handler.remove_element(selected_element.get_element())
+	# Update appearance of focused weapon
+	_focused_weapon.set_element(selected_element.get_element())
+	_on_elementweapon_unselected()
+	_update_focused_weapon()
+	$AnimationPlayer.play("Enhance")
 
 # Delete all displayed element choices and reset label.
 func _delete_element_choices():

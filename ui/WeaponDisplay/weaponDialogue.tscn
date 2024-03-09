@@ -1,14 +1,61 @@
-[gd_scene load_steps=8 format=3 uid="uid://b6cdb0pmc0gq5"]
+[gd_scene load_steps=11 format=3 uid="uid://b6cdb0pmc0gq5"]
 
 [ext_resource type="Script" path="res://ui/WeaponDisplay/weaponDialogue.gd" id="1_lkhyt"]
-[ext_resource type="Texture2D" uid="uid://cr5pexq83afn6" path="res://assets/weapons/sword1/sword1_neutral.png" id="1_pnm33"]
+[ext_resource type="Texture2D" uid="uid://ci7xr5252eh22" path="res://assets/weapons/sword1/sword1_neutral.png" id="1_pnm33"]
 [ext_resource type="PackedScene" uid="uid://c867fb2x8pmk1" path="res://ui/WeaponDisplay/weaponSelect.tscn" id="2_nuyt2"]
-[ext_resource type="Texture2D" uid="uid://fck7mwah7mmv" path="res://assets/ui/EmptyMenuBackGround.png" id="3_jf7q3"]
+[ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="3_jf7q3"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="4_2esbs"]
-[ext_resource type="FontFile" uid="uid://dpnywcsr4fger" path="res://assets/fonts/m5x7.ttf" id="4_x6bpd"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="4_x6bpd"]
+[ext_resource type="PackedScene" uid="uid://bmxi4u6ddhr5w" path="res://ui/WeaponDisplay/ElementSelect.tscn" id="7_p8prn"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0pepq"]
 texture = ExtResource("3_jf7q3")
+
+[sub_resource type="Animation" id="Animation_ayjnc"]
+resource_name = "Enhance"
+length = 0.2
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/OverviewArea/Control/WeaponIcon:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/OverviewArea/Control/WeaponIcon:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.5, 0.5), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/OverviewArea/Control/WeaponIcon:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(37.5, 37.5), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nl5tr"]
+_data = {
+"Enhance": SubResource("Animation_ayjnc")
+}
 
 [node name="WeaponDialogue" type="Control"]
 process_mode = 3
@@ -109,17 +156,24 @@ theme_override_font_sizes/font_size = 32
 text = "Sword"
 horizontal_alignment = 1
 
-[node name="WeaponIcon" type="TextureRect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/OverviewArea"]
+[node name="Control" type="Control" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/OverviewArea"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="WeaponIcon" type="TextureRect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/OverviewArea/Control"]
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+offset_right = 150.0
+offset_bottom = 150.0
 texture = ExtResource("1_pnm33")
 expand_mode = 3
 stretch_mode = 5
 
 [node name="DataArea1" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -174,7 +228,6 @@ text = "Enhance"
 
 [node name="DataArea2" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent"]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -202,13 +255,27 @@ unique_name_in_owner = true
 layout_mode = 2
 alignment = 1
 
-[node name="WeaponSelect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2/ElementSelectionArea/ScrollContainer/ElementSelection" instance_placeholder="res://ui/WeaponDisplay/weaponSelect.tscn"]
+[node name="ElementSelect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2/ElementSelectionArea/ScrollContainer/ElementSelection" instance=ExtResource("7_p8prn")]
 layout_mode = 2
 
-[node name="WeaponSelect2" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2/ElementSelectionArea/ScrollContainer/ElementSelection" instance_placeholder="res://ui/WeaponDisplay/weaponSelect.tscn"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2"]
 layout_mode = 2
 
-[node name="CancelButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2" instance=ExtResource("4_2esbs")]
+[node name="CancelButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2/HBoxContainer" instance=ExtResource("4_2esbs")]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Cancel"
+
+[node name="AcceptButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2/HBoxContainer" instance=ExtResource("4_2esbs")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+disabled = true
+text = "Enhance"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_nl5tr")
+}

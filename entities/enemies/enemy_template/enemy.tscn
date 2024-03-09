@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://entities/enemies/enemy_template/Enemy.gd" id="1_neyko"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_pk3en"]
-[ext_resource type="Texture2D" uid="uid://bbk843e311f3t" path="res://icon.svg" id="2_jtpul"]
+[ext_resource type="Texture2D" uid="uid://b0ihpfbl0ldqm" path="res://icon.svg" id="2_jtpul"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="3_j4emo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]

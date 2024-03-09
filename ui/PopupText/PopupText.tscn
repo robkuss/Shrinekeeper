@@ -1,55 +1,90 @@
-[gd_scene load_steps=5 format=3 uid="uid://j0j4bhenmgrm"]
+[gd_scene load_steps=6 format=3 uid="uid://j0j4bhenmgrm"]
 
 [ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="1_8pauo"]
 [ext_resource type="Script" path="res://ui/PopupText/PopupText.gd" id="2_hal1k"]
+
+[sub_resource type="Animation" id="Animation_t40vm"]
+resource_name = "drop"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("text:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-12, -14.5), Vector2(-12, 121)]
+}
 
 [sub_resource type="Animation" id="Animation_0hqbb"]
 resource_name = "spawn"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
+tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-12, -16), Vector2(-12, -113)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("text:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-12, -14.5), Vector2(-12, -140)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_evre5"]
 _data = {
+"drop": SubResource("Animation_t40vm"),
 "spawn": SubResource("Animation_0hqbb")
 }
 
-[node name="popupText" type="Label"]
+[node name="popupText" type="Node2D"]
 z_index = 15
 texture_filter = 1
+script = ExtResource("2_hal1k")
+
+[node name="text" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 offset_left = -12.0
-offset_top = -16.0
+offset_top = -14.5
 offset_right = 12.0
-offset_bottom = 13.0
-pivot_offset = Vector2(12, 16)
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_8pauo")
 theme_override_font_sizes/font_size = 32
 text = "12"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("2_hal1k")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
