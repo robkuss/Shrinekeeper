@@ -71,8 +71,10 @@ signal taking_damage
 
 func _ready():
 	$ItemHandler.item_equipped.connect(update_stats)
+	$PermUpgradeHandler.stat_upgraded.connect(_on_stat_upgrade)
 	position.x = 320
 	position.y = 180
+	apply_perm_upgrades()
 
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack"):
@@ -154,7 +156,7 @@ func receive_healing(heal : float):
 		
 func take_damage(dmg : float):
 	taking_damage.emit()
-	health -= dmg * 1.0 - stats_array[7] / 100.0#armor reduces damage
+	health -= dmg * (1.0 - stats_array[7] / 100.0)#armor reduces damage
 	%AnimationPlayer.play("hit_effect")
 	health_updated.emit()
 	print("Health Left: ", health)
@@ -171,10 +173,17 @@ func update_stats(item : InRunItem):
 		if stats_array[index] == 0:
 			stats_array[index] += stat.value / 100.0
 		else:
-			stats_array[index] = stats_array[index] * 1.0 + stat.value / 100.0
+			stats_array[index] = stats_array[index] * (1.0 + stat.value / 100.0)
 		print("New Value: ", stats_array[index])
 		print("Enhanced ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
 		
+
+func apply_perm_upgrades():
+	var upgrade_stats : Array[float] = $PermUpgradeHandler.get_current_upgrades()
+	for i in upgrade_stats.size():
+		stats_array[i] = upgrade_stats[i]
+	print("upgrade_stats: ", upgrade_stats)
+
 func game_over():
 	var game_over_screen = preload("res://ui/Menus/GameOverMenu/GameOverMenu.tscn")
 	var go_node = game_over_screen.instantiate()
@@ -193,7 +202,10 @@ func update_weapon_cooldown_bar():
 	else:
 		$ProgressBar.visible = false
 
-
+func _on_stat_upgrade(index: int, value : float):
+	stats_array[index] = value #would override temp upgrades but perm upgrades can only be done outside dungeons
+	print(stats_array[index])
+	
 # Executed when player enters an ElementOrb Area.
 # Add the orb's element to Element Handler.
 func collect_element_orb(type: Elements.ElementType):
