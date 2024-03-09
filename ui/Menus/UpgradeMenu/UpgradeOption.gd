@@ -11,14 +11,15 @@ signal option_pressed
 @onready var stat_box = preload("res://ui/Menus/UpgradeMenu/stat_box.tscn")
 
 func load_item( path: String):
-	item = load(path)
+	item = load(path).duplicate()
 	$ItemIcon.texture = item.sprite
 	$HoverBox/BackGround/HeaderBG/Title.text = item.item_name
 	$HoverBox/BackGround/Description.text = item.description
 	for stat in item.stats:
 		var stat_box_obj = stat_box.instantiate()
 		stat_box_obj.find_child("StatName").text = ItemHandler.get_stat_name(stat.stat_type)
-		stat_box_obj.find_child("StatValue").text = str(stat.value)
+		stat_box_obj.find_child("StatName").set("theme_override_colors/font_color",ItemHandler.get_stat_color(stat.stat_type))
+		stat_box_obj.find_child("StatValue").text = "+" + str(stat.value)
 		$HoverBox/Panel/MarginContainer/Stats.add_child(stat_box_obj)
 	match item.rarity:
 		InRunItem.Rarity.COMMON:

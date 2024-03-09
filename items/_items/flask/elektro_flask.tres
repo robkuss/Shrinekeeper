@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_4h01u")
 element = 0
+cool_down = 5.0
+puddle_life_time = 4.0
 item_name = "Electric Flask"
 description = ""
 stats = Array[Resource("res://items/Stat.gd")]([])

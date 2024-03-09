@@ -2,8 +2,11 @@
 
 [ext_resource type="FontFile" uid="uid://cgppl6gn36s7f" path="res://assets/fonts/m3x6.ttf" id="1_s03wb"]
 
-[node name="StatBox2" type="HBoxContainer"]
+[node name="StatBox" type="HBoxContainer"]
+offset_right = 56.0
+offset_bottom = 16.0
 size_flags_horizontal = 3
+mouse_filter = 2
 alignment = 1
 
 [node name="StatName" type="Label" parent="."]

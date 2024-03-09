@@ -14,7 +14,6 @@ class_name Enemy
 var in_weapon_range: bool = false
 @onready var element_handler: ElementHandler = %ElementHandler
 @onready var dungeon: Dungeon = get_tree().root.get_node("Main/Dungeon")
-
 signal is_killed
 
 func _ready():
@@ -46,6 +45,7 @@ func take_damage(damage : float, element : Element = null, temp_handler : Elemen
 		temp_handler.add_element(element.value)
 	var eff = temp_handler.calculate_effectiveness(element_handler)
 	var new_damage = damage * eff
+	spawn_dmg_number(new_damage, eff)
 	health = max(0, health - new_damage)
 	print("Damage: ", new_damage, " - Factor: ", eff, " - Damage total: ", damage)
 	$AnimationPlayer.play("hit_effect")
@@ -66,6 +66,17 @@ func _on_weapon_hit(properties: Dictionary):
 #		if health == 0:
 #			death()
 
+func spawn_dmg_number(dmg: float, eff:float):
+	var number_obj: PopupText = load("res://ui/PopupText/PopupText.tscn").instantiate()
+	number_obj.global_position = global_position
+	number_obj.text = str(dmg)
+	if eff < 1:
+		number_obj.color = Color.DIM_GRAY
+	elif eff == 1:
+		number_obj.color = Color.WHITE
+	else:
+		number_obj.color = Color.DARK_RED
+	dungeon.current_room.add_child(number_obj)
 
 func _on_area_2d_area_entered(area):
 	if area.is_in_group("WeaponHitbox"):

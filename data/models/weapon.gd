@@ -27,7 +27,9 @@ var _elements: ElementHandler
 ############################## FUNCTIONS ##############################
 
 func get_element_img(element: Elements.ElementType) -> Texture2D:
-	return get(Elements.get_element_string(element).to_lower() + "_img")
+	if(Elements.is_valid_element(element)):
+		return get(Elements.get_element_string(element).to_lower() + "_img")
+	return get_neutral_img()
 
 
 func get_neutral_img() -> Texture2D:

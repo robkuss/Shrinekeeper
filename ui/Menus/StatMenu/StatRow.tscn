@@ -1,0 +1,70 @@
+[gd_scene load_steps=4 format=3 uid="uid://4v5cmletnkrx"]
+
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="1_u7ri5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0n2e"]
+
+[sub_resource type="Theme" id="Theme_ku5oe"]
+VBoxContainer/styles/Background = SubResource("StyleBoxFlat_y0n2e")
+
+[node name="Stat" type="HBoxContainer"]
+theme = SubResource("Theme_ku5oe")
+alignment = 1
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_u7ri5")
+theme_override_font_sizes/font_size = 16
+text = "Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Seperator" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Base" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_u7ri5")
+theme_override_font_sizes/font_size = 16
+text = "Base"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Seperator2" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Bonus" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_u7ri5")
+theme_override_font_sizes/font_size = 16
+text = "Bonus"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Seperator3" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Total" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_u7ri5")
+theme_override_font_sizes/font_size = 32
+text = "Total"
+horizontal_alignment = 1

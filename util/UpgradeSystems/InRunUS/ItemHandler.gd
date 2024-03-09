@@ -1,9 +1,9 @@
 extends Node2D
 class_name ItemHandler
 
-signal item_equipped(item:InRunItem)
-signal item_unequipped(item:InRunItem)
-var items: Array[InRunItem]
+signal item_equipped(item:InventoryItem)
+signal item_unequipped(item:InventoryItem)
+var items: Array[InventoryItem]
 enum StatType{
 	HEALTH, STRENGTH, DEXTERITY, MAGIC, DASHCD, ATTACKSPEED, SPEED, ARMOR
 }
@@ -18,33 +18,73 @@ static func get_stat_name(type: StatType) -> String:
 		StatType.MAGIC:
 			return "Magic"
 		StatType.DASHCD:
-			return "DashCoolDown"
+			return "DashCD"
 		StatType.ATTACKSPEED:
-			return "AttackSpeed"
+			return "AtkSpeed"
 		StatType.SPEED:
 			return "Speed"
 		StatType.ARMOR:
-			return "ARMOR"
+			return "Armor"
 	return ""
 			
-
-
+static func get_stat_color(type: StatType) -> Color:
+	match type:
+		StatType.HEALTH:
+			return Color(0.655, 0.008, 0.008)
+		StatType.STRENGTH:
+			return Color(0.816, 0.694, 0.639)
+		StatType.DEXTERITY:
+			return Color(0.106, 0.714, 0.392)
+		StatType.MAGIC:
+			return Color(0.31, 0, 0.431)
+		StatType.DASHCD:
+			return Color(0.98, 0.792, 0.118)
+		StatType.ATTACKSPEED:
+			return Color(0.765, 0.204, 0)
+		StatType.SPEED:
+			return Color(0.333, 0.788, 0.922)
+		StatType.ARMOR:
+			return Color(0.545, 0.545, 0.545)
+	return Color.WHITE
+	
+class InventoryItem:
+	var item: InRunItem
+	var amount: int
+	func _init(_item: InRunItem):
+		item = _item
+		amount = 1
 
 	
 func equip_item(item: InRunItem):
-	items.append(item)
-	item_equipped.emit(item)
-	item._on_equip(get_parent())
 
+	var inv_item = InventoryItem.new(item)
+	items.append(inv_item)
+		
+	item._on_equip(get_parent())
+	item_equipped.emit(inv_item)
+	
 func unequip_item(item: InRunItem):
-	items.erase(item)
-	item_unequipped.emit(item)
-	item._on_unequip()
+	var inv_item: InventoryItem = get_item_from_inventory(item)
+	if inv_item == null:
+		print("error")
+	elif inv_item.amount > 1:
+		inv_item.amount -= 1
+		item._on_unequip()
+	else:
+		items.erase(inv_item)
+		item_unequipped.emit(item)
+		item._on_unequip()
 
 func get_total_item_stat(st: StatType):
 	var value = 0.0
-	for item in items:
-		for stat in item.stats:
+	for inv_item in items:
+		for stat in inv_item.item.stats:
 			if stat.stat_type == st:
-				value += stat.value
+				value += stat.value * inv_item.amount
 	return value;
+
+func get_item_from_inventory(item: InRunItem):
+	for inv_item in items:
+		if inv_item.item == item:
+			return inv_item
+	return null

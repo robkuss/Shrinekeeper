@@ -33,7 +33,7 @@ func _ready():
 	current_room = room_array[current_pos[0]][current_pos[1]]
 	add_child(current_room)
 	current_room.enter_room(0)
-	$Minimap.load_minimap(room_array)
+	$Minimap.load_minimap(room_array, current_floor)
 	$Minimap.update_minimap(current_pos)
 	player.find_child("ElevatorNode").current_room_tilemap = current_room.find_child("TileMap") 
 

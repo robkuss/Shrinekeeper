@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://d0fc3twoxf4u5"]
 
-[ext_resource type="Texture2D" uid="uid://cdsioyg17vt2g" path="res://ui/InteractionSymbol/EKeyboard.png" id="1_qdff4"]
+[ext_resource type="Texture2D" uid="uid://cv78varaoobrg" path="res://assets/Keyboard/Keyboard2.png" id="1_ws3y6"]
 [ext_resource type="Script" path="res://ui/InteractionSymbol/InteractionSymbol.gd" id="2_vfpxe"]
 
 [sub_resource type="Animation" id="Animation_sfbty"]
@@ -25,11 +25,28 @@ _data = {
 }
 
 [node name="InteractionSymbol" type="Sprite2D"]
-position = Vector2(0, -19.8727)
-texture = ExtResource("1_qdff4")
+position = Vector2(8, 9)
+texture = ExtResource("1_ws3y6")
 script = ExtResource("2_vfpxe")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 "": SubResource("AnimationLibrary_dfwvx")
 }
+
+[node name="Container" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="mouse_entered" from="Container" to="." method="_on_container_mouse_entered"]
+[connection signal="mouse_exited" from="Container" to="." method="_on_container_mouse_exited"]

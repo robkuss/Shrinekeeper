@@ -4,6 +4,7 @@ class_name WeaponSelect extends CenterContainer
 
 var weapon: Weapon
 var _element: Elements.ElementType
+var _amount: int
 
 # Nodes
 @onready var texture_button = %TextureButton
@@ -39,13 +40,24 @@ func unfocus():
 # Add element to displayed weapon and adjust sprite accordingly.
 func set_element(element: Elements.ElementType):
 	_element = element
-	texture_button.texture_normal = weapon.get_element_img(element)
+	if element != -1:
+		texture_button.texture_normal = weapon.get_element_img(element)
+		
 
 
 # Return element.
 func get_element() -> Elements.ElementType:
 	return _element
 
+#Set amount of display	
+func set_amount(amount :int):
+	_amount = amount
+	$Control/AmountLabel.text = str(amount)
+
+
+# Return amount.
+func get_amount() -> int:
+	return _amount
 
 # Executed when hovering over.
 # Highlight the button by making displaying focus background.

@@ -1,12 +1,16 @@
-extends Label
+extends Node2D
 class_name PopupText
 var color: Color = Color.WHITE
+var text : String
+var is_dropping: bool = false
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
-	add_theme_color_override("font_color",color)
-	$AnimationPlayer.play("spawn")
-	pass # Replace with function body.
+	$text.add_theme_color_override("font_color",color)
+	$text.text = text
+	if is_dropping:
+		$AnimationPlayer.play("drop")
+	else:
+		$AnimationPlayer.play("spawn")
 
 
 
