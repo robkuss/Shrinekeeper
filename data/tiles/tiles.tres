@@ -1,17 +1,18 @@
-[gd_resource type="TileSet" load_steps=25 format=3 uid="uid://dm1it856r7ue3"]
+[gd_resource type="TileSet" load_steps=27 format=3 uid="uid://dm1it856r7ue3"]
 
 [ext_resource type="Texture2D" uid="uid://cer4032dfncyb" path="res://assets/Tiles/CaveTiles/Dirt.png" id="1_5vcdi"]
 [ext_resource type="Texture2D" uid="uid://d0eohqs6ekdmg" path="res://assets/Tiles/CaveTiles/DirtGrassTransition2.png" id="2_6vxqg"]
-[ext_resource type="Texture2D" uid="uid://c717c6f04v7o7" path="res://assets/Tiles/VolcanoTiles/VolcanoTiles.png" id="3_q3ayu"]
+[ext_resource type="Texture2D" uid="uid://bnk15q473lkuo" path="res://assets/Tiles/VolcanoTiles/VolcanoTiles.png" id="3_q3ayu"]
 [ext_resource type="Texture2D" uid="uid://bmxmmrlxn20uu" path="res://assets/Tiles/CaveTiles/DirtGrassTransition.png" id="4_t4xg6"]
-[ext_resource type="Texture2D" uid="uid://bwvq5m4w2513p" path="res://assets/Tiles/RiverTiles/Bridge.png" id="4_yqtw1"]
+[ext_resource type="Texture2D" uid="uid://dtchno5ci2ps2" path="res://assets/Tiles/RiverTiles/Bridge.png" id="4_yqtw1"]
 [ext_resource type="Texture2D" uid="uid://og7n3vdchaq1" path="res://assets/Tiles/CaveTiles/Grass.png" id="5_0eulv"]
+[ext_resource type="Texture2D" uid="uid://b46sfpay8ch4i" path="res://assets/buildings/weapon_shop.png" id="5_6w42e"]
 [ext_resource type="Texture2D" uid="uid://crklkav2rv7d3" path="res://assets/Tiles/CaveTiles/RockTransitions.png" id="6_4mrce"]
-[ext_resource type="Texture2D" uid="uid://dp5fit06vtybg" path="res://assets/Tiles/ForestTiles/ForestTiles.png" id="7_jfvt2"]
-[ext_resource type="Texture2D" uid="uid://bvl5kfilrsqew" path="res://assets/Tiles/ForestTiles/Mushroom.png" id="8_25ayi"]
-[ext_resource type="Texture2D" uid="uid://df2mkv4nvxek0" path="res://assets/Tiles/RiverTiles/RiverTiles.png" id="9_c6dxt"]
-[ext_resource type="Texture2D" uid="uid://cq21v2dmm40j" path="res://assets/Tiles/RiverTiles/Tree.png" id="10_sjo1b"]
-[ext_resource type="Texture2D" uid="uid://j8tqsyaxw8rl" path="res://assets/Tiles/SwampTiles/SwampTiles.png" id="11_53dev"]
+[ext_resource type="Texture2D" uid="uid://cmrjpv3umv1uq" path="res://assets/Tiles/ForestTiles/ForestTiles.png" id="7_jfvt2"]
+[ext_resource type="Texture2D" uid="uid://n0pqu2luved3" path="res://assets/Tiles/ForestTiles/Mushroom.png" id="8_25ayi"]
+[ext_resource type="Texture2D" uid="uid://t4lapkgtuiik" path="res://assets/Tiles/RiverTiles/RiverTiles.png" id="9_c6dxt"]
+[ext_resource type="Texture2D" uid="uid://b5n8i25sxavqs" path="res://assets/Tiles/RiverTiles/Tree.png" id="10_sjo1b"]
+[ext_resource type="Texture2D" uid="uid://c8s4ixomu1dmi" path="res://assets/Tiles/SwampTiles/SwampTiles.png" id="11_53dev"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j01y4"]
 texture = ExtResource("1_5vcdi")
@@ -433,6 +434,16 @@ texture_region_size = Vector2i(32, 32)
 5:1/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 5:1/0/physics_layer_1/angular_velocity = 0.0
 5:1/0/custom_data_0 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ravx6"]
+texture = ExtResource("5_6w42e")
+texture_region_size = Vector2i(160, 128)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 16)
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_1/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i03cn"]
 texture = ExtResource("4_t4xg6")
@@ -1582,11 +1593,13 @@ texture_region_size = Vector2i(32, 32)
 5:4/0/physics_layer_0/angular_velocity = 0.0
 5:4/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 5:4/0/physics_layer_1/angular_velocity = 0.0
+5:4/0/custom_data_0 = true
 5:3/0 = 0
 5:3/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 5:3/0/physics_layer_0/angular_velocity = 0.0
 5:3/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 5:3/0/physics_layer_1/angular_velocity = 0.0
+5:3/0/custom_data_0 = true
 6:0/0 = 0
 6:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 6:0/0/physics_layer_0/angular_velocity = 0.0
@@ -1610,11 +1623,13 @@ texture_region_size = Vector2i(32, 32)
 6:3/0/physics_layer_0/angular_velocity = 0.0
 6:3/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 6:3/0/physics_layer_1/angular_velocity = 0.0
+6:3/0/custom_data_0 = true
 6:4/0 = 0
 6:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 6:4/0/physics_layer_0/angular_velocity = 0.0
 6:4/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 6:4/0/physics_layer_1/angular_velocity = 0.0
+6:4/0/custom_data_0 = true
 6:5/0 = 0
 6:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 6:5/0/physics_layer_0/angular_velocity = 0.0
@@ -1652,3 +1667,4 @@ sources/8 = SubResource("TileSetAtlasSource_17i0j")
 sources/9 = SubResource("TileSetAtlasSource_5ryn3")
 sources/10 = SubResource("TileSetAtlasSource_5cd7f")
 sources/11 = SubResource("TileSetAtlasSource_8abky")
+sources/12 = SubResource("TileSetAtlasSource_ravx6")
