@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="10_13fe1"]
 [ext_resource type="Script" path="res://items/InRunItem.gd" id="10_rlx2k"]
 [ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="11_6xbom"]
+[ext_resource type="Script" path="res://entities/player/UpgradeHandler.gd" id="14_45b3f"]
 [ext_resource type="Texture2D" uid="uid://dfi5rj5bjx55s" path="res://assets/InRunItems/armor_shard.png" id="11_53l5a"]
 [ext_resource type="Script" path="res://items/Stat.gd" id="12_7upxi"]
 [ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="15_ael2x"]
@@ -261,5 +262,8 @@ theme_override_styles/background = SubResource("StyleBoxFlat_trlqq")
 theme_override_styles/fill = SubResource("StyleBoxFlat_7034h")
 value = 50.0
 show_percentage = false
+
+[node name="PermUpgradeHandler" type="Node" parent="." groups=["load_event"]]
+script = ExtResource("14_45b3f")
 
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

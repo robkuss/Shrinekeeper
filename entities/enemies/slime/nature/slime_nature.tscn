@@ -1,16 +1,16 @@
-[gd_scene load_steps=29 format=3 uid="uid://sjjalkknbrmy"]
+[gd_scene load_steps=30 format=3 uid="uid://sjjalkknbrmy"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_mxcw3"]
 [ext_resource type="Script" path="res://entities/enemies/slime/nature/slime_nature.gd" id="2_gkqc1"]
-[ext_resource type="Texture2D" uid="uid://c5u8sfb40npfl" path="res://icon.svg" id="3_236b0"]
+[ext_resource type="Texture2D" uid="uid://bbk843e311f3t" path="res://icon.svg" id="3_236b0"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/TestStateMachine.gd" id="4_26660"]
 [ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="5_l688v"]
 [ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="6_uhso6"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="7_pwi4r"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_nf85w"]
 [ext_resource type="Resource" uid="uid://csj7xt53kh3tp" path="res://data/resources/elements/nature.tres" id="9_4jl5m"]
-[ext_resource type="Texture2D" uid="uid://bbwf8hvjslb3y" path="res://assets/enemies/slime/slime_move_nature.png" id="9_hk2da"]
-[ext_resource type="Texture2D" uid="uid://3rp00l7m66jb" path="res://assets/objects/misc/dropshadow.png" id="10_ouy6d"]
+[ext_resource type="Texture2D" uid="uid://dqu8n8k4is0px" path="res://assets/enemies/slime/slime_move_nature.png" id="9_hk2da"]
+[ext_resource type="Texture2D" uid="uid://r56fpb6efvmi" path="res://assets/objects/misc/dropshadow.png" id="10_ouy6d"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_mxcw3")
@@ -153,7 +153,6 @@ script = ExtResource("2_gkqc1")
 attack_power = 5.0
 attack_speed = 1.5
 attack_range = 100.0
-element = 3
 
 [node name="HitBox" type="Area2D" parent="."]
 
