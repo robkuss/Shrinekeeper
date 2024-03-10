@@ -12,9 +12,6 @@
 [node name="SaveSystem" type="Node" parent="."]
 script = ExtResource("1_2krlq")
 
-[node name="Player" parent="." groups=["Player"] instance=ExtResource("1_u7spp")]
-z_index = 2
-
 [node name="HitSignalHandler" parent="." instance=ExtResource("6_kj7ek")]
 signal_name = "hit"
 emitter_group = "Weapon"
@@ -27,3 +24,6 @@ script = ExtResource("7_16yue")
 weapon_dialogue_scene = ExtResource("8_doyxd")
 
 [node name="Hubworld" parent="." instance=ExtResource("5_eoj8i")]
+
+[node name="Player" parent="." groups=["Player"] instance=ExtResource("1_u7spp")]
+z_index = 2
