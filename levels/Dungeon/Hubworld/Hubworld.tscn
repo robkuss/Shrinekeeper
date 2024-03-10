@@ -1,11 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://cxbsko1rh7dao"]
+[gd_scene load_steps=3 format=3 uid="uid://cxbsko1rh7dao"]
 
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="1_r227s"]
-[ext_resource type="Script" path="res://levels/Dungeon/Hubworld/Hubworld.gd" id="1_sylg0"]
 [ext_resource type="PackedScene" uid="uid://dcgxecb2wtr8k" path="res://levels/LevelObjects/DungeonEntrance/DungeonEntrance.tscn" id="3_ejiik"]
 
 [node name="Hubworld" type="Node2D"]
-script = ExtResource("1_sylg0")
 
 [node name="TileMap" type="TileMap" parent="."]
 y_sort_enabled = true
