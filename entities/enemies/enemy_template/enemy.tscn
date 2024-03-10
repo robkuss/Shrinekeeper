@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://b662fpvd0anci"]
+[gd_scene load_steps=14 format=3 uid="uid://b662fpvd0anci"]
 
 [ext_resource type="Script" path="res://entities/enemies/enemy_template/Enemy.gd" id="1_neyko"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_pk3en"]
@@ -23,6 +23,17 @@ shader_parameter/green_blue = 0.15
 shader_parameter/darkening = null
 shader_parameter/hit_opacity = 0.0
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_cy01u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jtpul")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_clhal"]
 radius = 83.863
 
@@ -34,7 +45,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:material:shader_parameter/hit_opacity")
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/hit_opacity")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -50,7 +61,7 @@ length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:material:shader_parameter/hit_opacity")
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/hit_opacity")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -82,9 +93,9 @@ heart_dc = 0.8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
 shape = SubResource("CircleShape2D_rjfo4")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 material = SubResource("ShaderMaterial_c3uuh")
-texture = ExtResource("2_jtpul")
+sprite_frames = SubResource("SpriteFrames_cy01u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_clhal")

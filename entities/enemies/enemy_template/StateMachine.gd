@@ -11,7 +11,8 @@ var current_state: State
 func _ready():
 	setup()
 	current_state.enter()
-
+	
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -19,11 +20,13 @@ func _process(delta):
 	if enemy.health <= 0:
 		print("goto death state")
 		enemy.queue_free()
+		
 	for condition in state_to_state_table[current_state]:
 		if Callable(self, condition).call():
 			current_state.exit()
 			current_state = state_to_state_table[current_state][condition]
 			current_state.enter()
+			break
 	current_state.update()
 
 func setup():

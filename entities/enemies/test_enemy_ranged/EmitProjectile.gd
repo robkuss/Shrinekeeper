@@ -1,5 +1,5 @@
 class_name ProjectileEmiter extends Node2D
-
+signal shoot
 #enum FireModes {SINGLE, BURST, CIRCLE}
 #
 #@export var test_projectile : PackedScene#Projectile
@@ -39,9 +39,11 @@ func create_dictionary():
 		insert_key_in_dictionary(conf)
 
 func shoot_projectile(projectile_name : String, direction : Vector2) :
+	
 	if test_projectiles.has(projectile_name):
 		var projectile_conf : projectile_config = test_projectiles[projectile_name]
 		if timer.is_stopped():
+			shoot.emit()
 			print(projectile_conf.name)
 			timer.start(1 / projectile_conf.fire_rate)
 			if projectile_conf.fire_mode == projectile_config.FireModes.SINGLE:
