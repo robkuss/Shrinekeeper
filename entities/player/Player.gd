@@ -211,3 +211,6 @@ func _on_stat_upgrade(index: int, value : float):
 func collect_element_orb(type: Elements.ElementType):
 	element_handler.add_element(type)
 
+func toggle_camera():
+	var camera = find_child("Camera2D")
+	camera.enabled = !camera.enabled
