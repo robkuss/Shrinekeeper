@@ -10,7 +10,7 @@ func load_stats():
 	for c in $CanvasLayer/Background/MarginContainer/VBoxContainer/Stats.get_children():
 		c.queue_free()
 	for stat in range(ItemHandler.StatType.size()):
-		var base_stat: float = 0 #placeholder
+		var base_stat: float = $"../PermUpgradeHandler".get_current_base_stat(stat)
 		var bonus_stat: float = item_handler.get_total_item_stat(stat)
 		
 		var stat_row_obj: Node = stat_row.instantiate()

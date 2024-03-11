@@ -1,6 +1,6 @@
 class_name PermUpgradeHandler extends Node
 
-@export var health_upgrades : Array[float] = [100.0, 110,0 , 120.0 , 150.0, 160.0, 170.0, 200.0]
+@export var health_upgrades : Array[float] = [100.0, 110.0 , 120.0 , 150.0, 160.0, 170.0, 200.0]
 @export var str_upgrades : Array[float] = [1.0, 1.05, 1.1, 1.15, 1.2, 1.3, 1.4, 1.5]
 @export var dex_upgrades : Array[float] = [1.0, 1.05, 1.1, 1.15, 1.2, 1.3, 1.4, 1.5]
 @export var magic_upgrades : Array[float] = [1.0, 1.05, 1.1, 1.15, 1.2, 1.3, 1.4, 1.5]
@@ -58,6 +58,11 @@ func _on_save_loaded(save : Save):
 		get_parent().stats_array = get_current_upgrades()
 			
 	
+func get_current_base_stat(stat : ItemHandler.StatType) -> float:
+	#PlayerNode already has an dictionary which holds all indices to stattypes
+	var index = $"..".stat_index_dict[stat]
+	return upgrades[stat][upgrade_idxs[stat]]
+
 func _input(event):
 	if event is InputEventKey:
 		if event.is_released() && event.key_label >= KEY_0 && event.key_label <= KEY_7:
