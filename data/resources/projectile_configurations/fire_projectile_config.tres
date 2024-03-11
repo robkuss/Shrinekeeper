@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://betwds5c307vd"]
+
+[ext_resource type="PackedScene" uid="uid://bjjtpwioby3r4" path="res://entities/enemies/test_enemy_ranged/fire_projectile/fire_projectile.tscn" id="1_67vtq"]
+[ext_resource type="Script" path="res://data/models/projectile_config.gd" id="2_8ggiy"]
+
+[resource]
+script = ExtResource("2_8ggiy")
+projectile_scene = ExtResource("1_67vtq")
+fire_mode = 0
+fire_rate = 1.0
+projectile_count = 1
+angle = 0.0
+spawn_distance = 0.0
+name = "fire_projectile"

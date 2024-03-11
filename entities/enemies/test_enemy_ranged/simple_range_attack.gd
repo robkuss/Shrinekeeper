@@ -6,7 +6,7 @@ func enter():
 	
 func update():
 	var dir = (player.position - enemy.position).normalized()
-	emiter.shoot_projectile("test_projectile", dir)
+	emiter.shoot_projectile(emiter.projectile, dir)
 	
 func exit():
 	pass

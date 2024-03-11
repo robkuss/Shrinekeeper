@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://lig3gwkojfkl"]
+
+[ext_resource type="PackedScene" uid="uid://cgpbhd1dtejs4" path="res://entities/enemies/test_enemy_ranged/electro_projectile/electro_projectile.tscn" id="1_s10mj"]
+[ext_resource type="Script" path="res://data/models/projectile_config.gd" id="2_bx4cp"]
+
+[resource]
+script = ExtResource("2_bx4cp")
+projectile_scene = ExtResource("1_s10mj")
+fire_mode = 0
+fire_rate = 1.0
+projectile_count = 1
+angle = 0.0
+spawn_distance = 0.0
+name = "electro_projectile"

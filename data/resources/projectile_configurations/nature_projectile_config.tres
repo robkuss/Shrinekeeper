@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://bus0udywkp61v"]
+
+[ext_resource type="PackedScene" uid="uid://dy4cu5b3osri6" path="res://entities/enemies/test_enemy_ranged/nature_projectile/nature_projectile.tscn" id="1_nxvci"]
+[ext_resource type="Script" path="res://data/models/projectile_config.gd" id="2_p48rt"]
+
+[resource]
+script = ExtResource("2_p48rt")
+projectile_scene = ExtResource("1_nxvci")
+fire_mode = 0
+fire_rate = 1.0
+projectile_count = 1
+angle = 0.0
+spawn_distance = 0.0
+name = "nature_projectile"

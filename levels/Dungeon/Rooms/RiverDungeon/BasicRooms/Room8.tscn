@@ -3,8 +3,8 @@
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_eklhv"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_qtbam"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_ubdcj"]
-[ext_resource type="PackedScene" uid="uid://dyhf33w1lh1rk" path="res://entities/enemies/test_enemy_ranged/test_enemy_ranged.tscn" id="4_6knb2"]
-[ext_resource type="PackedScene" uid="uid://omi0tpj7c4dr" path="res://entities/enemies/slime/wind/slime_wind.tscn" id="5_3kkqs"]
+[ext_resource type="PackedScene" uid="uid://cuhwiy7sm4yb5" path="res://entities/enemies/BatWasp/ice/bat_wasp_ice.tscn" id="5_51yir"]
+[ext_resource type="PackedScene" uid="uid://ir0r2faypwl2" path="res://entities/enemies/BatWasp/nature/bat_wasp_nature.tscn" id="6_0racq"]
 [ext_resource type="PackedScene" uid="uid://jo26eryc0jtk" path="res://entities/enemies/slime/ice/slime_ice.tscn" id="6_uly8b"]
 
 [node name="Room" type="Node2D"]
@@ -45,11 +45,13 @@ layer_3/tile_data = PackedInt32Array(262145, 11, 0, 327681, 11, 1, 262146, 65547
 
 [node name="EnemyGoal" parent="." instance=ExtResource("3_ubdcj")]
 
-[node name="Enemy" parent="." instance=ExtResource("4_6knb2")]
-position = Vector2(296, 179)
-
-[node name="Enemy2" parent="." instance=ExtResource("5_3kkqs")]
-position = Vector2(180, 82)
-
 [node name="Enemy3" parent="." instance=ExtResource("6_uly8b")]
 position = Vector2(566, 281)
+
+[node name="Enemy2" parent="." instance=ExtResource("5_51yir")]
+position = Vector2(188, 89)
+element_dc = 0.85
+heart_dc = 0.8
+
+[node name="Enemy" parent="." instance=ExtResource("6_0racq")]
+position = Vector2(412, 145)

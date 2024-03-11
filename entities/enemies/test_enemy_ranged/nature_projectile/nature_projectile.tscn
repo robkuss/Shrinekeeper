@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3 uid="uid://dy4cu5b3osri6"]
+
+[ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/projectile.gd" id="1_60jot"]
+[ext_resource type="Texture2D" uid="uid://rc45kgv7auey" path="res://assets/projectiles/nature.png" id="2_bv5oq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27bet"]
+atlas = ExtResource("2_bv5oq")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lwms"]
+atlas = ExtResource("2_bv5oq")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eax8o"]
+atlas = ExtResource("2_bv5oq")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8y0iu"]
+atlas = ExtResource("2_bv5oq")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxw5d"]
+atlas = ExtResource("2_bv5oq")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hq6w"]
+atlas = ExtResource("2_bv5oq")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fusay"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_27bet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lwms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eax8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8y0iu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxw5d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hq6w")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dt17k"]
+size = Vector2(18.0202, 16.8586)
+
+[node name="nature_projectile" type="Node2D"]
+z_index = 2
+script = ExtResource("1_60jot")
+element = 3
+damage = 10.0
+speed = 100.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_fusay")
+frame = 1
+frame_progress = 0.430913
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("RectangleShape2D_dt17k")

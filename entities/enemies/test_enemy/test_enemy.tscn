@@ -1,11 +1,20 @@
-[gd_scene load_steps=7 format=3 uid="uid://dlobn080amdiw"]
+[gd_scene load_steps=9 format=3 uid="uid://dlobn080amdiw"]
 
 [ext_resource type="PackedScene" uid="uid://b662fpvd0anci" path="res://entities/enemies/enemy_template/enemy.tscn" id="1_d3i4a"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/test_enemy.gd" id="2_4mqg4"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/TestStateMachine.gd" id="2_j526s"]
+[ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="3_k5yn1"]
 [ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="4_ywccq"]
 [ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="5_p0wit"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="6_w06qg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h0gec"]
+resource_local_to_scene = true
+shader = ExtResource("3_k5yn1")
+shader_parameter/redness = 1.0
+shader_parameter/green_blue = 0.15
+shader_parameter/darkening = null
+shader_parameter/hit_opacity = 0.0
 
 [node name="Enemy" instance=ExtResource("1_d3i4a")]
 script = ExtResource("2_4mqg4")
@@ -15,6 +24,9 @@ attack_speed = 0.5
 
 [node name="CollisionShape2D" parent="HitBox" index="0"]
 disabled = true
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+material = SubResource("ShaderMaterial_h0gec")
 
 [node name="StateMachine" parent="." index="3" node_paths=PackedStringArray("enemy")]
 script = ExtResource("2_j526s")

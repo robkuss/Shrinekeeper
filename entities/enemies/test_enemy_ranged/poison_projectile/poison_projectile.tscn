@@ -1,0 +1,114 @@
+[gd_scene load_steps=17 format=3 uid="uid://dya2f8qxtksx3"]
+
+[ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/projectile.gd" id="1_y12yu"]
+[ext_resource type="Texture2D" uid="uid://d13ulhx3tae4g" path="res://assets/projectiles/poison.png" id="2_svr0k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7skm"]
+atlas = ExtResource("2_svr0k")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tomd"]
+atlas = ExtResource("2_svr0k")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejsrd"]
+atlas = ExtResource("2_svr0k")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_csxt3"]
+atlas = ExtResource("2_svr0k")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tph1w"]
+atlas = ExtResource("2_svr0k")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xs7u"]
+atlas = ExtResource("2_svr0k")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nctm5"]
+atlas = ExtResource("2_svr0k")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssm5j"]
+atlas = ExtResource("2_svr0k")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvldl"]
+atlas = ExtResource("2_svr0k")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihkxy"]
+atlas = ExtResource("2_svr0k")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mbos"]
+atlas = ExtResource("2_svr0k")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ij21f"]
+atlas = ExtResource("2_svr0k")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fusay"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7skm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tomd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejsrd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_csxt3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tph1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7xs7u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nctm5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssm5j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvldl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihkxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mbos")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ij21f")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dt17k"]
+size = Vector2(18.0202, 16.8586)
+
+[node name="poison_projectile" type="Node2D"]
+z_index = 2
+script = ExtResource("1_y12yu")
+element = 5
+damage = 10.0
+speed = 100.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_fusay")
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("RectangleShape2D_dt17k")

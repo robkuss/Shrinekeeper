@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/simple_range_attack.gd" id="5_splsv"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/keep_distance_simple.gd" id="6_b7fcs"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_23mm4"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_28o8l"]
 resource_local_to_scene = true
 shader = ExtResource("4_7oiwp")
 shader_parameter/redness = 1.0
@@ -29,8 +29,8 @@ position = Vector2(0, 0)
 [node name="CollisionShape2D" parent="HitBox" index="0"]
 disabled = true
 
-[node name="Sprite2D" parent="." index="2"]
-material = SubResource("ShaderMaterial_23mm4")
+[node name="AnimatedSprite2D" parent="." index="2"]
+material = SubResource("ShaderMaterial_28o8l")
 
 [node name="StateMachine" parent="." index="4" node_paths=PackedStringArray("enemy")]
 script = ExtResource("3_o0bp0")

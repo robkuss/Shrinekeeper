@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://cnsh08lxlytdx"]
+
+[ext_resource type="PackedScene" uid="uid://bpho5sseysfsh" path="res://entities/enemies/test_enemy_ranged/ice_projectile/ice_projectile.tscn" id="1_5m6d0"]
+[ext_resource type="Script" path="res://data/models/projectile_config.gd" id="2_ykue3"]
+
+[resource]
+script = ExtResource("2_ykue3")
+projectile_scene = ExtResource("1_5m6d0")
+fire_mode = 0
+fire_rate = 1.0
+projectile_count = 1
+angle = 0.0
+spawn_distance = 0.0
+name = "ice_projectile"
