@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="DungeonSettings" load_steps=4 format=3 uid="uid://tnusgib7h8ky"]
 
-[ext_resource type="Texture2D" uid="uid://bhm27gycs1jo5" path="res://assets/Tiles/Previews/SwampPreview.png" id="1_x2r6y"]
+[ext_resource type="Texture2D" uid="uid://dbl55k5ehxgd5" path="res://assets/Tiles/Previews/SwampPreview.png" id="1_x2r6y"]
 [ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="2_4wr4w"]
 [ext_resource type="Resource" uid="uid://b7fqmre5jh22f" path="res://data/resources/dungeonSettings/cliff_dungeon.tres" id="3_i3kss"]
 
@@ -11,8 +11,8 @@ preview = ExtResource("1_x2r6y")
 is_locked = true
 is_cleared = false
 unlocks = ExtResource("3_i3kss")
-total_floor_count = 5
-start_room_count = 7
+total_floor_count = 1
+start_room_count = 1
 room_increase = 2
 room_path = "res://levels/Dungeon/Rooms/SwampDungeon/"
 common_start_chance = 75
