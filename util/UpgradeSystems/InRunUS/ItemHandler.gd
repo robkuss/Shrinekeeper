@@ -36,7 +36,7 @@ static func get_stat_color(type: StatType) -> Color:
 		StatType.DEXTERITY:
 			return Color(0.106, 0.714, 0.392)
 		StatType.MAGIC:
-			return Color(0.31, 0, 0.431)
+			return Color(0.451, 0, 0.529)
 		StatType.DASHCD:
 			return Color(0.98, 0.792, 0.118)
 		StatType.ATTACKSPEED:

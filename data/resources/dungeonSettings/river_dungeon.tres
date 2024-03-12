@@ -1,16 +1,17 @@
 [gd_resource type="Resource" script_class="DungeonSettings" load_steps=4 format=3 uid="uid://heurv62uptvc"]
 
 [ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="1_43jss"]
-[ext_resource type="Texture2D" uid="uid://cm7jh1c6hv340" path="res://assets/Tiles/Previews/RiverPreview.png" id="1_ju5rs"]
-[ext_resource type="Resource" uid="uid://bq42g86mcacla" path="res://data/resources/dungeonSettings/forest_dungeon.tres" id="3_shtf4"]
+[ext_resource type="Texture2D" uid="uid://buisa8r4i5jox" path="res://assets/Tiles/Previews/RiverPreview.png" id="1_ju5rs"]
+[ext_resource type="Resource" uid="uid://b637bgnpqtgpr" path="res://data/resources/dungeonSettings/forest_dungeon.tres" id="3_6277m"]
 
 [resource]
 script = ExtResource("1_43jss")
 dungeon_name = "River Dungeon"
 preview = ExtResource("1_ju5rs")
 is_locked = false
-unlocks = ExtResource("3_shtf4")
-total_floor_count = 5
+is_cleared = false
+unlocks = ExtResource("3_6277m")
+total_floor_count = 1
 start_room_count = 7
 room_increase = 2
 room_path = "res://levels/Dungeon/Rooms/RiverDungeon/"

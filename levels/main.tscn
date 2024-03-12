@@ -9,6 +9,12 @@
 
 [node name="Main" type="Node"]
 
+[node name="Hubworld" parent="." instance=ExtResource("5_eoj8i")]
+y_sort_enabled = true
+
+[node name="Player" parent="Hubworld" groups=["Player"] instance=ExtResource("1_u7spp")]
+z_index = 2
+
 [node name="SaveSystem" type="Node" parent="."]
 script = ExtResource("1_2krlq")
 
@@ -22,9 +28,3 @@ expect_parameters = true
 process_mode = 3
 script = ExtResource("7_16yue")
 weapon_dialogue_scene = ExtResource("8_doyxd")
-
-[node name="Hubworld" parent="." instance=ExtResource("5_eoj8i")]
-y_sort_enabled = true
-
-[node name="Player" parent="Hubworld" groups=["Player"] instance=ExtResource("1_u7spp")]
-z_index = 2

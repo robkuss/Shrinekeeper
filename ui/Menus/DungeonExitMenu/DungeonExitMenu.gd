@@ -37,14 +37,12 @@ func _ready():
 	kills_label.text = str(cur_kills)
 	dealt_label.text = str(cur_dealt)
 	taken_label.text = str(cur_taken)
-	unlocked_label.text = unlocks.dungeon_name
 	
+	unlocked_label.text = unlocks.dungeon_name
 	# unlock next dungeon
 	unlocks.set_locked(false)
-	
 	dungeon.dungeon_settings.is_cleared = true
 	
-	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

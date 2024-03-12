@@ -1,7 +1,7 @@
 extends CanvasLayer
 
-@onready var weapon_handler = $"../Player/WeaponHandler"
-@onready var element_handler = $"../Player/ElementHandler"
+@onready var weapon_handler = get_tree().get_first_node_in_group("Player").find_child("WeaponHandler")
+@onready var element_handler = get_tree().get_first_node_in_group("Player").find_child("ElementHandler")
 @export var weapon_dialogue_scene: PackedScene
 var _weapon_dialogue: WeaponDialogue
 var currently_open: Control
