@@ -14,6 +14,7 @@ func _ready():
 	# Exception Handling
 	assert(signal_name && emitter_group && receiver_group, "Missing required properties!")
 	# Connect to signal of all emitters if present
+	await get_tree().create_timer(0.1).timeout
 	var emitters = get_tree().get_nodes_in_group(emitter_group)
 	for e in emitters:
 		if e.has_signal(signal_name):
