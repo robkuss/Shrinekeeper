@@ -42,6 +42,8 @@ func _ready():
 	# unlock next dungeon
 	unlocks.set_locked(false)
 	
+	dungeon.dungeon_settings.is_cleared = true
+	
 	pass # Replace with function body.
 
 

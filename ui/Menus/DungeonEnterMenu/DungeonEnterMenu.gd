@@ -63,8 +63,13 @@ func _on_start_button_pressed():
 		hubworld.queue_free()
 	queue_free()
 
-func  load_dungeon(i: int):
+func load_dungeon(i: int):
 	cur_setting = dungeon_settings[i]
+	
+	if (cur_setting.is_cleared):
+		$VBoxContainer/MarginContainer4/ClearedLabel.text = "Cleared!"
+	else:
+		$VBoxContainer/MarginContainer4/ClearedLabel.text = " "
 	
 	var texture: Texture2D
 	if (cur_setting.is_locked):

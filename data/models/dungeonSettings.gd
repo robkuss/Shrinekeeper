@@ -2,6 +2,7 @@ class_name DungeonSettings extends Resource
 @export var dungeon_name: String
 @export var preview: Texture2D
 @export var is_locked: bool
+@export var is_cleared = false
 @export var unlocks: DungeonSettings
 
 @export_category("Floor Settings")
