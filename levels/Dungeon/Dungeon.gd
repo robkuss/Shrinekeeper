@@ -3,6 +3,7 @@ class_name Dungeon
 
 #################### Declarations ####################
 @export var dungeon_settings : DungeonSettings
+
 var current_floor = 0
 var current_floor_height
 var current_floor_width
@@ -42,6 +43,7 @@ func _ready():
 	$Minimap.update_minimap(current_pos)
 	player.find_child("ElevatorNode").current_room_tilemap = current_room.find_child("TileMap")
 	player.taking_damage.connect(add_damage_taken)
+	
 
 func _on_animation_player_animation_finished(anim_name):
 	# starts fade in animation when fade out animation ends

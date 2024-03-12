@@ -1,21 +1,21 @@
 [gd_scene load_steps=13 format=3 uid="uid://cbx6ivf2ywav3"]
 
-[ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="1_0kg48"]
+[ext_resource type="Texture2D" uid="uid://hlb7fpd75tml" path="res://assets/ui/EmptyMenuBackGround.png" id="1_0kg48"]
 [ext_resource type="Script" path="res://ui/Menus/DungeonExitMenu/DungeonExitMenu.gd" id="1_s71an"]
-[ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="2_2rfsq"]
-[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="3_ego4h"]
-[ext_resource type="Texture2D" uid="uid://cmspdegs74vcy" path="res://assets/ui/UpgradeSelectionBackground.png" id="4_6gvhi"]
+[ext_resource type="Texture2D" uid="uid://s1nvlsegvjcr" path="res://assets/ui/HeaderBackground.png" id="2_2rfsq"]
+[ext_resource type="FontFile" uid="uid://dmm3trjrirqak" path="res://assets/fonts/m5x7.ttf" id="3_ego4h"]
+[ext_resource type="Texture2D" uid="uid://dafag4hhk6l3w" path="res://assets/ui/UpgradeSelectionBackground.png" id="4_6gvhi"]
 [ext_resource type="PackedScene" uid="uid://qwv0f6jq5ht7" path="res://ui/Menus/UpgradeMenu/stat_box.tscn" id="5_t2c4m"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="7_drerv"]
 
-[sub_resource type="Animation" id="Animation_06snb"]
-resource_name = "mats"
+[sub_resource type="Animation" id="Animation_u85ph"]
+resource_name = "dealt"
 length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Background/VBoxContainer/MarginContainer/TextureRect/VBoxContainer/Mats:modulate")
-tracks/0/interp = 2
+tracks/0/path = NodePath("Background/VBoxContainer/MarginContainer/TextureRect/VBoxContainer/DamageDealt:modulate")
+tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0.1, 0.3),
@@ -40,14 +40,14 @@ tracks/0/keys = {
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
-[sub_resource type="Animation" id="Animation_u85ph"]
-resource_name = "dealt"
+[sub_resource type="Animation" id="Animation_06snb"]
+resource_name = "mats"
 length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Background/VBoxContainer/MarginContainer/TextureRect/VBoxContainer/DamageDealt:modulate")
-tracks/0/interp = 1
+tracks/0/path = NodePath("Background/VBoxContainer/MarginContainer/TextureRect/VBoxContainer/Mats:modulate")
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0.1, 0.3),
@@ -91,9 +91,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -96.0
-offset_top = -144.0
+offset_top = -166.0
 offset_right = 96.0
-offset_bottom = 144.0
+offset_bottom = 166.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_0kg48")
@@ -153,7 +153,7 @@ theme_override_constants/shadow_outline_size = 1
 theme_override_constants/line_spacing = -2
 theme_override_fonts/font = ExtResource("3_ego4h")
 theme_override_font_sizes/font_size = 16
-text = "You cleared this Dungeon succesfully! With the collected materials you can purchase new weapons and upgrade your stats in the Village"
+text = "You cleared this Dungeon successfully! With the collected materials, you can purchase new weapons and upgrade your stats in the Village."
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -299,6 +299,41 @@ theme_override_constants/shadow_offset_y = 1
 theme_override_constants/outline_size = 4
 theme_override_constants/shadow_outline_size = 8
 theme_override_font_sizes/font_size = 32
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Background/VBoxContainer"]
+layout_mode = 2
+
+[node name="UnlockText" type="Label" parent="Background/VBoxContainer/VBoxContainer2"]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.341176, 0.341176, 0.341176, 0.305882)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/line_spacing = -2
+theme_override_fonts/font = ExtResource("3_ego4h")
+theme_override_font_sizes/font_size = 16
+text = "You unlocked:"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="UnlockedDungeonText" type="Label" parent="Background/VBoxContainer/VBoxContainer2"]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.341176, 0.341176, 0.341176, 0.305882)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/line_spacing = -2
+theme_override_fonts/font = ExtResource("3_ego4h")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="MarginContainer2" type="MarginContainer" parent="Background/VBoxContainer"]
 layout_mode = 2

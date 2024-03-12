@@ -7,8 +7,16 @@ var dungeon = preload("res://levels/Dungeon/Dungeon.tscn")
 @onready var player: Node2D = get_tree().get_first_node_in_group("Player")
 var cur_setting: DungeonSettings
 var cur_index
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	# lock all dungeons except Test and River Dungeon
+	#for settings in dungeon_settings:
+	#	if (settings.dungeon_name != "Test Dungeon" && settings.dungeon_name != "River Dungeon"):
+	#		settings.set_locked(true)
+	#	else:
+	#		settings.set_locked(false)
+			
 	cur_index = 0
 	load_dungeon(cur_index)
 	get_tree().paused = true
@@ -17,7 +25,6 @@ func _ready():
 
 
 func _on_seed_input_text_changed(new_text):
-	
 	var cursor_pos = seed_input_field.caret_column
 	var line = ""
 	var regex = RegEx.new()
@@ -32,8 +39,6 @@ func _on_seed_input_text_changed(new_text):
 	else: 
 		$VBoxContainer/Buttons/StartButton.disabled = true
 	
-	
-
 
 func _on_random_seed_button_button_up():
 	seed_input_field.set_text(Dungeon.generate_random_seed())
@@ -58,9 +63,23 @@ func _on_start_button_pressed():
 		hubworld.queue_free()
 	queue_free()
 
-func  load_dungeon(i: int):
+func load_dungeon(i: int):
 	cur_setting = dungeon_settings[i]
-	$VBoxContainer/CenterContainer/Preview.texture = cur_setting.preview
+	
+	if (cur_setting.is_cleared):
+		$VBoxContainer/MarginContainer4/ClearedLabel.text = "Cleared!"
+	else:
+		$VBoxContainer/MarginContainer4/ClearedLabel.text = " "
+	
+	var texture: Texture2D
+	if (cur_setting.is_locked):
+		texture = load("res://assets/Tiles/Previews/LockedPreview.png")
+		$VBoxContainer/Buttons/StartButton.disabled = true
+	else:
+		texture = cur_setting.preview
+		$VBoxContainer/Buttons/StartButton.disabled = false
+	$VBoxContainer/CenterContainer/Preview.texture = texture
+	
 	$VBoxContainer/HBoxContainer/Header/TextureRect/Label.text = cur_setting.dungeon_name
 	if cur_index <= 0:
 		$VBoxContainer/HBoxContainer/MarginContainer/LeftButton.disabled = true
@@ -71,7 +90,12 @@ func  load_dungeon(i: int):
 	else:
 		$VBoxContainer/HBoxContainer/MarginContainer4/Control/RightButton.disabled = false	
 	
-
+func unlock_next_dungeon(i: int):
+	cur_setting = dungeon_settings[i]
+	if (cur_setting.dungeon_name == "Volcano Dungeon"):
+		return
+	dungeon_settings[i+1].set_locked(false)
+	print(dungeon_settings[i+1].dungeon_name, " unlocked!")
 
 func _on_left_button_pressed():
 	cur_index -= 1

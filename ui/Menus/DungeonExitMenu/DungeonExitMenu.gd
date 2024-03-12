@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var kills_label: Label = $Background/VBoxContainer/MarginContainer/TextureRect/VBoxContainer/Kills/KillStat/StatValue
 @onready var dealt_label: Label =$Background/VBoxContainer/MarginContainer/TextureRect/VBoxContainer/DamageDealt/DamageDealtStat/StatValue
 @onready var taken_label:Label = $Background/VBoxContainer/MarginContainer/TextureRect/VBoxContainer/DamageTaken/DamageTakenStat/StatValue
+@onready var unlocked_label: Label = $Background/VBoxContainer/VBoxContainer2/UnlockedDungeonText
 
 @onready var dungeon: Dungeon = get_tree().root.get_node("Main/Dungeon")
 @onready var player: Player = get_tree().get_first_node_in_group("Player")
@@ -11,6 +12,7 @@ var mats: float
 var kills: float
 var dealt: float
 var taken: float
+var unlocks: DungeonSettings
 
 var cur_mats: float = 0
 var cur_kills: float = 0
@@ -21,6 +23,7 @@ var mats_anim = false
 var kills_anim = false
 var dealt_anim = false
 var taken_anim = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	$AnimationPlayer.play("mats")
@@ -28,11 +31,19 @@ func _ready():
 	kills = float(dungeon.total_kills)
 	dealt = dungeon.damage_dealt
 	taken = dungeon.damage_taken
+	unlocks = dungeon.dungeon_settings.unlocks
 	
 	mats_label.text = str(cur_mats)
 	kills_label.text = str(cur_kills)
 	dealt_label.text = str(cur_dealt)
 	taken_label.text = str(cur_taken)
+	unlocked_label.text = unlocks.dungeon_name
+	
+	# unlock next dungeon
+	unlocks.set_locked(false)
+	
+	dungeon.dungeon_settings.is_cleared = true
+	
 	pass # Replace with function body.
 
 
