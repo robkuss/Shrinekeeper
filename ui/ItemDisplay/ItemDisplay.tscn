@@ -107,6 +107,7 @@ script = ExtResource("1_hwprc")
 
 [node name="BlinkPanel" type="Panel" parent="ItemDisplay"]
 modulate = Color(1, 1, 1, 0)
+layout_mode = 0
 offset_left = -6.0
 offset_top = -3.0
 offset_right = 441.0
@@ -115,6 +116,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_acvgt")
 
 [node name="Background" type="Panel" parent="ItemDisplay"]
 process_mode = 3
+layout_mode = 0
 offset_left = -3.0
 offset_right = 438.0
 offset_bottom = 42.0

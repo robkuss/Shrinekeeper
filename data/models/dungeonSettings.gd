@@ -1,4 +1,6 @@
 class_name DungeonSettings extends Resource
+@export var dungeon_name: String
+@export var preview: Texture2D
 @export_category("Floor Settings")
 @export var total_floor_count = 5
 @export var start_room_count = 7
@@ -21,10 +23,10 @@ class_name DungeonSettings extends Resource
 @export var boss_room_amount = 150
 
 func get_current_floor_width(current_floor: int):
-	return int(pow(get_current_room_count(current_floor), 1.0/2.0)*2)
+	return int(pow(get_current_room_count(current_floor), 1.0/2.0)*2) + 1
 
 func get_current_floor_height(current_floor: int):
-	return int(pow(get_current_room_count(current_floor), 1.0/2.0)*2)
+	return int(pow(get_current_room_count(current_floor), 1.0/2.0)*2) + 1
 
 func get_current_room_count(current_floor: int):
 	return start_room_count + current_floor * room_increase

@@ -10,6 +10,7 @@ var current_room_count
 var basic_room_count
 var boss_room_count
 var item_room_count
+var start_room_count
 
 var new_room : Room
 var current_room : Room
@@ -19,7 +20,11 @@ var room_array: Array
 var current_pos : Array[int]
 var layout_rng : RandomNumberGenerator
 
-@onready var player = get_tree().get_first_node_in_group("Player")
+#stats
+var total_kills: int = 0
+var damage_taken: float = 0
+var damage_dealt: float = 0
+@onready var player:Player = get_tree().get_first_node_in_group("Player")
 
 var _temp_exit_pos 
 
@@ -35,7 +40,8 @@ func _ready():
 	current_room.enter_room(0)
 	$Minimap.load_minimap(room_array, current_floor)
 	$Minimap.update_minimap(current_pos)
-	player.find_child("ElevatorNode").current_room_tilemap = current_room.find_child("TileMap") 
+	player.find_child("ElevatorNode").current_room_tilemap = current_room.find_child("TileMap")
+	player.taking_damage.connect(add_damage_taken)
 
 func _on_animation_player_animation_finished(anim_name):
 	# starts fade in animation when fade out animation ends
@@ -83,6 +89,10 @@ func load_floor_settings():
 	dir = DirAccess.open(dungeon_settings.room_path + "/ItemRooms")
 	files = dir.get_files()
 	item_room_count = files.size()
+	dir = DirAccess.open(dungeon_settings.room_path + "/StartRooms")
+	files = dir.get_files()
+	start_room_count = files.size()
+	
 	
 	
 	
@@ -111,7 +121,7 @@ func change_room(exit_pos):
 # Called when floor is exited.
 # Connected to floor exits of the current Room
 func exit_floor():
-	if current_floor < dungeon_settings.total_floor_count:
+	if current_floor < dungeon_settings.total_floor_count-1:
 		current_floor = current_floor + 1
 		layout_array.clear()
 		dungeon_array.clear()
@@ -121,6 +131,9 @@ func exit_floor():
 					room.queue_free()
 		_ready()
 	else:
+		var exit_menu = load("res://ui/Menus/DungeonExitMenu/DungeonExitMenu.tscn").instantiate()
+		add_child(exit_menu)
+		get_tree().paused = true
 		print("gz")
 	
 
@@ -129,14 +142,7 @@ func load_room(pos) -> Room:
 	if layout_array[pos[0]][pos[1]] == Room.RoomTypes.EMPTY:
 		return null
 	var room : Room = load(dungeon_settings.room_path + get_folder_path(pos,0,0) + str(dungeon_array[pos[0]][pos[1]]) + ".tscn").instantiate()
-	match(layout_array[pos[0]][pos[1]]):
-		Room.RoomTypes.BASIC:
-			room.room_type = Room.RoomTypes.BASIC
-		Room.RoomTypes.BOSS:
-			room.room_type = Room.RoomTypes.BOSS
-		Room.RoomTypes.ITEM:
-			room.room_type = Room.RoomTypes.ITEM
-			
+	room.room_type = layout_array[pos[0]][pos[1]]		
 	room.is_cleared = false
 	room.is_visited = false
 	
@@ -182,7 +188,10 @@ func get_folder_path(pos,x_offset : int, y_offset : int):
 				return "/BossRooms/BossRoom"
 			Room.RoomTypes.ITEM:
 				return "/ItemRooms/ItemRoom"
+			Room.RoomTypes.START:
+				return "/StartRooms/StartRoom"
 	return ""
+	
 func room_cleared():
 	current_room.room_cleared()
 	
@@ -192,8 +201,8 @@ func generate_layout():
 		layout_array.append([])
 		for j in current_floor_height:
 			layout_array[i].append(Room.RoomTypes.EMPTY)
-	layout_array[current_pos[0]][current_pos[1]] = Room.RoomTypes.BASIC
-	for i in current_room_count:
+	layout_array[current_pos[0]][current_pos[1]] = Room.RoomTypes.START
+	for i in current_room_count - 1:
 		add_room(Room.RoomTypes.BASIC)
 	add_room(Room.RoomTypes.BOSS)
 	add_room(Room.RoomTypes.ITEM)
@@ -218,14 +227,15 @@ func get_possible_rooms():
 	
 func count_neighbours(i,j):
 	var neighbours = 0
-	if i < current_floor_width - 1 && layout_array[i + 1][j] != Room.RoomTypes.EMPTY:
+	if i < current_floor_width - 1 && (layout_array[i + 1][j] == Room.RoomTypes.BASIC || layout_array[i + 1][j] == Room.RoomTypes.START):
 		neighbours += 1
-	if i > 0 && layout_array[i - 1][j] != Room.RoomTypes.EMPTY:
+	if i > 0 && (layout_array[i - 1][j] == Room.RoomTypes.BASIC || layout_array[i - 1][j] == Room.RoomTypes.START):
 		neighbours += 1
-	if j < current_floor_height - 1 && layout_array[i][j + 1] != Room.RoomTypes.EMPTY:
+	if j < current_floor_height - 1 && (layout_array[i][j + 1] == Room.RoomTypes.BASIC || layout_array[i][j + 1] == Room.RoomTypes.START):
 		neighbours += 1
-	if j > 0 && layout_array[i][j - 1] != Room.RoomTypes.EMPTY:
+	if j > 0 && (layout_array[i][j - 1] == Room.RoomTypes.BASIC || layout_array[i][j - 1] == Room.RoomTypes.START):
 		neighbours += 1
+	print(str(i) + " " + str(j) + "=" + str(neighbours))
 	return neighbours
 	
 func fill_random_rooms():
@@ -239,6 +249,8 @@ func fill_random_rooms():
 				dungeon_array[i].append(layout_rng.randi_range(1,boss_room_count))
 			elif layout_array[i][j] == Room.RoomTypes.ITEM:
 				dungeon_array[i].append(layout_rng.randi_range(1,item_room_count))
+			elif layout_array[i][j] == Room.RoomTypes.START:
+				dungeon_array[i].append(layout_rng.randi_range(1,start_room_count))
 			else:
 				dungeon_array[i].append(null)
 	
@@ -252,6 +264,8 @@ func print_2D_array(array: Array):
 				stri += "B"
 			elif array[i][j] == Room.RoomTypes.ITEM:
 				stri += "I"
+			elif array[i][j] == Room.RoomTypes.START:
+				stri += "S"
 			else:
 				stri += "O"
 		print(stri)
@@ -263,3 +277,12 @@ func load_layout():
 		for j in layout_array[0].size():
 			var pos = [i,j]
 			room_array[i].append(load_room(pos))
+
+func add_damage_dealt(dmg:float):
+	damage_dealt += dmg
+
+func add_kill():
+	total_kills += 1
+	
+func add_damage_taken(dmg:float):
+	damage_taken += dmg

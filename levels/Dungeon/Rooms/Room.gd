@@ -33,7 +33,7 @@ var is_visited = false
 
 @onready var player = get_tree().get_first_node_in_group("Player")
 
-enum RoomTypes {BASIC, BOSS, ITEM, EMPTY}
+enum RoomTypes {BASIC, BOSS, ITEM, START, EMPTY}
 
 func _ready():
 	# load goal

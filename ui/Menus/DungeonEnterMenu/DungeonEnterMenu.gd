@@ -3,11 +3,14 @@ var seed_length = 8
 var allowed_chars = "[A-Za-z0-9]"
 var seed_input_field
 var dungeon = preload("res://levels/Dungeon/Dungeon.tscn")
+@export var dungeon_settings :Array[DungeonSettings]
 @onready var player: Node2D = get_tree().get_first_node_in_group("Player")
-
-@export var dungeon_settings : DungeonSettings
+var cur_setting: DungeonSettings
+var cur_index
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	cur_index = 0
+	load_dungeon(cur_index)
 	get_tree().paused = true
 	seed_input_field = $VBoxContainer/MarginContainer2/SeedInput
 	seed_input_field.set_text(Dungeon.generate_random_seed())
@@ -44,7 +47,7 @@ func _on_cancel_button_pressed():
 
 func _on_start_button_pressed():
 	var dungeon_scene : Dungeon = dungeon.instantiate()
-	dungeon_scene.dungeon_settings = dungeon_settings
+	dungeon_scene.dungeon_settings = cur_setting
 	dungeon_scene.set_rng(seed_input_field.text)
 	player.get_parent().remove_child(player)
 	dungeon_scene.add_child(player)
@@ -54,4 +57,28 @@ func _on_start_button_pressed():
 	if hubworld != null:
 		hubworld.queue_free()
 	queue_free()
+
+func  load_dungeon(i: int):
+	cur_setting = dungeon_settings[i]
+	$VBoxContainer/CenterContainer/Preview.texture = cur_setting.preview
+	$VBoxContainer/HBoxContainer/Header/TextureRect/Label.text = cur_setting.dungeon_name
+	if cur_index <= 0:
+		$VBoxContainer/HBoxContainer/MarginContainer/LeftButton.disabled = true
+	else:
+		$VBoxContainer/HBoxContainer/MarginContainer/LeftButton.disabled = false
+	if cur_index > dungeon_settings.size() - 2:
+		$VBoxContainer/HBoxContainer/MarginContainer4/Control/RightButton.disabled = true
+	else:
+		$VBoxContainer/HBoxContainer/MarginContainer4/Control/RightButton.disabled = false	
 	
+
+
+func _on_left_button_pressed():
+	cur_index -= 1
+	load_dungeon(cur_index)
+
+
+func _on_right_button_pressed():
+	cur_index += 1
+	load_dungeon(cur_index)
+	pass # Replace with function body.

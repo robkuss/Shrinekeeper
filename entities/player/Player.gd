@@ -67,7 +67,7 @@ var dash_blocked = false
 
 signal attack
 signal interact
-signal taking_damage
+signal taking_damage(dmg:float)
 
 func _ready():
 	$ItemHandler.item_equipped.connect(update_stats)
@@ -155,8 +155,9 @@ func receive_healing(heal : float):
 	print("healed: ", heal, " health\n ", "Health: ", health)
 		
 func take_damage(dmg : float):
-	taking_damage.emit()
-	health -= dmg * (1.0 - stats_array[7] / 100.0)#armor reduces damage
+	var total_dmg: float = dmg * (1.0 - stats_array[7] / 100.0) #armor reduces damage
+	taking_damage.emit(total_dmg)
+	health -= total_dmg
 	%AnimationPlayer.play("hit_effect")
 	health_updated.emit()
 	print("Health Left: ", health)

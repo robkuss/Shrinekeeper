@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DungeonSettings" load_steps=3 format=3 uid="uid://biwatvdljr3sk"]
+
+[ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="1_hv42b"]
+[ext_resource type="Texture2D" uid="uid://cpyww85jq2vhi" path="res://assets/Tiles/Previews/WIPPreview.png" id="1_lfidb"]
+
+[resource]
+script = ExtResource("1_hv42b")
+dungeon_name = "Test Dungeon"
+preview = ExtResource("1_lfidb")
+total_floor_count = 1
+start_room_count = 1
+room_increase = 2
+room_path = "res://levels/Dungeon/Rooms/RiverDungeon/"
+common_start_chance = 80
+uncommon_start_chance = 20
+rare_start_chance = 0
+legendary_start_chance = 0
+common_chance_grow = 0
+uncommon_chance_grow = 15
+rare_chance_grow = 10
+legendary_chance_grow = 5
+basic_room_amount = 100
+boss_room_amount = 150
