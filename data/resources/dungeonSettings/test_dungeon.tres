@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="DungeonSettings" load_steps=3 format=3 uid="uid://biwatvdljr3sk"]
 
 [ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="1_hv42b"]
-[ext_resource type="Texture2D" uid="uid://cpyww85jq2vhi" path="res://assets/Tiles/Previews/WIPPreview.png" id="1_lfidb"]
+[ext_resource type="Texture2D" uid="uid://cb3s4v1a85skc" path="res://assets/Tiles/Previews/WIPPreview.png" id="1_lfidb"]
 
 [resource]
 script = ExtResource("1_hv42b")
@@ -21,3 +21,4 @@ rare_chance_grow = 10
 legendary_chance_grow = 5
 basic_room_amount = 100
 boss_room_amount = 150
+is_locked = true

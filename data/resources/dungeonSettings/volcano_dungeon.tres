@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DungeonSettings" load_steps=3 format=3 uid="uid://qoo746sgsj7f"]
+
+[ext_resource type="Texture2D" uid="uid://cfx3qdbafgft7" path="res://assets/Tiles/Previews/LockedPreview.png" id="1_m48gw"]
+[ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="2_82wh2"]
+
+[resource]
+script = ExtResource("2_82wh2")
+dungeon_name = "Volcano Dungeon"
+preview = ExtResource("1_m48gw")
+total_floor_count = 5
+start_room_count = 7
+room_increase = 2
+room_path = "res://levels/Dungeon/Rooms/RiverDungeon/"
+common_start_chance = 75
+uncommon_start_chance = 15
+rare_start_chance = 10
+legendary_start_chance = 0
+common_chance_grow = 0
+uncommon_chance_grow = 15
+rare_chance_grow = 10
+legendary_chance_grow = 5
+basic_room_amount = 100
+boss_room_amount = 150
