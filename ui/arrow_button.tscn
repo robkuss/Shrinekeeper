@@ -1,0 +1,29 @@
+[gd_scene load_steps=7 format=3 uid="uid://x0prm3gxsa07"]
+
+[ext_resource type="Texture2D" uid="uid://cjw0px2v8qx0u" path="res://assets/ui/left_arrow_2.png" id="1_lqcb0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yktg2"]
+texture = ExtResource("1_lqcb0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j8fdc"]
+texture = ExtResource("1_lqcb0")
+modulate_color = Color(0.662745, 0.662745, 0.662745, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1xvn4"]
+texture = ExtResource("1_lqcb0")
+modulate_color = Color(0.4, 0.4, 0.4, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oyqvt"]
+texture = ExtResource("1_lqcb0")
+modulate_color = Color(0.133333, 0.133333, 0.133333, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_56wd8"]
+
+[node name="ArrowButton" type="Button"]
+custom_minimum_size = Vector2(12, 19)
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_yktg2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j8fdc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1xvn4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_oyqvt")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_56wd8")

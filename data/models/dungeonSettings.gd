@@ -1,4 +1,10 @@
 class_name DungeonSettings extends Resource
+@export var dungeon_name: String
+@export var preview: Texture2D
+@export var is_locked: bool
+@export var is_cleared = false
+@export var unlocks: DungeonSettings
+
 @export_category("Floor Settings")
 @export var total_floor_count = 5
 @export var start_room_count = 7
@@ -20,11 +26,12 @@ class_name DungeonSettings extends Resource
 @export var basic_room_amount = 100
 @export var boss_room_amount = 150
 
+
 func get_current_floor_width(current_floor: int):
-	return int(pow(get_current_room_count(current_floor), 1.0/2.0)*2)
+	return int(pow(get_current_room_count(current_floor), 1.0/2.0)*2) + 1
 
 func get_current_floor_height(current_floor: int):
-	return int(pow(get_current_room_count(current_floor), 1.0/2.0)*2)
+	return int(pow(get_current_room_count(current_floor), 1.0/2.0)*2) + 1
 
 func get_current_room_count(current_floor: int):
 	return start_room_count + current_floor * room_increase
@@ -43,3 +50,6 @@ func get_current_legendary_count(current_floor: int):
 
 func get_current_rarity_count(current_floor: int):
 	return get_current_common_count(current_floor) + get_current_uncommon_count(current_floor) + get_current_rare_count(current_floor) + get_current_legendary_count(current_floor)
+
+func set_locked(locked: bool):
+	is_locked = locked

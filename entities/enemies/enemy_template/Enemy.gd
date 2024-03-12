@@ -14,10 +14,13 @@ class_name Enemy
 var in_weapon_range: bool = false
 @onready var element_handler: ElementHandler = %ElementHandler
 @onready var dungeon: Dungeon = get_tree().root.get_node("Main/Dungeon")
-signal is_killed
 
+signal is_killed
+signal damage_taken(dmg: float)
 func _ready():
 	$HitBox/CollisionShape2D.shape.radius = attack_range
+	damage_taken.connect(dungeon.add_damage_dealt)
+	is_killed.connect(dungeon.add_kill)
 
 
 func death():
@@ -45,6 +48,7 @@ func take_damage(damage : float, element : Element = null, temp_handler : Elemen
 		temp_handler.add_element(element.value)
 	var eff = temp_handler.calculate_effectiveness(element_handler)
 	var new_damage = damage * eff
+	damage_taken.emit(new_damage)
 	spawn_dmg_number(new_damage, eff)
 	health = max(0, health - new_damage)
 	print("Damage: ", new_damage, " - Factor: ", eff, " - Damage total: ", damage)

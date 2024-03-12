@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dcgxecb2wtr8k"]
 
-[ext_resource type="Texture2D" uid="uid://1ssjdv8828bc" path="res://levels/LevelObjects/Exit/door_iron.png" id="1_2lcvp"]
+[ext_resource type="Texture2D" uid="uid://cfxxju1latikn" path="res://levels/LevelObjects/Exit/door_iron.png" id="1_2lcvp"]
 [ext_resource type="Script" path="res://levels/LevelObjects/DungeonEntrance/DungeonEntrance.gd" id="1_y0383"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="2_fixtu"]
 

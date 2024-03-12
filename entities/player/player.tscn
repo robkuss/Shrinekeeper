@@ -211,9 +211,10 @@ unique_name_in_owner = true
 y_sort_enabled = true
 texture_filter = 1
 material = SubResource("ShaderMaterial_cb8qp")
-position = Vector2(0, -19)
+position = Vector2(0, 10)
 sprite_frames = SubResource("SpriteFrames_b3w12")
 animation = &"run"
+offset = Vector2(0, -29)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 unique_name_in_owner = true

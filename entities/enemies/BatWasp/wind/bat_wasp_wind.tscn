@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://dyhf33w1lh1rk" path="res://entities/enemies/test_enemy_ranged/test_enemy_ranged.tscn" id="1_nnbpe"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/bat_wasp.gd" id="2_r6tb5"]
-[ext_resource type="Resource" uid="uid://cptvk3fx64yd2" path="res://data/resources/projectile_configurations/wind_projectile_config.tres" id="3_ovbpv"]
+[ext_resource type="Resource" path="res://data/resources/projectile_configurations/wind_projectile_config.tres" id="3_ovbpv"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="3_tcxb7"]
-[ext_resource type="Texture2D" uid="uid://1l5pmqvb2dnx" path="res://assets/enemies/wasp/WaspAttack/WaspAttack_wind.png" id="4_smu6w"]
-[ext_resource type="Texture2D" uid="uid://baewbnfcxjatr" path="res://assets/enemies/wasp/WaspIdle/WaspIdle_wind.png" id="5_fylf4"]
+[ext_resource type="Texture2D" uid="uid://d21ov713lseay" path="res://assets/enemies/wasp/WaspAttack/WaspAttack_wind.png" id="4_smu6w"]
+[ext_resource type="Texture2D" uid="uid://c0wki43eghwsl" path="res://assets/enemies/wasp/WaspIdle/WaspIdle_wind.png" id="5_fylf4"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/BatWaspSM.gd" id="6_e64oh"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="7_ob2me"]
 [ext_resource type="Resource" uid="uid://mc67b6iyxbxq" path="res://data/resources/elements/wind.tres" id="8_wy3hb"]

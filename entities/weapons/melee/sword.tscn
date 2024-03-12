@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://b2gs8nbt0sx0s"]
 
-[ext_resource type="Texture2D" uid="uid://cr5pexq83afn6" path="res://assets/weapons/sword1/sword1_neutral.png" id="1_i51ky"]
+[ext_resource type="Texture2D" uid="uid://ci7xr5252eh22" path="res://assets/weapons/sword1/sword1_neutral.png" id="1_i51ky"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4kqh"]
 radius = 12.0208
