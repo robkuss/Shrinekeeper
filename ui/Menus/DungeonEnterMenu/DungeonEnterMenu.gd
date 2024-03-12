@@ -11,11 +11,11 @@ var cur_index
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	# lock all dungeons except Test and River Dungeon
-	for settings in dungeon_settings:
-		if (settings.dungeon_name != "Test Dungeon" && settings.dungeon_name != "River Dungeon"):
-			settings.set_locked(true)
-		else:
-			settings.set_locked(false)
+	#for settings in dungeon_settings:
+	#	if (settings.dungeon_name != "Test Dungeon" && settings.dungeon_name != "River Dungeon"):
+	#		settings.set_locked(true)
+	#	else:
+	#		settings.set_locked(false)
 			
 	cur_index = 0
 	load_dungeon(cur_index)
@@ -25,7 +25,6 @@ func _ready():
 
 
 func _on_seed_input_text_changed(new_text):
-	
 	var cursor_pos = seed_input_field.caret_column
 	var line = ""
 	var regex = RegEx.new()
