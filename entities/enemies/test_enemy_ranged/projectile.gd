@@ -6,9 +6,14 @@ class_name Projectile extends Node2D
 var direction : Vector2
 
 func _ready():
+	$AnimatedSprite2D.play("default")
 	$HitBox.body_entered.connect(on_hitbox_entered)
 
 func _process(delta):
+	if (direction.x < 0):
+		$AnimatedSprite2D.flip_h = true
+	else:
+		$AnimatedSprite2D.flip_h = false
 	global_position = global_position + direction * speed * delta
 
 

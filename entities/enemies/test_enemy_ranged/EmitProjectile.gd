@@ -22,6 +22,8 @@ signal shoot
 @export var test_projectile : projectile_config
 @export var projectile_configs : Array[projectile_config]
 var test_projectiles : Dictionary
+var projectile = "test_projectile"
+
 func _ready():
 	timer.timeout.connect(timer.stop)
 	create_dictionary()
@@ -33,6 +35,7 @@ func insert_key_in_dictionary(projectile_conf : projectile_config):# will change
 		projectile_conf.name : projectile_conf
 	}
 	test_projectiles.merge(temp_dict)
+	projectile = test_projectiles.values()[0].name # not great but works
 
 func create_dictionary():
 	for conf in projectile_configs:
@@ -116,15 +119,15 @@ func get_new_direction(old_direction : Vector2, count : int, angle : float,index
 
 func _process(delta):
 	if Input.is_action_just_pressed("ui_accept"):
-		shoot_projectile("test_projectile", get_local_mouse_position().normalized())
+		shoot_projectile(projectile, get_local_mouse_position().normalized())
 
 func _input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
-			test_projectiles["test_projectile"].angle += 10
-			print("angle: ", test_projectiles["test_projectile"].angle)
+			test_projectiles[projectile].angle += 10
+			print("angle: ", test_projectiles[projectile].angle)
 			
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
-			test_projectiles["test_projectile"].projectile_count += 1
-			print("count: ", test_projectiles["test_projectile"].projectile_count)
+			test_projectiles[projectile].projectile_count += 1
+			print("count: ", test_projectiles[projectile].projectile_count)

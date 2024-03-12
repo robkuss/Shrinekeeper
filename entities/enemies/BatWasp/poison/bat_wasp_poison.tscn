@@ -1,0 +1,211 @@
+[gd_scene load_steps=33 format=3 uid="uid://vb4t5wgic3qs"]
+
+[ext_resource type="PackedScene" uid="uid://dyhf33w1lh1rk" path="res://entities/enemies/test_enemy_ranged/test_enemy_ranged.tscn" id="1_vwi8a"]
+[ext_resource type="Script" path="res://entities/enemies/BatWasp/bat_wasp.gd" id="2_ho6d0"]
+[ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="3_tuv2h"]
+[ext_resource type="Resource" uid="uid://bvq6m1vl1qrum" path="res://data/resources/projectile_configurations/poison_projectile_config.tres" id="3_w6nux"]
+[ext_resource type="Texture2D" uid="uid://b0jgxy8rls1fb" path="res://assets/enemies/wasp/WaspAttack/WaspAttack_poison.png" id="4_kihqy"]
+[ext_resource type="Texture2D" uid="uid://crr2ap8ulit30" path="res://assets/enemies/wasp/WaspIdle/WaspIdle_poison.png" id="5_117wo"]
+[ext_resource type="Script" path="res://entities/enemies/BatWasp/BatWaspSM.gd" id="6_gb7qb"]
+[ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="7_u4ibc"]
+[ext_resource type="Resource" uid="uid://dgjts4c01m832" path="res://data/resources/elements/poison.tres" id="8_u6y5w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fvgqa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_345uj"]
+resource_local_to_scene = true
+shader = ExtResource("3_tuv2h")
+shader_parameter/redness = 1.0
+shader_parameter/green_blue = 0.15
+shader_parameter/darkening = null
+shader_parameter/hit_opacity = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfa0c"]
+atlas = ExtResource("4_kihqy")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ii64r"]
+atlas = ExtResource("4_kihqy")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lp2e"]
+atlas = ExtResource("4_kihqy")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmly8"]
+atlas = ExtResource("4_kihqy")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72jhy"]
+atlas = ExtResource("4_kihqy")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmdej"]
+atlas = ExtResource("4_kihqy")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wixtn"]
+atlas = ExtResource("4_kihqy")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwsy4"]
+atlas = ExtResource("4_kihqy")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fu2jo"]
+atlas = ExtResource("4_kihqy")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lpky3"]
+atlas = ExtResource("5_117wo")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54j40"]
+atlas = ExtResource("5_117wo")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnbbg"]
+atlas = ExtResource("5_117wo")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahokc"]
+atlas = ExtResource("5_117wo")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4oog"]
+atlas = ExtResource("5_117wo")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57vnd"]
+atlas = ExtResource("5_117wo")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ccu4b"]
+atlas = ExtResource("5_117wo")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnmx6"]
+atlas = ExtResource("5_117wo")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o04qo"]
+atlas = ExtResource("5_117wo")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kmp0k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfa0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ii64r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lp2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmly8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72jhy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmdej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wixtn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwsy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fu2jo")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lpky3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54j40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnbbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahokc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4oog")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_57vnd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ccu4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gnmx6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o04qo")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 18.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sxhjm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2khdw"]
+radius = 13.0
+height = 42.0
+
+[node name="Enemy" instance=ExtResource("1_vwi8a")]
+scale = Vector2(1, 1)
+script = ExtResource("2_ho6d0")
+min_distance = 75.0
+movement_speed = 40.0
+element_dc = 1.0
+heart_dc = 0.0
+
+[node name="ProjectileEmiter" parent="." index="0"]
+test_projectile = ExtResource("3_w6nux")
+projectile_configs = Array[Resource("res://data/models/projectile_config.gd")]([ExtResource("3_w6nux")])
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+shape = SubResource("CircleShape2D_fvgqa")
+
+[node name="AnimatedSprite2D" parent="." index="2"]
+material = SubResource("ShaderMaterial_345uj")
+sprite_frames = SubResource("SpriteFrames_kmp0k")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" parent="." index="3"]
+position = Vector2(0, 16)
+shape = SubResource("CircleShape2D_sxhjm")
+
+[node name="StateMachine" parent="." index="4"]
+script = ExtResource("6_gb7qb")
+idle_time = 1.5
+
+[node name="Idle" type="Node" parent="StateMachine" index="2"]
+script = ExtResource("7_u4ibc")
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_2khdw")
+
+[node name="ElementHandler" parent="." index="6"]
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("8_u6y5w")])
+
+[connection signal="shoot" from="ProjectileEmiter" to="." method="_on_projectile_emiter_shoot"]
+[connection signal="shoot" from="ProjectileEmiter" to="StateMachine" method="_on_projectile_emiter_shoot"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+
+[editable path="ProjectileEmiter"]

@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3 uid="uid://dwvglb28si25x"]
+
+[ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/projectile.gd" id="1_jk64a"]
+[ext_resource type="Texture2D" uid="uid://o00lh0k7qgx5" path="res://assets/projectiles/wind.png" id="2_tpbum"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nab62"]
+atlas = ExtResource("2_tpbum")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjy0t"]
+atlas = ExtResource("2_tpbum")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ke0p"]
+atlas = ExtResource("2_tpbum")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kimy"]
+atlas = ExtResource("2_tpbum")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23g6u"]
+atlas = ExtResource("2_tpbum")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fusay"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nab62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjy0t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ke0p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kimy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23g6u")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dt17k"]
+size = Vector2(18.0202, 16.8586)
+
+[node name="wind_projectile" type="Node2D"]
+z_index = 2
+script = ExtResource("1_jk64a")
+element = 4
+damage = 10.0
+speed = 100.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_fusay")
+frame = 3
+frame_progress = 0.317152
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_dt17k")

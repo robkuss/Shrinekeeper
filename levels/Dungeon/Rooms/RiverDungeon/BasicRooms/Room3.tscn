@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_ui06g"]
 [ext_resource type="PackedScene" uid="uid://jo26eryc0jtk" path="res://entities/enemies/slime/ice/slime_ice.tscn" id="4_dy6wy"]
 [ext_resource type="PackedScene" uid="uid://b6k42ddu5hd34" path="res://entities/enemies/slime/fire/slime_fire.tscn" id="5_0lhhq"]
-[ext_resource type="PackedScene" uid="uid://bn3xaxaxsud46" path="res://entities/enemies/BatWasp/bat_wasp.tscn" id="7_b7ojd"]
+[ext_resource type="PackedScene" uid="uid://blt61i2imthi0" path="res://entities/enemies/BatWasp/electro/bat_wasp_electro.tscn" id="7_nrnuf"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -54,5 +54,5 @@ position = Vector2(354, 71)
 [node name="Enemy2" parent="CombinationGoal/EnemyGoal2" instance=ExtResource("5_0lhhq")]
 position = Vector2(119, 192)
 
-[node name="Enemy3" parent="CombinationGoal/EnemyGoal2" instance=ExtResource("7_b7ojd")]
-position = Vector2(198, 237)
+[node name="Enemy" parent="." instance=ExtResource("7_nrnuf")]
+position = Vector2(228, 251)
