@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://b0btefdk00e72"]
+
+[ext_resource type="Texture2D" uid="uid://ia2ixlqcjdc3" path="res://assets/weapons/axe/axe_neutral.png" id="1_4kpdw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4kqh"]
+radius = 14.1421
+height = 55.1543
+
+[node name="Axe" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_4kpdw")
+
+[node name="Hitbox" type="Area2D" parent="." groups=["WeaponHitbox"]]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(-1, 1)
+rotation = 0.785398
+shape = SubResource("CapsuleShape2D_g4kqh")

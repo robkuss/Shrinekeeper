@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Weapon" load_steps=10 format=3 uid="uid://cxhnirxhkcpdh"]
+
+[ext_resource type="Texture2D" uid="uid://dk2ymbifu5l2m" path="res://assets/weapons/bow/bow_electric.png" id="1_chjai"]
+[ext_resource type="Texture2D" uid="uid://csawpopouvex3" path="res://assets/weapons/bow/bow_fire.png" id="2_m1exe"]
+[ext_resource type="Texture2D" uid="uid://xrihv8cd4rmu" path="res://assets/weapons/bow/bow_ice.png" id="3_jx6cs"]
+[ext_resource type="Texture2D" uid="uid://bgsvj8kctflcx" path="res://assets/weapons/bow/bow_nature.png" id="4_o3ojv"]
+[ext_resource type="Texture2D" uid="uid://c73ydvg33b3vj" path="res://assets/weapons/bow/bow_neutral.png" id="5_gkmrp"]
+[ext_resource type="Texture2D" uid="uid://cenvfbkascwlk" path="res://assets/weapons/bow/bow_poison.png" id="6_w5o10"]
+[ext_resource type="PackedScene" uid="uid://csw1i2d5r05vr" path="res://entities/weapons/ranged/bow.tscn" id="7_kdrfj"]
+[ext_resource type="Script" path="res://data/models/weapon.gd" id="8_yvwh5"]
+[ext_resource type="Texture2D" uid="uid://wwllxcg1wdq1" path="res://assets/weapons/bow/bow_wind.png" id="9_8pq4t"]
+
+[resource]
+script = ExtResource("8_yvwh5")
+name = "Bow"
+type = 1
+damage = 120
+combat_speed = 50
+scene = ExtResource("7_kdrfj")
+neutral_img = ExtResource("5_gkmrp")
+electro_img = ExtResource("1_chjai")
+ice_img = ExtResource("3_jx6cs")
+fire_img = ExtResource("2_m1exe")
+nature_img = ExtResource("4_o3ojv")
+wind_img = ExtResource("9_8pq4t")
+poison_img = ExtResource("6_w5o10")
