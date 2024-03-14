@@ -19,7 +19,11 @@ func load_item( path: String):
 		var stat_box_obj = stat_box.instantiate()
 		stat_box_obj.find_child("StatName").text = ItemHandler.get_stat_name(stat.stat_type)
 		stat_box_obj.find_child("StatName").set("theme_override_colors/font_color",ItemHandler.get_stat_color(stat.stat_type))
-		stat_box_obj.find_child("StatValue").text = "+" + str(stat.value)
+		var text: String = ""
+		if stat.value >= 0:
+			text += "+"
+		text += str(stat.value)
+		stat_box_obj.find_child("StatValue").text = text
 		$HoverBox/Panel/MarginContainer/Stats.add_child(stat_box_obj)
 	match item.rarity:
 		InRunItem.Rarity.COMMON:

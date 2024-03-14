@@ -1,17 +1,36 @@
 extends Node2D
 class_name Puddle
-var element: Elements.ElementType
+var element: Element
+var damage: float
 var enemy_list : Array[Enemy]
 @export var life_time: float
+@export var proc_delay: float
 # Called when the node enters the scene tree for the first time.
+
 func _ready():
-	pass # Replace with function body.
+	$Timer.wait_time = proc_delay
+	$Timer.start()
+	$DeathTimer.wait_time = life_time
+	$DeathTimer.start()
+	match element.value:
+		Elements.ElementType.ELECTRO:
+			$Sprite2D.texture = load("res://assets/InRunItems/Flasks/puddles1.png")
+		Elements.ElementType.FIRE:
+			$Sprite2D.texture = load("res://assets/InRunItems/Flasks/puddles2.png")
+		Elements.ElementType.ICE:
+			$Sprite2D.texture = load("res://assets/InRunItems/Flasks/puddles3.png")
+		Elements.ElementType.NATURE:
+			$Sprite2D.texture = load("res://assets/InRunItems/Flasks/puddles4.png")
+		Elements.ElementType.POISON:
+			$Sprite2D.texture = load("res://assets/InRunItems/Flasks/puddles5.png")
+		Elements.ElementType.WIND:
+			$Sprite2D.texture = load("res://assets/InRunItems/Flasks/puddles6.png")
+			
 
 
-
-func electro_effect():
+func effect():
 	for enemy in enemy_list:
-		print(enemy.name)
+		enemy.take_damage(damage / (life_time / proc_delay) ,element)
 
 
 func _on_area_2d_body_entered(body):
@@ -28,21 +47,7 @@ func _on_area_2d_body_exited(body):
 
 func _on_timer_timeout():
 	if enemy_list.size() > 0:
-		match element:
-			Elements.ElementType.ELECTRO:
-				electro_effect()
-			Elements.ElementType.ICE:
-				print("IC")
-			Elements.ElementType.FIRE:
-				print("NA")
-			Elements.ElementType.NATURE:
-				print("EL")
-			Elements.ElementType.WIND:
-				print("WI")
-			Elements.ElementType.POISON:
-				print("PO")
-			_:
-				print("NO")
+		effect()
 	$Timer.start()
 
 

@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://2vq5ukxx8a7e" path="res://assets/enemies/wasp/WaspAttack/WaspAttack_electric.png" id="4_2qnnt"]
 [ext_resource type="Texture2D" uid="uid://c4gf60jxbykn3" path="res://assets/enemies/wasp/WaspIdle/WaspIdle_electric.png" id="5_iwkmi"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/BatWaspSM.gd" id="6_yqn01"]
-[ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="7_7ddby"]
+[ext_resource type="PackedScene" uid="uid://drxx8bh7xj30c" path="res://entities/enemies/movement_states/side_walk.tscn" id="8_0ller"]
 [ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="8_foydm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fvgqa"]
@@ -195,8 +195,7 @@ shape = SubResource("CircleShape2D_sxhjm")
 script = ExtResource("6_yqn01")
 idle_time = 1.5
 
-[node name="Idle" type="Node" parent="StateMachine" index="2"]
-script = ExtResource("7_7ddby")
+[node name="Idle" parent="StateMachine" index="2" instance=ExtResource("8_0ller")]
 
 [node name="CollisionShape2D" parent="Area2D" index="0"]
 position = Vector2(0, 3)

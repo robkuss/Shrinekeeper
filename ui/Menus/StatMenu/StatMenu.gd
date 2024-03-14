@@ -24,11 +24,15 @@ func load_stats():
 		stat_row_obj.find_child("Base").set("theme_override_constants/outline_size",6)
 		stat_row_obj.find_child("Base").set("theme_override_colors/font_outline_color",Color.BLACK)
 		
-		stat_row_obj.find_child("Bonus").text = "+" + str(bonus_stat)
+		var text : String = ""
+		if bonus_stat >= 0:
+			text += "+"
+		text += str(bonus_stat)
+		stat_row_obj.find_child("Bonus").text = text
 		var font_color = Color.WHITE
 		if bonus_stat > 0:
 			font_color = Color.WEB_GREEN
-		elif base_stat < 0:
+		elif bonus_stat < 0:
 			font_color = Color.DARK_RED
 		stat_row_obj.find_child("Bonus").set("theme_override_colors/font_color",font_color)
 		stat_row_obj.find_child("Bonus").set("theme_override_constants/outline_size",6)

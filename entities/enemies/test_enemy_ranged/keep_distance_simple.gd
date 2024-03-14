@@ -6,8 +6,7 @@ func enter():
 	
 func update():
 	var dir = (player.position - enemy.position).normalized()
-	enemy.velocity = -dir * enemy.movement_speed
-	enemy.move_and_slide()
+	enemy.move(-dir)
 	
 func exit():
 	#called when State is exited

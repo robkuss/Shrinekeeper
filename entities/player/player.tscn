@@ -7,18 +7,19 @@
 [ext_resource type="PackedScene" uid="uid://bl16qq0ntuwen" path="res://util/UpgradeSystems/InRunUS/ItemHandler.tscn" id="4_kl8wl"]
 [ext_resource type="PackedScene" uid="uid://dfd0keysud6tx" path="res://util/materialSystem/material_handler.tscn" id="5_6aydu"]
 [ext_resource type="PackedScene" uid="uid://cr7frw6d5wpov" path="res://items/ItemGiver.tscn" id="6_uprof"]
-[ext_resource type="Texture2D" uid="uid://bps6wbujfyvgp" path="res://assets/InRunItems/rough_gem3.png" id="9_802t7"]
+[ext_resource type="Resource" uid="uid://cgi8djqyqt0a6" path="res://data/resources/projectile_configurations/player_projectiles/player_projectile_config.tres" id="8_kt808"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="9_866w0"]
+[ext_resource type="Script" path="res://items/_items/Runestones/meleeshot_rune.gd" id="9_p5c06"]
 [ext_resource type="Script" path="res://entities/player/ElevatorNode.gd" id="9_ttmhv"]
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="10_13fe1"]
-[ext_resource type="Script" path="res://items/InRunItem.gd" id="10_rlx2k"]
+[ext_resource type="Texture2D" uid="uid://c8mk6oek6ga7f" path="res://assets/InRunItems/RuneStones/RuneStones4.png" id="10_kictr"]
 [ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="11_6xbom"]
-[ext_resource type="Script" path="res://items/Stat.gd" id="12_7upxi"]
 [ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="15_ael2x"]
 [ext_resource type="Resource" uid="uid://celo70i6ak67g" path="res://data/resources/weapons/anotherSword.tres" id="16_fblto"]
 [ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="16_vdybe"]
 [ext_resource type="PackedScene" uid="uid://bgrsc2c1evvc" path="res://ui/Menus/StatMenu/StatMenu.tscn" id="18_64xpu"]
 [ext_resource type="Script" path="res://entities/player/UpgradeHandler.gd" id="19_vrp6f"]
+[ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="20_by5m7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tl38o"]
 radius = 9.0
@@ -175,18 +176,14 @@ _data = {
 "hit_effect": SubResource("Animation_pivfd")
 }
 
-[sub_resource type="Resource" id="Resource_hyxqm"]
-script = ExtResource("12_7upxi")
-stat_type = 2
-value = 10.0
-
-[sub_resource type="Resource" id="Resource_mmhoj"]
-script = ExtResource("10_rlx2k")
-item_name = "Rough Gem of Expertise"
-description = "A Raw Gemstone. With some work this could become a powerfull Relic. But even now you can feel its dexterous power...."
-stats = Array[ExtResource("12_7upxi")]([SubResource("Resource_hyxqm")])
-rarity = 1
-sprite = ExtResource("9_802t7")
+[sub_resource type="Resource" id="Resource_fot21"]
+script = ExtResource("9_p5c06")
+procetile = ExtResource("8_kt808")
+item_name = "Meleeshot Rune"
+description = "A mystic rune. When equipped your melee Weapons spawn a projectile.."
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 2
+sprite = ExtResource("10_kictr")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trlqq"]
 bg_color = Color(0, 0, 0, 0.439216)
@@ -238,7 +235,7 @@ offset_bottom = 288.0
 
 [node name="ItemGiver" parent="." instance=ExtResource("6_uprof")]
 position = Vector2(0, -28)
-items = Array[ExtResource("10_rlx2k")]([SubResource("Resource_mmhoj")])
+items = Array[Resource("res://items/InRunItem.gd")]([SubResource("Resource_fot21")])
 
 [node name="ElementHandler" parent="." instance=ExtResource("9_866w0")]
 unique_name_in_owner = true
@@ -275,5 +272,8 @@ limit_left = 0
 limit_top = 0
 limit_right = 1504
 limit_bottom = 320
+
+[node name="ProjectileEmiter" parent="." instance=ExtResource("20_by5m7")]
+position = Vector2(0, 0)
 
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

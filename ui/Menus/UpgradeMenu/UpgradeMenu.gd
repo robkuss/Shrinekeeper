@@ -47,7 +47,7 @@ func _on_option_3_option_pressed():
 	get_tree().paused = false
 	queue_free()
 
-func get_random_item():
+func get_random_item()-> String:
 	var item_rng = randi_range(0, dungeon.dungeon_settings.get_current_rarity_count(dungeon.current_floor))
 	var common_count = dungeon.dungeon_settings.get_current_common_count(dungeon.current_floor)
 	var uncommon_count = dungeon.dungeon_settings.get_current_uncommon_count(dungeon.current_floor)
@@ -61,12 +61,14 @@ func get_random_item():
 		return  get_random_item_from_folder(rare_foler)
 	elif item_rng < common_count + uncommon_count + rare_count + legendary_count:
 		return  get_random_item_from_folder(legendary_foler)
+	return ""
 
 func get_random_item_from_folder(path: String):
 	var dir = DirAccess.open(path)
 	var files = dir.get_files()
 	var item_count = files.size()
 	var rng = randi_range(0,item_count - 1)
+	print(path+files[rng])
 	return path + files[rng]
 	
 

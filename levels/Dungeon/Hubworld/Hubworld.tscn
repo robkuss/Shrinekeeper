@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dcgxecb2wtr8k" path="res://levels/LevelObjects/DungeonEntrance/DungeonEntrance.tscn" id="3_ejiik"]
 
 [node name="Hubworld" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_n42yc")
 
 [node name="TileMap" type="TileMap" parent="."]

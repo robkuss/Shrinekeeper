@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StunRune" load_steps=3 format=3 uid="uid://uqu62fdbfsr"]
+
+[ext_resource type="Script" path="res://items/_items/Runestones/stun_rune.gd" id="1_67yae"]
+[ext_resource type="Texture2D" uid="uid://cs3angmaeuboj" path="res://assets/InRunItems/RuneStones/RuneStones1.png" id="2_446ij"]
+
+[resource]
+script = ExtResource("1_67yae")
+stun_time = 0.75
+cool_down = 10.0
+item_name = "Stun Runestone"
+description = "A mystic rune. When equipped your next damage stuns enemys for 0.75 seconds. Cooldown is 10 seconds."
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 0
+sprite = ExtResource("2_446ij")

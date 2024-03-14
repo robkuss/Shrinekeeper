@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://blt61i2imthi0" path="res://entities/enemies/BatWasp/electro/bat_wasp_electro.tscn" id="6_x3n0x"]
 
 [node name="Room" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_bp433")
 
 [node name="TileMap" type="TileMap" parent="."]

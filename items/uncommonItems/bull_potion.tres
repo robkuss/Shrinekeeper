@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=6 format=3 uid="uid://bk4cxj5trdpa"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_n80f3"]
+[ext_resource type="Texture2D" uid="uid://bybtax2fy7inn" path="res://assets/InRunItems/PlusMinusItems/PlusMinusItems6.png" id="2_cikil"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="2_sqc6m"]
+
+[sub_resource type="Resource" id="Resource_amwob"]
+script = ExtResource("2_sqc6m")
+stat_type = 4
+value = 15.0
+
+[sub_resource type="Resource" id="Resource_vk2bw"]
+script = ExtResource("2_sqc6m")
+stat_type = 0
+value = -5.0
+
+[resource]
+script = ExtResource("1_n80f3")
+item_name = "Bull Potion"
+description = "This strange potion will give you wings... So dashing feels much easier but your health will take a hit..."
+stats = Array[ExtResource("2_sqc6m")]([SubResource("Resource_amwob"), SubResource("Resource_vk2bw")])
+rarity = 1
+sprite = ExtResource("2_cikil")

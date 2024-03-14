@@ -10,7 +10,6 @@
 [node name="Main" type="Node"]
 
 [node name="Hubworld" parent="." instance=ExtResource("5_eoj8i")]
-y_sort_enabled = true
 
 [node name="Player" parent="Hubworld" groups=["Player"] instance=ExtResource("1_u7spp")]
 z_index = 2

@@ -1,11 +1,11 @@
 [gd_scene load_steps=15 format=3 uid="uid://spkbgst238q5"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_5731c"]
-[ext_resource type="Texture2D" uid="uid://cer4032dfncyb" path="res://assets/tiles/CaveTiles/Dirt.png" id="2_abn6u"]
-[ext_resource type="Texture2D" uid="uid://d0eohqs6ekdmg" path="res://assets/tiles/CaveTiles/DirtGrassTransition2.png" id="3_njpic"]
-[ext_resource type="Texture2D" uid="uid://bmxmmrlxn20uu" path="res://assets/tiles/CaveTiles/DirtGrassTransition.png" id="4_d77wb"]
-[ext_resource type="Texture2D" uid="uid://og7n3vdchaq1" path="res://assets/tiles/CaveTiles/Grass.png" id="5_i1qum"]
-[ext_resource type="Texture2D" uid="uid://crklkav2rv7d3" path="res://assets/tiles/CaveTiles/RockTransitions.png" id="6_ri6id"]
+[ext_resource type="Texture2D" uid="uid://cer4032dfncyb" path="res://assets/Tiles/CaveTiles/Dirt.png" id="2_abn6u"]
+[ext_resource type="Texture2D" uid="uid://d0eohqs6ekdmg" path="res://assets/Tiles/CaveTiles/DirtGrassTransition2.png" id="3_njpic"]
+[ext_resource type="Texture2D" uid="uid://bmxmmrlxn20uu" path="res://assets/Tiles/CaveTiles/DirtGrassTransition.png" id="4_d77wb"]
+[ext_resource type="Texture2D" uid="uid://og7n3vdchaq1" path="res://assets/Tiles/CaveTiles/Grass.png" id="5_i1qum"]
+[ext_resource type="Texture2D" uid="uid://crklkav2rv7d3" path="res://assets/Tiles/CaveTiles/RockTransitions.png" id="6_ri6id"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="7_0b7ou"]
 [ext_resource type="PackedScene" uid="uid://dlobn080amdiw" path="res://entities/enemies/test_enemy/test_enemy.tscn" id="8_fl2qd"]
 
@@ -179,6 +179,7 @@ sources/3 = SubResource("TileSetAtlasSource_aryru")
 sources/4 = SubResource("TileSetAtlasSource_l05bo")
 
 [node name="Room" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_5731c")
 
 [node name="TileMap" type="TileMap" parent="."]

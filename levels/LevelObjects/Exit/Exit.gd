@@ -62,6 +62,8 @@ func activate():
 		$ExitSprite.texture = open_door_gold
 	elif exit_type == Room.RoomTypes.ITEM:
 		$ExitSprite.texture = open_door_gold
+	elif exit_type == Room.RoomTypes.START:
+		$ExitSprite.texture = open_door
 	#$ExitSprite/AnimationPlayer.play("activate")
 
 func deactivate():
@@ -72,5 +74,7 @@ func deactivate():
 		$ExitSprite.texture = closed_door_gold
 	elif exit_type == Room.RoomTypes.ITEM:
 		$ExitSprite.texture = closed_door_gold
+	elif exit_type == Room.RoomTypes.START:
+		$ExitSprite.texture = closed_door
 	#$ExitSprite/AnimationPlayer.play("deactivate")
 	

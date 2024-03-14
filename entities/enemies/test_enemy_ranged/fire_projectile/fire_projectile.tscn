@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3 uid="uid://bjjtpwioby3r4"]
 
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/projectile.gd" id="1_tpvf4"]
-[ext_resource type="Texture2D" uid="uid://wu08oxc3jo6u" path="res://assets/projectiles/fire.png" id="2_5y7j3"]
+[ext_resource type="Texture2D" uid="uid://687vqko6wtwk" path="res://assets/projectiles/fire.png" id="2_5y7j3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_afg5g"]
 atlas = ExtResource("2_5y7j3")

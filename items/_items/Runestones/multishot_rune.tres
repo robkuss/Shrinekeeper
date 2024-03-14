@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MultishotRune" load_steps=3 format=3 uid="uid://cv6wvkt2vr0g7"]
+
+[ext_resource type="Script" path="res://items/_items/Runestones/multishot_rune.gd" id="1_pq21g"]
+[ext_resource type="Texture2D" uid="uid://huw5qsylsgum" path="res://assets/InRunItems/RuneStones/RuneStones3.png" id="2_n6cqp"]
+
+[resource]
+script = ExtResource("1_pq21g")
+item_name = "Multishot Runestone"
+description = "A mystic rune. When equipped your ranged attacks spawns an extra shot."
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 2
+sprite = ExtResource("2_n6cqp")

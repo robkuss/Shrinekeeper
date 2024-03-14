@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SlowRune" load_steps=3 format=3 uid="uid://cljj7ag6uuoqs"]
+
+[ext_resource type="Script" path="res://items/_items/Runestones/slow_rune.gd" id="1_gfc0k"]
+[ext_resource type="Texture2D" uid="uid://be7pulu0r0xc7" path="res://assets/InRunItems/RuneStones/RuneStones2.png" id="2_1vlrc"]
+
+[resource]
+script = ExtResource("1_gfc0k")
+slow_time = 1.5
+cool_down = 10.0
+slow_factor = 0.33
+item_name = "Slow Runestone"
+description = "A mystic rune. When equipped your next damage slows enemys for 1.5 seconds. Cooldown is 10 seconds."
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 0
+sprite = ExtResource("2_1vlrc")

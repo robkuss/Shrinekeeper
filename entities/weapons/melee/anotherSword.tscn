@@ -1,12 +1,13 @@
 [gd_scene load_steps=3 format=3 uid="uid://blt1y3udp3fut"]
 
-[ext_resource type="Texture2D" uid="uid://cr5pexq83afn6" path="res://assets/weapons/sword1/sword1_neutral.png" id="1_up1s2"]
+[ext_resource type="Texture2D" uid="uid://ci7xr5252eh22" path="res://assets/weapons/sword1/sword1_neutral.png" id="1_up1s2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4kqh"]
 radius = 12.0208
 height = 60.0082
 
 [node name="AnotherSword" type="Node2D"]
+z_index = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=6 format=3 uid="uid://bxt0pqsij7es1"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_khv6r"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="2_fol0y"]
+[ext_resource type="Texture2D" uid="uid://ccr1nka6o687f" path="res://assets/InRunItems/PlusMinusItems/PlusMinusItems4.png" id="2_l3hb4"]
+
+[sub_resource type="Resource" id="Resource_x0mrx"]
+script = ExtResource("2_fol0y")
+stat_type = 3
+value = 15.0
+
+[sub_resource type="Resource" id="Resource_c078c"]
+script = ExtResource("2_fol0y")
+stat_type = 5
+value = -5.0
+
+[resource]
+script = ExtResource("1_khv6r")
+item_name = "Magical Mushrooms"
+description = "This mushroom radiates a strong magical Power but consuming it, wont be good for your reflexes..."
+stats = Array[ExtResource("2_fol0y")]([SubResource("Resource_x0mrx"), SubResource("Resource_c078c")])
+rarity = 1
+sprite = ExtResource("2_l3hb4")

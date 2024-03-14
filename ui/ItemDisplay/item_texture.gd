@@ -16,8 +16,11 @@ func _ready():
 		statbox.find_child("StatName").set("theme_override_colors/font_color",ItemHandler.get_stat_color(stat.stat_type))
 		statbox.find_child("StatName").set("theme_override_constants/outline_size",4)
 		statbox.find_child("StatName").set("theme_override_colors/font_out_line_color",Color.WHITE)
-		
-		statbox.find_child("StatValue").text = "+" + str(stat.value)
+		var text: String = ""
+		if stat.value >= 0:
+			text += "+"
+		text += str(stat.value)
+		statbox.find_child("StatValue").text = text
 		statbox.find_child("StatValue").set("theme_override_colors/font_color",Color.BLACK)
 		statbox.find_child("StatValue").set("theme_override_colors/font_color",Color.BLACK)
 		statbox.find_child("StatValue").set("theme_override_constants/outline_size",4)

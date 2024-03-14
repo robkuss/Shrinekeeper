@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://d12mutnhsv6be" path="res://entities/enemies/BatWasp/wind/bat_wasp_wind.tscn" id="4_fxm6m"]
 
 [node name="Room" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_etc4l")
 
 [node name="TileMap" type="TileMap" parent="."]

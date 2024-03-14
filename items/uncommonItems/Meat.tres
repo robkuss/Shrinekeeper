@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=6 format=3 uid="uid://blbfk6h5re2xj"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_g4ixg"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="2_n2nqn"]
+[ext_resource type="Texture2D" uid="uid://ckxr5h7vgxwjo" path="res://assets/InRunItems/PlusMinusItems/PlusMinusItems7.png" id="2_r324l"]
+
+[sub_resource type="Resource" id="Resource_rejr2"]
+script = ExtResource("2_n2nqn")
+stat_type = 0
+value = 15.0
+
+[sub_resource type="Resource" id="Resource_iwqtj"]
+script = ExtResource("2_n2nqn")
+stat_type = 2
+value = -5.0
+
+[resource]
+script = ExtResource("1_g4ixg")
+item_name = "Piece of Meat"
+description = "This delicious piece of meat will increase your hp. But with a full belly you cant fight as dexterous..."
+stats = Array[ExtResource("2_n2nqn")]([SubResource("Resource_rejr2"), SubResource("Resource_iwqtj")])
+rarity = 1
+sprite = ExtResource("2_r324l")

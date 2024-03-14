@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=6 format=3 uid="uid://dif7sye3xws7n"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_rcseb"]
+[ext_resource type="Texture2D" uid="uid://dtg1pnsqtsrfi" path="res://assets/InRunItems/PlusMinusItems/PlusMinusItems5.png" id="2_61qvx"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="2_nayha"]
+
+[sub_resource type="Resource" id="Resource_7vchb"]
+script = ExtResource("2_nayha")
+stat_type = 5
+value = 15.0
+
+[sub_resource type="Resource" id="Resource_2ea30"]
+script = ExtResource("2_nayha")
+stat_type = 4
+value = -5.0
+
+[resource]
+script = ExtResource("1_rcseb")
+item_name = "Scabbard"
+description = "This scabbard will decrease your draw time significantly. But it might be in the way for fast dashing movement"
+stats = Array[ExtResource("2_nayha")]([SubResource("Resource_7vchb"), SubResource("Resource_2ea30")])
+rarity = 1
+sprite = ExtResource("2_61qvx")

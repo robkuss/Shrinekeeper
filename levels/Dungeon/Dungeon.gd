@@ -29,6 +29,9 @@ var damage_dealt: float = 0
 
 var _temp_exit_pos 
 
+signal room_changed
+signal floor_changed
+
 #################### Godot Functions ####################
 
 func _ready():
@@ -43,6 +46,10 @@ func _ready():
 	$Minimap.update_minimap(current_pos)
 	player.find_child("ElevatorNode").current_room_tilemap = current_room.find_child("TileMap")
 	player.taking_damage.connect(add_damage_taken)
+	
+	var item_giver: ItemGiver = player.find_child("ItemGiver")
+	if current_floor == 0 && item_giver != null:
+		item_giver.give_items()
 	
 
 func _on_animation_player_animation_finished(anim_name):
@@ -60,6 +67,7 @@ func _on_animation_player_animation_finished(anim_name):
 	# unpauses game after fade in animation
 	elif anim_name == "fade_in":
 		get_tree().paused = false
+		room_changed.emit()
 	
 #################### Functions ####################
 
@@ -132,6 +140,7 @@ func exit_floor():
 				if room != null:
 					room.queue_free()
 		_ready()
+		floor_changed.emit()
 	else:
 		var exit_menu = load("res://ui/Menus/DungeonExitMenu/DungeonExitMenu.tscn").instantiate()
 		add_child(exit_menu)
@@ -144,6 +153,7 @@ func load_room(pos) -> Room:
 	if layout_array[pos[0]][pos[1]] == Room.RoomTypes.EMPTY:
 		return null
 	var room : Room = load(dungeon_settings.room_path + get_folder_path(pos,0,0) + str(dungeon_array[pos[0]][pos[1]]) + ".tscn").instantiate()
+	room.y_sort_enabled = true
 	room.room_type = layout_array[pos[0]][pos[1]]		
 	room.is_cleared = false
 	room.is_visited = false
@@ -237,7 +247,6 @@ func count_neighbours(i,j):
 		neighbours += 1
 	if j > 0 && (layout_array[i][j - 1] == Room.RoomTypes.BASIC || layout_array[i][j - 1] == Room.RoomTypes.START):
 		neighbours += 1
-	print(str(i) + " " + str(j) + "=" + str(neighbours))
 	return neighbours
 	
 func fill_random_rooms():
@@ -280,7 +289,7 @@ func load_layout():
 			var pos = [i,j]
 			room_array[i].append(load_room(pos))
 
-func add_damage_dealt(dmg:float):
+func add_damage_dealt(dmg:float, enemy: Enemy):
 	damage_dealt += dmg
 
 func add_kill():

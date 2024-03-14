@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bjk0tp173yuiu" path="res://assets/InRunItems/smooth_gem8.png" id="2_8x2tn"]
 [ext_resource type="Script" path="res://items/Stat.gd" id="3_uxiay"]
 
-[sub_resource type="Resource" id="Resource_87kpu"]
+[sub_resource type="Resource" id="Resource_fk6tf"]
 script = ExtResource("3_uxiay")
 stat_type = 5
 value = 15.0
@@ -13,6 +13,6 @@ value = 15.0
 script = ExtResource("1_n4qag")
 item_name = "Smooth Gem of Fury"
 description = "A polished Gemstone. Its not perfect yet. But its strong enraging power is flowing through the stone...."
-stats = Array[ExtResource("3_uxiay")]([SubResource("Resource_87kpu")])
+stats = Array[ExtResource("3_uxiay")]([SubResource("Resource_fk6tf")])
 rarity = 2
 sprite = ExtResource("2_8x2tn")

@@ -11,4 +11,5 @@ func _ready():
 
 # Perform an attack.
 func perform_attack(base_atk):
+	super.perform_attack(base_atk)
 	pass

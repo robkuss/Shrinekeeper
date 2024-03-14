@@ -185,6 +185,12 @@ func apply_perm_upgrades():
 		stats_array[i] = upgrade_stats[i]
 	print("upgrade_stats: ", upgrade_stats)
 
+#Sorry Selina, dass hier wieder rumgepfuscht wird, aber ich brauch ne methode um den 
+# total value von einem Stat zu bekommen, sonnst werde ich noch kirre. Holt nur den aktuellen wert
+# eines types aus dem stat array, relativ harmlos :)
+func get_stat(stat: ItemHandler.StatType) -> float:
+	return stats_array[stat_index_dict.find_key(stat)]
+	
 func game_over():
 	var game_over_screen = preload("res://ui/Menus/GameOverMenu/GameOverMenu.tscn")
 	var go_node = game_over_screen.instantiate()

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=6 format=3 uid="uid://ck35mpvd85ggh"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_xh0e5"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="2_eftot"]
+[ext_resource type="Texture2D" uid="uid://csoftbcr7jl17" path="res://assets/InRunItems/PlusMinusItems/PlusMinusItems2.png" id="2_eldvw"]
+
+[sub_resource type="Resource" id="Resource_y7l5k"]
+script = ExtResource("2_eftot")
+stat_type = 6
+value = 15.0
+
+[sub_resource type="Resource" id="Resource_cb0w8"]
+script = ExtResource("2_eftot")
+stat_type = 3
+value = -5.0
+
+[resource]
+script = ExtResource("1_xh0e5")
+item_name = "Extremely Ugly Boots"
+description = "This are some very ugly boots... But they are SOO comfy. You gain speed, but their ugliness is disturbing your magical power... "
+stats = Array[ExtResource("2_eftot")]([SubResource("Resource_y7l5k"), SubResource("Resource_cb0w8")])
+rarity = 1
+sprite = ExtResource("2_eldvw")

@@ -83,12 +83,20 @@ func _process(delta):
 func _on_button_pressed():
 	var hub_world = load("res://levels/Dungeon/Hubworld/Hubworld.tscn").instantiate()
 	dungeon.remove_child(player)
-	get_tree().root.get_node("Main").add_child(player)
+	hub_world.add_child(player)
 	get_tree().root.get_node("Main").add_child(hub_world)
 	get_tree().paused = false
 	player.toggle_camera()
+	var item_handler : ItemHandler = player.find_child("ItemHandler")
+	var items = item_handler.items
+	for item in items:
+		item_handler.unequip_item(item.item)
+	item_handler.reset_bonus_stats()
 	dungeon.queue_free()
-	pass # Replace with function body.
+	
+	
+	
+
 
 
 func _on_animation_player_animation_finished(anim_name):
