@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Weapon" load_steps=10 format=3 uid="uid://d0lju1sje7rpe"]
+
+[ext_resource type="Texture2D" uid="uid://csny8proug0lb" path="res://assets/weapons/axe/axe_electric.png" id="1_ti77v"]
+[ext_resource type="Texture2D" uid="uid://d4kq3ctnhlbds" path="res://assets/weapons/axe/axe_fire.png" id="2_o3we3"]
+[ext_resource type="Texture2D" uid="uid://52lpxkt56lnp" path="res://assets/weapons/axe/axe_ice.png" id="3_86jx4"]
+[ext_resource type="Texture2D" uid="uid://bcwmghvwva7mv" path="res://assets/weapons/axe/axe_nature.png" id="4_y6pml"]
+[ext_resource type="Texture2D" uid="uid://ia2ixlqcjdc3" path="res://assets/weapons/axe/axe_neutral.png" id="5_bxipt"]
+[ext_resource type="Texture2D" uid="uid://vjlkjdgvl4po" path="res://assets/weapons/axe/axe_poison.png" id="6_hdsbx"]
+[ext_resource type="PackedScene" uid="uid://b0btefdk00e72" path="res://entities/weapons/melee/axe.tscn" id="7_uhlqs"]
+[ext_resource type="Script" path="res://data/models/weapon.gd" id="8_h1nmn"]
+[ext_resource type="Texture2D" uid="uid://dauljpagcokra" path="res://assets/weapons/axe/axe_wind.png" id="9_2o3r4"]
+
+[resource]
+script = ExtResource("8_h1nmn")
+name = "Axe"
+type = 0
+damage = 150
+combat_speed = 45
+scene = ExtResource("7_uhlqs")
+neutral_img = ExtResource("5_bxipt")
+electro_img = ExtResource("1_ti77v")
+ice_img = ExtResource("3_86jx4")
+fire_img = ExtResource("2_o3we3")
+nature_img = ExtResource("4_y6pml")
+wind_img = ExtResource("9_2o3r4")
+poison_img = ExtResource("6_hdsbx")

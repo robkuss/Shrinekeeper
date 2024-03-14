@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Weapon" load_steps=10 format=3 uid="uid://7ocsrr80gb30"]
+
+[ext_resource type="Texture2D" uid="uid://b3h8kjidutitx" path="res://assets/weapons/magic_staff/magic_staff_electric.png" id="1_7ks6r"]
+[ext_resource type="Texture2D" uid="uid://c0875b4n6rtc" path="res://assets/weapons/magic_staff/magic_staff_fire.png" id="2_y7vdu"]
+[ext_resource type="Texture2D" uid="uid://cl40hq8smbpox" path="res://assets/weapons/magic_staff/magic_staff_ice.png" id="3_c8yon"]
+[ext_resource type="Texture2D" uid="uid://dqwlereumnir2" path="res://assets/weapons/magic_staff/magic_staff_nature.png" id="4_6il56"]
+[ext_resource type="Texture2D" uid="uid://dkbbuao34smad" path="res://assets/weapons/magic_staff/magic_staff_neutral.png" id="5_m3hdx"]
+[ext_resource type="Texture2D" uid="uid://btacdpj6lvxpe" path="res://assets/weapons/magic_staff/magic_staff_poison.png" id="6_rhhv3"]
+[ext_resource type="PackedScene" uid="uid://b4v2s3475dtce" path="res://entities/weapons/ranged/magic_staff.tscn" id="7_5aste"]
+[ext_resource type="Script" path="res://data/models/weapon.gd" id="8_ai23m"]
+[ext_resource type="Texture2D" uid="uid://dnxqehbkm60qp" path="res://assets/weapons/magic_staff/magic_staff_wind.png" id="9_rfk17"]
+
+[resource]
+script = ExtResource("8_ai23m")
+name = "MagicStaff"
+type = 1
+damage = 150
+combat_speed = 45
+scene = ExtResource("7_5aste")
+neutral_img = ExtResource("5_m3hdx")
+electro_img = ExtResource("1_7ks6r")
+ice_img = ExtResource("3_c8yon")
+fire_img = ExtResource("2_y7vdu")
+nature_img = ExtResource("4_6il56")
+wind_img = ExtResource("9_rfk17")
+poison_img = ExtResource("6_rhhv3")

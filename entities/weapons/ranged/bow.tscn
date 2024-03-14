@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://csw1i2d5r05vr"]
+
+[ext_resource type="Texture2D" uid="uid://c73ydvg33b3vj" path="res://assets/weapons/bow/bow_neutral.png" id="1_8oqm0"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4kqh"]
+radius = 8.48528
+height = 55.1543
+
+[node name="Bow" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_8oqm0")
+
+[node name="Hitbox" type="Area2D" parent="." groups=["WeaponHitbox"]]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(5, -5)
+rotation = -0.785398
+shape = SubResource("CapsuleShape2D_g4kqh")

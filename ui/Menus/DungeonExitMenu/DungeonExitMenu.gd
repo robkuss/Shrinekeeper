@@ -31,19 +31,22 @@ func _ready():
 	kills = float(dungeon.total_kills)
 	dealt = dungeon.damage_dealt
 	taken = dungeon.damage_taken
-	unlocks = dungeon.dungeon_settings.unlocks
 	
 	mats_label.text = str(cur_mats)
 	kills_label.text = str(cur_kills)
 	dealt_label.text = str(cur_dealt)
 	taken_label.text = str(cur_taken)
 	
-	unlocked_label.text = unlocks.dungeon_name
-	# unlock next dungeon
-	unlocks.set_locked(false)
+	if (dungeon.dungeon_settings.dungeon_name != "Volcano Dungeon"):
+		# unlock next dungeon
+		unlocks = dungeon.dungeon_settings.unlocks
+		unlocks.set_locked(false)
+		unlocked_label.text = unlocks.dungeon_name
+	else:
+		unlocked_label.text = "All Dungeons!"
+	
 	dungeon.dungeon_settings.is_cleared = true
 	
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
