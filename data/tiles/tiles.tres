@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=37 format=3 uid="uid://dm1it856r7ue3"]
+[gd_resource type="TileSet" load_steps=41 format=3 uid="uid://dm1it856r7ue3"]
 
 [ext_resource type="Texture2D" uid="uid://cer4032dfncyb" path="res://assets/Tiles/CaveTiles/Dirt.png" id="1_5vcdi"]
 [ext_resource type="Texture2D" uid="uid://d0eohqs6ekdmg" path="res://assets/Tiles/CaveTiles/DirtGrassTransition2.png" id="2_6vxqg"]
@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://dljsjxyixh0x" path="res://assets/Tiles/VolcanoTiles/Holes.png" id="10_8jenk"]
 [ext_resource type="Texture2D" uid="uid://cu44xtl0uuxph" path="res://assets/Tiles/RiverTiles/Tree.png" id="10_sjo1b"]
 [ext_resource type="Texture2D" uid="uid://gddlujelwy2h" path="res://assets/Tiles/SwampTiles/SwampTiles.png" id="11_53dev"]
+[ext_resource type="Texture2D" uid="uid://be71l7e4yfte8" path="res://assets/objects/Elemental/ElementExplanationBoards.png" id="11_uafj3"]
+[ext_resource type="Texture2D" uid="uid://n8xffwri6g31" path="res://assets/Tiles/SwampTiles/DeadTree.png" id="12_dgxtf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j01y4"]
 texture = ExtResource("1_5vcdi")
@@ -563,6 +565,100 @@ texture_region_size = Vector2i(32, 32)
 0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:0/0/physics_layer_0/angular_velocity = 0.0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -12, 8, -12, 8, 8, 0, 8, 0, 4, -8, 4, -8, -8, -4, -8, -4, -12)
+0:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_1/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6q236"]
+texture = ExtResource("11_uafj3")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, -8, 16, 16, 16, 16, 0)
+0:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_1/angular_velocity = 0.0
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, -16, 16, 8, 16, 8, 0)
+1:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_1/angular_velocity = 0.0
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_0/angular_velocity = 0.0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, -8, 16, 16, 16, 16, 0)
+0:1/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_1/angular_velocity = 0.0
+1:1/0 = 0
+1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_0/angular_velocity = 0.0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, -16, 16, 8, 16, 8, 0)
+1:1/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_1/angular_velocity = 0.0
+1:2/0 = 0
+1:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:2/0/physics_layer_0/angular_velocity = 0.0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, -16, 16, 8, 16, 8, 0)
+1:2/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+1:2/0/physics_layer_1/angular_velocity = 0.0
+2:2/0 = 0
+2:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:2/0/physics_layer_0/angular_velocity = 0.0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, -8, 16, 16, 16, 16, 0)
+2:2/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+2:2/0/physics_layer_1/angular_velocity = 0.0
+0:2/0 = 0
+0:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:2/0/physics_layer_0/angular_velocity = 0.0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, -8, 16, 16, 16, 16, 0)
+0:2/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:2/0/physics_layer_1/angular_velocity = 0.0
+3:2/0 = 0
+3:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:2/0/physics_layer_0/angular_velocity = 0.0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, -16, 16, 8, 16, 8, 0)
+3:2/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+3:2/0/physics_layer_1/angular_velocity = 0.0
+3:1/0 = 0
+3:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_0/angular_velocity = 0.0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, -16, 16, 8, 16, 8, 0)
+3:1/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_1/angular_velocity = 0.0
+2:1/0 = 0
+2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_0/angular_velocity = 0.0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, -8, 16, 16, 16, 16, 0)
+2:1/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_1/angular_velocity = 0.0
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, -8, 16, 16, 16, 16, 0)
+2:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_1/angular_velocity = 0.0
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, -16, 16, 8, 16, 8, 0)
+3:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_1/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k1tpk"]
+texture = ExtResource("12_dgxtf")
+texture_region_size = Vector2i(64, 64)
+0:0/animation_columns = 6
+0:0/animation_speed = 4.0
+0:0/animation_frame_0/duration = 1.0
+0:0/animation_frame_1/duration = 1.0
+0:0/animation_frame_2/duration = 1.0
+0:0/animation_frame_3/duration = 1.0
+0:0/animation_frame_4/duration = 1.0
+0:0/animation_frame_5/duration = 1.0
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 16, -16, 32, 16, 32, 16, 16)
 0:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 0:0/0/physics_layer_1/angular_velocity = 0.0
 
@@ -1831,3 +1927,5 @@ sources/14 = SubResource("TileSetAtlasSource_tx1r0")
 sources/15 = SubResource("TileSetAtlasSource_fd6io")
 sources/16 = SubResource("TileSetAtlasSource_sgdms")
 sources/17 = SubResource("TileSetAtlasSource_dtab6")
+sources/18 = SubResource("TileSetAtlasSource_6q236")
+sources/19 = SubResource("TileSetAtlasSource_k1tpk")
