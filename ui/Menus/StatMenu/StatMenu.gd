@@ -52,16 +52,19 @@ func _input(event):
 		trigger_menu()
 
 func trigger_menu():
-	is_open = !is_open
-	$CanvasLayer/InteractionSymbol.visible = !is_open
-	$CanvasLayer/Background/CloseButton.visible = is_open
-	get_tree().paused = is_open
-	
-	if is_open:
+	if !get_tree().paused && !is_open: 
+		is_open = true
+		$CanvasLayer/InteractionSymbol.visible = false
+		$CanvasLayer/Background/CloseButton.visible = true
+		get_tree().paused = true
 		load_stats()
-		$CanvasLayer/AnimationPlayer.play("open")
-	else:
+		$CanvasLayer/AnimationPlayer.play("open")	
+	elif is_open:
 		$CanvasLayer/AnimationPlayer.play_backwards("open")
+		is_open = false
+		$CanvasLayer/InteractionSymbol.visible = true
+		$CanvasLayer/Background/CloseButton.visible = false
+		get_tree().paused = false
 		
 	
 

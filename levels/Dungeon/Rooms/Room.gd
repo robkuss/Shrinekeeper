@@ -28,7 +28,7 @@ var materials = preload("res://items/materials/material.tscn")
 
 var is_cleared = false
 var is_visited = false
-
+var item_statue: ItemStatue
 @onready var dungeon_settings: DungeonSettings = get_tree().root.get_node("Main/Dungeon").dungeon_settings
 
 @onready var player = get_tree().get_first_node_in_group("Player")
@@ -121,7 +121,6 @@ func boss_cleared():
 	add_child(floor_exit)
 	
 func item_room_cleared():
-	var item_statue: ItemStatue = load("res://levels/LevelObjects/ItemStatue/ItemStatue.tscn").instantiate()
 	var screen_size = get_viewport_rect().size
 	item_statue.position = Vector2(screen_size.x / 2, screen_size.y / 2)
 	add_child(item_statue)

@@ -1,5 +1,5 @@
 extends Control
-
+class_name MaterialHandler
 var amount: int
 var menu_is_open = false
 func add_material(add_amount: int):

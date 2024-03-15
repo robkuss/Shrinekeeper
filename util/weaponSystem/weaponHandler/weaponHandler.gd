@@ -11,7 +11,7 @@ var active_weapon: Weapon
 @export var _weapon_scene: PackedScene
 
 # Required nodes
-@onready var holder: Node2D = get_parent()
+@onready var holder: Player = get_parent()
 
 ############################## FUNCTIONS ##############################
 

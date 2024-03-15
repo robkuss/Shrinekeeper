@@ -1,7 +1,7 @@
 extends Node2D
 var seed_length = 8
 var allowed_chars = "[A-Za-z0-9]"
-var seed_input_field
+var seed_input_field: LineEdit
 var dungeon = preload("res://levels/Dungeon/Dungeon.tscn")
 @export var dungeon_settings :Array[DungeonSettings]
 @onready var player: Node2D = get_tree().get_first_node_in_group("Player")
@@ -18,10 +18,13 @@ func _ready():
 	#		settings.set_locked(false)
 			
 	cur_index = 0
-	load_dungeon(cur_index)
-	get_tree().paused = true
 	seed_input_field = $VBoxContainer/MarginContainer2/SeedInput
 	seed_input_field.set_text(Dungeon.generate_random_seed())
+	load_dungeon(cur_index)
+	get_tree().paused = true
+	
+		
+	
 
 
 func _on_seed_input_text_changed(new_text):
@@ -42,7 +45,7 @@ func _on_seed_input_text_changed(new_text):
 
 func _on_random_seed_button_button_up():
 	seed_input_field.set_text(Dungeon.generate_random_seed())
-	$VBoxContainer/Buttons/StartButton.disabled = false
+	$VBoxContainer/Buttons/StartButton.disabled = cur_setting.is_locked
 
 
 func _on_cancel_button_pressed():
@@ -61,6 +64,7 @@ func _on_start_button_pressed():
 	var hubworld = get_tree().get_root().get_node("Main/Hubworld")
 	if hubworld != null:
 		hubworld.queue_free()
+	player.toggle_camera()
 	queue_free()
 
 func load_dungeon(i: int):
@@ -89,6 +93,16 @@ func load_dungeon(i: int):
 	$VBoxContainer/HBoxContainer/MarginContainer/LeftButton.disabled = cur_index <= 0
 	$VBoxContainer/HBoxContainer/MarginContainer4/Control/RightButton.disabled = cur_index > dungeon_settings.size() - 2
 	
+	seed_input_field.editable = cur_setting.is_cleared
+	seed_input_field.secret = !cur_setting.is_cleared
+	$VBoxContainer/MarginContainer/RandomSeedButton.disabled = !cur_setting.is_cleared
+	if !cur_setting.is_cleared:
+		seed_input_field.set_text(Dungeon.generate_random_seed())
+		$VBoxContainer/MarginContainer/RandomSeedButton.text = "Clear To Unlock Seeds"
+	else:
+		$VBoxContainer/MarginContainer/RandomSeedButton.text = "Generate Random Seed"
+		
+		
 func unlock_next_dungeon(i: int):
 	cur_setting = dungeon_settings[i]
 	if (cur_setting.dungeon_name == "Volcano Dungeon"):

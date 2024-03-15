@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bhi5sxr6u4ul3"]
+[gd_scene load_steps=7 format=3 uid="uid://bhi5sxr6u4ul3"]
 
 [ext_resource type="Texture2D" uid="uid://dfi5rj5bjx55s" path="res://assets/InRunItems/armor_shard.png" id="1_pr6rr"]
 [ext_resource type="Script" path="res://ui/ItemDisplay/item_texture.gd" id="2_8tjlf"]
@@ -33,9 +33,50 @@ tracks/1/keys = {
 "values": [Color(0.560784, 0, 0, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_s7uju"]
+resource_name = "remove"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(21, 21)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4ccux"]
 _data = {
-"new_item": SubResource("Animation_i2m71")
+"new_item": SubResource("Animation_i2m71"),
+"remove": SubResource("Animation_s7uju")
 }
 
 [node name="ItemTexture" type="TextureRect"]
@@ -43,6 +84,8 @@ process_mode = 3
 z_index = 1
 texture_filter = 1
 custom_minimum_size = Vector2(16, 16)
+offset_right = 42.0
+offset_bottom = 42.0
 texture = ExtResource("1_pr6rr")
 script = ExtResource("2_8tjlf")
 
@@ -52,10 +95,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -1.0
-offset_top = 20.0
-offset_right = 1.0
-offset_bottom = 25.0
+offset_left = -2.0
+offset_top = 7.0
+offset_right = 2.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -64,7 +107,7 @@ theme_override_constants/outline_size = 4
 theme_override_constants/line_spacing = -6
 theme_override_fonts/font = ExtResource("3_mu1hi")
 theme_override_font_sizes/font_size = 16
-text = "Very Long Name"
+text = "LONG TEST TEST  TEST AAAAAAAAAA"
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -90,7 +133,7 @@ horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="ColorRect" type="ColorRect" parent="."]
-modulate = Color(1, 1, 1, 0.431373)
+modulate = Color(1, 1, 1, 0.926203)
 z_index = -1
 layout_mode = 1
 anchors_preset = -1
@@ -103,6 +146,7 @@ offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+color = Color(0.560784, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -118,5 +162,7 @@ mouse_filter = 2
 theme_override_constants/separation = -8
 alignment = 2
 
+[connection signal="button_pressed" from="." to="." method="_on_button_pressed"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
