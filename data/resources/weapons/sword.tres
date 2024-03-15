@@ -14,7 +14,7 @@
 script = ExtResource("1_vouyn")
 name = "Sword"
 type = 0
-damage = 100
+damage = 20
 combat_speed = 60
 scene = ExtResource("1_6br7d")
 neutral_img = ExtResource("5_wf5ys")

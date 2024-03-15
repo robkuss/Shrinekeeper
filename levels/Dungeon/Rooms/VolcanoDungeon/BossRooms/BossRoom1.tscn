@@ -45,3 +45,4 @@ position = Vector2(-74.4011, 101.118)
 
 [node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_7adfn")]
 position = Vector2(391.401, 81.882)
+health = 10.0

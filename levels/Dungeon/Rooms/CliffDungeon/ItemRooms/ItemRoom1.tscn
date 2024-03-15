@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://7p34vif7eju7" path="res://levels/Dungeon/Goals/TimerGoal/TimerGoal.tscn" id="2_uvrbc"]
 
 [node name="Room" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_0yeih")
 
 [node name="TileMap" type="TileMap" parent="."]

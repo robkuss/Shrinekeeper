@@ -64,8 +64,6 @@ var dashing = false
 var dash_blocked = false
 
 #variables for Cooldown Bar
-@onready var weapon : Weapon = $WeaponHandler.active_weapon
-@onready var weapon_node : Node2D = $WeaponHandler._get_active_weapon_node()
 
 signal attack
 signal interact
@@ -115,20 +113,20 @@ func _physics_process(delta):
 			if (velocity.x > SPEED if velocity.x > 0 else velocity.x < -SPEED):
 				velocity.x = SPEED if velocity.x > 0 else -SPEED
 			velocity.x = move_toward(velocity.x, 0, SPEED / INERTIA)
-	
-		if Input.is_action_just_pressed("ui_left"):
-			%AnimatedSprite2D.flip_h = true
-		
-		if Input.is_action_just_pressed("ui_right"):
-			%AnimatedSprite2D.flip_h = false
-		
 		%AnimatedSprite2D.play("idle" if velocity.x == 0 and velocity.y == 0 else "run")
+		
+		if get_global_mouse_position().x > position.x:
+			%AnimatedSprite2D.flip_h = false
+		else:
+			%AnimatedSprite2D.flip_h = true
 	if Input.is_action_just_pressed("interact"):
 		interact.emit()
 		
 	if Input.is_action_just_pressed("heal"):
 		use_flask()
-		
+	
+	if Input.is_action_just_pressed("switchWeapon"):
+		switch_weapon()	
 	##Attack CoolDown Progressbar:
 	update_weapon_cooldown_bar()
 		
@@ -187,6 +185,12 @@ func apply_perm_upgrades():
 		stats_array[i] = upgrade_stats[i]
 	print("upgrade_stats: ", upgrade_stats)
 
+#Sorry Selina, dass hier wieder rumgepfuscht wird, aber ich brauch ne methode um den 
+# total value von einem Stat zu bekommen, sonnst werde ich noch kirre. Holt nur den aktuellen wert
+# eines types aus dem stat array, relativ harmlos :)
+func get_stat(stat: ItemHandler.StatType) -> float:
+	return stats_array[stat_index_dict.find_key(stat)]
+	
 func game_over():
 	var game_over_screen = preload("res://ui/Menus/GameOverMenu/GameOverMenu.tscn")
 	var go_node = game_over_screen.instantiate()
@@ -195,6 +199,8 @@ func game_over():
 	
 func update_weapon_cooldown_bar():
 	#print(weapon.combat_speed, weapon_node.get_node("WeaponUtils/CombatSpeed").time_left)
+	var weapon_node = $WeaponHandler._get_active_weapon_node()
+	var weapon = $WeaponHandler.active_weapon
 	if weapon_node.is_on_cooldown:
 		$ProgressBar.visible = true
 		$ProgressBar.value = $ProgressBar.max_value - (weapon_node.get_node("WeaponUtils/CombatSpeed").time_left * 100 /
@@ -217,3 +223,10 @@ func collect_element_orb(type: Elements.ElementType):
 func toggle_camera():
 	var camera = find_child("Camera2D")
 	camera.enabled = !camera.enabled
+
+func switch_weapon():
+	if $WeaponHandler.active_weapon == $WeaponHandler.weapons[0]:
+		$WeaponHandler.switch_to_weapon($WeaponHandler.weapons[1])
+	else:
+		$WeaponHandler.switch_to_weapon($WeaponHandler.weapons[0])
+

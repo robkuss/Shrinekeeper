@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://cxmnlbsy04e4v"]
+
+[ext_resource type="Script" path="res://entities/player/projectiles/player_projectile.gd" id="1_2dfkn"]
+[ext_resource type="Texture2D" uid="uid://iea8usoned1s" path="res://assets/projectiles/test_projectile/test_projectile.png" id="2_5fc33"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h30to"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5fc33")
+}],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_57fmm"]
+
+[node name="player_projectile" type="Node2D"]
+script = ExtResource("1_2dfkn")
+base_damage = 35.0
+speed = 200.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_h30to")
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CircleShape2D_57fmm")

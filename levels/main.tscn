@@ -1,13 +1,19 @@
-[gd_scene load_steps=7 format=3 uid="uid://vvk1iegn3eu3"]
+[gd_scene load_steps=8 format=3 uid="uid://vvk1iegn3eu3"]
 
 [ext_resource type="Script" path="res://data/save_system/save_system.gd" id="1_2krlq"]
 [ext_resource type="PackedScene" uid="uid://dde7o0dvhsr0o" path="res://entities/player/player.tscn" id="1_u7spp"]
 [ext_resource type="PackedScene" uid="uid://cxbsko1rh7dao" path="res://levels/Dungeon/Hubworld/Hubworld.tscn" id="5_eoj8i"]
 [ext_resource type="PackedScene" uid="uid://b14kja8jt5n1y" path="res://util/signalHandler/signalHandler.tscn" id="6_kj7ek"]
+[ext_resource type="PackedScene" uid="uid://dehmjtykpt0w6" path="res://ui/Menus/ShopkeeperMenu/ShopkeeperMenu.tscn" id="7_8euns"]
 [ext_resource type="Script" path="res://ui/ui_root.gd" id="7_16yue"]
 [ext_resource type="PackedScene" uid="uid://b6cdb0pmc0gq5" path="res://ui/WeaponDisplay/weaponDialogue.tscn" id="8_doyxd"]
 
 [node name="Main" type="Node"]
+
+[node name="Hubworld" parent="." instance=ExtResource("5_eoj8i")]
+
+[node name="Player" parent="Hubworld" groups=["Player"] instance=ExtResource("1_u7spp")]
+z_index = 2
 
 [node name="SaveSystem" type="Node" parent="."]
 script = ExtResource("1_2krlq")
@@ -23,8 +29,4 @@ process_mode = 3
 script = ExtResource("7_16yue")
 weapon_dialogue_scene = ExtResource("8_doyxd")
 
-[node name="Hubworld" parent="." instance=ExtResource("5_eoj8i")]
-y_sort_enabled = true
-
-[node name="Player" parent="Hubworld" groups=["Player"] instance=ExtResource("1_u7spp")]
-z_index = 2
+[node name="ShopkeeperMenu" parent="." instance=ExtResource("7_8euns")]

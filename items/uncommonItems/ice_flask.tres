@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ElementalFlask" load_steps=4 format=3 uid="uid://dsgoivo5ir5br"]
+
+[ext_resource type="Resource" uid="uid://negheiw4hos8" path="res://data/resources/elements/ice.tres" id="1_up43b"]
+[ext_resource type="Script" path="res://items/_items/flask/elemental_flask.gd" id="2_8f2yk"]
+[ext_resource type="Texture2D" uid="uid://dfgky7kxb6f3n" path="res://assets/InRunItems/Flasks/Flasks4.png" id="3_xu0su"]
+
+[resource]
+script = ExtResource("2_8f2yk")
+element = ExtResource("1_up43b")
+base_damage = 75.0
+cool_down = 10.0
+puddle_life_time = 4.0
+item_name = "Ice Flask"
+description = "This flask contains a powerfull icy liquid, which will burst and leave a damaging puddle on the ground when hit. Scales with Magic. "
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 1
+sprite = ExtResource("3_xu0su")

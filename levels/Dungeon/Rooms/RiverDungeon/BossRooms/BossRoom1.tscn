@@ -39,4 +39,4 @@ layer_2/tile_data = PackedInt32Array(0, 262153, 0, 1, 327689, 0, 2, 327689, 0, 3
 
 [node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_6rbkb")]
 position = Vector2(321, 181)
-health = 10.0
+health = 100.0

@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="DungeonSettings" load_steps=4 format=3 uid="uid://bq42g86mcacla"]
+[gd_resource type="Resource" script_class="DungeonSettings" load_steps=4 format=3 uid="uid://b637bgnpqtgpr"]
 
-[ext_resource type="Texture2D" uid="uid://cfhs7htequjn5" path="res://assets/Tiles/Previews/ForestPreview.png" id="1_gynyu"]
+[ext_resource type="Texture2D" uid="uid://bchm5v0ipl2aj" path="res://assets/Tiles/Previews/ForestPreview.png" id="1_gynyu"]
 [ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="2_fj6xv"]
 [ext_resource type="Resource" uid="uid://tnusgib7h8ky" path="res://data/resources/dungeonSettings/swamp_dungeon.tres" id="3_xbr2t"]
 
@@ -11,8 +11,8 @@ preview = ExtResource("1_gynyu")
 is_locked = true
 is_cleared = false
 unlocks = ExtResource("3_xbr2t")
-total_floor_count = 5
-start_room_count = 7
+total_floor_count = 1
+start_room_count = 5
 room_increase = 2
 room_path = "res://levels/Dungeon/Rooms/ForestDungeon/"
 common_start_chance = 75

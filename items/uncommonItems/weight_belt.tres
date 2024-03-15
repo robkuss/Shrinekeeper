@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="InRunItem" load_steps=6 format=3 uid="uid://cnm5fh5agv5hq"]
+
+[ext_resource type="Script" path="res://items/InRunItem.gd" id="1_dov4b"]
+[ext_resource type="Texture2D" uid="uid://bfv8nlfdgi42r" path="res://assets/InRunItems/PlusMinusItems/PlusMinusItems1.png" id="2_b1j0n"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_q7xyv"]
+
+[sub_resource type="Resource" id="Resource_w14s0"]
+script = ExtResource("3_q7xyv")
+stat_type = 1
+value = 15.0
+
+[sub_resource type="Resource" id="Resource_84sgy"]
+script = ExtResource("3_q7xyv")
+stat_type = 6
+value = -5.0
+
+[resource]
+script = ExtResource("1_dov4b")
+item_name = "Weighted Belt"
+description = "A Belt with heavy weights. Wearing this belt will increase your strength but slow you down"
+stats = Array[ExtResource("3_q7xyv")]([SubResource("Resource_w14s0"), SubResource("Resource_84sgy")])
+rarity = 1
+sprite = ExtResource("2_b1j0n")

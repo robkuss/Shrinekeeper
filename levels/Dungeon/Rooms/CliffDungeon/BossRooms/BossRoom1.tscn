@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bf6wca41s1fgq" path="res://entities/enemies/hirspinne/hirspinne.tscn" id="4_2lay4"]
 
 [node name="Room" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_7rydj")
 
 [node name="TileMap" type="TileMap" parent="."]
@@ -45,3 +46,4 @@ position = Vector2(-74.4011, 101.118)
 
 [node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_2lay4")]
 position = Vector2(392.401, 75.882)
+health = 10.0

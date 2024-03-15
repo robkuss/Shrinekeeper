@@ -2,7 +2,7 @@ extends Node2D
 class_name PopupText
 var color: Color = Color.WHITE
 var text : String
-var is_dropping: bool = false
+@export var is_dropping: bool = false
 
 func _ready():
 	$text.add_theme_color_override("font_color",color)

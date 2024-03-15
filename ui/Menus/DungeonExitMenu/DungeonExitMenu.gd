@@ -31,21 +31,22 @@ func _ready():
 	kills = float(dungeon.total_kills)
 	dealt = dungeon.damage_dealt
 	taken = dungeon.damage_taken
-	unlocks = dungeon.dungeon_settings.unlocks
 	
 	mats_label.text = str(cur_mats)
 	kills_label.text = str(cur_kills)
 	dealt_label.text = str(cur_dealt)
 	taken_label.text = str(cur_taken)
-	unlocked_label.text = unlocks.dungeon_name
 	
-	# unlock next dungeon
-	unlocks.set_locked(false)
+	if (dungeon.dungeon_settings.dungeon_name != "Volcano Dungeon"):
+		# unlock next dungeon
+		unlocks = dungeon.dungeon_settings.unlocks
+		unlocks.set_locked(false)
+		unlocked_label.text = unlocks.dungeon_name
+	else:
+		unlocked_label.text = "All Dungeons!"
 	
 	dungeon.dungeon_settings.is_cleared = true
 	
-	pass # Replace with function body.
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -85,12 +86,20 @@ func _process(delta):
 func _on_button_pressed():
 	var hub_world = load("res://levels/Dungeon/Hubworld/Hubworld.tscn").instantiate()
 	dungeon.remove_child(player)
-	get_tree().root.get_node("Main").add_child(player)
+	hub_world.add_child(player)
 	get_tree().root.get_node("Main").add_child(hub_world)
 	get_tree().paused = false
 	player.toggle_camera()
+	var item_handler : ItemHandler = player.find_child("ItemHandler")
+	var items = item_handler.items
+	for item in items:
+		item_handler.unequip_item(item.item)
+	item_handler.reset_bonus_stats()
 	dungeon.queue_free()
-	pass # Replace with function body.
+	
+	
+	
+
 
 
 func _on_animation_player_animation_finished(anim_name):

@@ -15,14 +15,29 @@ var in_weapon_range: bool = false
 @onready var element_handler: ElementHandler = %ElementHandler
 @onready var dungeon: Dungeon = get_tree().root.get_node("Main/Dungeon")
 
+#Status effect vars
+var is_stunned: bool = false
+# for slow
+var is_slowed: bool = false
+var speed_factor : float = 1
+#signals
 signal is_killed
-signal damage_taken(dmg: float)
+signal damage_taken(dmg: float, enemy: Enemy)
+
 func _ready():
 	$HitBox/CollisionShape2D.shape.radius = attack_range
 	damage_taken.connect(dungeon.add_damage_dealt)
 	is_killed.connect(dungeon.add_kill)
 
-
+# also mit der funktion sollen gegner gemoved werden. fuer stuns undso
+func move(dir: Vector2, speed: float = movement_speed):
+	speed *= speed_factor
+	if !is_stunned:
+		velocity = dir * speed
+	else:
+		velocity = Vector2.ZERO
+	move_and_slide()
+	
 func death():
 	is_killed.emit()
 	drops()
@@ -48,7 +63,7 @@ func take_damage(damage : float, element : Element = null, temp_handler : Elemen
 		temp_handler.add_element(element.value)
 	var eff = temp_handler.calculate_effectiveness(element_handler)
 	var new_damage = damage * eff
-	damage_taken.emit(new_damage)
+	damage_taken.emit(new_damage,self)
 	spawn_dmg_number(new_damage, eff)
 	health = max(0, health - new_damage)
 	print("Damage: ", new_damage, " - Factor: ", eff, " - Damage total: ", damage)
@@ -71,17 +86,24 @@ func _on_weapon_hit(properties: Dictionary):
 #			death()
 
 func spawn_dmg_number(dmg: float, eff:float):
+	var color: Color
+	if eff < 1:
+		color = Color.DIM_GRAY
+	elif eff == 1:
+		color = Color.WHITE
+	else:
+		color = Color.DARK_RED
+	spawn_status_text(str(dmg), color)
+
+#jetzt auch fuer text
+
+func spawn_status_text(text:String, color:Color):
 	var number_obj: PopupText = load("res://ui/PopupText/PopupText.tscn").instantiate()
 	number_obj.global_position = global_position
-	number_obj.text = str(dmg)
-	if eff < 1:
-		number_obj.color = Color.DIM_GRAY
-	elif eff == 1:
-		number_obj.color = Color.WHITE
-	else:
-		number_obj.color = Color.DARK_RED
+	number_obj.text = text
+	number_obj.color = color
 	dungeon.current_room.add_child(number_obj)
-
+	
 func _on_area_2d_area_entered(area):
 	if area.is_in_group("WeaponHitbox"):
 		in_weapon_range = true
@@ -90,3 +112,22 @@ func _on_area_2d_area_entered(area):
 func _on_area_2d_area_exited(area):
 	if area.is_in_group("WeaponHitbox"):
 		in_weapon_range = false
+
+#braucht keine erklaerung i guess
+func stun():
+	is_stunned = true
+	await get_tree().create_timer(0.1).timeout
+	spawn_status_text("STUNNNED",Color(0.2,0.2,0.2))
+	
+func unstun():
+	is_stunned = false
+	
+func slow(slow_factor: float):
+	is_slowed = true
+	speed_factor = slow_factor
+	await get_tree().create_timer(0.1).timeout
+	spawn_status_text("SLOWED",Color(0.2,0.2,0.2))
+	
+func unslow():
+	is_slowed = false
+	speed_factor = 1

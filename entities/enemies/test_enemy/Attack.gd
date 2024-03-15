@@ -30,10 +30,10 @@ func update():
 		$"../../AnimatedSprite2D".flip_h = true
 	else:
 		$"../../AnimatedSprite2D".flip_h = false
-	enemy.velocity = -direction.normalized() * enemy.movement_speed
-	enemy.move_and_slide()
+	enemy.move(-direction.normalized())
 	
 func attack():
-	if (enemy.position - player.position).length() <= enemy.attack_range / 2:
+	
+	if !enemy.is_stunned && (enemy.position - player.position).length() <= enemy.attack_range / 2:
 		player.take_damage(enemy.attack_power)
 	collision_shape.disabled = false

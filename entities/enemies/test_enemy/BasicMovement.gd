@@ -19,8 +19,7 @@ func update():
 	$"../../AnimatedSprite2D".play("move")
 	if timer.is_stopped():
 		timer.start(randf_range(0.5, 2.5))
-	enemy.velocity = direction * enemy.movement_speed
-	enemy.move_and_slide()
+	enemy.move(direction)
 	
 func choose_direction():
 	direction.x = randf_range(-1.0, 1.0)

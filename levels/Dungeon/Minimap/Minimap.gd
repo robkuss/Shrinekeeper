@@ -13,7 +13,7 @@ var maximap_size = Vector2(120,120)
 
 func _process(delta):
 	$CanvasLayer/Background/RoomContainer.position = $CanvasLayer/Background/RoomContainer.position.lerp(new_pos,delta*20)
-func load_minimap(room_array, floor_number:int):
+func load_minimap(room_array, floor_number:int, total_floor_number: int):
 	for node in $CanvasLayer/Background/RoomContainer.get_children():
 		node.queue_free()
 		
@@ -32,7 +32,7 @@ func load_minimap(room_array, floor_number:int):
 				$CanvasLayer/Background/RoomContainer.add_child(room_obj)
 			else:
 				minimap_array[i].append(null)
-	$CanvasLayer/FloorLabel.text = "Floor " + str(floor_number + 1)
+	$CanvasLayer/FloorLabel.text = "Floor " + str(floor_number + 1) + " / " + str(total_floor_number)
 func update_minimap(cur_pos):
 	current_pos = cur_pos
 	var center = minimap_size/2

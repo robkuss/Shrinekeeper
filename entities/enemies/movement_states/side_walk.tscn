@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://drxx8bh7xj30c"]
+
+[ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="1_7db2y"]
+
+[node name="Idle" type="Node"]
+script = ExtResource("1_7db2y")

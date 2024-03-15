@@ -23,13 +23,15 @@ func update():
 	var hp_diff = old_health - value
 	
 	var number: PopupText = health_number.instantiate()
-	number.text = str(hp_diff)
+	
 	if hp_diff > 0:
 		number.color = Color.DARK_RED
 	elif hp_diff < 0:
-		number.color = Color.WEB_GREEN
+		number.color = Color.DARK_GREEN
+		hp_diff *= -1
 	else:
 		number.color = Color.WHITE
+	number.text = str(hp_diff)
 	var percentage: float = value / max_value
 	number.position = Vector2(size.x * percentage + 12,32)
 	number.is_dropping = true

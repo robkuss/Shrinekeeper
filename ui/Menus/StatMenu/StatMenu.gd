@@ -24,11 +24,15 @@ func load_stats():
 		stat_row_obj.find_child("Base").set("theme_override_constants/outline_size",6)
 		stat_row_obj.find_child("Base").set("theme_override_colors/font_outline_color",Color.BLACK)
 		
-		stat_row_obj.find_child("Bonus").text = "+" + str(bonus_stat)
+		var text : String = ""
+		if bonus_stat >= 0:
+			text += "+"
+		text += str(bonus_stat)
+		stat_row_obj.find_child("Bonus").text = text
 		var font_color = Color.WHITE
 		if bonus_stat > 0:
 			font_color = Color.WEB_GREEN
-		elif base_stat < 0:
+		elif bonus_stat < 0:
 			font_color = Color.DARK_RED
 		stat_row_obj.find_child("Bonus").set("theme_override_colors/font_color",font_color)
 		stat_row_obj.find_child("Bonus").set("theme_override_constants/outline_size",6)
@@ -48,16 +52,19 @@ func _input(event):
 		trigger_menu()
 
 func trigger_menu():
-	is_open = !is_open
-	$CanvasLayer/InteractionSymbol.visible = !is_open
-	$CanvasLayer/Background/CloseButton.visible = is_open
-	get_tree().paused = is_open
-	
-	if is_open:
+	if !get_tree().paused && !is_open: 
+		is_open = true
+		$CanvasLayer/InteractionSymbol.visible = false
+		$CanvasLayer/Background/CloseButton.visible = true
+		get_tree().paused = true
 		load_stats()
-		$CanvasLayer/AnimationPlayer.play("open")
-	else:
+		$CanvasLayer/AnimationPlayer.play("open")	
+	elif is_open:
 		$CanvasLayer/AnimationPlayer.play_backwards("open")
+		is_open = false
+		$CanvasLayer/InteractionSymbol.visible = true
+		$CanvasLayer/Background/CloseButton.visible = false
+		get_tree().paused = false
 		
 	
 

@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://jslw38gk3d7w"]
 
-[ext_resource type="Texture2D" uid="uid://y1u8cfr2rter" path="res://assets/ui/EmptyMenuBackGround.png" id="1_pegsc"]
+[ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="1_pegsc"]
 [ext_resource type="Script" path="res://ui/Menus/GameOverMenu/GameOverMenu.gd" id="1_sawnb"]
-[ext_resource type="Texture2D" uid="uid://b6ljhwril6cgq" path="res://assets/ui/HeaderBackground.png" id="2_82sb8"]
-[ext_resource type="FontFile" uid="uid://c8wyjkiorepmc" path="res://assets/fonts/m5x7.ttf" id="3_wu1hp"]
+[ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="2_82sb8"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="3_wu1hp"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="5_dqlhb"]
 
 [node name="GameOverMenu" type="Node2D"]

@@ -13,6 +13,9 @@ var is_on_cooldown: bool = false
 @onready var combat_speed_timer: Timer = %CombatSpeed
 @onready var element_handler: ElementHandler = %ElementHandler
 
+
+#signals
+signal on_attack
 ############################## FUNCTIONS ##############################
 
 # Called when the node enters the scene tree for the first time.
@@ -62,6 +65,7 @@ func handle_attack(base_dmg: float, attack_speed : float):
 
 # Overwritten by child scripts.
 func perform_attack(base_dmg: float):
+	on_attack.emit()
 	pass
 
 ############################## SIGNAL HANDLING ##############################

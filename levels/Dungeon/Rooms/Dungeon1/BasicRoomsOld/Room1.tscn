@@ -10,6 +10,7 @@ y_sort_enabled = true
 script = ExtResource("1_m2rwm")
 
 [node name="TileMap" type="TileMap" parent="."]
+y_sort_enabled = true
 texture_filter = 1
 position = Vector2(0, 4)
 tile_set = ExtResource("2_nlxtt")

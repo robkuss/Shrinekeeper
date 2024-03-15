@@ -4,9 +4,24 @@ class_name ItemHandler
 signal item_equipped(item:InventoryItem)
 signal item_unequipped(item:InventoryItem)
 var items: Array[InventoryItem]
+
+#stats which are given form items but not in InRunItem.stats are put in this array
+var bonus_stats: Array[Stat]
+
 enum StatType{
 	HEALTH, STRENGTH, DEXTERITY, MAGIC, DASHCD, ATTACKSPEED, SPEED, ARMOR, FLASK
 }
+
+class InventoryItem:
+	var item: InRunItem
+	var amount: int
+	func _init(_item: InRunItem):
+		item = _item
+		amount = 1
+		
+func _ready():
+	reset_bonus_stats()
+		
 static func get_stat_name(type: StatType) -> String:
 	match type:
 		StatType.HEALTH:
@@ -38,7 +53,7 @@ static func get_stat_color(type: StatType) -> Color:
 		StatType.DEXTERITY:
 			return Color(0.106, 0.714, 0.392)
 		StatType.MAGIC:
-			return Color(0.31, 0, 0.431)
+			return Color(0.451, 0, 0.529)
 		StatType.DASHCD:
 			return Color(0.98, 0.792, 0.118)
 		StatType.ATTACKSPEED:
@@ -51,13 +66,14 @@ static func get_stat_color(type: StatType) -> Color:
 			return Color(0.745, 0.745, 0.745)
 	return Color.WHITE
 	
-class InventoryItem:
-	var item: InRunItem
-	var amount: int
-	func _init(_item: InRunItem):
-		item = _item
-		amount = 1
 
+func reset_bonus_stats():
+	bonus_stats.clear()
+	for stat in range(StatType.size()):
+		var bonus_stat = Stat.new()
+		bonus_stat.stat_type = stat
+		bonus_stat.value = 0
+		bonus_stats.append(bonus_stat)
 	
 func equip_item(item: InRunItem):
 
@@ -85,6 +101,9 @@ func get_total_item_stat(st: StatType):
 		for stat in inv_item.item.stats:
 			if stat.stat_type == st:
 				value += stat.value * inv_item.amount
+	for stat in bonus_stats:
+		if stat.stat_type == st:
+			value += stat.value
 	return value;
 
 func get_item_from_inventory(item: InRunItem):
@@ -92,3 +111,15 @@ func get_item_from_inventory(item: InRunItem):
 		if inv_item.item == item:
 			return inv_item
 	return null
+	
+#adds a stat value to bonus stats
+func add_bonus_stat(stat: Stat):
+	for bonus_stat in bonus_stats:
+		if bonus_stat.stat_type == stat.stat_type:
+			bonus_stat.value += stat.value
+#removes a stat value from bonus stats	
+
+func remove_bonus_stat(stat: Stat):
+	for bonus_stat in bonus_stats:
+		if bonus_stat.stat_type == stat.stat_type:
+			bonus_stat.value -= stat.value

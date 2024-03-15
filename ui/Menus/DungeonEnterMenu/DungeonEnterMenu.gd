@@ -1,7 +1,7 @@
 extends Node2D
 var seed_length = 8
 var allowed_chars = "[A-Za-z0-9]"
-var seed_input_field
+var seed_input_field: LineEdit
 var dungeon = preload("res://levels/Dungeon/Dungeon.tscn")
 @export var dungeon_settings :Array[DungeonSettings]
 @onready var player: Node2D = get_tree().get_first_node_in_group("Player")
@@ -18,10 +18,13 @@ func _ready():
 	#		settings.set_locked(false)
 			
 	cur_index = 0
-	load_dungeon(cur_index)
-	get_tree().paused = true
 	seed_input_field = $VBoxContainer/MarginContainer2/SeedInput
 	seed_input_field.set_text(Dungeon.generate_random_seed())
+	load_dungeon(cur_index)
+	get_tree().paused = true
+	
+		
+	
 
 
 func _on_seed_input_text_changed(new_text):
@@ -42,7 +45,7 @@ func _on_seed_input_text_changed(new_text):
 
 func _on_random_seed_button_button_up():
 	seed_input_field.set_text(Dungeon.generate_random_seed())
-	$VBoxContainer/Buttons/StartButton.disabled = false
+	$VBoxContainer/Buttons/StartButton.disabled = cur_setting.is_locked
 
 
 func _on_cancel_button_pressed():
@@ -61,15 +64,21 @@ func _on_start_button_pressed():
 	var hubworld = get_tree().get_root().get_node("Main/Hubworld")
 	if hubworld != null:
 		hubworld.queue_free()
+	player.toggle_camera()
 	queue_free()
 
 func load_dungeon(i: int):
 	cur_setting = dungeon_settings[i]
 	
+	var dungeon_info_label = $VBoxContainer/MarginContainer4/DungeonInfoLabel
 	if (cur_setting.is_cleared):
-		$VBoxContainer/MarginContainer4/ClearedLabel.text = "Cleared!"
+		dungeon_info_label.set("theme_override_colors/font_color", Color(0, 1, 0))
+		dungeon_info_label.text = "Cleared!"
+	elif (cur_setting.is_locked):
+		dungeon_info_label.set("theme_override_colors/font_color", Color(1, 0, 0))
+		dungeon_info_label.text = "Locked!"
 	else:
-		$VBoxContainer/MarginContainer4/ClearedLabel.text = " "
+		dungeon_info_label.text = " "
 	
 	var texture: Texture2D
 	if (cur_setting.is_locked):
@@ -81,15 +90,19 @@ func load_dungeon(i: int):
 	$VBoxContainer/CenterContainer/Preview.texture = texture
 	
 	$VBoxContainer/HBoxContainer/Header/TextureRect/Label.text = cur_setting.dungeon_name
-	if cur_index <= 0:
-		$VBoxContainer/HBoxContainer/MarginContainer/LeftButton.disabled = true
-	else:
-		$VBoxContainer/HBoxContainer/MarginContainer/LeftButton.disabled = false
-	if cur_index > dungeon_settings.size() - 2:
-		$VBoxContainer/HBoxContainer/MarginContainer4/Control/RightButton.disabled = true
-	else:
-		$VBoxContainer/HBoxContainer/MarginContainer4/Control/RightButton.disabled = false	
+	$VBoxContainer/HBoxContainer/MarginContainer/LeftButton.disabled = cur_index <= 0
+	$VBoxContainer/HBoxContainer/MarginContainer4/Control/RightButton.disabled = cur_index > dungeon_settings.size() - 2
 	
+	seed_input_field.editable = cur_setting.is_cleared
+	seed_input_field.secret = !cur_setting.is_cleared
+	$VBoxContainer/MarginContainer/RandomSeedButton.disabled = !cur_setting.is_cleared
+	if !cur_setting.is_cleared:
+		seed_input_field.set_text(Dungeon.generate_random_seed())
+		$VBoxContainer/MarginContainer/RandomSeedButton.text = "Clear To Unlock Seeds"
+	else:
+		$VBoxContainer/MarginContainer/RandomSeedButton.text = "Generate Random Seed"
+		
+		
 func unlock_next_dungeon(i: int):
 	cur_setting = dungeon_settings[i]
 	if (cur_setting.dungeon_name == "Volcano Dungeon"):

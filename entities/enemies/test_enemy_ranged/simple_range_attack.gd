@@ -5,8 +5,9 @@ func enter():
 	pass
 	
 func update():
-	var dir = (player.position - enemy.position).normalized()
-	emiter.shoot_projectile(emiter.projectile, dir)
+	if !enemy.is_stunned:
+		var dir = (player.position - enemy.position).normalized()
+		emiter.shoot_projectile(emiter.projectile, dir)
 	
 func exit():
 	pass

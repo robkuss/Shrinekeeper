@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://b4v2s3475dtce"]
+
+[ext_resource type="Texture2D" uid="uid://dkbbuao34smad" path="res://assets/weapons/magic_staff/magic_staff_neutral.png" id="1_cg7pb"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4kqh"]
+radius = 7.07107
+height = 62.2254
+
+[node name="MagicStaff" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_cg7pb")
+
+[node name="Hitbox" type="Area2D" parent="." groups=["WeaponHitbox"]]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+rotation = 0.785398
+shape = SubResource("CapsuleShape2D_g4kqh")

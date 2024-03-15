@@ -1,6 +1,7 @@
 extends InRunItem
 class_name ElementalFlask
-@export var element: Elements.ElementType
+@export var element: Element
+@export var base_damage: float
 @export var cool_down: float = 5
 var timer : Timer
 var can_be_used = true
@@ -19,31 +20,16 @@ func _on_unequip():
 	super._on_unequip()
 	player.taking_damage.disconnect(use_flask)
 	
-func use_flask():
+func use_flask(damage:float):
 	if can_be_used:
 		print("flask used")
 		timer.start(cool_down)
 		can_be_used = false	
-		match element:
-			Elements.ElementType.ELECTRO:
-				var puddle_obj = puddle.instantiate()
-				puddle_obj.position = player.position
-				puddle_obj.element = element
-				player.add_child(puddle_obj)
-			Elements.ElementType.ICE:
-				print("IC")
-			Elements.ElementType.FIRE:
-				print("NA")
-			Elements.ElementType.NATURE:
-				print("EL")
-			Elements.ElementType.WIND:
-				print("WI")
-			Elements.ElementType.POISON:
-				print("PO")
-			_:
-				print("NO")
-		
-	
+		var puddle_obj: Puddle = puddle.instantiate()
+		puddle_obj.position = player.position
+		puddle_obj.element = element
+		puddle_obj.damage = base_damage * player.get_stat(ItemHandler.StatType.MAGIC)
+		player.add_child(puddle_obj)
 
 func time_out():
 	can_be_used = true

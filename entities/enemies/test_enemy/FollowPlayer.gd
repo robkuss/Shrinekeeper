@@ -13,6 +13,4 @@ func update():
 		$"../../AnimatedSprite2D".flip_h = true
 	else:
 		$"../../AnimatedSprite2D".flip_h = false
-	enemy.velocity = -direction.normalized() * enemy.movement_speed
-	enemy.move_and_slide()
-	
+	enemy.move(-direction.normalized()) 

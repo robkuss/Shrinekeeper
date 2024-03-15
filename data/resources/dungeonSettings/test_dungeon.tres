@@ -1,21 +1,22 @@
 [gd_resource type="Resource" script_class="DungeonSettings" load_steps=4 format=3 uid="uid://biwatvdljr3sk"]
 
 [ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="1_hv42b"]
-[ext_resource type="Texture2D" uid="uid://cb3s4v1a85skc" path="res://assets/Tiles/Previews/WIPPreview.png" id="1_lfidb"]
-[ext_resource type="Resource" uid="uid://bq42g86mcacla" path="res://data/resources/dungeonSettings/forest_dungeon.tres" id="3_hmex1"]
+[ext_resource type="Texture2D" uid="uid://cpyww85jq2vhi" path="res://assets/Tiles/Previews/WIPPreview.png" id="1_lfidb"]
+[ext_resource type="Resource" uid="uid://b637bgnpqtgpr" path="res://data/resources/dungeonSettings/forest_dungeon.tres" id="3_a2swe"]
 
 [resource]
 script = ExtResource("1_hv42b")
 dungeon_name = "Test Dungeon"
 preview = ExtResource("1_lfidb")
 is_locked = false
-unlocks = ExtResource("3_hmex1")
+is_cleared = true
+unlocks = ExtResource("3_a2swe")
 total_floor_count = 1
 start_room_count = 1
 room_increase = 2
 room_path = "res://levels/Dungeon/Rooms/RiverDungeon/"
-common_start_chance = 80
-uncommon_start_chance = 20
+common_start_chance = 0
+uncommon_start_chance = 100
 rare_start_chance = 0
 legendary_start_chance = 0
 common_chance_grow = 0

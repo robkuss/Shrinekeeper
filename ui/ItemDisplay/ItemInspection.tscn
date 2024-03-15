@@ -1,0 +1,148 @@
+[gd_scene load_steps=13 format=3 uid="uid://bliyaovg8a814"]
+
+[ext_resource type="Texture2D" uid="uid://cta4hcit8yeyo" path="res://assets/ui/UpgradeSelectionPaper.png" id="1_gwmo4"]
+[ext_resource type="Script" path="res://ui/ItemDisplay/ItemInspection.gd" id="1_k4hjk"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="2_2syia"]
+[ext_resource type="Texture2D" uid="uid://bybtax2fy7inn" path="res://assets/InRunItems/PlusMinusItems/PlusMinusItems6.png" id="3_5q86n"]
+[ext_resource type="Texture2D" uid="uid://beainm65tgf0o" path="res://assets/ui/InventorySlot.png" id="4_i1cap"]
+[ext_resource type="FontFile" uid="uid://cgppl6gn36s7f" path="res://assets/fonts/m3x6.ttf" id="5_xh5rk"]
+[ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="6_lyrm6"]
+[ext_resource type="Texture2D" uid="uid://bnam71n3mg5u3" path="res://assets/ui/Button2.png" id="7_jtmn5"]
+[ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="8_hkgrd"]
+[ext_resource type="Texture2D" uid="uid://xoecrkwbscko" path="res://assets/Keyboard/Keyboard7.png" id="9_e1iuk"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xpa35"]
+texture = ExtResource("7_jtmn5")
+modulate_color = Color(0.588235, 0.12549, 0.12549, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ulofj"]
+texture = ExtResource("7_jtmn5")
+modulate_color = Color(0.294118, 0.12549, 0.12549, 1)
+
+[node name="ItemInspection" type="Node2D"]
+script = ExtResource("1_k4hjk")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -98.0
+offset_right = 130.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_gwmo4")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/TextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/TextureRect/MarginContainer"]
+layout_mode = 2
+
+[node name="Header" type="Label" parent="CanvasLayer/TextureRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_2syia")
+text = "Item Title DingsBums"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/TextureRect/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/TextureRect/MarginContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ItemTexture" type="TextureRect" parent="CanvasLayer/TextureRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer"]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("3_5q86n")
+
+[node name="ItemBackground" type="TextureRect" parent="CanvasLayer/TextureRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ItemTexture"]
+modulate = Color(1, 1, 1, 0.447059)
+z_index = -1
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("4_i1cap")
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/TextureRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 1, 1, 0.498039)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/TextureRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ColorRect2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_right = 2
+
+[node name="Stats" type="GridContainer" parent="CanvasLayer/TextureRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ColorRect2/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = -7
+columns = 2
+
+[node name="Descrption" type="Label" parent="CanvasLayer/TextureRect/MarginContainer/VBoxContainer/VBoxContainer"]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("5_xh5rk")
+text = "This flask contains a powerfull icy liquid, which will burst and leave a damaging puddle on the ground when hit. Scales with Magic. "
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/TextureRect/MarginContainer/VBoxContainer/VBoxContainer/Descrption"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.498039)
+
+[node name="DeleteButton" parent="CanvasLayer/TextureRect/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("6_lyrm6")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_xpa35")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ulofj")
+text = "Remove Item"
+
+[node name="InteractionSymbol" parent="CanvasLayer" instance=ExtResource("8_hkgrd")]
+position = Vector2(426, 104)
+texture = ExtResource("9_e1iuk")
+is_clickable = true
+play_on_start = false
+
+[connection signal="pressed" from="CanvasLayer/TextureRect/MarginContainer/VBoxContainer/VBoxContainer/DeleteButton" to="." method="_on_delete_button_pressed"]
+[connection signal="button_pressed" from="CanvasLayer/InteractionSymbol" to="." method="_on_interaction_symbol_button_pressed"]

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Weapon" load_steps=10 format=3 uid="uid://bpdbnbfm4yg2u"]
+
+[ext_resource type="Texture2D" uid="uid://d3pqpkwhqugh7" path="res://assets/weapons/spear/spear_electric.png" id="1_yqjom"]
+[ext_resource type="Texture2D" uid="uid://b4qn6y3qdcvye" path="res://assets/weapons/spear/spear_fire.png" id="2_7fk8d"]
+[ext_resource type="Texture2D" uid="uid://b8xynuubalhbh" path="res://assets/weapons/spear/spear_ice.png" id="3_wvqn6"]
+[ext_resource type="Texture2D" uid="uid://btsltxn5abllg" path="res://assets/weapons/spear/spear_nature.png" id="4_m6m0i"]
+[ext_resource type="Texture2D" uid="uid://gpip6njyysvp" path="res://assets/weapons/spear/spear_neutral.png" id="5_nannt"]
+[ext_resource type="Texture2D" uid="uid://cbbmn5fyj6etf" path="res://assets/weapons/spear/spear_poison.png" id="6_cae7w"]
+[ext_resource type="PackedScene" uid="uid://dws1ilf3237hn" path="res://entities/weapons/melee/spear.tscn" id="7_1vvqf"]
+[ext_resource type="Script" path="res://data/models/weapon.gd" id="8_xrqcn"]
+[ext_resource type="Texture2D" uid="uid://boh1467cedrtl" path="res://assets/weapons/spear/spear_wind.png" id="9_thu77"]
+
+[resource]
+script = ExtResource("8_xrqcn")
+name = "Spear"
+type = 0
+damage = 120
+combat_speed = 50
+scene = ExtResource("7_1vvqf")
+neutral_img = ExtResource("5_nannt")
+electro_img = ExtResource("1_yqjom")
+ice_img = ExtResource("3_wvqn6")
+fire_img = ExtResource("2_7fk8d")
+nature_img = ExtResource("4_m6m0i")
+wind_img = ExtResource("9_thu77")
+poison_img = ExtResource("6_cae7w")
