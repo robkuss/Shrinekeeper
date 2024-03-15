@@ -72,6 +72,7 @@ signal taking_damage(dmg:float)
 func _ready():
 	$ItemHandler.item_equipped.connect(update_stats)
 	$PermUpgradeHandler.stat_upgraded.connect(_on_stat_upgrade)
+	$PermUpgradeHandler.stats_upgraded.connect(_on_stats_upgrade)
 	position.x = 320
 	position.y = 180
 	apply_perm_upgrades()
@@ -214,6 +215,9 @@ func update_weapon_cooldown_bar():
 func _on_stat_upgrade(index: int, value : float):
 	stats_array[index] = value #would override temp upgrades but perm upgrades can only be done outside dungeons
 	print(stats_array[index])
+	
+func _on_stats_upgrade():
+	apply_perm_upgrades()
 	
 # Executed when player enters an ElementOrb Area.
 # Add the orb's element to Element Handler.

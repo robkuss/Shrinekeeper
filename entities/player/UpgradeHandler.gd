@@ -24,6 +24,7 @@ var upgrade_idxs : Array[int] = [health_idx, str_idx, dex_idx, magic_idx, dash_c
 var upgrades : Array[Array]
 
 signal stat_upgraded
+signal stats_upgraded
 
 func _ready():
 	if upgrades.size() == 0:
@@ -50,6 +51,11 @@ func upgrade_stat(stat_idx: int):
 	if upgrade_idxs[stat_idx] < upgrades[stat_idx].size() -1:
 		upgrade_idxs[stat_idx] += 1
 	stat_upgraded.emit(stat_idx, upgrades[stat_idx][upgrade_idxs[stat_idx]])
+	
+func set_upgrades(new_upgrades: Array[int]):
+	upgrade_idxs = new_upgrades.duplicate()
+	stats_upgraded.emit()
+	pass
 	
 func get_max_upgrade_count(stat_idx) -> int:
 	return upgrades[stat_idx].size() -1

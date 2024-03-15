@@ -12,6 +12,7 @@ var current_upgrade_values : Array[float]
 var new_upgrades : Array[int]
 var new_upgrade_values : Array[float]
 @onready var item_handler: ItemHandler = get_tree().get_first_node_in_group("Player").find_child("ItemHandler")
+@onready var material_handler: MaterialHandler = get_tree().get_first_node_in_group("Player").find_child("material_handler")
 var new_position = position
 var index = 0
 
@@ -24,6 +25,8 @@ func _ready():
 	new_upgrade_values = current_upgrade_values.duplicate()
 	total_cost_btn = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button
 	total_cost_btn.pressed.connect(_on_total_cost_btn_pressed)
+	material_handler.show_amount()
+	load_stats()
 	pass
 
 func load_stats():
@@ -121,18 +124,22 @@ func calc_cost(index : int, offset = 1) -> int:
 func update_total_cost(isIncreased : bool, cost):
 	var current_cost : int = total_cost_btn.text.to_int()
 	var total_cost : int = current_cost + cost * (1 if isIncreased else -1)
-	print("Total Cost: ",total_cost, )
+	print("Total Cost: ",total_cost)
 	if total_cost > 0:
 		total_cost_btn.text = "Total: " + str(total_cost)
 	else:
 		total_cost_btn.text = "Close"
+	total_cost_btn.disabled = total_cost > material_handler.amount
 
 func _on_total_cost_btn_pressed():
+	material_handler.sub_material(total_cost_btn.text.to_int())
+	apply_upgrades()
 	print("Close Menu")
 	#queue_free()
 
+func apply_upgrades():
+	upgrade_handler.set_upgrades(new_upgrades)
+
 func _input(event):
-	if event.is_action_released("interact"):
-		load_stats()
 	if event.is_action_pressed("heal"):
-		$CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Upgrades.get_child(0).get_child(0).text = "9001"
+		material_handler.add_material(100)

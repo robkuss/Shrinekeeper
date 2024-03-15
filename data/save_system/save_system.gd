@@ -6,6 +6,7 @@ signal save_loaded
 
 func _ready():
 	upgrade_handler.stat_upgraded.connect(_on_stat_upgrade)
+	upgrade_handler.stats_upgraded.connect(_on_stats_upgrade)
 	load_game()
 
 func save_game():
@@ -29,4 +30,7 @@ func load_game():
 		get_tree().call_group("load_event", "_on_save_loaded", current_save)
 
 func _on_stat_upgrade(index: int, value : float):
+	save_game()
+	
+func _on_stats_upgrade():
 	save_game()
