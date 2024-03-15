@@ -1,12 +1,12 @@
 [gd_scene load_steps=10 format=3 uid="uid://bgrsc2c1evvc"]
 
 [ext_resource type="Script" path="res://ui/Menus/StatMenu/StatMenu.gd" id="1_qj78t"]
-[ext_resource type="Texture2D" uid="uid://cta4hcit8yeyo" path="res://assets/ui/UpgradeSelectionPaper.png" id="1_v08u2"]
-[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="2_goy1r"]
+[ext_resource type="Texture2D" uid="uid://ra86jb3cgltf" path="res://assets/ui/UpgradeSelectionPaper.png" id="1_v08u2"]
+[ext_resource type="FontFile" uid="uid://c8wyjkiorepmc" path="res://assets/fonts/m5x7.ttf" id="2_goy1r"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="3_5nirt"]
-[ext_resource type="Texture2D" uid="uid://gefm804deh8g" path="res://assets/Keyboard/Keyboard8.png" id="4_dljfc"]
+[ext_resource type="Texture2D" uid="uid://bdn4spsg2hho3" path="res://assets/Keyboard/Keyboard8.png" id="4_dljfc"]
 [ext_resource type="PackedScene" uid="uid://4v5cmletnkrx" path="res://ui/Menus/StatMenu/StatRow.tscn" id="4_fgdtv"]
-[ext_resource type="Texture2D" uid="uid://xoecrkwbscko" path="res://assets/Keyboard/Keyboard7.png" id="4_tiq1q"]
+[ext_resource type="Texture2D" uid="uid://c6vl7lfgaomrm" path="res://assets/Keyboard/Keyboard7.png" id="4_tiq1q"]
 
 [sub_resource type="Animation" id="Animation_pup1m"]
 resource_name = "open"

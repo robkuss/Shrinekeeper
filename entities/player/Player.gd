@@ -18,9 +18,10 @@ const DASH_COOLDOWN = 0.11
 @export var base_attack_speed = 1.0
 @export var base_speed = 1.0
 @export var base_armor = 10.0
+@export var base_flask = 1.0
 
 @onready var stats_array : Array[float] = [
-	base_health, base_strength, base_dex, base_magic, base_dash_cd, base_attack_speed, base_speed, base_armor
+	base_health, base_strength, base_dex, base_magic, base_dash_cd, base_attack_speed, base_speed, base_armor, base_flask
 	]
 @export var health = base_health
 var SPEED = BASE_SPEED
@@ -55,7 +56,8 @@ var flasks = {
 	ItemHandler.StatType.DASHCD : 4,
 	ItemHandler.StatType.ATTACKSPEED : 5,
 	ItemHandler.StatType.SPEED : 6,
-	ItemHandler.StatType.ARMOR : 7
+	ItemHandler.StatType.ARMOR : 7,
+	ItemHandler.StatType.FLASK : 8
 }
 
 var dashing = false

@@ -5,7 +5,7 @@ signal item_equipped(item:InventoryItem)
 signal item_unequipped(item:InventoryItem)
 var items: Array[InventoryItem]
 enum StatType{
-	HEALTH, STRENGTH, DEXTERITY, MAGIC, DASHCD, ATTACKSPEED, SPEED, ARMOR
+	HEALTH, STRENGTH, DEXTERITY, MAGIC, DASHCD, ATTACKSPEED, SPEED, ARMOR, FLASK
 }
 static func get_stat_name(type: StatType) -> String:
 	match type:
@@ -25,6 +25,8 @@ static func get_stat_name(type: StatType) -> String:
 			return "Speed"
 		StatType.ARMOR:
 			return "Armor"
+		StatType.FLASK:
+			return "Flask"
 	return ""
 			
 static func get_stat_color(type: StatType) -> Color:
@@ -45,6 +47,8 @@ static func get_stat_color(type: StatType) -> Color:
 			return Color(0.333, 0.788, 0.922)
 		StatType.ARMOR:
 			return Color(0.545, 0.545, 0.545)
+		StatType.FLASK:
+			return Color(0.745, 0.745, 0.745)
 	return Color.WHITE
 	
 class InventoryItem:

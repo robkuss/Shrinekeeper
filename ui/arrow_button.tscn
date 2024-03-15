@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://x0prm3gxsa07"]
 
-[ext_resource type="Texture2D" uid="uid://cjw0px2v8qx0u" path="res://assets/ui/left_arrow_2.png" id="1_lqcb0"]
+[ext_resource type="Texture2D" uid="uid://cmaxljrvyg1tx" path="res://assets/ui/left_arrow_2.png" id="1_lqcb0"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yktg2"]
 texture = ExtResource("1_lqcb0")

@@ -1,0 +1,130 @@
+[gd_scene load_steps=12 format=3 uid="uid://c7qxwqfab8qrl"]
+
+[ext_resource type="Texture2D" uid="uid://ra86jb3cgltf" path="res://assets/ui/UpgradeSelectionPaper.png" id="1_gisgn"]
+[ext_resource type="Script" path="res://ui/Menus/PermUpgradeMenu/PermUpgrade.gd" id="1_mn4sw"]
+[ext_resource type="PackedScene" uid="uid://dde7o0dvhsr0o" path="res://entities/player/player.tscn" id="2_7rjpk"]
+[ext_resource type="Theme" uid="uid://d3h3e0fsfxbn6" path="res://ui/Menus/PermUpgradeMenu/UpgradeStats.tres" id="3_qy361"]
+[ext_resource type="PackedScene" uid="uid://d0ux30a08vckb" path="res://ui/Menus/PermUpgradeMenu/HeaderRow.tscn" id="4_lgfkb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mayxn"]
+texture = ExtResource("1_gisgn")
+
+[sub_resource type="Theme" id="Theme_smqxh"]
+default_font_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p65vr"]
+content_margin_left = 2.0
+content_margin_right = 2.0
+bg_color = Color(0.556863, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.239216, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ymclq"]
+content_margin_left = 2.0
+content_margin_right = 2.0
+bg_color = Color(0.411765, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.239216, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1lhv0"]
+content_margin_left = 2.0
+content_margin_right = 2.0
+bg_color = Color(0.25098, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.239216, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u24q1"]
+content_margin_left = 2.0
+content_margin_right = 2.0
+bg_color = Color(0.156863, 0.156863, 0.156863, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.239216, 0, 0, 1)
+
+[node name="PermUpgradeMenu" type="Node2D"]
+position = Vector2(160, -20)
+script = ExtResource("1_mn4sw")
+
+[node name="Player" parent="." groups=["Player"] instance=ExtResource("2_7rjpk")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -223.0
+offset_top = -211.0
+offset_right = 197.0
+offset_bottom = 209.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_qy361")
+theme_override_styles/panel = SubResource("StyleBoxTexture_mayxn")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "Player Upgrades"
+horizontal_alignment = 1
+
+[node name="HeaderRow" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" instance=ExtResource("4_lgfkb")]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_smqxh")
+
+[node name="Seperator" type="ColorRect" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Upgrades" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_p65vr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ymclq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1lhv0")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_u24q1")
+text = "Ok 15"
+
+[node name="Control2" type="Control" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
