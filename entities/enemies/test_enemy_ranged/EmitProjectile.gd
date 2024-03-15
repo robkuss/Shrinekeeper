@@ -117,9 +117,9 @@ func get_new_direction(old_direction : Vector2, count : int, angle : float,index
 	new_direction = old_direction.rotated(deg_to_rad(angle * (count - index)))
 	return new_direction
 
-func _process(delta):
-	if Input.is_action_just_pressed("ui_accept"):
-		shoot_projectile(projectile, get_local_mouse_position().normalized())
+#func _process(delta):#debug code
+#	if Input.is_action_just_pressed("ui_accept"):
+#		shoot_projectile(projectile, get_local_mouse_position().normalized())
 
 func _input(event):
 	if event is InputEventMouseButton:

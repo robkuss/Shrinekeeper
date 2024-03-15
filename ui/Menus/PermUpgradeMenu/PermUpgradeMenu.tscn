@@ -1,8 +1,7 @@
-[gd_scene load_steps=12 format=3 uid="uid://c7qxwqfab8qrl"]
+[gd_scene load_steps=11 format=3 uid="uid://c7qxwqfab8qrl"]
 
 [ext_resource type="Texture2D" uid="uid://ra86jb3cgltf" path="res://assets/ui/UpgradeSelectionPaper.png" id="1_gisgn"]
 [ext_resource type="Script" path="res://ui/Menus/PermUpgradeMenu/PermUpgrade.gd" id="1_mn4sw"]
-[ext_resource type="PackedScene" uid="uid://dde7o0dvhsr0o" path="res://entities/player/player.tscn" id="2_7rjpk"]
 [ext_resource type="Theme" uid="uid://d3h3e0fsfxbn6" path="res://ui/Menus/PermUpgradeMenu/UpgradeStats.tres" id="3_qy361"]
 [ext_resource type="PackedScene" uid="uid://d0ux30a08vckb" path="res://ui/Menus/PermUpgradeMenu/HeaderRow.tscn" id="4_lgfkb"]
 
@@ -53,10 +52,9 @@ border_width_bottom = 1
 border_color = Color(0.239216, 0, 0, 1)
 
 [node name="PermUpgradeMenu" type="Node2D"]
+process_mode = 3
 position = Vector2(160, -20)
 script = ExtResource("1_mn4sw")
-
-[node name="Player" parent="." groups=["Player"] instance=ExtResource("2_7rjpk")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

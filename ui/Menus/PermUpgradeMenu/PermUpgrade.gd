@@ -18,7 +18,8 @@ var index = 0
 
 
 func _ready():
-	upgrade_handler = $"Player/PermUpgradeHandler" as PermUpgradeHandler #For buggy auto-completion
+	get_tree().paused = true
+	upgrade_handler = get_tree().get_first_node_in_group("Player").find_child("PermUpgradeHandler") as PermUpgradeHandler #For buggy auto-completion
 	current_upgrades = upgrade_handler.get_upgrade_progression()
 	current_upgrade_values = upgrade_handler.get_current_upgrades()
 	new_upgrades = current_upgrades.duplicate()
@@ -134,8 +135,8 @@ func update_total_cost(isIncreased : bool, cost):
 func _on_total_cost_btn_pressed():
 	material_handler.sub_material(total_cost_btn.text.to_int())
 	apply_upgrades()
-	print("Close Menu")
-	#queue_free()
+	get_tree().paused = false
+	queue_free()
 
 func apply_upgrades():
 	upgrade_handler.set_upgrades(new_upgrades)
