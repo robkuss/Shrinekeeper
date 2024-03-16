@@ -1,81 +1,191 @@
-[gd_scene load_steps=6 format=3 uid="uid://jslw38gk3d7w"]
+[gd_scene load_steps=7 format=3 uid="uid://jslw38gk3d7w"]
 
-[ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="1_pegsc"]
 [ext_resource type="Script" path="res://ui/Menus/GameOverMenu/GameOverMenu.gd" id="1_sawnb"]
-[ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="2_82sb8"]
-[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="3_wu1hp"]
-[ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="5_dqlhb"]
+[ext_resource type="Theme" uid="uid://b8cjo844nh3x4" path="res://ui/Menus/GameOverMenu/GameOver.tres" id="2_8x1dw"]
+[ext_resource type="Theme" uid="uid://d3h3e0fsfxbn6" path="res://ui/Menus/PermUpgradeMenu/UpgradeStats.tres" id="2_irk0g"]
+
+[sub_resource type="Animation" id="Animation_2orj1"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_fpqc2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3arf5"]
+_data = {
+"RESET": SubResource("Animation_fpqc2"),
+"fade_in": SubResource("Animation_2orj1")
+}
 
 [node name="GameOverMenu" type="Node2D"]
+process_mode = 3
+z_index = 10
 position = Vector2(313, 167)
 script = ExtResource("1_sawnb")
 
-[node name="Background" type="TextureRect" parent="."]
-texture_filter = 1
-anchors_preset = 8
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+offset_left = -1670.0
+offset_top = -1835.0
+offset_right = 2330.0
+offset_bottom = 2165.0
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -64.0
-offset_top = -96.0
-offset_right = 73.0
-offset_bottom = 96.0
+offset_left = -142.0
+offset_top = 67.0
+offset_right = 128.0
+offset_bottom = 287.0
 grow_horizontal = 2
-grow_vertical = 2
-rotation = 1.5708
-pivot_offset = Vector2(64, 96)
-texture = ExtResource("1_pegsc")
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_8x1dw")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -96.0
-offset_top = -68.0
-offset_right = 96.0
-offset_bottom = 68.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(64, 96)
-theme_override_constants/separation = 4
-
-[node name="Header" type="MarginContainer" parent="VBoxContainer"]
-texture_filter = 1
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer"]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = -1
+alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Header"]
-texture_filter = 1
-custom_minimum_size = Vector2(0, 24)
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-texture = ExtResource("2_82sb8")
-
-[node name="Label" type="Label" parent="VBoxContainer/Header/TextureRect"]
-texture_filter = 1
-layout_mode = 0
-offset_left = -39.0
-offset_top = 1.0
-offset_right = 117.0
-offset_bottom = 27.0
-scale = Vector2(1.5, 1.5)
-theme_override_fonts/font = ExtResource("3_wu1hp")
-theme_override_font_sizes/font_size = 16
+size_flags_vertical = 3
+theme = ExtResource("2_irk0g")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 80
 text = "Game Over"
 horizontal_alignment = 1
 
-[node name="Restart" parent="VBoxContainer" instance=ExtResource("5_dqlhb")]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-text = "Restart ?"
+size_flags_vertical = 3
 
-[node name="Titlescreen" parent="VBoxContainer" instance=ExtResource("5_dqlhb")]
+[node name="Control" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
-text = "Back to Titlescreen"
-text_overrun_behavior = 1
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
 
-[connection signal="pressed" from="VBoxContainer/Titlescreen" to="." method="_on_titlescreen_pressed"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 15.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Material" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/Material"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Stat" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/Material"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+text = "Materials:"
+
+[node name="Value" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/Material"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.75
+text = "50"
+
+[node name="Kills" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/Kills"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Stat" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/Kills"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+text = "Kills:"
+
+[node name="Value" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/Kills"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.75
+text = "50"
+
+[node name="DmgDealt" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/DmgDealt"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Stat" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/DmgDealt"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+text = "Dmg Dealt:"
+
+[node name="Value" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/DmgDealt"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.75
+text = "50"
+
+[node name="DmgTaken" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/DmgTaken"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Stat" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/DmgTaken"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+text = "Dmg Taken:"
+
+[node name="Value" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/DmgTaken"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.75
+text = "50"
+
+[node name="Control2" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Button" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+text = "Back to the Village"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_3arf5")
+}

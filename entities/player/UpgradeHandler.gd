@@ -68,7 +68,7 @@ func _on_save_loaded(save : Save):
 			upgrades = [
 				health_upgrades, str_upgrades, dex_upgrades, magic_upgrades, dash_cd_upgrades, atk_spd_upgrades, mov_spd_upgrades, armor_upgrades
 			]
-		get_parent().stats_array = get_current_upgrades()
+		get_parent().apply_perm_upgrades()
 			
 	
 func get_current_base_stat(stat : ItemHandler.StatType) -> float:

@@ -156,14 +156,14 @@ func receive_healing(heal : float):
 	print("healed: ", heal, " health\n ", "Health: ", health)
 		
 func take_damage(dmg : float):
-	var total_dmg: float = dmg * (1.0 - stats_array[7] / 100.0) #armor reduces damage
+	var total_dmg: float = 100* dmg * (1.0 - stats_array[7] / 100.0) #armor reduces damage
 	taking_damage.emit(total_dmg)
 	health -= total_dmg
 	%AnimationPlayer.play("hit_effect")
 	health_updated.emit()
 	print("Health Left: ", health)
 	if health <= 0:
-		#game_over()
+		game_over()
 		print("I guess I died")
 		
 func update_stats(item : InRunItem):
@@ -180,10 +180,15 @@ func update_stats(item : InRunItem):
 		print("Enhanced ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
 		
 
+func reset_temp_stats():
+	health = stats_array[0]
+
 func apply_perm_upgrades():
 	var upgrade_stats : Array[float] = $PermUpgradeHandler.get_current_upgrades()
 	for i in upgrade_stats.size():
 		stats_array[i] = upgrade_stats[i]
+	health = stats_array[0]
+	print("I have ", health, " Health")
 	print("upgrade_stats: ", upgrade_stats)
 
 #Sorry Selina, dass hier wieder rumgepfuscht wird, aber ich brauch ne methode um den 
@@ -202,6 +207,8 @@ func update_weapon_cooldown_bar():
 	#print(weapon.combat_speed, weapon_node.get_node("WeaponUtils/CombatSpeed").time_left)
 	var weapon_node = $WeaponHandler._get_active_weapon_node()
 	var weapon = $WeaponHandler.active_weapon
+	if weapon_node == null:
+		return
 	if weapon_node.is_on_cooldown:
 		$ProgressBar.visible = true
 		$ProgressBar.value = $ProgressBar.max_value - (weapon_node.get_node("WeaponUtils/CombatSpeed").time_left * 100 /

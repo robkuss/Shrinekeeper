@@ -120,14 +120,14 @@ func get_new_direction(old_direction : Vector2, count : int, angle : float,index
 #func _process(delta):#debug code
 #	if Input.is_action_just_pressed("ui_accept"):
 #		shoot_projectile(projectile, get_local_mouse_position().normalized())
-
-func _input(event):
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
-			test_projectiles[projectile].angle += 10
-			print("angle: ", test_projectiles[projectile].angle)
-			
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
-			test_projectiles[projectile].projectile_count += 1
-			print("count: ", test_projectiles[projectile].projectile_count)
+#
+#func _input(event):
+#	if event is InputEventMouseButton:
+#		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+#			test_projectiles[projectile].angle += 10
+#			print("angle: ", test_projectiles[projectile].angle)
+#
+#	if event is InputEventMouseButton:
+#		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+#			test_projectiles[projectile].projectile_count += 1
+#			print("count: ", test_projectiles[projectile].projectile_count)

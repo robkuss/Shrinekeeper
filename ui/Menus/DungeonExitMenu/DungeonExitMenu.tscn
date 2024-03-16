@@ -1,10 +1,10 @@
 [gd_scene load_steps=13 format=3 uid="uid://cbx6ivf2ywav3"]
 
-[ext_resource type="Texture2D" uid="uid://hlb7fpd75tml" path="res://assets/ui/EmptyMenuBackGround.png" id="1_0kg48"]
+[ext_resource type="Texture2D" uid="uid://y1u8cfr2rter" path="res://assets/ui/EmptyMenuBackGround.png" id="1_0kg48"]
 [ext_resource type="Script" path="res://ui/Menus/DungeonExitMenu/DungeonExitMenu.gd" id="1_s71an"]
-[ext_resource type="Texture2D" uid="uid://s1nvlsegvjcr" path="res://assets/ui/HeaderBackground.png" id="2_2rfsq"]
-[ext_resource type="FontFile" uid="uid://dmm3trjrirqak" path="res://assets/fonts/m5x7.ttf" id="3_ego4h"]
-[ext_resource type="Texture2D" uid="uid://dafag4hhk6l3w" path="res://assets/ui/UpgradeSelectionBackground.png" id="4_6gvhi"]
+[ext_resource type="Texture2D" uid="uid://b6ljhwril6cgq" path="res://assets/ui/HeaderBackground.png" id="2_2rfsq"]
+[ext_resource type="FontFile" uid="uid://c8wyjkiorepmc" path="res://assets/fonts/m5x7.ttf" id="3_ego4h"]
+[ext_resource type="Texture2D" uid="uid://d3yygyuo52vsb" path="res://assets/ui/UpgradeSelectionBackground.png" id="4_6gvhi"]
 [ext_resource type="PackedScene" uid="uid://qwv0f6jq5ht7" path="res://ui/Menus/UpgradeMenu/stat_box.tscn" id="5_t2c4m"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="7_drerv"]
 
@@ -181,7 +181,6 @@ offset_bottom = 128.0
 grow_horizontal = 2
 
 [node name="Mats" type="MarginContainer" parent="Background/VBoxContainer/MarginContainer/TextureRect/VBoxContainer"]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_right = 5
@@ -211,7 +210,6 @@ theme_override_constants/shadow_outline_size = 8
 theme_override_font_sizes/font_size = 32
 
 [node name="Kills" type="MarginContainer" parent="Background/VBoxContainer/MarginContainer/TextureRect/VBoxContainer"]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_right = 5
@@ -241,7 +239,6 @@ theme_override_constants/shadow_outline_size = 8
 theme_override_font_sizes/font_size = 32
 
 [node name="DamageDealt" type="MarginContainer" parent="Background/VBoxContainer/MarginContainer/TextureRect/VBoxContainer"]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_right = 5
@@ -271,7 +268,6 @@ theme_override_constants/shadow_outline_size = 8
 theme_override_font_sizes/font_size = 32
 
 [node name="DamageTaken" type="MarginContainer" parent="Background/VBoxContainer/MarginContainer/TextureRect/VBoxContainer"]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_right = 5

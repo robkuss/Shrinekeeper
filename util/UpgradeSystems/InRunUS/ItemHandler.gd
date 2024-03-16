@@ -63,7 +63,7 @@ static func get_stat_color(type: StatType) -> Color:
 		StatType.ARMOR:
 			return Color(0.545, 0.545, 0.545)
 		StatType.FLASK:
-			return Color(0.745, 0.745, 0.745)
+			return Color(0.533, 0.93, 0.898)
 	return Color.WHITE
 	
 
