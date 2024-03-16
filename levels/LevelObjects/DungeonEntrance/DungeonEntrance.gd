@@ -18,6 +18,5 @@ func _on_area_2d_body_exited(body):
 		body.interact.disconnect(enter)
 		
 func enter():
-	player.toggle_camera()
 	get_parent().add_child(dungeon_enter_menu.instantiate())
 

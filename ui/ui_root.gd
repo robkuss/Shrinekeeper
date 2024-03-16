@@ -21,6 +21,7 @@ func _input(event):
 			currently_open.close()
 			currently_open = null
 	elif event.is_action_pressed("openWeaponry"):
-		get_tree().paused = true
-		currently_open = _weapon_dialogue
-		currently_open.open(weapon_handler, element_handler)
+		if !get_tree().paused:
+			get_tree().paused = true
+			currently_open = _weapon_dialogue
+			currently_open.open(weapon_handler, element_handler)

@@ -9,7 +9,7 @@ var item_texture = preload("res://ui/ItemDisplay/item_texture.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	item_handler.item_equipped.connect(add_item)
-	item_handler.item_unequipped.connect(reload_items)
+	item_handler.item_unequipped.connect(remove_item)
 	new_position = position
 	pass # Replace with function body.
 
@@ -61,7 +61,10 @@ func add_item(inv_item, is_new : bool = true):
 	flying_item.texture = inv_item.item.sprite
 	get_tree().root.get_node("Main").add_child(flying_item)
 	
-	
+func remove_item(item: InRunItem):
+	for n in $Background/HBoxContainer/ScrollContainer/Items.get_children():
+		if n.item.item == item:
+			n.remove()
 
 func reload_items():
 	for n in $Background/HBoxContainer/ScrollContainer/Items.get_children():

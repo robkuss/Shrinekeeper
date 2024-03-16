@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://dws1ilf3237hn"]
+[gd_scene load_steps=3 format=3 uid="uid://qsk8bl181spx"]
 
-[ext_resource type="Texture2D" uid="uid://gpip6njyysvp" path="res://assets/weapons/spear/spear_neutral.png" id="1_gp5lh"]
+[ext_resource type="Texture2D" uid="uid://nm3tbwlc1687" path="res://assets/weapons/spear/spear_neutral.png" id="1_gp5lh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4kqh"]
 radius = 9.19239
