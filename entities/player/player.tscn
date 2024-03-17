@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3 uid="uid://dde7o0dvhsr0o"]
+[gd_scene load_steps=38 format=3 uid="uid://dde7o0dvhsr0o"]
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
 [ext_resource type="Texture2D" uid="uid://gq3tgs7ak22e" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
@@ -7,12 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://bl16qq0ntuwen" path="res://util/UpgradeSystems/InRunUS/ItemHandler.tscn" id="4_kl8wl"]
 [ext_resource type="PackedScene" uid="uid://dfd0keysud6tx" path="res://util/materialSystem/material_handler.tscn" id="5_6aydu"]
 [ext_resource type="PackedScene" uid="uid://cr7frw6d5wpov" path="res://items/ItemGiver.tscn" id="6_uprof"]
-[ext_resource type="Resource" uid="uid://cgi8djqyqt0a6" path="res://data/resources/projectile_configurations/player_projectiles/player_projectile_config.tres" id="8_kt808"]
+[ext_resource type="Script" path="res://items/_items/Runestones/stacking_rune.gd" id="8_i41l8"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="9_866w0"]
-[ext_resource type="Script" path="res://items/_items/Runestones/meleeshot_rune.gd" id="9_p5c06"]
 [ext_resource type="Script" path="res://entities/player/ElevatorNode.gd" id="9_ttmhv"]
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="10_13fe1"]
-[ext_resource type="Texture2D" uid="uid://c8mk6oek6ga7f" path="res://assets/InRunItems/RuneStones/RuneStones4.png" id="10_kictr"]
 [ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="11_6xbom"]
 [ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="15_ael2x"]
 [ext_resource type="Resource" path="res://data/resources/weapons/axe.tres" id="15_dbu12"]
@@ -176,14 +174,13 @@ _data = {
 "hit_effect": SubResource("Animation_pivfd")
 }
 
-[sub_resource type="Resource" id="Resource_fot21"]
-script = ExtResource("9_p5c06")
-procetile = ExtResource("8_kt808")
-item_name = "Meleeshot Rune"
-description = "A mystic rune. When equipped your melee Weapons spawn a projectile.."
+[sub_resource type="Resource" id="Resource_fcjhn"]
+script = ExtResource("8_i41l8")
+bonus_damage_per_stack = 0.05
+item_name = "Stacking Runestone"
+description = "A mystic rune. When equipped every consecutive attack adds a stack to the target. Your attacks deal 5% bonus damage per stack. (max 50%)"
 stats = Array[Resource("res://items/Stat.gd")]([])
-rarity = 2
-sprite = ExtResource("10_kictr")
+rarity = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trlqq"]
 bg_color = Color(0, 0, 0, 0.439216)
@@ -235,7 +232,7 @@ offset_bottom = 288.0
 
 [node name="ItemGiver" parent="." instance=ExtResource("6_uprof")]
 position = Vector2(0, -28)
-items = Array[Resource("res://items/InRunItem.gd")]([SubResource("Resource_fot21")])
+items = Array[Resource("res://items/InRunItem.gd")]([SubResource("Resource_fcjhn")])
 
 [node name="ElementHandler" parent="." instance=ExtResource("9_866w0")]
 unique_name_in_owner = true

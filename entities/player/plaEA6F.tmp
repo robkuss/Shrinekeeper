@@ -1,0 +1,281 @@
+[gd_scene load_steps=40 format=3 uid="uid://dde7o0dvhsr0o"]
+
+[ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
+[ext_resource type="Texture2D" uid="uid://gq3tgs7ak22e" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
+[ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="2_qvwax"]
+[ext_resource type="Texture2D" uid="uid://dgiei1ktkjsqn" path="res://assets/player/run/player_run_neutral.png" id="3_r0feu"]
+[ext_resource type="PackedScene" uid="uid://bl16qq0ntuwen" path="res://util/UpgradeSystems/InRunUS/ItemHandler.tscn" id="4_kl8wl"]
+[ext_resource type="PackedScene" uid="uid://dfd0keysud6tx" path="res://util/materialSystem/material_handler.tscn" id="5_6aydu"]
+[ext_resource type="PackedScene" uid="uid://cr7frw6d5wpov" path="res://items/ItemGiver.tscn" id="6_uprof"]
+[ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="9_866w0"]
+[ext_resource type="Script" path="res://items/_items/Runestones/chain_lightning_rune.gd" id="9_hx36u"]
+[ext_resource type="Script" path="res://entities/player/ElevatorNode.gd" id="9_ttmhv"]
+[ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="10_13fe1"]
+[ext_resource type="Texture2D" uid="uid://dqmep34yeqr5k" path="res://assets/InRunItems/RuneStones/RuneStones6.png" id="10_iqf7o"]
+[ext_resource type="Resource" uid="uid://cgi8djqyqt0a6" path="res://data/resources/projectile_configurations/player_projectiles/player_projectile_config.tres" id="10_tmh7q"]
+[ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="11_6xbom"]
+[ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="15_ael2x"]
+[ext_resource type="Resource" path="res://data/resources/weapons/axe.tres" id="15_dbu12"]
+[ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="16_vdybe"]
+[ext_resource type="PackedScene" uid="uid://bgrsc2c1evvc" path="res://ui/Menus/StatMenu/StatMenu.tscn" id="18_64xpu"]
+[ext_resource type="Script" path="res://entities/player/UpgradeHandler.gd" id="19_vrp6f"]
+[ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="20_by5m7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tl38o"]
+radius = 9.0
+height = 20.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cb8qp"]
+shader = ExtResource("2_qvwax")
+shader_parameter/redness = 1.0
+shader_parameter/green_blue = 0.221
+shader_parameter/darkening = 0.347
+shader_parameter/hit_opacity = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngtw4"]
+atlas = ExtResource("2_1armn")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tlrpf"]
+atlas = ExtResource("2_1armn")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5ujf"]
+atlas = ExtResource("2_1armn")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6xde"]
+atlas = ExtResource("2_1armn")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yuow"]
+atlas = ExtResource("3_r0feu")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f36nn"]
+atlas = ExtResource("3_r0feu")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iikvs"]
+atlas = ExtResource("3_r0feu")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w036w"]
+atlas = ExtResource("3_r0feu")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsywl"]
+atlas = ExtResource("3_r0feu")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh8s0"]
+atlas = ExtResource("3_r0feu")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b3w12"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ngtw4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tlrpf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5ujf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6xde")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7yuow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f36nn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iikvs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w036w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hsywl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh8s0")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="Animation" id="Animation_wmgj3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_cb8qp")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:material:shader_parameter/hit_opacity")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_pivfd"]
+resource_name = "hit_effect"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_cb8qp")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:material:shader_parameter/hit_opacity")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_itpy8"]
+_data = {
+"RESET": SubResource("Animation_wmgj3"),
+"hit_effect": SubResource("Animation_pivfd")
+}
+
+[sub_resource type="Resource" id="Resource_374f8"]
+script = ExtResource("9_hx36u")
+lightning_chance = 1.0
+lightning_damage = 35.0
+lightning_projectile = ExtResource("10_tmh7q")
+item_name = "Chainlightning Runestone"
+description = "A mystic rune. When equipped your attacks have a 20% chance to shot a lighting ball to the closest Enemy."
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 2
+sprite = ExtResource("10_iqf7o")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trlqq"]
+bg_color = Color(0, 0, 0, 0.439216)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7034h"]
+bg_color = Color(0.909804, 0.909804, 0.909804, 1)
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 5
+y_sort_enabled = true
+texture_filter = 1
+position = Vector2(0, 4)
+collision_layer = 7
+collision_mask = 5
+script = ExtResource("1_0gyog")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_tl38o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+y_sort_enabled = true
+texture_filter = 1
+material = SubResource("ShaderMaterial_cb8qp")
+position = Vector2(0, 9)
+sprite_frames = SubResource("SpriteFrames_b3w12")
+animation = &"run"
+offset = Vector2(0, -28)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_itpy8")
+}
+
+[node name="DashTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+
+[node name="ItemHandler" parent="." instance=ExtResource("4_kl8wl")]
+position = Vector2(0, -28)
+
+[node name="material_handler" parent="." instance=ExtResource("5_6aydu")]
+top_level = true
+z_index = 15
+offset_left = 2.0
+offset_top = 288.0
+offset_right = 2.0
+offset_bottom = 288.0
+
+[node name="ItemGiver" parent="." instance=ExtResource("6_uprof")]
+position = Vector2(0, -28)
+items = Array[Resource("res://items/InRunItem.gd")]([SubResource("Resource_374f8")])
+
+[node name="ElementHandler" parent="." instance=ExtResource("9_866w0")]
+unique_name_in_owner = true
+limit = -1
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("15_ael2x"), ExtResource("16_vdybe"), ExtResource("15_ael2x")])
+
+[node name="WeaponHandler" parent="." instance=ExtResource("10_13fe1")]
+unique_name_in_owner = true
+position = Vector2(0, -21)
+weapons = Array[Resource("res://data/models/weapon.gd")]([ExtResource("11_6xbom"), ExtResource("15_dbu12")])
+
+[node name="ElevatorNode" type="Node" parent="."]
+script = ExtResource("9_ttmhv")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+visible = false
+z_index = 6
+offset_left = -24.0
+offset_top = -58.0
+offset_right = 24.0
+offset_bottom = -54.0
+theme_override_styles/background = SubResource("StyleBoxFlat_trlqq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7034h")
+value = 50.0
+show_percentage = false
+
+[node name="StatMenu" parent="." instance=ExtResource("18_64xpu")]
+
+[node name="PermUpgradeHandler" type="Node" parent="."]
+script = ExtResource("19_vrp6f")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+limit_left = 0
+limit_top = 0
+limit_right = 1504
+limit_bottom = 320
+
+[node name="ProjectileEmiter" parent="." instance=ExtResource("20_by5m7")]
+position = Vector2(0, 0)
+
+[connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

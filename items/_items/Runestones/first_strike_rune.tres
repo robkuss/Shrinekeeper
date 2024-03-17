@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FirstStrikeRune" load_steps=3 format=3 uid="uid://0a18ua8tiyuw"]
+
+[ext_resource type="Script" path="res://items/_items/Runestones/first_strike_rune.gd" id="1_2yrtp"]
+[ext_resource type="Texture2D" uid="uid://c2do2kovgbimy" path="res://assets/InRunItems/RuneStones/RuneStones7.png" id="2_wsavm"]
+
+[resource]
+script = ExtResource("1_2yrtp")
+bonus_damage_mult = 0.5
+item_name = "First Strike Runestone"
+description = "A mystic rune. When equipped your first attack deals 50% bonus damage."
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 2
+sprite = ExtResource("2_wsavm")

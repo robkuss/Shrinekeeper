@@ -2,11 +2,11 @@
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_5js0d"]
 [ext_resource type="Script" path="res://entities/enemies/crocoshark/crocoshark.gd" id="2_7rq40"]
-[ext_resource type="Texture2D" uid="uid://f6hwdkjoqq0j" path="res://assets/enemies/crocoshark/crocoshark_idle.png" id="3_fsdnt"]
-[ext_resource type="Texture2D" uid="uid://csoqkv7uopucx" path="res://assets/enemies/crocoshark/crocoshark_attack.png" id="3_rvpyl"]
+[ext_resource type="Texture2D" uid="uid://d20lsninagkgl" path="res://assets/enemies/crocoshark/crocoshark_idle.png" id="3_fsdnt"]
+[ext_resource type="Texture2D" uid="uid://dq5w37t5dn11w" path="res://assets/enemies/crocoshark/crocoshark_attack.png" id="3_rvpyl"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="4_5rncr"]
 [ext_resource type="Script" path="res://entities/enemies/crocoshark/CrocosharkStateMachine.gd" id="4_wm26y"]
-[ext_resource type="PackedScene" uid="uid://ctvclal62hec5" path="res://entities/enemies/movement_states/stay_in_place.tscn" id="5_u14xd"]
+[ext_resource type="PackedScene" path="res://entities/enemies/movement_states/stay_in_place.tscn" id="5_u14xd"]
 [ext_resource type="Script" path="res://entities/enemies/crocoshark/CrocosharkAttack.gd" id="7_gadjp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
@@ -217,7 +217,6 @@ collision_layer = 5
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("2_7rq40")
-follow_distance = 48.0
 movement_speed = 0.0
 attack_speed = 2.0
 attack_range = 48.0
@@ -231,6 +230,8 @@ shape = SubResource("CircleShape2D_rjfo4")
 material = SubResource("ShaderMaterial_c3uuh")
 sprite_frames = SubResource("SpriteFrames_cy01u")
 animation = &"attack"
+frame = 4
+frame_progress = 0.78302
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_clhal")

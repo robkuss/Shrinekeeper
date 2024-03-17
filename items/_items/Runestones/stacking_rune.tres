@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StackingRune" load_steps=3 format=3 uid="uid://b1fkb2uq78mqb"]
+
+[ext_resource type="Script" path="res://items/_items/Runestones/stacking_rune.gd" id="1_4cdgk"]
+[ext_resource type="Texture2D" uid="uid://gif127dbop88" path="res://assets/InRunItems/RuneStones/RuneStones8.png" id="2_cok2b"]
+
+[resource]
+script = ExtResource("1_4cdgk")
+bonus_damage_per_stack = 0.05
+item_name = "Stacking Runestone"
+description = "A mystic rune. When equipped every consecutive attack adds a stack to the target. Your attacks deal 5% bonus damage per stack. (max 50%)"
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 3
+sprite = ExtResource("2_cok2b")
