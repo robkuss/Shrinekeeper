@@ -15,6 +15,7 @@ texture = ExtResource("1_up1s2")
 
 [node name="Hitbox" type="Area2D" parent="." groups=["WeaponHitbox"]]
 unique_name_in_owner = true
+process_mode = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 rotation = 0.785398

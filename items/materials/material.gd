@@ -4,6 +4,7 @@ var amount : int = 5
 var popup_color = Color.WHITE
 @onready var popup_text  = preload("res://ui/PopupText/PopupText.tscn")
 @onready var player = get_tree().get_first_node_in_group("Player")
+@onready var dungeon: Dungeon = get_tree().root.get_node("Main/Dungeon")
 var move_to_player = false
 var cur_val = 0.0
 # Called when the node enters the scene tree for the first time.
@@ -24,7 +25,7 @@ func _physics_process(delta):
 func _on_area_2d_body_entered(body):
 	if body.name == "Player":
 		player.find_child("material_handler").add_material(amount)
-	
+		dungeon.add_materials_collected(amount)
 
 		var popup_text_obj = popup_text.instantiate()
 		popup_text_obj.text = str(amount)

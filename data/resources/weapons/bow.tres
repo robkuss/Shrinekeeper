@@ -14,6 +14,7 @@
 script = ExtResource("8_yvwh5")
 name = "Bow"
 type = 1
+price = 10000
 damage = 120
 combat_speed = 50
 scene = ExtResource("7_kdrfj")

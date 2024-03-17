@@ -30,7 +30,7 @@ func _ready():
 
 func effect():
 	for enemy in enemy_list:
-		enemy.take_damage(damage / (life_time / proc_delay) ,element)
+		enemy.take_damage(damage / (life_time / proc_delay) ,element, self)
 
 
 func _on_area_2d_body_entered(body):

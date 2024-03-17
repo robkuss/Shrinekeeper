@@ -17,6 +17,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_57fmm"]
 
 [node name="player_projectile" type="Node2D"]
+z_index = 2
 script = ExtResource("1_2dfkn")
 base_damage = 35.0
 speed = 200.0

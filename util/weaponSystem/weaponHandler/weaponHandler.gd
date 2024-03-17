@@ -32,6 +32,7 @@ func _ready():
 # Create and add a new EquippedWeapon instance.
 func _initialize_weapon(weapon: Weapon):
 	var instance = _weapon_scene.instantiate()
+	
 	# Assign the script of the weapon's type (e.g. melee/ranged)
 	instance.set_script(_get_weapon_script(weapon))
 	instance.weapon = weapon
@@ -39,6 +40,7 @@ func _initialize_weapon(weapon: Weapon):
 	instance.set_name(weapon.name)
 	# Add to tree
 	add_child(instance, true)
+	_get_weapon_node(weapon).get_child(1).find_child("Hitbox").process_mode = Node.PROCESS_MODE_DISABLED
 
 
 # Update movement of active weapon.
@@ -54,6 +56,7 @@ func switch_to_weapon(weapon: Weapon):
 	# Hide current weapon
 	_get_active_weapon_node().hide()
 	# Set new active weapon
+	_get_active_weapon_node().get_child(1).find_child("Hitbox").process_mode = Node.PROCESS_MODE_DISABLED
 	_set_weapon_as_active(weapon)
 
 
@@ -103,6 +106,10 @@ func _get_weapon_script(weapon: Weapon) -> Script:
 func _set_weapon_as_active(weapon: Weapon):
 	active_weapon = weapon
 	_get_active_weapon_node().show()
+	
+	_get_active_weapon_node().get_child(1).find_child("Hitbox").process_mode = Node.PROCESS_MODE_INHERIT
+	#print(_get_active_weapon_node().find_child("Sword").name)
+	
 
 
 # Return the child node of the given weapon.

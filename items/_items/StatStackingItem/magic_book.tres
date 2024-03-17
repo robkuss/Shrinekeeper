@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="StatStackingItem" load_steps=5 format=3 uid="uid://bbgxolbc8wm8m"]
+[gd_resource type="Resource" script_class="StatStackingItem" load_steps=6 format=3 uid="uid://bbgxolbc8wm8m"]
 
 [ext_resource type="Script" path="res://items/_items/StatStackingItem/stat_stacking_item.gd" id="1_jr5iw"]
+[ext_resource type="Texture2D" uid="uid://cex2f5oj2qf3q" path="res://assets/InRunItems/StatStackingItems/MagicBook.png" id="2_jsrws"]
 [ext_resource type="Script" path="res://items/Stat.gd" id="2_o352o"]
 
 [sub_resource type="Resource" id="Resource_l5mqu"]
@@ -20,3 +21,4 @@ item_name = "Magical trainings Book"
 description = "A beginners magic book. Used to improve your magic. Gain 1 magic per kill. The gained magic resets every floor."
 stats = Array[ExtResource("2_o352o")]([SubResource("Resource_hh235")])
 rarity = 2
+sprite = ExtResource("2_jsrws")

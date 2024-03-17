@@ -118,8 +118,12 @@ func _physics_process(delta):
 		
 		if get_global_mouse_position().x > position.x:
 			%AnimatedSprite2D.flip_h = false
+			if velocity.x < 0:
+				$AnimatedSprite2D.play_backwards("run")
 		else:
 			%AnimatedSprite2D.flip_h = true
+			if velocity.x > 0:
+				$AnimatedSprite2D.play_backwards("run")
 	if Input.is_action_just_pressed("interact"):
 		interact.emit()
 		

@@ -25,6 +25,7 @@ var seeded_rng : RandomNumberGenerator
 var total_kills: int = 0
 var damage_taken: float = 0
 var damage_dealt: float = 0
+var materials_collected : int = 0
 @onready var player:Player = get_tree().get_first_node_in_group("Player")
 
 var _temp_exit_pos 
@@ -295,14 +296,18 @@ func load_layout():
 			var pos = [i,j]
 			room_array[i].append(load_room(pos))
 
-func add_damage_dealt(dmg:float, enemy: Enemy):
+func add_damage_dealt(dmg:float, enemy: Enemy, source):
 	damage_dealt += dmg
 
 func add_kill():
 	total_kills += 1
 	
 func add_damage_taken(dmg:float):
+	print("helphelp")
 	damage_taken += dmg
+
+func add_materials_collected(amount:int):
+	materials_collected += amount
 
 func get_random_item()-> String:
 	var item_rng = seeded_rng.randi_range(0, dungeon_settings.get_current_rarity_count(current_floor))

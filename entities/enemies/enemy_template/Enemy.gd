@@ -12,6 +12,7 @@ class_name Enemy
 @export_range(0.0, 1.0) var element_dc: float = 1
 @export_range(0.0, 1.0) var heart_dc: float
 var in_weapon_range: bool = false
+var cur_weapon: Node = null
 @onready var element_handler: ElementHandler = %ElementHandler
 @onready var dungeon: Dungeon = get_tree().root.get_node("Main/Dungeon")
 
@@ -22,7 +23,7 @@ var is_slowed: bool = false
 var speed_factor : float = 1
 #signals
 signal is_killed
-signal damage_taken(dmg: float, enemy: Enemy)
+signal damage_taken(dmg: float, enemy: Enemy, source)
 
 func _ready():
 	$HitBox/CollisionShape2D.shape.radius = attack_range
@@ -58,12 +59,12 @@ func drops():
 		dungeon.current_room.add_child(heart_node)
 		print("I dropped a heart")
 
-func take_damage(damage : float, element : Element = null, temp_handler : ElementHandler = ElementHandler.new()):
+func take_damage(damage : float, element : Element = null, source = null, temp_handler : ElementHandler = ElementHandler.new()):
 	if element != null:
 		temp_handler.add_element(element.value)
 	var eff = temp_handler.calculate_effectiveness(element_handler)
 	var new_damage = damage * eff
-	damage_taken.emit(new_damage,self)
+	damage_taken.emit(new_damage,self,source)
 	spawn_dmg_number(new_damage, eff)
 	health = max(0, health - new_damage)
 	print("Damage: ", new_damage, " - Factor: ", eff, " - Damage total: ", damage)
@@ -74,7 +75,7 @@ func take_damage(damage : float, element : Element = null, temp_handler : Elemen
 
 func _on_weapon_hit(properties: Dictionary):
 	if in_weapon_range:
-		take_damage(properties["damage"], null,properties["elements"])
+		take_damage(properties["damage"], null, cur_weapon, properties["elements"])
 		
 #		var eff = properties["elements"].calculate_effectiveness(element_handler)
 #		var damage = properties["damage"] * eff
@@ -99,19 +100,21 @@ func spawn_dmg_number(dmg: float, eff:float):
 
 func spawn_status_text(text:String, color:Color):
 	var number_obj: PopupText = load("res://ui/PopupText/PopupText.tscn").instantiate()
-	number_obj.global_position = global_position
+	number_obj.global_position = global_position + Vector2(randi_range(-16,16),randi_range(-16,16))
 	number_obj.text = text
 	number_obj.color = color
 	dungeon.current_room.add_child(number_obj)
 	
 func _on_area_2d_area_entered(area):
 	if area.is_in_group("WeaponHitbox"):
+		cur_weapon = area.get_parent().get_parent()
 		in_weapon_range = true
 
 
 func _on_area_2d_area_exited(area):
 	if area.is_in_group("WeaponHitbox"):
 		in_weapon_range = false
+		cur_weapon = null
 
 #braucht keine erklaerung i guess
 func stun():

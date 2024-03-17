@@ -22,5 +22,5 @@ func set_direction(dir : Vector2):
 func on_hitbox_entered(body):
 	if body.is_in_group("Enemy"):
 		var damage = base_damage * player.get_stat(ItemHandler.StatType.MAGIC)
-		body.take_damage(damage)
+		body.take_damage(damage, null, self)
 		queue_free()

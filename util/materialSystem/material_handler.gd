@@ -5,18 +5,18 @@ var menu_is_open = false
 func add_material(add_amount: int):
 	amount += add_amount
 	show_amount()
-	$Display/Timer.start()
+	$CanvasLayer/Display/Timer.start()
 	
 func sub_material(sub_amount: int):
 	amount -= sub_amount
 	
 func show_amount():
-	$Display/Amount.text = str(amount)
-	$Display/AnimationPlayer.play("show")
+	$CanvasLayer/Display/Amount.text = str(amount)
+	$CanvasLayer/Display/AnimationPlayer.play("show")
 	pass
 	
 func unshow_amount():
-	$Display/AnimationPlayer.play_backwards("show")
+	$CanvasLayer/Display/AnimationPlayer.play_backwards("show")
 		
 func _on_timer_timeout():
 	if !menu_is_open:

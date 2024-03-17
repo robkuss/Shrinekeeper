@@ -32,30 +32,35 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_pnslo")
 
-[node name="Display" type="HBoxContainer" parent="."]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="Sprite" type="TextureRect" parent="Display"]
+[node name="Display" type="HBoxContainer" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -42.0
+offset_right = 118.0
+grow_vertical = 0
+
+[node name="Sprite" type="TextureRect" parent="CanvasLayer/Display"]
 layout_mode = 2
 texture = ExtResource("2_ga6dc")
 
-[node name="Amount" type="Label" parent="Display"]
+[node name="Amount" type="Label" parent="CanvasLayer/Display"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_lauqx")
 theme_override_font_sizes/font_size = 32
 text = "999999
 "
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Display"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Display"]
 libraries = {
 "": SubResource("AnimationLibrary_y2dr7")
 }
 
-[node name="Timer" type="Timer" parent="Display"]
+[node name="Timer" type="Timer" parent="CanvasLayer/Display"]
 wait_time = 2.0
 one_shot = true
 
-[connection signal="timeout" from="Display/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/Display/Timer" to="." method="_on_timer_timeout"]

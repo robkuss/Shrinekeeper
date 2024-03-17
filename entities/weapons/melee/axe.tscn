@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://b0btefdk00e72"]
+[gd_scene load_steps=3 format=3 uid="uid://13f2pc3aa1wu"]
 
-[ext_resource type="Texture2D" uid="uid://ia2ixlqcjdc3" path="res://assets/weapons/axe/axe_neutral.png" id="1_4kpdw"]
+[ext_resource type="Texture2D" uid="uid://bgx3vvge1i2vf" path="res://assets/weapons/axe/axe_neutral.png" id="1_4kpdw"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4kqh"]
 radius = 14.1421
@@ -14,6 +14,7 @@ texture = ExtResource("1_4kpdw")
 
 [node name="Hitbox" type="Area2D" parent="." groups=["WeaponHitbox"]]
 unique_name_in_owner = true
+process_mode = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 position = Vector2(-1, 1)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ChainLighningRune" load_steps=4 format=3 uid="uid://b02owt28kc0g"]
+
+[ext_resource type="Script" path="res://items/_items/Runestones/chain_lightning_rune.gd" id="1_0o46v"]
+[ext_resource type="Resource" uid="uid://cgi8djqyqt0a6" path="res://data/resources/projectile_configurations/player_projectiles/player_projectile_config.tres" id="1_wmc6x"]
+[ext_resource type="Texture2D" uid="uid://dqmep34yeqr5k" path="res://assets/InRunItems/RuneStones/RuneStones6.png" id="2_vwwry"]
+
+[resource]
+script = ExtResource("1_0o46v")
+lightning_chance = 1.0
+lightning_projectile = ExtResource("1_wmc6x")
+item_name = "Chain Lightning Runestone"
+description = "A mystic rune. When equipped your attacks have a 20% chance to shot a lighting ball to the closest Enemy."
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 2
+sprite = ExtResource("2_vwwry")

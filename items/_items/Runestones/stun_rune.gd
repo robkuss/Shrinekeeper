@@ -29,7 +29,9 @@ func get_enemies():
 	for enemy in enemies:
 		enemy.damage_taken.connect(stun_enemy)
 
-func stun_enemy(damage: float, enemy: Enemy):
+func stun_enemy(damage: float, enemy: Enemy, source):
+	if !(source is BaseWeapon):
+		return
 	if is_ready && !enemy.is_stunned:
 		is_ready = false
 		cool_down_timer.start(cool_down)

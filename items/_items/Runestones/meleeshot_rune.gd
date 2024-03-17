@@ -1,6 +1,6 @@
 extends InRunItem
 class_name MeleeshotRune
-@export var procetile: projectile_config
+@export var projectile: projectile_config
 #hier multishot code
 func _on_equip(pl: Player):
 	super._on_equip(pl)
@@ -18,5 +18,5 @@ func _on_unequip():
 
 func _on_attack():
 	var emitter: ProjectileEmiter = player.find_child("ProjectileEmiter")
-	emitter.spawn_singular(procetile, (player.get_viewport().get_mouse_position() - player.position).normalized())
+	emitter.spawn_singular(projectile, (player.get_viewport().get_mouse_position() - player.position).normalized())
 	

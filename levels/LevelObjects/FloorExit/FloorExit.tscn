@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://ck0boyin5s5vc"]
 
 [ext_resource type="Script" path="res://levels/LevelObjects/FloorExit/FloorExit.gd" id="1_548kq"]
-[ext_resource type="Texture2D" uid="uid://1ssjdv8828bc" path="res://levels/LevelObjects/Exit/door_iron.png" id="2_jnrir"]
+[ext_resource type="Texture2D" uid="uid://ck1r6pfou011p" path="res://levels/LevelObjects/FloorExit/trapdoor_open.png" id="2_jagbd"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="3_hloa3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u6s5x"]
@@ -17,8 +17,7 @@ script = ExtResource("1_548kq")
 shape = SubResource("RectangleShape2D_u6s5x")
 
 [node name="ExitSprite" type="Sprite2D" parent="."]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_jnrir")
+texture = ExtResource("2_jagbd")
 
 [node name="InteractionSymbol" parent="." instance=ExtResource("3_hloa3")]
 visible = false

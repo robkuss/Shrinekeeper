@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CritRune" load_steps=3 format=3 uid="uid://hieauv57mstg"]
+
+[ext_resource type="Script" path="res://items/_items/Runestones/crit_rune.gd" id="1_i6xlm"]
+[ext_resource type="Texture2D" uid="uid://ba8kjlw4oj5c" path="res://assets/InRunItems/RuneStones/RuneStones5.png" id="2_5ml2k"]
+
+[resource]
+script = ExtResource("1_i6xlm")
+crit_chance = 0.2
+crit_mult = 1.5
+item_name = "Critical Runestone"
+description = "A mystic rune. When equipped your attacks have a 20% chance to hit critical for 150% damage."
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 1
+sprite = ExtResource("2_5ml2k")

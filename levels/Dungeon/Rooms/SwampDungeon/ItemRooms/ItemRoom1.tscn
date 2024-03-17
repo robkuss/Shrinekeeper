@@ -2,7 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="1_mtx5q"]
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_omsfv"]
-[ext_resource type="PackedScene" uid="uid://7p34vif7eju7" path="res://levels/Dungeon/Goals/TimerGoal/TimerGoal.tscn" id="3_ciiw3"]
+[ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_rx2sl"]
 
 [node name="Room" type="Node2D"]
 script = ExtResource("1_omsfv")
@@ -39,5 +39,4 @@ layer_3/y_sort_origin = 0
 layer_3/z_index = 2
 layer_3/tile_data = PackedInt32Array(262150, 196619, 0, 327686, 196619, 1, 262151, 262155, 0, 327687, 262155, 1, 262152, 327691, 0, 327688, 327691, 1, 262155, 11, 0, 327691, 11, 1, 262156, 65547, 0, 327692, 65547, 1, 262157, 131083, 0, 327693, 131083, 1, 262149, 11, 0, 327685, 11, 1, 262158, 327691, 0, 327694, 327691, 1)
 
-[node name="TimerGoal" parent="." instance=ExtResource("3_ciiw3")]
-position = Vector2(-74.4011, 101.118)
+[node name="EnemyGoal" parent="." instance=ExtResource("3_rx2sl")]

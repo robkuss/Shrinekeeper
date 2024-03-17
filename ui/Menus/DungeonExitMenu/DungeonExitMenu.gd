@@ -27,7 +27,7 @@ var taken_anim = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	$AnimationPlayer.play("mats")
-	mats = float(player.find_child("material_handler").amount)
+	mats = float(dungeon.materials_collected)
 	kills = float(dungeon.total_kills)
 	dealt = dungeon.damage_dealt
 	taken = dungeon.damage_taken
