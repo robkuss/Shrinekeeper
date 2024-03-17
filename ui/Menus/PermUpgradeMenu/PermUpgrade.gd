@@ -98,28 +98,34 @@ func _on_plus_btn_pressed(btn, index):
 	var content_row = btn.get_parent().get_parent().get_parent()
 	var minus_button : Button = btn.get_parent().get_child(3)
 	var reachedMax : bool = false
+	var new_cost : int
 	minus_button.disabled = false
 	new_upgrades[index] += 1
+	new_cost = calc_cost(index, 0)
 	if new_upgrades[index] == upgrade_handler.get_max_upgrade_count(index):
 		btn.disabled = true
 		reachedMax = true
 	#print(new_upgrades, current_upgrades)
 	update_row(content_row, index, reachedMax)
-	update_total_cost(true, calc_cost(index, 0))
+	update_total_cost(new_cost)
+	#update_total_cost(true, calc_cost(index, 0))
 	
 func _on_minus_btn_pressed(btn, index):
 	print("Minus Button Pressed:", btn)
 	print("Decrease Values for: ", item_handler.get_stat_name(index))
 	var content_row = btn.get_parent().get_parent().get_parent()
 	var plus_button : Button = btn.get_parent().get_child(2)
+	var new_cost : int
 	plus_button.disabled = false
 	new_upgrades[index] -= 1
+	new_cost = -calc_cost(index)
 	if new_upgrades[index] == current_upgrades[index]:
 		btn.disabled = true
 	print(new_upgrades, current_upgrades)
 	update_row(content_row, index)
-	print("Cost: ",calc_cost(index, 0))
-	update_total_cost(false, calc_cost(index))
+	#print("Cost: ",calc_cost(index, 0))
+#	update_total_cost(false, calc_cost(index))
+	update_total_cost(new_cost)
 
 func update_row(row: HBoxContainer, index : int, reachedMax : bool = false):
 	var notBaseValue : bool = new_upgrades[index] > current_upgrades[index]
@@ -141,10 +147,11 @@ func update_row(row: HBoxContainer, index : int, reachedMax : bool = false):
 func calc_cost(index : int, offset = 1) -> int:
 	return pow((new_upgrades[index] + offset) * 100, 1.0 + (new_upgrades[index] + offset) / 25.0) as int
 
-func update_total_cost(isIncreased : bool, cost):
+func update_total_cost(cost):
 #	var current_cost : int = total_cost_btn.text.to_int()	#old method might replace with below
 #	total_cost = current_cost + cost * (1 if isIncreased else -1)
-	total_cost = total_cost + cost * (1 if isIncreased else -1)
+#	total_cost = total_cost + cost * (1 if isIncreased else -1)
+	total_cost += cost
 	print("Total Cost: ",total_cost)
 	if total_cost > 0:
 		total_cost_btn.text = "Total: " + str(total_cost)
