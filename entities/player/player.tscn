@@ -19,9 +19,8 @@
 [ext_resource type="Script" path="res://entities/player/UpgradeHandler.gd" id="19_vrp6f"]
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="20_by5m7"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tl38o"]
-radius = 9.0
-height = 20.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wr7bx"]
+size = Vector2(18, 18.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cb8qp"]
 shader = ExtResource("2_qvwax")
@@ -198,7 +197,8 @@ collision_mask = 5
 script = ExtResource("1_0gyog")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CapsuleShape2D_tl38o")
+position = Vector2(0, 2.25)
+shape = SubResource("RectangleShape2D_wr7bx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 unique_name_in_owner = true
@@ -207,7 +207,7 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_cb8qp")
 position = Vector2(0, 9)
 sprite_frames = SubResource("SpriteFrames_b3w12")
-animation = &"run"
+animation = &"idle"
 offset = Vector2(0, -28)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
