@@ -7,6 +7,9 @@ func add_material(add_amount: int):
 	show_amount()
 	$CanvasLayer/Display/Timer.start()
 	
+func sub_material(sub_amount: int):
+	amount -= sub_amount
+	
 func show_amount():
 	$CanvasLayer/Display/Amount.text = str(amount)
 	$CanvasLayer/Display/AnimationPlayer.play("show")

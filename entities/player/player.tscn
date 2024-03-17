@@ -1,9 +1,9 @@
 [gd_scene load_steps=38 format=3 uid="uid://dde7o0dvhsr0o"]
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
-[ext_resource type="Texture2D" uid="uid://gq3tgs7ak22e" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
+[ext_resource type="Texture2D" uid="uid://dq57jwoajlj27" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="2_qvwax"]
-[ext_resource type="Texture2D" uid="uid://dgiei1ktkjsqn" path="res://assets/player/run/player_run_neutral.png" id="3_r0feu"]
+[ext_resource type="Texture2D" uid="uid://bkr3oprgmjg7p" path="res://assets/player/run/player_run_neutral.png" id="3_r0feu"]
 [ext_resource type="PackedScene" uid="uid://bl16qq0ntuwen" path="res://util/UpgradeSystems/InRunUS/ItemHandler.tscn" id="4_kl8wl"]
 [ext_resource type="PackedScene" uid="uid://dfd0keysud6tx" path="res://util/materialSystem/material_handler.tscn" id="5_6aydu"]
 [ext_resource type="PackedScene" uid="uid://cr7frw6d5wpov" path="res://items/ItemGiver.tscn" id="6_uprof"]
@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="10_13fe1"]
 [ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="11_6xbom"]
 [ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="15_ael2x"]
-[ext_resource type="Resource" path="res://data/resources/weapons/axe.tres" id="15_dbu12"]
+[ext_resource type="Resource" uid="uid://d0lju1sje7rpe" path="res://data/resources/weapons/axe.tres" id="15_dbu12"]
 [ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="16_vdybe"]
 [ext_resource type="PackedScene" uid="uid://bgrsc2c1evvc" path="res://ui/Menus/StatMenu/StatMenu.tscn" id="18_64xpu"]
 [ext_resource type="Script" path="res://entities/player/UpgradeHandler.gd" id="19_vrp6f"]
@@ -261,7 +261,7 @@ show_percentage = false
 
 [node name="StatMenu" parent="." instance=ExtResource("18_64xpu")]
 
-[node name="PermUpgradeHandler" type="Node" parent="."]
+[node name="PermUpgradeHandler" type="Node" parent="." groups=["load_event"]]
 script = ExtResource("19_vrp6f")
 
 [node name="Camera2D" type="Camera2D" parent="."]

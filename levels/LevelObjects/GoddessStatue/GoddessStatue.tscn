@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://bd13nxnf4rffp"]
+
+[ext_resource type="Texture2D" uid="uid://bo00ky36ub4o6" path="res://assets/objects/ItemStatue/ItemStatueUnused.png" id="1_7btkw"]
+[ext_resource type="Script" path="res://levels/LevelObjects/GoddessStatue/GoddessStatue.gd" id="1_kcp8f"]
+[ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="2_ej74t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_375it"]
+radius = 58.2151
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c7blf"]
+radius = 15.0
+
+[node name="GoddessStatue" type="Node2D"]
+script = ExtResource("1_kcp8f")
+
+[node name="Placeholder" type="Sprite2D" parent="."]
+texture = ExtResource("1_7btkw")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_375it")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-1, 18)
+shape = SubResource("CapsuleShape2D_c7blf")
+
+[node name="InteractionSymbol" parent="." instance=ExtResource("2_ej74t")]
+visible = false
+position = Vector2(0, -40)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

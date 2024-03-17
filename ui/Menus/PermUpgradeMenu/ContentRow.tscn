@@ -1,0 +1,141 @@
+[gd_scene load_steps=16 format=3 uid="uid://tefwc1vaa5tm"]
+
+[ext_resource type="Theme" uid="uid://d3h3e0fsfxbn6" path="res://ui/Menus/PermUpgradeMenu/UpgradeStats.tres" id="1_3qthl"]
+[ext_resource type="Texture2D" uid="uid://kvw78ajd4ocx" path="res://assets/Keyboard/KeyboardMinus.png" id="2_2p5g2"]
+[ext_resource type="Texture2D" uid="uid://dcparv2ehaygy" path="res://assets/Keyboard/KeyboardPlus.png" id="3_n4kd4"]
+[ext_resource type="Texture2D" uid="uid://c0vrcx2v55yn7" path="res://assets/Keyboard/KeyboardMinusGrey.png" id="4_5mcjm"]
+[ext_resource type="Texture2D" uid="uid://b17rpmw3i4etb" path="res://assets/Keyboard/KeyboardPlusGrey.png" id="4_md8xm"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nrewp"]
+load_path = "res://.godot/imported/KeyboardMinus.png-22a7f8abf60164323bbce642c6a41413.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uairm"]
+load_path = "res://.godot/imported/KeyboardMinus.png-22a7f8abf60164323bbce642c6a41413.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gn0jd"]
+texture = ExtResource("2_2p5g2")
+texture_margin_left = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xxl36"]
+texture = ExtResource("2_2p5g2")
+texture_margin_left = 16.0
+modulate_color = Color(0.741176, 0.741176, 0.741176, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s4pvq"]
+texture = ExtResource("2_2p5g2")
+texture_margin_left = 16.0
+modulate_color = Color(0.145098, 0.145098, 0.145098, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ma5wg"]
+texture = ExtResource("4_md8xm")
+texture_margin_left = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tfj8q"]
+texture = ExtResource("3_n4kd4")
+texture_margin_left = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pbiaa"]
+texture = ExtResource("3_n4kd4")
+texture_margin_left = 16.0
+modulate_color = Color(0.65098, 0.65098, 0.65098, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b062r"]
+texture = ExtResource("3_n4kd4")
+texture_margin_left = 16.0
+modulate_color = Color(0.145098, 0.145098, 0.145098, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g1cgc"]
+texture = ExtResource("4_5mcjm")
+texture_margin_left = 16.0
+
+[node name="ContentRow" type="HBoxContainer"]
+theme = ExtResource("1_3qthl")
+
+[node name="Name" type="Label" parent="."]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 10.2
+text = "Name"
+horizontal_alignment = 1
+
+[node name="Seperator2" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Level" type="Label" parent="."]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 12.5
+text = "Level"
+horizontal_alignment = 1
+
+[node name="Seperator3" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Stats" type="Label" parent="."]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 12.5
+text = "Stats"
+horizontal_alignment = 1
+
+[node name="Seperator4" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 12.5
+
+[node name="Costs" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cost"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+
+[node name="TextureButton2" type="TextureButton" parent="HBoxContainer/Buttons"]
+visible = false
+layout_mode = 2
+texture_normal = ExtResource("2_2p5g2")
+texture_pressed = SubResource("CompressedTexture2D_nrewp")
+texture_hover = SubResource("CompressedTexture2D_uairm")
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/Buttons"]
+visible = false
+layout_mode = 2
+texture_normal = ExtResource("3_n4kd4")
+texture_pressed = ExtResource("3_n4kd4")
+texture_hover = ExtResource("3_n4kd4")
+texture_disabled = ExtResource("3_n4kd4")
+
+[node name="Button2" type="Button" parent="HBoxContainer/Buttons"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_gn0jd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xxl36")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_s4pvq")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ma5wg")
+
+[node name="Button" type="Button" parent="HBoxContainer/Buttons"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_tfj8q")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pbiaa")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_b062r")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_g1cgc")

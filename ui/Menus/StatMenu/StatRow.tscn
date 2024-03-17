@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://4v5cmletnkrx"]
 
-[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="1_u7ri5"]
+[ext_resource type="FontFile" uid="uid://c8wyjkiorepmc" path="res://assets/fonts/m5x7.ttf" id="1_u7ri5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0n2e"]
 

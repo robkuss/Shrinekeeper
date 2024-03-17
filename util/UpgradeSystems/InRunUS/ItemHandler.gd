@@ -9,7 +9,7 @@ var items: Array[InventoryItem]
 var bonus_stats: Array[Stat]
 
 enum StatType{
-	HEALTH, STRENGTH, DEXTERITY, MAGIC, DASHCD, ATTACKSPEED, SPEED, ARMOR
+	HEALTH, STRENGTH, DEXTERITY, MAGIC, DASHCD, ATTACKSPEED, SPEED, ARMOR, FLASK
 }
 
 class InventoryItem:
@@ -40,6 +40,8 @@ static func get_stat_name(type: StatType) -> String:
 			return "Speed"
 		StatType.ARMOR:
 			return "Armor"
+		StatType.FLASK:
+			return "Flask"
 	return ""
 			
 static func get_stat_color(type: StatType) -> Color:
@@ -60,6 +62,8 @@ static func get_stat_color(type: StatType) -> Color:
 			return Color(0.333, 0.788, 0.922)
 		StatType.ARMOR:
 			return Color(0.545, 0.545, 0.545)
+		StatType.FLASK:
+			return Color(0.533, 0.93, 0.898)
 	return Color.WHITE
 	
 

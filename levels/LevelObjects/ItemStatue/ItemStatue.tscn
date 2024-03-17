@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://q1ymqkx5u8jx"]
 
 [ext_resource type="Script" path="res://levels/LevelObjects/ItemStatue/ItemStatue.gd" id="1_m572w"]
-[ext_resource type="Texture2D" uid="uid://ccep35xnp42f4" path="res://assets/objects/ItemStatue/ItemStatueUsed.png" id="2_cuc3o"]
-[ext_resource type="Texture2D" uid="uid://dp3ns5hs8c45w" path="res://assets/objects/ItemStatue/ItemStatueUnused.png" id="2_stuo6"]
+[ext_resource type="Texture2D" uid="uid://crg6lnpfopvy3" path="res://assets/objects/ItemStatue/ItemStatueUsed.png" id="2_cuc3o"]
+[ext_resource type="Texture2D" uid="uid://bo00ky36ub4o6" path="res://assets/objects/ItemStatue/ItemStatueUnused.png" id="2_stuo6"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="6_0kgv5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o7eu5"]

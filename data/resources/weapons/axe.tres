@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://vjlkjdgvl4po" path="res://assets/weapons/axe/axe_poison.png" id="6_hdsbx"]
 [ext_resource type="PackedScene" uid="uid://13f2pc3aa1wu" path="res://entities/weapons/melee/axe.tscn" id="7_uhlqs"]
 [ext_resource type="Script" path="res://data/models/weapon.gd" id="8_h1nmn"]
-[ext_resource type="Texture2D" uid="uid://dauljpagcokra" path="res://assets/weapons/axe/axe_wind.png" id="9_2o3r4"]
+[ext_resource type="Texture2D" uid="uid://crrgcyd52gfaf" path="res://assets/weapons/axe/axe_wind.png" id="9_2o3r4"]
 
 [resource]
 script = ExtResource("8_h1nmn")

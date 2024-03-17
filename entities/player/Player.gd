@@ -18,9 +18,10 @@ const DASH_COOLDOWN = 0.11
 @export var base_attack_speed = 1.0
 @export var base_speed = 1.0
 @export var base_armor = 10.0
+@export var base_flask = 1.0
 
 @onready var stats_array : Array[float] = [
-	base_health, base_strength, base_dex, base_magic, base_dash_cd, base_attack_speed, base_speed, base_armor
+	base_health, base_strength, base_dex, base_magic, base_dash_cd, base_attack_speed, base_speed, base_armor, base_flask
 	]
 @export var health = base_health
 var SPEED = BASE_SPEED
@@ -55,7 +56,8 @@ var flasks = {
 	ItemHandler.StatType.DASHCD : 4,
 	ItemHandler.StatType.ATTACKSPEED : 5,
 	ItemHandler.StatType.SPEED : 6,
-	ItemHandler.StatType.ARMOR : 7
+	ItemHandler.StatType.ARMOR : 7,
+	ItemHandler.StatType.FLASK : 8
 }
 
 var dashing = false
@@ -70,6 +72,7 @@ signal taking_damage(dmg:float)
 func _ready():
 	$ItemHandler.item_equipped.connect(update_stats)
 	$PermUpgradeHandler.stat_upgraded.connect(_on_stat_upgrade)
+	$PermUpgradeHandler.stats_upgraded.connect(_on_stats_upgrade)
 	position.x = 320
 	position.y = 180
 	apply_perm_upgrades()
@@ -164,7 +167,7 @@ func take_damage(dmg : float):
 	health_updated.emit()
 	print("Health Left: ", health)
 	if health <= 0:
-		#game_over()
+		game_over()
 		print("I guess I died")
 		
 func update_stats(item : InRunItem):
@@ -181,10 +184,15 @@ func update_stats(item : InRunItem):
 		print("Enhanced ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
 		
 
+func reset_temp_stats():
+	health = stats_array[0]
+
 func apply_perm_upgrades():
 	var upgrade_stats : Array[float] = $PermUpgradeHandler.get_current_upgrades()
 	for i in upgrade_stats.size():
 		stats_array[i] = upgrade_stats[i]
+	health = stats_array[0]
+	print("I have ", health, " Health")
 	print("upgrade_stats: ", upgrade_stats)
 
 #Sorry Selina, dass hier wieder rumgepfuscht wird, aber ich brauch ne methode um den 
@@ -203,6 +211,8 @@ func update_weapon_cooldown_bar():
 	#print(weapon.combat_speed, weapon_node.get_node("WeaponUtils/CombatSpeed").time_left)
 	var weapon_node = $WeaponHandler._get_active_weapon_node()
 	var weapon = $WeaponHandler.active_weapon
+	if weapon_node == null:
+		return
 	if weapon_node.is_on_cooldown:
 		$ProgressBar.visible = true
 		$ProgressBar.value = $ProgressBar.max_value - (weapon_node.get_node("WeaponUtils/CombatSpeed").time_left * 100 /
@@ -216,6 +226,9 @@ func update_weapon_cooldown_bar():
 func _on_stat_upgrade(index: int, value : float):
 	stats_array[index] = value #would override temp upgrades but perm upgrades can only be done outside dungeons
 	print(stats_array[index])
+	
+func _on_stats_upgrade():
+	apply_perm_upgrades()
 	
 # Executed when player enters an ElementOrb Area.
 # Add the orb's element to Element Handler.

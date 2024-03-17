@@ -1,13 +1,58 @@
 extends Node2D
 
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("Player")
+@onready var dungeon: Dungeon = get_tree().root.get_node("Main/Dungeon")
 
-var titlescreen_scene = preload("res://ui/Menus/DungeonEnterMenu/DungeonEnterMenu.tscn")
+@onready var material_label : Label = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/Material/Value
+@onready var kills_label : Label = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/Kills/Value
+@onready var dmg_dealt_label : Label = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/DmgDealt/Value
+@onready var dmg_recv_label : Label = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/DmgTaken/Value
+
+var mats: float
+var kills: float
+var dealt: float
+var taken: float
+
+var cur_mats: float = 0
+var cur_kills: float = 0
+var cur_dealt: float = 0
+var cur_taken: float = 0
+
+var fade_done : bool = false
 
 func _ready():
-	pass
-
-
-func _on_titlescreen_pressed():
-	get_tree().reload_current_scene()
-	pass # Replace with function body.
+	get_tree().paused = true
+	$CanvasLayer/MarginContainer/VBoxContainer/Button.pressed.connect(_on_btn_pressed)
+	cur_mats = dungeon.materials_collected
+	cur_kills = dungeon.total_kills
+	cur_dealt = dungeon.damage_dealt
+	cur_taken = dungeon.damage_taken
+	
+	material_label.text = str(cur_mats)
+	kills_label.text = str(cur_kills)
+	dmg_dealt_label.text = str(cur_dealt)
+	dmg_recv_label.text = str(cur_taken)
+	$AnimationPlayer.play("fade_in")
+	$AnimationPlayer.animation_finished.connect(test)
+	
+func _on_btn_pressed():
+	var hub_world = load("res://levels/Dungeon/Hubworld/Hubworld.tscn").instantiate()
+	dungeon.remove_child(player)
+	hub_world.add_child(player)
+	get_tree().root.get_node("Main").add_child(hub_world)
+	get_tree().paused = false
+	player.toggle_camera()
+	player.position = Vector2(500.0, 300.0)
+	var item_handler : ItemHandler = player.find_child("ItemHandler")
+	var items = item_handler.items
+	for item in items:
+		item_handler.unequip_item(item.item)
+	item_handler.reset_bonus_stats()
+	dungeon.queue_free()
+	$AnimationPlayer.play("fade_out")
+		
+func test(animation):
+	if animation == "fade_in":
+		fade_done = true
+	if animation == "fade_out":
+		queue_free()

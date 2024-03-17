@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cbbmn5fyj6etf" path="res://assets/weapons/spear/spear_poison.png" id="6_cae7w"]
 [ext_resource type="PackedScene" uid="uid://qsk8bl181spx" path="res://entities/weapons/melee/spear.tscn" id="7_1vvqf"]
 [ext_resource type="Script" path="res://data/models/weapon.gd" id="8_xrqcn"]
-[ext_resource type="Texture2D" uid="uid://boh1467cedrtl" path="res://assets/weapons/spear/spear_wind.png" id="9_thu77"]
+[ext_resource type="Texture2D" uid="uid://ded6ny21h2a3j" path="res://assets/weapons/spear/spear_wind.png" id="9_thu77"]
 
 [resource]
 script = ExtResource("8_xrqcn")
