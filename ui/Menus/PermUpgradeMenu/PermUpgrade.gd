@@ -108,6 +108,7 @@ func _on_plus_btn_pressed(btn, index):
 	#print(new_upgrades, current_upgrades)
 	update_row(content_row, index, reachedMax)
 	update_total_cost(new_cost)
+	lock_too_expensive_upgrades()
 	#update_total_cost(true, calc_cost(index, 0))
 	
 func _on_minus_btn_pressed(btn, index):
@@ -126,6 +127,7 @@ func _on_minus_btn_pressed(btn, index):
 	#print("Cost: ",calc_cost(index, 0))
 #	update_total_cost(false, calc_cost(index))
 	update_total_cost(new_cost)
+	unlock_upgrades()
 
 func update_row(row: HBoxContainer, index : int, reachedMax : bool = false):
 	var notBaseValue : bool = new_upgrades[index] > current_upgrades[index]
@@ -176,6 +178,26 @@ func _on_reset_btn_pressed():
 	
 func apply_upgrades():
 	upgrade_handler.set_upgrades(new_upgrades)
+	
+func lock_too_expensive_upgrades():
+	var index = 0
+	for hbox in cost_hboxes:
+		var label = hbox.find_child("Costs")
+		var plus_btn = hbox.find_child("Buttons").get_child(2)
+		if calc_cost(index) + total_cost > material_handler.amount:
+			label.set("theme_override_colors/font_color",Color.RED)
+			plus_btn.disabled = true
+		index += 1
+	
+func unlock_upgrades():
+	var index = 0
+	for hbox in cost_hboxes:
+		var label = hbox.find_child("Costs")
+		var plus_btn = hbox.find_child("Buttons").get_child(2)
+		if calc_cost(index) + total_cost < material_handler.amount:
+			label.set("theme_override_colors/font_color",Color.WHITE)
+			plus_btn.disabled = false
+		index += 1
 
 func _input(event):
 	if event.is_action_pressed("heal"):
