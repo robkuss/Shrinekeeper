@@ -160,7 +160,7 @@ func receive_healing(heal : float):
 	print("healed: ", heal, " health\n ", "Health: ", health)
 		
 func take_damage(dmg : float):
-	var total_dmg: float = 100* dmg * (1.0 - stats_array[7] / 100.0) #armor reduces damage
+	var total_dmg: float = dmg * (1.0 - stats_array[7] / 100.0) #armor reduces damage
 	taking_damage.emit(total_dmg)
 	health -= total_dmg
 	%AnimationPlayer.play("hit_effect")
