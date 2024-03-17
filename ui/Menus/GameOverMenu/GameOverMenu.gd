@@ -21,4 +21,8 @@ func _on_btn_pressed():
 		item_handler.unequip_item(item.item)
 	item_handler.reset_bonus_stats()
 	dungeon.queue_free()
-	queue_free()
+	$AnimationPlayer.play("fade_out")
+
+func _process(delta):
+	if $AnimationPlayer.assigned_animation == "fade_out" && !$AnimationPlayer.is_playing():
+		queue_free()

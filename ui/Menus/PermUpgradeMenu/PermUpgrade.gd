@@ -6,15 +6,17 @@ var stat_row = load("res://ui/Menus/PermUpgradeMenu/ContentRow.tscn")
 var stat_row_alt = load("res://ui/Menus/StatMenu/StatRow.tscn")
 var seperator = load("res://ui/Menus/StatMenu/StatSeperator.tscn")
 var total_cost_btn : Button
+var reset_btn : Button
 var upgrade_handler : PermUpgradeHandler
 var current_upgrades : Array[int]
 var current_upgrade_values : Array[float]
 var new_upgrades : Array[int]
 var new_upgrade_values : Array[float]
+var cost_hboxes : Array[HBoxContainer] = []
 @onready var item_handler: ItemHandler = get_tree().get_first_node_in_group("Player").find_child("ItemHandler")
 @onready var material_handler: MaterialHandler = get_tree().get_first_node_in_group("Player").find_child("material_handler")
-var new_position = position
-var index = 0
+var index : int = 0
+var total_cost : int = 0
 
 
 func _ready():
@@ -26,12 +28,17 @@ func _ready():
 	new_upgrade_values = current_upgrade_values.duplicate()
 	total_cost_btn = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button
 	total_cost_btn.pressed.connect(_on_total_cost_btn_pressed)
+	reset_btn = $CanvasLayer/Reset
+	reset_btn.pressed.connect(_on_reset_btn_pressed)
 	material_handler.show_amount()
 	load_stats()
 	pass
 
 func load_stats():
 	index = 0
+	if current_upgrades.all(func(level): return level == 0):
+		print("No reset needed")
+		reset_btn.disabled = true
 	for c in $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Upgrades.get_children():
 		c.queue_free()
 	for stat in range(ItemHandler.StatType.size()):
@@ -55,16 +62,25 @@ func load_stats():
 		stat_row_obj.find_child("Stats").set("theme_override_colors/font_outline_color",Color.BLACK)
 		
 		var test = stat_row_obj.get_node("HBoxContainer")
-		test.find_child("Costs").text = str(calc_cost(index))
-		test.find_child("Costs").set("theme_override_colors/font_color",Color.WHITE)
+		var cost = calc_cost(index)
+		var tooExpensive = cost > material_handler.amount
+		test.find_child("Costs").text = str(cost)
+		test.find_child("Costs").set("theme_override_colors/font_color",Color.WHITE if !tooExpensive else Color.RED)
 		test.find_child("Costs").set("theme_override_constants/outline_size",6)
 		test.find_child("Costs").set("theme_override_colors/font_outline_color",Color.BLACK)
 		$CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Upgrades.add_child(stat_row_obj)
+		cost_hboxes.append(test)
 		
 		var buttons = test.find_child("Buttons")
 		var plus_button = (buttons.get_child(2) as Button)# Test with TextureButton(buttons.get_child(0) as TextureButton)
 		var minus_button = (buttons.get_child(3) as Button)#(buttons.get_child(1) as TextureButton)
 		plus_button.pressed.connect(_on_plus_btn_pressed.bind(plus_button, index))
+		if new_upgrades[index] == upgrade_handler.get_max_upgrade_count(index):
+			test.find_child("Costs").text = str("/")
+			stat_row_obj.find_child("Level").text = str("Max")
+			plus_button.disabled = true
+		if tooExpensive:
+			plus_button.disabled = true
 		minus_button.pressed.connect(_on_minus_btn_pressed.bind(minus_button, index))
 		minus_button.disabled = true
 		
@@ -81,12 +97,14 @@ func _on_plus_btn_pressed(btn, index):
 	print("Increase Values for: ", item_handler.get_stat_name(index))
 	var content_row = btn.get_parent().get_parent().get_parent()
 	var minus_button : Button = btn.get_parent().get_child(3)
+	var reachedMax : bool = false
 	minus_button.disabled = false
 	new_upgrades[index] += 1
 	if new_upgrades[index] == upgrade_handler.get_max_upgrade_count(index):
 		btn.disabled = true
-	print(new_upgrades, current_upgrades)
-	update_row(content_row, index)
+		reachedMax = true
+	#print(new_upgrades, current_upgrades)
+	update_row(content_row, index, reachedMax)
 	update_total_cost(true, calc_cost(index, 0))
 	
 func _on_minus_btn_pressed(btn, index):
@@ -103,14 +121,14 @@ func _on_minus_btn_pressed(btn, index):
 	print("Cost: ",calc_cost(index, 0))
 	update_total_cost(false, calc_cost(index))
 
-func update_row(row: HBoxContainer, index):
+func update_row(row: HBoxContainer, index : int, reachedMax : bool = false):
 	var notBaseValue : bool = new_upgrades[index] > current_upgrades[index]
 	var new_cost : int = calc_cost(index)
 	for label in row.get_children():
 		var font_color = Color.GREEN if notBaseValue else Color.WHITE
 		if label is Label:
 			if label.name == "Level":
-				label.text = str(new_upgrades[index])
+				label.text = str(new_upgrades[index]) if !reachedMax else str("Max")
 				label.set("theme_override_colors/font_color",font_color)
 			if label.name == "Stats":
 				label.text = str(upgrade_handler.get_stat_value(index, new_upgrades[index]))
@@ -118,13 +136,15 @@ func update_row(row: HBoxContainer, index):
 		elif label is HBoxContainer:
 			label = label.get_child(0)
 			label.text = str(new_cost)
+			
 
 func calc_cost(index : int, offset = 1) -> int:
 	return pow((new_upgrades[index] + offset) * 100, 1.0 + (new_upgrades[index] + offset) / 25.0) as int
 
 func update_total_cost(isIncreased : bool, cost):
-	var current_cost : int = total_cost_btn.text.to_int()
-	var total_cost : int = current_cost + cost * (1 if isIncreased else -1)
+#	var current_cost : int = total_cost_btn.text.to_int()	#old method might replace with below
+#	total_cost = current_cost + cost * (1 if isIncreased else -1)
+	total_cost = total_cost + cost * (1 if isIncreased else -1)
 	print("Total Cost: ",total_cost)
 	if total_cost > 0:
 		total_cost_btn.text = "Total: " + str(total_cost)
@@ -137,7 +157,16 @@ func _on_total_cost_btn_pressed():
 	apply_upgrades()
 	get_tree().paused = false
 	queue_free()
-
+	
+func _on_reset_btn_pressed():
+	#Hacky Solution; I don't like it; might change later
+	new_upgrades.fill(0)
+	apply_upgrades()
+	var test = preload("res://ui/Menus/PermUpgradeMenu/PermUpgradeMenu.tscn")
+	var node = test.instantiate()
+	get_parent().add_child(node)
+	queue_free()
+	
 func apply_upgrades():
 	upgrade_handler.set_upgrades(new_upgrades)
 
