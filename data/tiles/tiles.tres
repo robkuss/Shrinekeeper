@@ -1,25 +1,26 @@
-[gd_resource type="TileSet" load_steps=41 format=3 uid="uid://dm1it856r7ue3"]
+[gd_resource type="TileSet" load_steps=43 format=3 uid="uid://dm1it856r7ue3"]
 
 [ext_resource type="Texture2D" uid="uid://cer4032dfncyb" path="res://assets/Tiles/CaveTiles/Dirt.png" id="1_5vcdi"]
 [ext_resource type="Texture2D" uid="uid://d0eohqs6ekdmg" path="res://assets/Tiles/CaveTiles/DirtGrassTransition2.png" id="2_6vxqg"]
-[ext_resource type="Texture2D" uid="uid://c717c6f04v7o7" path="res://assets/Tiles/VolcanoTiles/VolcanoTiles.png" id="3_q3ayu"]
+[ext_resource type="Texture2D" uid="uid://derwvv6p7ma2c" path="res://assets/Tiles/VolcanoTiles/VolcanoTiles.png" id="3_q3ayu"]
 [ext_resource type="Texture2D" uid="uid://bmxmmrlxn20uu" path="res://assets/Tiles/CaveTiles/DirtGrassTransition.png" id="4_t4xg6"]
-[ext_resource type="Texture2D" uid="uid://bwvq5m4w2513p" path="res://assets/Tiles/RiverTiles/Bridge.png" id="4_yqtw1"]
+[ext_resource type="Texture2D" uid="uid://bgx21omsll8kn" path="res://assets/Tiles/RiverTiles/Bridge.png" id="4_yqtw1"]
 [ext_resource type="Texture2D" uid="uid://og7n3vdchaq1" path="res://assets/Tiles/CaveTiles/Grass.png" id="5_0eulv"]
-[ext_resource type="Texture2D" uid="uid://b1assmk1fr1n7" path="res://assets/buildings/weapon_shop.png" id="5_6w42e"]
+[ext_resource type="Texture2D" uid="uid://dklxcy0vo11wm" path="res://assets/buildings/weapon_shop.png" id="5_6w42e"]
 [ext_resource type="Texture2D" uid="uid://crklkav2rv7d3" path="res://assets/Tiles/CaveTiles/RockTransitions.png" id="6_4mrce"]
-[ext_resource type="Texture2D" uid="uid://sixlra2w3xui" path="res://assets/Tiles/ForestTiles/SpruceTrees.png" id="6_jxba6"]
-[ext_resource type="Texture2D" uid="uid://dp5fit06vtybg" path="res://assets/Tiles/ForestTiles/ForestTiles.png" id="7_jfvt2"]
-[ext_resource type="Texture2D" uid="uid://dpvgia1w48i5n" path="res://assets/Tiles/ForestTiles/Mushroom2.png" id="7_r4kce"]
-[ext_resource type="Texture2D" uid="uid://bvl5kfilrsqew" path="res://assets/Tiles/ForestTiles/Mushroom.png" id="8_25ayi"]
-[ext_resource type="Texture2D" uid="uid://kfci0kydsx0k" path="res://assets/Tiles/ForestTiles/Stones.png" id="8_j37rd"]
-[ext_resource type="Texture2D" uid="uid://bcfx287rdrjbt" path="res://assets/Tiles/VolcanoTiles/Stalagmite.png" id="9_4j0up"]
-[ext_resource type="Texture2D" uid="uid://df2mkv4nvxek0" path="res://assets/Tiles/RiverTiles/RiverTiles.png" id="9_c6dxt"]
-[ext_resource type="Texture2D" uid="uid://2lgw5psb2l8w" path="res://assets/Tiles/VolcanoTiles/Holes.png" id="10_8jenk"]
-[ext_resource type="Texture2D" uid="uid://cq21v2dmm40j" path="res://assets/Tiles/RiverTiles/Tree.png" id="10_sjo1b"]
-[ext_resource type="Texture2D" uid="uid://j8tqsyaxw8rl" path="res://assets/Tiles/SwampTiles/SwampTiles.png" id="11_53dev"]
-[ext_resource type="Texture2D" uid="uid://dsvo8a8y3w5gr" path="res://assets/objects/Elemental/ElementExplanationBoards.png" id="11_uafj3"]
-[ext_resource type="Texture2D" uid="uid://8ei4f87ew06e" path="res://assets/Tiles/SwampTiles/DeadTree.png" id="12_dgxtf"]
+[ext_resource type="Texture2D" uid="uid://cjhooo6wbpkhl" path="res://assets/Tiles/ForestTiles/SpruceTrees.png" id="6_jxba6"]
+[ext_resource type="Texture2D" uid="uid://5ktpk84qs8c2" path="res://assets/Tiles/ForestTiles/ForestTiles.png" id="7_jfvt2"]
+[ext_resource type="Texture2D" uid="uid://bwknc7qhigoa" path="res://assets/Tiles/ForestTiles/Mushroom2.png" id="7_r4kce"]
+[ext_resource type="Texture2D" uid="uid://cpttfv05jiri2" path="res://assets/Tiles/ForestTiles/Mushroom.png" id="8_25ayi"]
+[ext_resource type="Texture2D" uid="uid://db5kwvpm1gdv8" path="res://assets/Tiles/ForestTiles/Stones.png" id="8_j37rd"]
+[ext_resource type="Texture2D" uid="uid://drqenxjycqv7t" path="res://assets/Tiles/VolcanoTiles/Stalagmite.png" id="9_4j0up"]
+[ext_resource type="Texture2D" uid="uid://crcdlq40r1d0u" path="res://assets/Tiles/RiverTiles/RiverTiles.png" id="9_c6dxt"]
+[ext_resource type="Texture2D" uid="uid://dljsjxyixh0x" path="res://assets/Tiles/VolcanoTiles/Holes.png" id="10_8jenk"]
+[ext_resource type="Texture2D" uid="uid://cu44xtl0uuxph" path="res://assets/Tiles/RiverTiles/Tree.png" id="10_sjo1b"]
+[ext_resource type="Texture2D" uid="uid://gddlujelwy2h" path="res://assets/Tiles/SwampTiles/SwampTiles.png" id="11_53dev"]
+[ext_resource type="Texture2D" uid="uid://be71l7e4yfte8" path="res://assets/objects/Elemental/ElementExplanationBoards.png" id="11_uafj3"]
+[ext_resource type="Texture2D" uid="uid://n8xffwri6g31" path="res://assets/Tiles/SwampTiles/DeadTree.png" id="12_dgxtf"]
+[ext_resource type="Texture2D" uid="uid://tei4yrh2j6uu" path="res://assets/Tiles/CliffTiles/cliff_faces.png" id="14_pwd6y"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j01y4"]
 texture = ExtResource("1_5vcdi")
@@ -466,6 +467,7 @@ texture_region_size = Vector2i(160, 128)
 0:0/0/texture_origin = Vector2i(0, 16)
 0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, -16, -80, 48, 80, 48, 80, -16)
 0:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 0:0/0/physics_layer_1/angular_velocity = 0.0
 
@@ -765,6 +767,82 @@ texture_region_size = Vector2i(32, 32)
 0:3/0/physics_layer_0/angular_velocity = 0.0
 0:3/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 0:3/0/physics_layer_1/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_megco"]
+texture = ExtResource("14_pwd6y")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 16, 0, 16, 0, -16, -16, -16)
+0:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_1/angular_velocity = 0.0
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_0/angular_velocity = 0.0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, -16)
+0:1/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:1/0/physics_layer_1/angular_velocity = 0.0
+0:2/0 = 0
+0:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:2/0/physics_layer_0/angular_velocity = 0.0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, -16, -16, -16)
+0:2/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:2/0/physics_layer_1/angular_velocity = 0.0
+1:2/0 = 0
+1:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:2/0/physics_layer_0/angular_velocity = 0.0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 0, 16, 16, 16, 16, -16)
+1:2/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+1:2/0/physics_layer_1/angular_velocity = 0.0
+1:1/0 = 0
+1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_0/angular_velocity = 0.0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 0, 16, 16, 16, 16, -16)
+1:1/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+1:1/0/physics_layer_1/angular_velocity = 0.0
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 0, 16, 16, 16, 16, -16)
+1:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_1/angular_velocity = 0.0
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, -16, -16, -16)
+2:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_1/angular_velocity = 0.0
+2:1/0 = 0
+2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_0/angular_velocity = 0.0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, -16)
+2:1/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_1/angular_velocity = 0.0
+2:2/0 = 0
+2:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:2/0/physics_layer_0/angular_velocity = 0.0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 0, 16, 0, -16)
+2:2/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+2:2/0/physics_layer_1/angular_velocity = 0.0
+3:2/0 = 0
+3:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:2/0/physics_layer_0/angular_velocity = 0.0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 0, 16, 16, 16, 16, -16)
+3:2/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+3:2/0/physics_layer_1/angular_velocity = 0.0
+3:1/0 = 0
+3:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_0/angular_velocity = 0.0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 0, 16, 16, 16, 16, -16)
+3:1/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_1/angular_velocity = 0.0
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, 16, 16, 16, 16, -16, 0, -16)
+3:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_1/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aryru"]
 texture = ExtResource("5_0eulv")
@@ -1929,3 +2007,4 @@ sources/16 = SubResource("TileSetAtlasSource_sgdms")
 sources/17 = SubResource("TileSetAtlasSource_dtab6")
 sources/18 = SubResource("TileSetAtlasSource_6q236")
 sources/19 = SubResource("TileSetAtlasSource_k1tpk")
+sources/20 = SubResource("TileSetAtlasSource_megco")

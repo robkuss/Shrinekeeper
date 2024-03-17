@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bcwmghvwva7mv" path="res://assets/weapons/axe/axe_nature.png" id="4_y6pml"]
 [ext_resource type="Texture2D" uid="uid://ia2ixlqcjdc3" path="res://assets/weapons/axe/axe_neutral.png" id="5_bxipt"]
 [ext_resource type="Texture2D" uid="uid://vjlkjdgvl4po" path="res://assets/weapons/axe/axe_poison.png" id="6_hdsbx"]
-[ext_resource type="PackedScene" uid="uid://b0btefdk00e72" path="res://entities/weapons/melee/axe.tscn" id="7_uhlqs"]
+[ext_resource type="PackedScene" uid="uid://13f2pc3aa1wu" path="res://entities/weapons/melee/axe.tscn" id="7_uhlqs"]
 [ext_resource type="Script" path="res://data/models/weapon.gd" id="8_h1nmn"]
 [ext_resource type="Texture2D" uid="uid://dauljpagcokra" path="res://assets/weapons/axe/axe_wind.png" id="9_2o3r4"]
 
@@ -14,6 +14,7 @@
 script = ExtResource("8_h1nmn")
 name = "Axe"
 type = 0
+price = 10000
 damage = 150
 combat_speed = 45
 scene = ExtResource("7_uhlqs")

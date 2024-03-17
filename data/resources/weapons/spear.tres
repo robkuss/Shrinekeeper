@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://btsltxn5abllg" path="res://assets/weapons/spear/spear_nature.png" id="4_m6m0i"]
 [ext_resource type="Texture2D" uid="uid://gpip6njyysvp" path="res://assets/weapons/spear/spear_neutral.png" id="5_nannt"]
 [ext_resource type="Texture2D" uid="uid://cbbmn5fyj6etf" path="res://assets/weapons/spear/spear_poison.png" id="6_cae7w"]
-[ext_resource type="PackedScene" uid="uid://dws1ilf3237hn" path="res://entities/weapons/melee/spear.tscn" id="7_1vvqf"]
+[ext_resource type="PackedScene" uid="uid://qsk8bl181spx" path="res://entities/weapons/melee/spear.tscn" id="7_1vvqf"]
 [ext_resource type="Script" path="res://data/models/weapon.gd" id="8_xrqcn"]
 [ext_resource type="Texture2D" uid="uid://boh1467cedrtl" path="res://assets/weapons/spear/spear_wind.png" id="9_thu77"]
 
@@ -14,6 +14,7 @@
 script = ExtResource("8_xrqcn")
 name = "Spear"
 type = 0
+price = 10000
 damage = 120
 combat_speed = 50
 scene = ExtResource("7_1vvqf")
