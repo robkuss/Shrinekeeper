@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ctvclal62hec5"]
+
+[ext_resource type="Script" path="res://entities/enemies/test_enemy/StayInPlace.gd" id="1_045r7"]
+
+[node name="StayInPlace" type="Node"]
+script = ExtResource("1_045r7")
