@@ -41,6 +41,9 @@ func _ready():
 	cancel_button.pressed.connect(_on_cancel_button_pressed)
 	accept_button.pressed.connect(_on_accept_button_pressed)
 
+# I know this sucks but it works
+func _process(delta):
+	adjust_icon_position()
 
 # Open WeaponDialogue.
 func open(weapon_handler: WeaponHandler, element_handler: ElementHandler):
@@ -89,7 +92,8 @@ func _update_focused_weapon():
 	# Update focused weapon
 	_focused_weapon.focus()
 	weapon_name.text = _focused_weapon.weapon.name
-	weapon_icon.texture = _focused_weapon.weapon.get_current_sprite()
+	weapon_icon.texture = _focused_weapon.weapon.get_current_spriteframes().get_frame_texture("idle", 0)
+				
 	# Display stats
 	damage_value.text = str(_focused_weapon.weapon.damage)
 	combat_speed_value.text = str(_focused_weapon.weapon.combat_speed)
@@ -102,7 +106,6 @@ func _on_weaponselect_selected(instance: WeaponSelect):
 	_focused_weapon.unfocus()
 	_focused_weapon = instance
 	_update_focused_weapon()
-	
 
 
 # Exceuted when player selects an element to enhance with
@@ -181,3 +184,18 @@ func _delete_element_choices():
 	select_elements_label.text = "Select Element"
 	for child in element_selection.get_children():
 		child.queue_free()
+
+func adjust_icon_position():
+	# micro-adjustments for position
+	if not is_instance_valid(_focused_weapon):
+		return
+	match _focused_weapon.weapon.name:
+		"Sword":
+			weapon_icon.position.x = 16
+			weapon_icon.position.y = 16
+		"Axe":
+			weapon_icon.position.x = 16
+			weapon_icon.position.y = 16
+		"Bow":
+			weapon_icon.position.x = -4
+			weapon_icon.position.y = -4

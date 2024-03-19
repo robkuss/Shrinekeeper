@@ -1,6 +1,76 @@
-[gd_scene load_steps=3 format=3 uid="uid://b4v2s3475dtce"]
+[gd_scene load_steps=13 format=3 uid="uid://b4v2s3475dtce"]
 
-[ext_resource type="Texture2D" uid="uid://bpb1fos0g28n1" path="res://assets/weapons/magic_staff/magic_staff_neutral.png" id="1_cg7pb"]
+[ext_resource type="Texture2D" uid="uid://hk7ggifl5f86" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_neutral.png" id="1_j7olp"]
+[ext_resource type="Texture2D" uid="uid://4yo7brxymc74" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_neutral.png" id="2_30q00"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wosct"]
+atlas = ExtResource("1_j7olp")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bssnr"]
+atlas = ExtResource("1_j7olp")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcot0"]
+atlas = ExtResource("1_j7olp")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3b8r"]
+atlas = ExtResource("1_j7olp")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1fc7"]
+atlas = ExtResource("2_30q00")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qj1s"]
+atlas = ExtResource("2_30q00")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hx8ws"]
+atlas = ExtResource("2_30q00")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3m4r"]
+atlas = ExtResource("2_30q00")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nljdr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wosct")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bssnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qcot0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g3b8r")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1fc7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qj1s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hx8ws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3m4r")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4kqh"]
 radius = 7.07107
@@ -8,9 +78,12 @@ height = 62.2254
 
 [node name="MagicStaff" type="Node2D"]
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-texture = ExtResource("1_cg7pb")
+sprite_frames = SubResource("SpriteFrames_nljdr")
+animation = &"hit"
+frame = 3
+frame_progress = 1.0
 
 [node name="Hitbox" type="Area2D" parent="." groups=["WeaponHitbox"]]
 unique_name_in_owner = true

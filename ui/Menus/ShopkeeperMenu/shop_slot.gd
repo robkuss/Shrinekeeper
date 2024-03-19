@@ -12,7 +12,20 @@ func _ready():
 	$ColorRect.color = Color(1,1,1,0.2)
 	if weapon:
 		$WeaponName.text = weapon.name
-		$ItemTexture.texture = weapon.neutral_img
+		$ItemTexture.texture = weapon.neutral_spriteframes.get_frame_texture("idle", 0)
+		
+		# micro-adjustments for position
+		match weapon.name:
+			"Sword":
+				$ItemTexture.position.x = 42
+				$ItemTexture.position.y = 31
+			"Axe":
+				$ItemTexture.position.x = 40
+				$ItemTexture.position.y = 28
+			"Bow":
+				$ItemTexture.position.x = 26
+				$ItemTexture.position.y = 22
+			
 		if is_owned:
 			$HBoxContainer/Price.text = "SOLD"
 		else:
