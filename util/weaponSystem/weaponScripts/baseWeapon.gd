@@ -74,11 +74,14 @@ func infuse_with_elemental_energy(element: Elements.ElementType):
 func handle_attack(base_dmg: float, attack_speed : float):
 	# Check if the weapon is on Combat Speed cooldown
 	if !is_on_cooldown:
-		get_node(weapon.name + "/AnimatedSprite2D").play("hit")
+		var sprite = get_node(weapon.name + "/AnimatedSprite2D")
+		sprite.play("hit")
 		
 		# Perform an attack
 		if (weapon.name == "Bow"):
-			var damage = base_dmg * (frame+1)/5
+			var damage_scaler = (float) (frame + 1) / sprite.sprite_frames.get_frame_count("charge")
+			var damage = base_dmg * damage_scaler
+			print("Bow Hit: ", damage)
 			perform_attack(damage)
 		else:
 			perform_attack(base_dmg)
