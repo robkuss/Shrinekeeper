@@ -3,6 +3,9 @@ class_name Weapon extends Resource
 @export var name : String
 @export var type : Weapons.WeaponType
 @export var price : int = 10000
+@export var str_scaling : int
+@export var dex_scaling : int
+@export var mag_scaling : int
 
 @export_group("Stats")
 @export_range(Weapons.StatBoundaries.MIN_DAMAGE,

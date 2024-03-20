@@ -82,13 +82,13 @@ func _ready():
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack"):
 		if ($WeaponHandler.active_weapon.name == "Bow"):
-			charge.emit(BASE_ATK, stats_array[5])
+			charge.emit(stats_array.slice(1,4), stats_array[5])
 		else:
-			attack.emit(BASE_ATK, stats_array[5])
+			attack.emit(stats_array.slice(1,4), stats_array[5])
 		
 	if Input.is_action_just_released("attack"):
 		if ($WeaponHandler.active_weapon.name == "Bow"):
-			attack.emit(BASE_ATK, stats_array[5])
+			attack.emit(stats_array.slice(1,3), stats_array[5])
 	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
 	var direction_ud = Input.get_axis("ui_up", "ui_down")
@@ -140,7 +140,6 @@ func _physics_process(delta):
 		use_flask()
 	
 	if Input.is_action_just_pressed("switchWeapon"):
-		print($ProgressBar.value)
 		if !$ProgressBar.visible:
 			switch_weapon()	
 	##Attack CoolDown Progressbar:
