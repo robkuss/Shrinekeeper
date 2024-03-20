@@ -28,6 +28,8 @@ func _ready():
 	# Connect signal
 	if holder.has_signal("attack"):
 		holder.attack.connect(_on_holder_attack)
+	if holder.has_signal("charge"):
+		holder.charge.connect(_on_holder_charge)
 
 
 # Create and add a new EquippedWeapon instance.
@@ -47,7 +49,8 @@ func _initialize_weapon(weapon: Weapon):
 # Update movement of active weapon.
 func _physics_process(delta):
 	if (active_weapon):
-		_get_active_weapon_node().look_at(get_global_mouse_position())
+		var weapon_node = _get_active_weapon_node()
+		weapon_node.look_at(get_global_mouse_position())
 
 
 # Switch to another weapon.
@@ -87,6 +90,8 @@ func remove_weapon(weapon: Weapon):
 func _on_holder_attack(player_dmg: float, player_attack_speed : float):
 	_get_active_weapon_node().handle_attack(player_dmg, player_attack_speed)
 
+func _on_holder_charge(player_dmg: float, player_attack_speed: float):
+	_get_active_weapon_node().handle_charge(player_dmg, player_attack_speed)
 
 # Add the provided element to the selected weapon.
 func add_element_to_weapon(weapon: Weapon, element: Elements.ElementType):

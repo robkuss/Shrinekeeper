@@ -1,21 +1,74 @@
-[gd_scene load_steps=3 format=3 uid="uid://qsk8bl181spx"]
+[gd_scene load_steps=10 format=3 uid="uid://qsk8bl181spx"]
 
-[ext_resource type="Texture2D" uid="uid://nm3tbwlc1687" path="res://assets/weapons/spear/spear_neutral.png" id="1_gp5lh"]
+[ext_resource type="Texture2D" uid="uid://ccmirusj8a4f6" path="res://assets/weapons/spear/spear_hit/spear_hit_neutral.png" id="1_jj7i2"]
+[ext_resource type="Texture2D" uid="uid://b8n78e1084uu2" path="res://assets/weapons/spear/spear_idle/spear_neutral.png" id="2_p4uvb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8cb6"]
+atlas = ExtResource("1_jj7i2")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sfp2y"]
+atlas = ExtResource("1_jj7i2")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1m2l"]
+atlas = ExtResource("1_jj7i2")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mwsn"]
+atlas = ExtResource("1_jj7i2")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8jmt"]
+atlas = ExtResource("2_p4uvb")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ndnc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8cb6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sfp2y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1m2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mwsn")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8jmt")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4kqh"]
 radius = 9.19239
-height = 69.2965
+height = 48.0833
 
 [node name="Spear" type="Node2D"]
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-texture = ExtResource("1_gp5lh")
+sprite_frames = SubResource("SpriteFrames_3ndnc")
+animation = &"hit"
+frame = 3
+frame_progress = 1.0
 
 [node name="Hitbox" type="Area2D" parent="." groups=["WeaponHitbox"]]
 unique_name_in_owner = true
 process_mode = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(16, -15)
 rotation = 0.785398
 shape = SubResource("CapsuleShape2D_g4kqh")

@@ -14,51 +14,52 @@ class_name Weapon extends Resource
 @export var scene : PackedScene
 
 @export_subgroup("Sprites")
-@export var neutral_img : Texture2D
-@export var electro_img : Texture2D
-@export var ice_img : Texture2D
-@export var fire_img : Texture2D
-@export var nature_img : Texture2D
-@export var wind_img : Texture2D
-@export var poison_img : Texture2D
+@export var neutral_spriteframes : SpriteFrames
+@export var electro_spriteframes : SpriteFrames
+@export var ice_spriteframes : SpriteFrames
+@export var fire_spriteframes : SpriteFrames
+@export var nature_spriteframes : SpriteFrames
+@export var wind_spriteframes : SpriteFrames
+@export var poison_spriteframes : SpriteFrames
 
-var _current_sprite: Texture2D
+
+var _current_spriteframes: SpriteFrames
 var _elements: ElementHandler
 
 ############################## FUNCTIONS ##############################
 
-func get_element_img(element: Elements.ElementType) -> Texture2D:
-	if(Elements.is_valid_element(element)):
-		return get(Elements.get_element_string(element).to_lower() + "_img")
-	return get_neutral_img()
+func get_element_spriteframes(element: Elements.ElementType) -> SpriteFrames:
+	if (Elements.is_valid_element(element)):
+		return get(Elements.get_element_string(element).to_lower() + "_spriteframes")
+	return get_neutral_spriteframes()
+	
 
+func get_neutral_spriteframes() -> SpriteFrames:
+	return neutral_spriteframes
+	
 
-func get_neutral_img() -> Texture2D:
-	return neutral_img
-
-
-func initialize(sprite: Texture2D, element_handler: ElementHandler):
-	_current_sprite = sprite
+func initialize(spriteframes: SpriteFrames, element_handler: ElementHandler):
+	_current_spriteframes = spriteframes
 	_elements = element_handler
 
 
-func get_current_sprite() -> Texture2D:
-	return _current_sprite
+func get_current_spriteframes() -> SpriteFrames:
+	return _current_spriteframes
+	
 
-
-func set_current_sprite(sprite: Texture2D):
-	_current_sprite = sprite
-
+func set_current_spriteframes(spriteframes: SpriteFrames):
+	_current_spriteframes = spriteframes
+	
 
 func get_elements() -> ElementHandler:
 	return _elements
 
 
-func add_element(element: Elements.ElementType) -> Texture2D:
+func add_element(element: Elements.ElementType) -> SpriteFrames:
 	_elements.add_element(element)
-	set_current_sprite(get_element_img(element))
-	return get_current_sprite()
-	
+	set_current_spriteframes(get_element_spriteframes(element))
+	return get_current_spriteframes()	
+
 func remove_element(element: Elements.ElementType) -> Texture2D:
 	_elements.remove_element(element)
 	set_current_sprite(get_neutral_img())

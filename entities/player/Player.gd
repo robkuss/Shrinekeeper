@@ -67,6 +67,7 @@ var dash_blocked = false
 #variables for Cooldown Bar
 
 signal attack
+signal charge
 signal interact
 signal taking_damage(dmg:float)
 
@@ -80,7 +81,14 @@ func _ready():
 
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack"):
-		attack.emit(BASE_ATK, stats_array[5])
+		if ($WeaponHandler.active_weapon.name == "Bow"):
+			charge.emit(BASE_ATK, stats_array[5])
+		else:
+			attack.emit(BASE_ATK, stats_array[5])
+		
+	if Input.is_action_just_released("attack"):
+		if ($WeaponHandler.active_weapon.name == "Bow"):
+			attack.emit(BASE_ATK, stats_array[5])
 	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
 	var direction_ud = Input.get_axis("ui_up", "ui_down")

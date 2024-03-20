@@ -1,11 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://b6cdb0pmc0gq5"]
+[gd_scene load_steps=10 format=3 uid="uid://b6cdb0pmc0gq5"]
 
 [ext_resource type="Script" path="res://ui/WeaponDisplay/weaponDialogue.gd" id="1_lkhyt"]
-[ext_resource type="Texture2D" uid="uid://b7d127xjhdxmq" path="res://assets/weapons/sword1/sword1_neutral.png" id="1_pnm33"]
 [ext_resource type="PackedScene" uid="uid://c867fb2x8pmk1" path="res://ui/WeaponDisplay/weaponSelect.tscn" id="2_nuyt2"]
-[ext_resource type="Texture2D" uid="uid://y1u8cfr2rter" path="res://assets/ui/EmptyMenuBackGround.png" id="3_jf7q3"]
+[ext_resource type="Texture2D" uid="uid://bk7vxw7akfk1l" path="res://assets/ui/EmptyMenuBackGround.png" id="3_jf7q3"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="4_2esbs"]
-[ext_resource type="FontFile" uid="uid://c8wyjkiorepmc" path="res://assets/fonts/m5x7.ttf" id="4_x6bpd"]
+[ext_resource type="FontFile" uid="uid://dx7o45cbg8mrd" path="res://assets/fonts/m5x7.ttf" id="4_x6bpd"]
 [ext_resource type="PackedScene" uid="uid://bmxi4u6ddhr5w" path="res://ui/WeaponDisplay/ElementSelect.tscn" id="7_p8prn"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0pepq"]
@@ -167,7 +166,6 @@ custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 offset_right = 150.0
 offset_bottom = 150.0
-texture = ExtResource("1_pnm33")
 expand_mode = 3
 stretch_mode = 5
 
