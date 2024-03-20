@@ -12,53 +12,86 @@ var elements : Array[String] = ["electro", "ice", "fire", "nature", "wind", "poi
 var elements_count : Array = [0, 0, 0, 0, 0, 0]
 var element_handler : ElementHandler
 var weapon_handler : WeaponHandler
+var noElements : bool = true
 func _ready():
 	player.orb_collected.connect(_on_orb_collected)
 	sprites.play("electro")
 	element_handler = player.get_node("ElementHandler")
 	weapon_handler = player.get_node("WeaponHandler")
+	weapon_handler.dialog_enhancement.connect(_on_dialog_enhancement)
 	timer.timeout.connect(_on_timeout)
 	update_elements_count()
+	$CanvasLayer/Panel/Label.text = str(elements_count[0]) + "x"
 
 func _input(event):
 	if event is InputEventMouseButton:
 		timer.start(1.5)
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			set_next_element(1)
-			$CanvasLayer.visible = true
-		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			set_next_element(-1)
-			$CanvasLayer.visible = true
-		if event.button_index == MOUSE_BUTTON_RIGHT && event.is_released():
-			$CanvasLayer.visible = true
-			enhance_weapon()
-			print("Enhance with Element: ", elements[current_element])
+		if !noElements:
+			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+				set_next_element(1)
+				$CanvasLayer.visible = !noElements
+			if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+				set_next_element(-1)
+				$CanvasLayer.visible = !noElements
+			if event.button_index == MOUSE_BUTTON_RIGHT && event.is_released():
+				$CanvasLayer.visible = !noElements
+				print("Enhance with Element: ", elements[current_element])
+				enhance_weapon()
 			
 func set_next_element(next : int):
 	counter = (counter + next)
-	current_element = absi(counter / spacer)  % 6
+	current_element = (counter / spacer)  % 6
+	if current_element < 0:
+		current_element = 5
+		counter = 5 * spacer
 	while elements_count[current_element] == 0:
-		counter += (spacer * next)
-		current_element = absi(current_element + next) % 6
+		counter = (counter + spacer * next) % (spacer * 6)
+		current_element = (current_element + next) % 6
 	print("Counter: ", counter)
 	print("Current Element: ", current_element)
 	sprites.animation = elements[current_element]
+	$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
 	
 func enhance_weapon():
 	#element_handler.remove_element(current_element)
 	
 	print("Current Element: ", current_element)
-	weapon_handler.add_element_to_weapon(weapon_handler.active_weapon, current_element)
+	if weapon_handler.add_element_to_weapon(weapon_handler.active_weapon, current_element):
+		element_handler.remove_element(current_element)
+		elements_count[current_element] -= 1
+		var start_index = current_element
+		if elements_count[current_element] == 0:
+			if !element_handler.element_stacks.is_empty():
+				current_element = element_handler.element_stacks.keys()[0].value
+				sprites.animation = elements[current_element]
+			else:
+				noElements = true
+				$CanvasLayer.visible = false
+		$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
+	else:
+		print("Already enhanced")
 	
 func update_elements_count():
 	var el_types = element_handler.element_stacks.keys()
-	for e in el_types:
-		elements_count[e.value] = element_handler.element_stacks[e]
+	if el_types.size() != 0:
+		noElements = false
+		for e in el_types:
+			elements_count[e.value] = element_handler.element_stacks[e]
 	print("I have: ", elements_count)
+
+func handle_empty_slot():
+	pass
 	
 func _on_timeout():
 	$CanvasLayer.visible = false
 	
+func _on_dialog_enhancement(element):
+	elements_count[element] -= 1
+	if elements_count.all(func(x): return x == 0):
+		noElements = true
+
 func _on_orb_collected(type : int):
 	print("Collected: ", elements[type], " ", elements_count[type])
 	elements_count[type] += 1
+	$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
+	noElements = false

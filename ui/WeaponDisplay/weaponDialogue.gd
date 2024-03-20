@@ -168,6 +168,7 @@ func _on_cancel_button_pressed():
 func _on_accept_button_pressed():
 	# Add element to focused weapon
 	_weapon_handler.add_element_to_weapon(_focused_weapon.weapon, selected_element.get_element())
+	_weapon_handler.enhanced_with_dialog(selected_element.get_element())
 	# Remove element from player's handler
 	_element_handler.remove_element(selected_element.get_element())
 	# Update appearance of focused weapon

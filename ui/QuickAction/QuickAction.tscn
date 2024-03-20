@@ -1,8 +1,9 @@
-[gd_scene load_steps=52 format=3 uid="uid://b8kymgo87740o"]
+[gd_scene load_steps=53 format=3 uid="uid://b8kymgo87740o"]
 
 [ext_resource type="Texture2D" uid="uid://ba6w8ebsne64n" path="res://assets/InRunItems/ElementalOrb/ElementalOrb_electric.png" id="1_6ftqq"]
 [ext_resource type="Script" path="res://ui/QuickAction/QuickAction.gd" id="1_jowje"]
 [ext_resource type="Texture2D" uid="uid://bw2jdx54ddciq" path="res://assets/InRunItems/ElementalOrb/ElementalOrb_fire.png" id="2_qanov"]
+[ext_resource type="FontFile" uid="uid://c8wyjkiorepmc" path="res://assets/fonts/m5x7.ttf" id="2_xyls6"]
 [ext_resource type="Texture2D" uid="uid://b21s7c5tc82ts" path="res://assets/InRunItems/ElementalOrb/ElementalOrb_ice.png" id="3_6fcfs"]
 [ext_resource type="Texture2D" uid="uid://dec0eph8mklqx" path="res://assets/InRunItems/ElementalOrb/ElementalOrb_nature.png" id="4_q1rqp"]
 [ext_resource type="Texture2D" uid="uid://7cygye07u753" path="res://assets/InRunItems/ElementalOrb/ElementalOrb_poison.png" id="5_c5pu5"]
@@ -360,11 +361,19 @@ script = ExtResource("1_jowje")
 visible = false
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]
-anchors_preset = -1
 offset_left = 250.0
 offset_right = 290.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_1wse0")
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 26.0
+offset_right = 42.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("2_xyls6")
+text = "0x"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Panel"]
 position = Vector2(21, 20)
