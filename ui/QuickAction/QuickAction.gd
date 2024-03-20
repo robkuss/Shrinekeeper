@@ -12,7 +12,9 @@ var elements : Array[String] = ["electro", "ice", "fire", "nature", "wind", "poi
 var elements_count : Array = [0, 0, 0, 0, 0, 0]
 var element_handler : ElementHandler
 var weapon_handler : WeaponHandler
+var outOfFocus : bool = true
 var noElements : bool = true
+
 func _ready():
 	player.orb_collected.connect(_on_orb_collected)
 	sprites.play("electro")
@@ -22,19 +24,23 @@ func _ready():
 	timer.timeout.connect(_on_timeout)
 	update_elements_count()
 	$CanvasLayer/Panel/Label.text = str(elements_count[0]) + "x"
+	timer.start(1.5)
 
 func _input(event):
 	if event is InputEventMouseButton:
+		if outOfFocus:
+			outOfFocus = false
+			$AnimationPlayer.play("fade_in")
 		timer.start(1.5)
 		if !noElements:
 			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 				set_next_element(1)
-				$CanvasLayer.visible = !noElements
+				#$CanvasLayer.visible = !noElements
 			if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 				set_next_element(-1)
-				$CanvasLayer.visible = !noElements
+				#$CanvasLayer.visible = !noElements
 			if event.button_index == MOUSE_BUTTON_RIGHT && event.is_released():
-				$CanvasLayer.visible = !noElements
+				#$CanvasLayer.visible = !noElements
 				print("Enhance with Element: ", elements[current_element])
 				enhance_weapon()
 			
@@ -66,7 +72,7 @@ func enhance_weapon():
 				sprites.animation = elements[current_element]
 			else:
 				noElements = true
-				$CanvasLayer.visible = false
+				#$CanvasLayer.visible = false
 		$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
 	else:
 		print("Already enhanced")
@@ -83,15 +89,26 @@ func handle_empty_slot():
 	pass
 	
 func _on_timeout():
-	$CanvasLayer.visible = false
+	$AnimationPlayer.play_backwards("fade_in")
+	outOfFocus = true
+	#$CanvasLayer.visible = false
+	pass
 	
 func _on_dialog_enhancement(element):
 	elements_count[element] -= 1
 	if elements_count.all(func(x): return x == 0):
 		noElements = true
+		sprites.visible = false
+		$CanvasLayer/Panel/Label.text = ""
+	else:
+		$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
 
 func _on_orb_collected(type : int):
 	print("Collected: ", elements[type], " ", elements_count[type])
+	if noElements:
+		sprites.visible = true
+		current_element = type
+		sprites.play(elements[current_element])
 	elements_count[type] += 1
 	$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
 	noElements = false

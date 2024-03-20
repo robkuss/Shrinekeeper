@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3 uid="uid://b8kymgo87740o"]
+[gd_scene load_steps=56 format=3 uid="uid://b8kymgo87740o"]
 
 [ext_resource type="Texture2D" uid="uid://ba6w8ebsne64n" path="res://assets/InRunItems/ElementalOrb/ElementalOrb_electric.png" id="1_6ftqq"]
 [ext_resource type="Script" path="res://ui/QuickAction/QuickAction.gd" id="1_jowje"]
@@ -354,16 +354,53 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Animation" id="Animation_8akfq"]
+resource_name = "fade_in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.196078), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_343pi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yxk6r"]
+_data = {
+"RESET": SubResource("Animation_343pi"),
+"fade_in": SubResource("Animation_8akfq")
+}
+
 [node name="QuickAction" type="Node2D"]
 script = ExtResource("1_jowje")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
-visible = false
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]
 offset_left = 250.0
+offset_top = 10.0
 offset_right = 290.0
-offset_bottom = 40.0
+offset_bottom = 50.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_1wse0")
 
 [node name="Label" type="Label" parent="CanvasLayer/Panel"]
@@ -379,10 +416,11 @@ text = "0x"
 position = Vector2(21, 20)
 scale = Vector2(1.4, 1.4)
 sprite_frames = SubResource("SpriteFrames_ms6g4")
-animation = &"wind"
-frame = 3
-frame_progress = 0.766394
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_yxk6r")
+}
 
 [node name="Timer" type="Timer" parent="."]
+one_shot = true
