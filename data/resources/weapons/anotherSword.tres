@@ -1,21 +1,21 @@
 [gd_resource type="Resource" script_class="Weapon" load_steps=59 format=3 uid="uid://celo70i6ak67g"]
 
-[ext_resource type="Texture2D" uid="uid://csthp6qg62ls8" path="res://assets/weapons/sword1/sword_hit/sword_hit_electric.png" id="1_4r4j1"]
+[ext_resource type="Texture2D" uid="uid://ccgv6udrpkbbi" path="res://assets/weapons/sword1/sword_hit/sword_hit_electric.png" id="1_4r4j1"]
 [ext_resource type="Script" path="res://data/models/weapon.gd" id="1_gpuyb"]
-[ext_resource type="Texture2D" uid="uid://b4ufexqq8qgp3" path="res://assets/weapons/sword1/sword_idle/sword_electric.png" id="2_1med4"]
-[ext_resource type="Texture2D" uid="uid://cyqwneqhx5gpp" path="res://assets/weapons/sword1/sword_hit/sword_hit_fire.png" id="3_2nb8j"]
-[ext_resource type="Texture2D" uid="uid://bl7s25d1gmctt" path="res://assets/weapons/sword1/sword_idle/sword_fire.png" id="4_3gfrb"]
-[ext_resource type="Texture2D" uid="uid://b3gumav5gsb3x" path="res://assets/weapons/sword1/sword_idle/sword_ice.png" id="4_ylae8"]
-[ext_resource type="Texture2D" uid="uid://dk3fqi858qr6m" path="res://assets/weapons/sword1/sword_hit/sword_hit_ice.png" id="5_p8e6j"]
-[ext_resource type="Texture2D" uid="uid://bvxnopju2yvcs" path="res://assets/weapons/sword1/sword_idle/sword_neutral.png" id="6_gx60i"]
-[ext_resource type="Texture2D" uid="uid://byw3dtr8sweta" path="res://assets/weapons/sword1/sword_hit/sword_hit_nature.png" id="7_aik8q"]
+[ext_resource type="Texture2D" uid="uid://cdfyb3l0i0fv4" path="res://assets/weapons/sword1/sword_idle/sword_electric.png" id="2_1med4"]
+[ext_resource type="Texture2D" uid="uid://b87p8d1j30g37" path="res://assets/weapons/sword1/sword_hit/sword_hit_fire.png" id="3_2nb8j"]
+[ext_resource type="Texture2D" uid="uid://ct3k8oosrb01w" path="res://assets/weapons/sword1/sword_idle/sword_fire.png" id="4_3gfrb"]
+[ext_resource type="Texture2D" uid="uid://rftyesv76mf0" path="res://assets/weapons/sword1/sword_idle/sword_ice.png" id="4_ylae8"]
+[ext_resource type="Texture2D" uid="uid://b40gtsnip85gl" path="res://assets/weapons/sword1/sword_hit/sword_hit_ice.png" id="5_p8e6j"]
+[ext_resource type="Texture2D" uid="uid://dkltr53ghmo8y" path="res://assets/weapons/sword1/sword_idle/sword_neutral.png" id="6_gx60i"]
+[ext_resource type="Texture2D" uid="uid://dslgq5007wtf8" path="res://assets/weapons/sword1/sword_hit/sword_hit_nature.png" id="7_aik8q"]
 [ext_resource type="PackedScene" uid="uid://blt1y3udp3fut" path="res://entities/weapons/melee/anotherSword.tscn" id="7_p7cs3"]
-[ext_resource type="Texture2D" uid="uid://c1h4e2uqplvm4" path="res://assets/weapons/sword1/sword_idle/sword_nature.png" id="8_oy4id"]
-[ext_resource type="Texture2D" uid="uid://b4ynrjoqnjxt2" path="res://assets/weapons/sword1/sword_hit/sword_hit_neutral.png" id="9_6aq7x"]
-[ext_resource type="Texture2D" uid="uid://dvts4fro6u3x2" path="res://assets/weapons/sword1/sword_hit/sword_hit_poison.png" id="11_xbbp6"]
-[ext_resource type="Texture2D" uid="uid://b1u0yc3ewstnw" path="res://assets/weapons/sword1/sword_idle/sword_poison.png" id="12_7uyey"]
-[ext_resource type="Texture2D" uid="uid://dvo54gn7stln2" path="res://assets/weapons/sword1/sword_idle/sword_wind.png" id="14_vwha8"]
-[ext_resource type="Texture2D" uid="uid://ct806ekqrtitt" path="res://assets/weapons/sword1/sword_hit/sword_hit_wind.png" id="15_s2djg"]
+[ext_resource type="Texture2D" uid="uid://dxco2cox8jcyg" path="res://assets/weapons/sword1/sword_idle/sword_nature.png" id="8_oy4id"]
+[ext_resource type="Texture2D" uid="uid://bjr7jl8eemsh" path="res://assets/weapons/sword1/sword_hit/sword_hit_neutral.png" id="9_6aq7x"]
+[ext_resource type="Texture2D" uid="uid://con7b1xlf4c21" path="res://assets/weapons/sword1/sword_hit/sword_hit_poison.png" id="11_xbbp6"]
+[ext_resource type="Texture2D" uid="uid://drvqhk47jbsfu" path="res://assets/weapons/sword1/sword_idle/sword_poison.png" id="12_7uyey"]
+[ext_resource type="Texture2D" uid="uid://b5e1dxli0qxkm" path="res://assets/weapons/sword1/sword_idle/sword_wind.png" id="14_vwha8"]
+[ext_resource type="Texture2D" uid="uid://8r41nji4k0b5" path="res://assets/weapons/sword1/sword_hit/sword_hit_wind.png" id="15_s2djg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rp2a4"]
 atlas = ExtResource("1_4r4j1")
@@ -358,6 +358,9 @@ script = ExtResource("1_gpuyb")
 name = "AnotherSword"
 type = 0
 price = 10000
+str_scaling = 0
+dex_scaling = 0
+mag_scaling = 0
 damage = 40
 combat_speed = 100
 scene = ExtResource("7_p7cs3")
