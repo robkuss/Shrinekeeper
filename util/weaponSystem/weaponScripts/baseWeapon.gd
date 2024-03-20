@@ -77,8 +77,8 @@ func infuse_with_elemental_energy(element: Elements.ElementType):
 	current_enhancement = element
 	
 func remove_elemental_energy(element: Elements.ElementType):
-	var sprite = weapon.remove_element(element)
-	get_node(weapon.name + "/Sprite2D").set_texture(sprite)
+	var sprite_frames = weapon.remove_element(element)
+	get_node(weapon.name + "/AnimatedSprite2D").sprite_frames = sprite_frames
 	enhanceable = true
 
 
