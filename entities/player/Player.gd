@@ -28,6 +28,7 @@ var SPEED = BASE_SPEED
 
 signal health_updated
 signal flask_update
+signal orb_collected
 
 @onready var dash_timer = %DashTimer
 @onready var element_handler = %ElementHandler
@@ -234,6 +235,7 @@ func _on_stats_upgrade():
 # Add the orb's element to Element Handler.
 func collect_element_orb(type: Elements.ElementType):
 	element_handler.add_element(type)
+	orb_collected.emit(type)
 
 func toggle_camera():
 	var camera = find_child("Camera2D")

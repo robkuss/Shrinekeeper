@@ -357,9 +357,12 @@ animations = [{
 script = ExtResource("1_jowje")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]
-offset_right = 40.0
+anchors_preset = -1
+offset_left = 250.0
+offset_right = 290.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_1wse0")
 
@@ -370,3 +373,7 @@ sprite_frames = SubResource("SpriteFrames_ms6g4")
 animation = &"wind"
 frame = 3
 frame_progress = 0.766394
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
