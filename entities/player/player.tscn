@@ -19,8 +19,8 @@
 [ext_resource type="Script" path="res://entities/player/ElevatorNode.gd" id="9_ttmhv"]
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="10_13fe1"]
 [ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="11_6xbom"]
+[ext_resource type="Resource" uid="uid://cxhnirxhkcpdh" path="res://data/resources/weapons/bow.tres" id="14_vyrrl"]
 [ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="15_ael2x"]
-[ext_resource type="Resource" path="res://data/resources/weapons/axe.tres" id="15_dbu12"]
 [ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="16_vdybe"]
 [ext_resource type="PackedScene" uid="uid://bgrsc2c1evvc" path="res://ui/Menus/StatMenu/StatMenu.tscn" id="18_64xpu"]
 [ext_resource type="PackedScene" uid="uid://icxr385lyu0m" path="res://ui/WeaponQuickMenu/WeaponQuickMenu.tscn" id="19_es1ad"]
@@ -262,7 +262,7 @@ elements = Array[Resource("res://data/models/element.gd")]([ExtResource("15_ael2
 [node name="WeaponHandler" parent="." instance=ExtResource("10_13fe1")]
 unique_name_in_owner = true
 position = Vector2(0, -21)
-weapons = Array[Resource("res://data/models/weapon.gd")]([ExtResource("11_6xbom"), ExtResource("15_dbu12")])
+weapons = Array[Resource("res://data/models/weapon.gd")]([ExtResource("11_6xbom"), ExtResource("14_vyrrl")])
 
 [node name="ElevatorNode" type="Node" parent="."]
 script = ExtResource("9_ttmhv")

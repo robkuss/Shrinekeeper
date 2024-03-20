@@ -1,22 +1,75 @@
-[gd_scene load_steps=3 format=3 uid="uid://b2gs8nbt0sx0s"]
+[gd_scene load_steps=10 format=3 uid="uid://b2gs8nbt0sx0s"]
 
-[ext_resource type="Texture2D" uid="uid://ci7xr5252eh22" path="res://assets/weapons/sword1/sword1_neutral.png" id="1_i51ky"]
+[ext_resource type="Texture2D" uid="uid://b4ynrjoqnjxt2" path="res://assets/weapons/sword1/sword_hit/sword_hit_neutral.png" id="1_bu3oa"]
+[ext_resource type="Texture2D" uid="uid://bvxnopju2yvcs" path="res://assets/weapons/sword1/sword_idle/sword_neutral.png" id="1_rf6o7"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4kqh"]
-radius = 12.0208
+[sub_resource type="AtlasTexture" id="AtlasTexture_rngqe"]
+atlas = ExtResource("1_bu3oa")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ach7d"]
+atlas = ExtResource("1_bu3oa")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qj7w"]
+atlas = ExtResource("1_bu3oa")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hj4ci"]
+atlas = ExtResource("1_bu3oa")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akumm"]
+atlas = ExtResource("1_rf6o7")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vpyfd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rngqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ach7d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qj7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hj4ci")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akumm")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vwpda"]
+radius = 24.1847
 height = 60.0082
 
 [node name="Sword" type="Node2D"]
 z_index = 1
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-texture = ExtResource("1_i51ky")
+sprite_frames = SubResource("SpriteFrames_vpyfd")
+animation = &"hit"
+frame = 3
+frame_progress = 1.0
 
 [node name="Hitbox" type="Area2D" parent="." groups=["WeaponHitbox"]]
 unique_name_in_owner = true
 process_mode = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-rotation = 0.785398
-shape = SubResource("CapsuleShape2D_g4kqh")
+position = Vector2(0, 4.76837e-07)
+rotation = -0.532325
+shape = SubResource("CapsuleShape2D_vwpda")
