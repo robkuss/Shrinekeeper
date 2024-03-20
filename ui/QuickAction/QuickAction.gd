@@ -17,13 +17,11 @@ var noElements : bool = true
 
 func _ready():
 	player.orb_collected.connect(_on_orb_collected)
-	sprites.play("electro")
 	element_handler = player.get_node("ElementHandler")
 	weapon_handler = player.get_node("WeaponHandler")
 	weapon_handler.dialog_enhancement.connect(_on_dialog_enhancement)
 	timer.timeout.connect(_on_timeout)
 	update_elements_count()
-	$CanvasLayer/Panel/Label.text = str(elements_count[0]) + "x"
 	timer.start(1.5)
 
 func _input(event):
@@ -70,10 +68,11 @@ func enhance_weapon():
 			if !element_handler.element_stacks.is_empty():
 				current_element = element_handler.element_stacks.keys()[0].value
 				sprites.animation = elements[current_element]
+				$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
 			else:
-				noElements = true
+				handle_empty_slot()
+				#noElements = true
 				#$CanvasLayer.visible = false
-		$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
 	else:
 		print("Already enhanced")
 	
@@ -83,10 +82,16 @@ func update_elements_count():
 		noElements = false
 		for e in el_types:
 			elements_count[e.value] = element_handler.element_stacks[e]
+		sprites.play(elements[current_element])
+		$CanvasLayer/Panel/Label.text = str(elements_count[0]) + "x"
+	else:
+		handle_empty_slot()
 	print("I have: ", elements_count)
 
 func handle_empty_slot():
-	pass
+	noElements = true
+	sprites.visible = false
+	$CanvasLayer/Panel/Label.text = ""
 	
 func _on_timeout():
 	$AnimationPlayer.play_backwards("fade_in")
@@ -97,9 +102,10 @@ func _on_timeout():
 func _on_dialog_enhancement(element):
 	elements_count[element] -= 1
 	if elements_count.all(func(x): return x == 0):
-		noElements = true
-		sprites.visible = false
-		$CanvasLayer/Panel/Label.text = ""
+		handle_empty_slot()
+#		noElements = true
+#		sprites.visible = false
+#		$CanvasLayer/Panel/Label.text = ""
 	else:
 		$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
 
