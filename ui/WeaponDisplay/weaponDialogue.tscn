@@ -129,6 +129,9 @@ layout_mode = 2
 [node name="WeaponSelect2" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/ScrollContainer/WeaponList" instance_placeholder="res://ui/WeaponDisplay/weaponSelect.tscn"]
 layout_mode = 2
 
+[node name="ArmorSelect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/ScrollContainer/WeaponList" instance_placeholder="res://ui/WeaponDisplay/armorSelect.tscn"]
+layout_mode = 2
+
 [node name="FocusedWeaponArea" type="PanelContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -141,6 +144,8 @@ theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 10
 
 [node name="FocusedWeaponContent" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer"]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 45
 
@@ -173,7 +178,6 @@ stretch_mode = 5
 
 [node name="DataArea1" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent"]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -228,6 +232,7 @@ text = "Enhance"
 
 [node name="DataArea2" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -268,6 +273,85 @@ size_flags_horizontal = 3
 text = "Cancel"
 
 [node name="AcceptButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea2/HBoxContainer" instance=ExtResource("4_2esbs")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+disabled = true
+text = "Enhance"
+
+[node name="FocusedArmorContent" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 45
+
+[node name="OverviewArea" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WeaponName" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/OverviewArea"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_x6bpd")
+theme_override_font_sizes/font_size = 32
+text = "Armor
+"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/OverviewArea"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="ArmorIcon" type="TextureRect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/OverviewArea/Control"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+offset_right = 150.0
+offset_bottom = 150.0
+texture = ExtResource("1_pnm33")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DataArea2" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent"]
+custom_minimum_size = Vector2(236, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ElementSelectionArea" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2"]
+custom_minimum_size = Vector2(0, 159)
+layout_mode = 2
+alignment = 1
+
+[node name="SelectElementsLabel" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/ElementSelectionArea"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_x6bpd")
+theme_override_font_sizes/font_size = 32
+text = "Select Element"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/ElementSelectionArea"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="ArmorElementSelection" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/ElementSelectionArea/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="ElementSelect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/ElementSelectionArea/ScrollContainer/ArmorElementSelection" instance_placeholder="res://ui/WeaponDisplay/ElementSelect.tscn"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2"]
+layout_mode = 2
+
+[node name="ArmorCancelButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/HBoxContainer" instance=ExtResource("4_2esbs")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancel"
+
+[node name="ArmorAcceptButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/HBoxContainer" instance=ExtResource("4_2esbs")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

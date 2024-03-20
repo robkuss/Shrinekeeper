@@ -1,21 +1,29 @@
-[gd_scene load_steps=38 format=3 uid="uid://dde7o0dvhsr0o"]
+[gd_scene load_steps=46 format=3 uid="uid://dde7o0dvhsr0o"]
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
-[ext_resource type="Texture2D" uid="uid://dq57jwoajlj27" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
+[ext_resource type="Texture2D" uid="uid://gq3tgs7ak22e" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="2_qvwax"]
-[ext_resource type="Texture2D" uid="uid://bkr3oprgmjg7p" path="res://assets/player/run/player_run_neutral.png" id="3_r0feu"]
+[ext_resource type="Texture2D" uid="uid://doi45dkhq1gm7" path="res://assets/InRunItems/Flasks/Flasks1.png" id="3_h5arc"]
+[ext_resource type="Texture2D" uid="uid://dgiei1ktkjsqn" path="res://assets/player/run/player_run_neutral.png" id="3_r0feu"]
 [ext_resource type="PackedScene" uid="uid://bl16qq0ntuwen" path="res://util/UpgradeSystems/InRunUS/ItemHandler.tscn" id="4_kl8wl"]
+[ext_resource type="Texture2D" uid="uid://bdccgiexf8inb" path="res://assets/InRunItems/Flasks/Flasks2.png" id="4_yl2lj"]
 [ext_resource type="PackedScene" uid="uid://dfd0keysud6tx" path="res://util/materialSystem/material_handler.tscn" id="5_6aydu"]
+[ext_resource type="Texture2D" uid="uid://dfgky7kxb6f3n" path="res://assets/InRunItems/Flasks/Flasks4.png" id="5_qb2kh"]
+[ext_resource type="Texture2D" uid="uid://bddphbtcxvq7i" path="res://assets/InRunItems/Flasks/Flasks3.png" id="6_u7h3s"]
 [ext_resource type="PackedScene" uid="uid://cr7frw6d5wpov" path="res://items/ItemGiver.tscn" id="6_uprof"]
+[ext_resource type="Texture2D" uid="uid://d3m0cn3nne4o8" path="res://assets/InRunItems/Flasks/Flasks5.png" id="7_w8tx5"]
+[ext_resource type="Texture2D" uid="uid://jiqtnesmke43" path="res://assets/InRunItems/Flasks/Flasks6.png" id="8_acjj1"]
 [ext_resource type="Script" path="res://items/_items/Runestones/stacking_rune.gd" id="8_i41l8"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="9_866w0"]
+[ext_resource type="Texture2D" uid="uid://cq4pvoq6xw0sx" path="res://assets/InRunItems/Flasks/Flasks7.png" id="9_qx65r"]
 [ext_resource type="Script" path="res://entities/player/ElevatorNode.gd" id="9_ttmhv"]
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="10_13fe1"]
 [ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="11_6xbom"]
 [ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="15_ael2x"]
-[ext_resource type="Resource" uid="uid://d0lju1sje7rpe" path="res://data/resources/weapons/axe.tres" id="15_dbu12"]
+[ext_resource type="Resource" path="res://data/resources/weapons/axe.tres" id="15_dbu12"]
 [ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="16_vdybe"]
 [ext_resource type="PackedScene" uid="uid://bgrsc2c1evvc" path="res://ui/Menus/StatMenu/StatMenu.tscn" id="18_64xpu"]
+[ext_resource type="PackedScene" uid="uid://icxr385lyu0m" path="res://ui/WeaponQuickMenu/WeaponQuickMenu.tscn" id="19_es1ad"]
 [ext_resource type="Script" path="res://entities/player/UpgradeHandler.gd" id="19_vrp6f"]
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="20_by5m7"]
 
@@ -24,9 +32,9 @@ size = Vector2(18, 18.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cb8qp"]
 shader = ExtResource("2_qvwax")
-shader_parameter/redness = 1.0
-shader_parameter/green_blue = 0.221
-shader_parameter/darkening = 0.347
+shader_parameter/redness = 0.95
+shader_parameter/green_blue = 0.0
+shader_parameter/darkening = 0.3
 shader_parameter/hit_opacity = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ngtw4"]
@@ -195,6 +203,15 @@ position = Vector2(0, 4)
 collision_layer = 7
 collision_mask = 5
 script = ExtResource("1_0gyog")
+neutral_img = ExtResource("3_h5arc")
+electro_img = ExtResource("4_yl2lj")
+ice_img = ExtResource("5_qb2kh")
+fire_img = ExtResource("6_u7h3s")
+nature_img = ExtResource("7_w8tx5")
+wind_img = ExtResource("8_acjj1")
+poison_img = ExtResource("9_qx65r")
+
+[node name="WeaponQuickMenu" parent="." instance=ExtResource("19_es1ad")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 2.25)
@@ -208,6 +225,7 @@ material = SubResource("ShaderMaterial_cb8qp")
 position = Vector2(0, 9)
 sprite_frames = SubResource("SpriteFrames_b3w12")
 animation = &"idle"
+frame_progress = 0.0540438
 offset = Vector2(0, -28)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
@@ -218,6 +236,8 @@ libraries = {
 
 [node name="DashTimer" type="Timer" parent="."]
 unique_name_in_owner = true
+one_shot = true
+autostart = true
 
 [node name="ItemHandler" parent="." instance=ExtResource("4_kl8wl")]
 position = Vector2(0, -28)

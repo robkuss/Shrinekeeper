@@ -47,4 +47,4 @@ position = Vector2(50, 202)
 
 [node name="GoddessStatue" parent="." instance=ExtResource("4_oju4p")]
 z_index = 1
-position = Vector2(1340, 172)
+position = Vector2(1335, 111)

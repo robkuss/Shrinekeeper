@@ -47,17 +47,13 @@ func weapon_unselected(shop_slot: ShopSlot):
 		%BuyButton.text = "SOLD"
 func _on_equip_1_pressed():
 	if selected_slot:
-		weapon_handler.remove_weapon(weapon_handler.weapons[0])
-		weapon_handler.add_weapon(selected_slot.weapon)
-		var temp: Weapon = weapon_handler.weapons[0]
-		weapon_handler.weapons[0] = weapon_handler.weapons[1]
-		weapon_handler.weapons[1] = temp
-		weapon_handler.switch_to_weapon(selected_slot.weapon)
+		weapon_handler.equip_weapon_1(selected_slot.weapon)
+		
 
 
 func _on_equip_2_pressed():
-	weapon_handler.remove_weapon(weapon_handler.weapons[1])
-	weapon_handler.add_weapon(selected_slot.weapon)
+	if selected_slot:
+		weapon_handler.equip_weapon_2(selected_slot.weapon)
 
 
 func _on_buy_button_pressed():

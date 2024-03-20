@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="Resource_acpkh"]
 script = ExtResource("3_elu0x")
 stat_type = 2
-value = 15.0
+value = 0.2
 
 [resource]
 script = ExtResource("1_568sp")

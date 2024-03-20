@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3 uid="uid://dfd0keysud6tx"]
 
 [ext_resource type="Script" path="res://util/materialSystem/material_handler.gd" id="1_pnslo"]
-[ext_resource type="Texture2D" uid="uid://c27tpxsuvn8vh" path="res://assets/objects/Materials/materials.png" id="2_ga6dc"]
-[ext_resource type="FontFile" uid="uid://c8wyjkiorepmc" path="res://assets/fonts/m5x7.ttf" id="3_lauqx"]
+[ext_resource type="Texture2D" uid="uid://ds4dg2tyeoot2" path="res://assets/objects/Materials/materials.png" id="2_ga6dc"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="3_lauqx"]
 
 [sub_resource type="Animation" id="Animation_tsujl"]
 resource_name = "show"

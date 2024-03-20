@@ -8,7 +8,7 @@ const INERTIA = 6
 
 const DASH_DURATION = 0.1
 const DASH_BOOST = 3
-const DASH_COOLDOWN = 0.11
+const DASH_COOLDOWN = 2.5
 
 @export var base_health = 100.0
 @export var base_strength = 1.0
@@ -20,6 +20,8 @@ const DASH_COOLDOWN = 0.11
 @export var base_armor = 10.0
 @export var base_flask = 1.0
 
+
+
 @onready var stats_array : Array[float] = [
 	base_health, base_strength, base_dex, base_magic, base_dash_cd, base_attack_speed, base_speed, base_armor, base_flask
 	]
@@ -30,7 +32,7 @@ signal health_updated
 signal flask_update
 
 @onready var dash_timer = %DashTimer
-@onready var element_handler = %ElementHandler
+@onready var element_handler: ElementHandler = %ElementHandler
 
 #variables for healing flask
 var flask_level = 2
@@ -63,7 +65,16 @@ var flasks = {
 var dashing = false
 var dash_blocked = false
 
-#variables for Cooldown Bar
+@export_subgroup("Sprites")
+@export var neutral_img : Texture2D
+@export var electro_img : Texture2D
+@export var ice_img : Texture2D
+@export var fire_img : Texture2D
+@export var nature_img : Texture2D
+@export var wind_img : Texture2D
+@export var poison_img : Texture2D
+
+@onready var current_sprite : Texture2D = neutral_img
 
 signal attack
 signal interact
@@ -140,7 +151,7 @@ func _physics_process(delta):
 func _on_dash_timer_timeout():
 	if dashing:
 		dashing = false
-		dash_timer.start(DASH_COOLDOWN - stats_array[4])
+		dash_timer.start(DASH_COOLDOWN *(1- stats_array[4]))
 	else:
 		dash_blocked = false
 		
@@ -160,7 +171,7 @@ func receive_healing(heal : float):
 	print("healed: ", heal, " health\n ", "Health: ", health)
 		
 func take_damage(dmg : float):
-	var total_dmg: float = dmg * (1.0 - stats_array[7] / 100.0) #armor reduces damage
+	var total_dmg: float = dmg * (100/(100 + stats_array[7])) # armor calc like LoL
 	taking_damage.emit(total_dmg)
 	health -= total_dmg
 	%AnimationPlayer.play("hit_effect")
@@ -176,10 +187,7 @@ func update_stats(item : InRunItem):
 	for stat in item_stats:
 		var index = stat_index_dict[stat.stat_type]
 		print("Old Value: ", stats_array[index])
-		if stats_array[index] == 0:
-			stats_array[index] += stat.value / 100.0
-		else:
-			stats_array[index] = stats_array[index] * (1.0 + stat.value / 100.0)
+		stats_array[index] += stat.value
 		print("New Value: ", stats_array[index])
 		print("Enhanced ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
 		
@@ -245,3 +253,6 @@ func switch_weapon():
 	else:
 		$WeaponHandler.switch_to_weapon($WeaponHandler.weapons[0])
 
+func get_current_sprite():
+	return current_sprite
+	
