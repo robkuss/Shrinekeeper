@@ -60,7 +60,7 @@ func add_element(element: Elements.ElementType) -> SpriteFrames:
 	set_current_spriteframes(get_element_spriteframes(element))
 	return get_current_spriteframes()	
 
-func remove_element(element: Elements.ElementType) -> Texture2D:
+func remove_element(element: Elements.ElementType) -> SpriteFrames:
 	_elements.remove_element(element)
-	set_current_sprite(get_neutral_img())
-	return get_current_sprite()
+	set_current_spriteframes(get_neutral_spriteframes())
+	return get_current_spriteframes()

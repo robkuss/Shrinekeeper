@@ -30,5 +30,3 @@ script = ExtResource("7_16yue")
 weapon_dialogue_scene = ExtResource("8_doyxd")
 
 [node name="ShopkeeperMenu" parent="." instance=ExtResource("7_8euns")]
-
-[node name="ShopkeeperMenu" parent="ShopkeeperMenu" instance=ExtResource("7_8euns")]
