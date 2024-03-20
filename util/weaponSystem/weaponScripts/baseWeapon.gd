@@ -8,10 +8,13 @@ var weapon: Weapon
 
 # Weapon States
 var is_on_cooldown: bool = false
+var enhanceable: bool = true
 
 # Required Nodes
 @onready var combat_speed_timer: Timer = %CombatSpeed
+@onready var element_countdown : Timer = %ElementCountdown
 @onready var element_handler: ElementHandler = %ElementHandler
+var current_enhancement : Elements.ElementType
 
 
 #signals
@@ -28,6 +31,7 @@ func _ready():
 	_initialize_weapon()
 	# Connect signal
 	combat_speed_timer.timeout.connect(_on_combat_speed_timer_timeout)
+	element_countdown.timeout.connect(_on_element_countdown_timer_timeout)
 
 
 # Create the actual weapon instance and adjust its position.
@@ -47,6 +51,14 @@ func infuse_with_elemental_energy(element: Elements.ElementType):
 	# Add new element to weapon resource and update sprite
 	var sprite = weapon.add_element(element)
 	get_node(weapon.name + "/Sprite2D").set_texture(sprite)
+	element_countdown.start(3)
+	enhanceable = false
+	current_enhancement = element
+	
+func remove_elemental_energy(element: Elements.ElementType):
+	var sprite = weapon.remove_element(element)
+	get_node(weapon.name + "/Sprite2D").set_texture(sprite)
+	enhanceable = true
 
 
 # Executed by WeaponHandler if active weapon.
@@ -73,3 +85,8 @@ func perform_attack(base_dmg: float):
 # Remove Combat Speed Cooldown.
 func _on_combat_speed_timer_timeout():
 	is_on_cooldown = false
+	
+func _on_element_countdown_timer_timeout():
+	element_countdown.stop()
+	remove_elemental_energy(current_enhancement)
+	print("Remove enhancement")

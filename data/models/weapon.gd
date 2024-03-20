@@ -58,3 +58,8 @@ func add_element(element: Elements.ElementType) -> Texture2D:
 	_elements.add_element(element)
 	set_current_sprite(get_element_img(element))
 	return get_current_sprite()
+	
+func remove_element(element: Elements.ElementType) -> Texture2D:
+	_elements.remove_element(element)
+	set_current_sprite(get_neutral_img())
+	return get_current_sprite()

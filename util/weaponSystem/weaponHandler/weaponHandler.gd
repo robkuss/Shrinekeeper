@@ -12,7 +12,8 @@ var active_weapon: Weapon
 
 # Required nodes
 @onready var holder: Player = get_parent()
-
+# Sifnal
+signal dialog_enhancement
 ############################## FUNCTIONS ##############################
 
 func _ready():
@@ -93,8 +94,13 @@ func add_element_to_weapon(weapon: Weapon, element: Elements.ElementType):
 	assert(weapons.has(weapon), "Provided weapon is not included!")
 	assert(Elements.is_valid_element(element), "Provided invalid element!")
 	# Add element to weapon
-	_get_weapon_node(weapon).infuse_with_elemental_energy(element)
+	if _get_weapon_node(weapon).enhanceable:
+		_get_weapon_node(weapon).infuse_with_elemental_energy(element)
+		return true
+	return false
 
+func enhanced_with_dialog(element):
+	dialog_enhancement.emit(element)
 
 # Return the weapon type script of the given weapon.
 func _get_weapon_script(weapon: Weapon) -> Script:

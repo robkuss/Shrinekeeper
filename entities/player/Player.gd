@@ -132,7 +132,9 @@ func _physics_process(delta):
 		use_flask()
 	
 	if Input.is_action_just_pressed("switchWeapon"):
-		switch_weapon()	
+		print($ProgressBar.value)
+		if !$ProgressBar.visible:
+			switch_weapon()	
 	##Attack CoolDown Progressbar:
 	update_weapon_cooldown_bar()
 		
