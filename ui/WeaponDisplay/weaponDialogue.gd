@@ -6,8 +6,10 @@ class_name WeaponDialogue extends Control
 @export var input: StringName
 @export var _weapon_select: PackedScene
 var _element_select = load("res://ui/WeaponDisplay/ElementSelect.tscn")
+var armor_select = load("res://ui/WeaponDisplay/armorSelect.tscn")
 var _element_handler: ElementHandler
 var _weapon_handler: WeaponHandler
+@onready var player: Player = get_tree().get_first_node_in_group("Player")
 
 @onready var weapon_list: VBoxContainer = %WeaponList
 @onready var data_area_1: VBoxContainer = %DataArea1
@@ -15,6 +17,7 @@ var _weapon_handler: WeaponHandler
 
 # Focused Weapon Area
 var _focused_weapon: WeaponSelect
+@onready var focused_weapon_content = %FocusedWeaponContent
 @onready var weapon_name: Label = %WeaponName
 @onready var weapon_icon: TextureRect = %WeaponIcon
 # Weapon Stats
@@ -24,12 +27,18 @@ var _focused_weapon: WeaponSelect
 # Element Selection
 @onready var select_elements_label = %SelectElementsLabel
 @onready var element_selection: HBoxContainer = %ElementSelection
-
+# Armor Selection
+@onready var focused_armor_content = %FocusedArmorContent
+@onready var armor_icon: TextureRect = %ArmorIcon
+@onready var armor_element_selection = %ArmorElementSelection
 # Buttons
 @onready var enhance_button: Button = %EnhanceButton
 @onready var cancel_button: Button = %CancelButton
 @onready var accept_button: Button = %AcceptButton
+@onready var armor_cancel_button: Button = %ArmorCancelButton
+@onready var armor_accept_button: Button = %ArmorAcceptButton
 
+@onready var _armor_select : ArmorSelect
 #Variables
 var selected_element: ElementSelect
 ############################## FUNCTIONS ##############################
@@ -49,6 +58,7 @@ func _process(delta):
 func open(weapon_handler: WeaponHandler, element_handler: ElementHandler):
 	_element_handler = element_handler
 	_weapon_handler = weapon_handler
+	_load_armor()
 	_load_weapon_list()
 	_update_focused_weapon()
 	show()
@@ -61,6 +71,11 @@ func close():
 	_delete_element_choices()
 	hide()
 
+func _load_armor():
+	var instance = armor_select.instantiate()
+	weapon_list.add_child(instance)
+	instance.selected.connect(_on_armor_selected)
+	_armor_select = instance
 
 func _load_weapon_list():
 	# Load new entries
@@ -104,9 +119,35 @@ func _update_focused_weapon():
 # Display information on the selected weapon.
 func _on_weaponselect_selected(instance: WeaponSelect):
 	_focused_weapon.unfocus()
+	_armor_select.unfocus()
+	#focused_armor_content.hide()
+	#focused_weapon_content.show()
 	_focused_weapon = instance
 	_update_focused_weapon()
-
+	
+func _on_armor_selected():
+	_focused_weapon.unfocus()
+	_armor_select.focus()
+	armor_icon.texture = player.get_current_sprite()
+	focused_armor_content.show()
+	focused_weapon_content.hide()
+	
+	var available_elements = _element_handler.element_stacks
+	if !available_elements.is_empty():
+		for element in available_elements:
+			print(_element_handler.element_stacks[element])
+			var instance: ElementSelect = _element_select.instantiate()
+			instance.set_element(element.value)
+			instance.set_amount(_element_handler.element_stacks[element])
+			instance.set_el_name(Elements.get_element_string(element.value))
+			instance.selected.connect(_on_elementarmor_selected.bind(instance))
+			instance.unselected.connect(_on_elementweapon_unselected)
+			armor_element_selection.add_child(instance)
+	else:
+		select_elements_label.text = "No available elements."
+	
+	
+	pass
 
 # Exceuted when player selects an element to enhance with
 func _on_elementweapon_selected(instance: ElementSelect):
@@ -126,7 +167,23 @@ func _on_elementweapon_selected(instance: ElementSelect):
 		if element != instance:
 			element.unfocus()
 			
-
+func _on_elementarmor_selected(instance: ElementSelect):
+	selected_element = instance
+	if Elements.is_valid_element(_focused_weapon.get_element()):
+		print(Elements.get_element_string(_focused_weapon.get_element()))
+	else:
+		print("NEUTRAL")
+	
+	if _focused_weapon.get_element() != instance.get_element():
+		armor_accept_button.disabled = false
+		armor_accept_button.text = "Use 1 " + instance._el_name
+	else:
+		armor_accept_button.text = "NOT POSSIBLE"
+		armor_accept_button.disabled = true
+	for element in armor_element_selection.get_children():
+		if element != instance:
+			element.unfocus()
+			
 #executed when element is unselected (clicked when selected)
 func _on_elementweapon_unselected():
 	selected_element = null

@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://nxoyp6prrb1v"]
+
+[ext_resource type="Script" path="res://ui/WeaponDisplay/armorSelect.gd" id="1_rfogl"]
+[ext_resource type="Texture2D" uid="uid://doi45dkhq1gm7" path="res://assets/InRunItems/Flasks/Flasks1.png" id="2_dg262"]
+[ext_resource type="FontFile" uid="uid://cgppl6gn36s7f" path="res://assets/fonts/m3x6.ttf" id="3_t5bkl"]
+
+[node name="ArmorSelect" type="CenterContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_default_cursor_shape = 2
+script = ExtResource("1_rfogl")
+
+[node name="Background" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Highlight" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(39, 39)
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("2_dg262")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 2
+
+[node name="AmountLabel" type="Label" parent="Control"]
+layout_mode = 2
+offset_left = -18.0
+offset_top = -28.0
+offset_right = -10.0
+offset_bottom = 1.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_t5bkl")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1

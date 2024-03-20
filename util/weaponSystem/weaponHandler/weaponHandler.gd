@@ -12,7 +12,8 @@ var active_weapon: Weapon
 
 # Required nodes
 @onready var holder: Player = get_parent()
-# Sifnal
+@onready var quick_menu: WeaponQuickMenu = holder.find_child("WeaponQuickMenu")
+# Signal
 signal dialog_enhancement
 ############################## FUNCTIONS ##############################
 
@@ -62,6 +63,8 @@ func switch_to_weapon(weapon: Weapon):
 	# Set new active weapon
 	_get_active_weapon_node().get_child(1).find_child("Hitbox").process_mode = Node.PROCESS_MODE_DISABLED
 	_set_weapon_as_active(weapon)
+	quick_menu.swap_weapon()
+
 
 
 # Add a new weapon to the handler.
@@ -71,6 +74,7 @@ func add_weapon(weapon: Weapon):
 	# Add new weapon
 	weapons.append(weapon)
 	_initialize_weapon(weapon)
+	
 
 
 # Remove an existing weapon from the handler.
@@ -131,3 +135,19 @@ func _get_weapon_node(weapon: Weapon) -> Node2D:
 # Return the child node of the active weapon.
 func _get_active_weapon_node() -> Node2D:
 	return _get_weapon_node(active_weapon)
+
+func equip_weapon_1(weapon: Weapon):
+	remove_weapon(weapons[0])
+	add_weapon(weapon)
+	var temp: Weapon = weapons[0]
+	weapons[0] = weapons[1]
+	weapons[1] = temp
+	switch_to_weapon(weapon)
+	quick_menu.load_images()
+	
+
+func equip_weapon_2(weapon: Weapon):
+	remove_weapon(weapons[1])
+	add_weapon(weapon)
+	quick_menu.load_images()
+	
