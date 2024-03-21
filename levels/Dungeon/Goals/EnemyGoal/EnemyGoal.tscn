@@ -3,4 +3,5 @@
 [ext_resource type="Script" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.gd" id="1_4vgvs"]
 
 [node name="EnemyGoal" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_4vgvs")

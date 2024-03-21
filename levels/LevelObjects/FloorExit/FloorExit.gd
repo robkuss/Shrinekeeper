@@ -1,4 +1,4 @@
-extends Node2D
+extends StaticBody2D
 
 var is_active = true
 signal exit_floor

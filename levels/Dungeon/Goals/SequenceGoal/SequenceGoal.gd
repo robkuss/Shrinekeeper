@@ -9,6 +9,7 @@ func _ready():
 	goal_count = goals.size()
 	for goal in goals:
 		goal.room_cleared.connect(sub_goal_cleared)
+		goal.y_sort_enabled = true
 		remove_child(goal)
 	add_child(goals[current_goal])
 	

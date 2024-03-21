@@ -42,12 +42,13 @@ func _ready():
 			goal = c
 			break
 	goal.room_cleared.connect(get_tree().get_root().get_node("Main/Dungeon").room_cleared)
+	goal.y_sort_enabled = true
 	# set the positions of the exits
 	var view_port_x = get_viewport_rect().size.x
 	var view_port_y = get_viewport_rect().size.y
- 
-	top_exit_pos = Vector2(view_port_x / 2, view_port_y / 27)
-	bot_exit_pos = Vector2(view_port_x / 2, view_port_y - view_port_y / 27)
+
+	top_exit_pos = Vector2(view_port_x / 2, view_port_y / 38)
+	bot_exit_pos = Vector2(view_port_x / 2, view_port_y - view_port_y / 38)
 	left_exit_pos = Vector2(view_port_x / 48, view_port_y / 2)
 	right_exit_pos = Vector2(view_port_x - view_port_x / 48, view_port_y / 2)
 	

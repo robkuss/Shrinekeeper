@@ -182,10 +182,12 @@ shape = SubResource("CircleShape2D_fvgqa")
 
 [node name="AnimatedSprite2D" parent="." index="2"]
 material = SubResource("ShaderMaterial_345uj")
+position = Vector2(0, 16)
 sprite_frames = SubResource("SpriteFrames_kmp0k")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.851585
+offset = Vector2(0, -16)
 
 [node name="CollisionShape2D" parent="." index="3"]
 position = Vector2(0, 16)

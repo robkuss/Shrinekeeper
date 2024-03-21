@@ -32,8 +32,8 @@ shader_parameter/hit_opacity = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_clhal"]
 radius = 16.2788
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_3128e"]
-radius = 134.134
+[sub_resource type="CircleShape2D" id="CircleShape2D_wqx70"]
+radius = 14.0
 
 [sub_resource type="Animation" id="Animation_byb7x"]
 length = 0.001
@@ -145,14 +145,15 @@ animations = [{
 }]
 
 [node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
-z_index = 4
+z_index = 2
 y_sort_enabled = true
 texture_filter = 1
 material = SubResource("ShaderMaterial_cm4ki")
-collision_layer = 5
+collision_layer = 7
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("2_alyb1")
+movement_speed = 40.0
 attack_power = 5.0
 attack_speed = 1.5
 attack_range = 100.0
@@ -185,7 +186,7 @@ script = ExtResource("7_n80hr")
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("CircleShape2D_3128e")
+shape = SubResource("CircleShape2D_wqx70")
 
 [node name="ElementHandler" parent="." instance=ExtResource("7_30tw4")]
 unique_name_in_owner = true

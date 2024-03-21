@@ -36,5 +36,9 @@ func _input(event):
 
 
 func _on_visibility_changed():
-	is_hovering = false
-	stop_anim()
+	if visible == false:
+		is_hovering = false
+		stop_anim()
+	else:
+		if play_on_start:
+			start_anim()

@@ -2,15 +2,15 @@
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_glqa4"]
 [ext_resource type="Script" path="res://entities/enemies/slime/fire/slime_fire.gd" id="2_f17d3"]
-[ext_resource type="Texture2D" uid="uid://bbk843e311f3t" path="res://icon.svg" id="3_ac63f"]
+[ext_resource type="Texture2D" uid="uid://b0ihpfbl0ldqm" path="res://icon.svg" id="3_ac63f"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/TestStateMachine.gd" id="4_fdqyg"]
 [ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="5_lt3au"]
 [ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="6_f4m5l"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="7_xkxdt"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_ljveu"]
-[ext_resource type="Texture2D" uid="uid://nc1v8nyvl43g" path="res://assets/enemies/slime/slime_move_fire.png" id="9_4fc6t"]
+[ext_resource type="Texture2D" uid="uid://ck7dk2n3ea1hj" path="res://assets/enemies/slime/slime_move_fire.png" id="9_4fc6t"]
 [ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="9_c1ouw"]
-[ext_resource type="Texture2D" uid="uid://r56fpb6efvmi" path="res://assets/objects/misc/dropshadow.png" id="10_qx0np"]
+[ext_resource type="Texture2D" uid="uid://deh3ouba4p5ma" path="res://assets/objects/misc/dropshadow.png" id="10_qx0np"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_glqa4")
@@ -33,8 +33,8 @@ shader_parameter/hit_opacity = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_clhal"]
 radius = 16.2788
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_3128e"]
-radius = 134.134
+[sub_resource type="CircleShape2D" id="CircleShape2D_g57ny"]
+radius = 14.1421
 
 [sub_resource type="Animation" id="Animation_byb7x"]
 length = 0.001
@@ -148,8 +148,11 @@ animations = [{
 z_index = 4
 texture_filter = 1
 material = SubResource("ShaderMaterial_cm4ki")
+collision_layer = 7
+collision_mask = 5
 motion_mode = 1
 script = ExtResource("2_f17d3")
+movement_speed = 40.0
 attack_power = 5.0
 attack_speed = 1.5
 attack_range = 100.0
@@ -182,7 +185,9 @@ script = ExtResource("7_xkxdt")
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("CircleShape2D_3128e")
+z_index = 2
+y_sort_enabled = true
+shape = SubResource("CircleShape2D_g57ny")
 
 [node name="ElementHandler" parent="." instance=ExtResource("8_ljveu")]
 unique_name_in_owner = true
