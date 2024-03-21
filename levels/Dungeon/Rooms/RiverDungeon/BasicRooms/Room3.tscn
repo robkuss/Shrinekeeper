@@ -49,9 +49,13 @@ layer_3/tile_data = PackedInt32Array(524300, 196617, 1, 458764, 131081, 1, 32769
 [node name="EnemyGoal2" parent="CombinationGoal" instance=ExtResource("3_ui06g")]
 
 [node name="Enemy" parent="CombinationGoal/EnemyGoal2" instance=ExtResource("4_dy6wy")]
+z_index = 2
+y_sort_enabled = true
 position = Vector2(354, 71)
 
 [node name="Enemy2" parent="CombinationGoal/EnemyGoal2" instance=ExtResource("5_0lhhq")]
+z_index = 2
+y_sort_enabled = true
 position = Vector2(119, 192)
 
 [node name="Enemy" parent="." instance=ExtResource("7_nrnuf")]

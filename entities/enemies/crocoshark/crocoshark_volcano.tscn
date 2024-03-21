@@ -2,10 +2,10 @@
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_lp3lh"]
 [ext_resource type="Script" path="res://entities/enemies/crocoshark/crocoshark.gd" id="2_o4e8x"]
-[ext_resource type="Texture2D" uid="uid://cqyrxmuxaf0xu" path="res://assets/enemies/crocoshark/crocoshark_volcano_attack.png" id="3_0tsle"]
-[ext_resource type="Texture2D" uid="uid://b4v4n21g5h5dj" path="res://assets/enemies/crocoshark/crocoshark_volcano_idle.png" id="4_pmjvw"]
+[ext_resource type="Texture2D" uid="uid://crijdm31igw4x" path="res://assets/enemies/crocoshark/crocoshark_volcano_attack.png" id="3_0tsle"]
+[ext_resource type="Texture2D" uid="uid://bputcdqhyo1ah" path="res://assets/enemies/crocoshark/crocoshark_volcano_idle.png" id="4_pmjvw"]
 [ext_resource type="Script" path="res://entities/enemies/crocoshark/CrocosharkStateMachine.gd" id="5_4qn6p"]
-[ext_resource type="PackedScene" uid="uid://ctvclal62hec5" path="res://entities/enemies/movement_states/stay_in_place.tscn" id="6_1s0pt"]
+[ext_resource type="PackedScene" path="res://entities/enemies/movement_states/stay_in_place.tscn" id="6_1s0pt"]
 [ext_resource type="Script" path="res://entities/enemies/crocoshark/CrocosharkAttack.gd" id="7_8d6br"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_0nc3v"]
 
@@ -210,7 +210,7 @@ _data = {
 }
 
 [node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
-z_index = 3
+z_index = 2
 y_sort_enabled = true
 material = SubResource("ShaderMaterial_cm4ki")
 collision_layer = 5

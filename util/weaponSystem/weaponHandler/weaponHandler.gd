@@ -31,6 +31,7 @@ func _ready():
 		holder.attack.connect(_on_holder_attack)
 	if holder.has_signal("charge"):
 		holder.charge.connect(_on_holder_charge)
+	quick_menu.load_images()
 
 
 # Create and add a new EquippedWeapon instance.

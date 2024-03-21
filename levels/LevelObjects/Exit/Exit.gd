@@ -17,19 +17,19 @@ signal change_room(next_room_path,exit_pos)
 func _ready():
 	match(exit_pos):
 		ExitPosition.TOP:
-			$ExitSprite.position.y = -10
+			$ExitSprite.position.y = 16
 			$InteractionSymbol.position.y = 0
 		ExitPosition.BOT:
 			$ExitSprite.rotation = PI
-			$ExitSprite.position.y = 10
+			$ExitSprite.position.y = -16
 			$InteractionSymbol.position.y = -0
 		ExitPosition.RIGHT:
 			$ExitSprite.rotation = PI/2
-			$ExitSprite.position.x = 10
+			$ExitSprite.position.x = -16
 			$InteractionSymbol.position.x = 0
 		ExitPosition.LEFT:
 			$ExitSprite.rotation = -PI/2
-			$ExitSprite.position.x = -10
+			$ExitSprite.position.x = 16
 			$InteractionSymbol.position.x = -0
 	change_room.connect(get_tree().get_root().get_node("Main/Dungeon").change_room)
 	match exit_type:

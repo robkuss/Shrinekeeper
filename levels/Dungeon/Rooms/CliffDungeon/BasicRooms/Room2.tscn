@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bjmh23kjclk1a"]
+[gd_scene load_steps=6 format=3 uid="uid://cq3yy5uqg06er"]
 
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="1_a6jna"]
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_idfpp"]

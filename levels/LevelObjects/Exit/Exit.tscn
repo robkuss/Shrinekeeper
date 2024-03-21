@@ -1,19 +1,23 @@
-[gd_scene load_steps=10 format=3 uid="uid://dv47ggfyq0b3w"]
+[gd_scene load_steps=11 format=3 uid="uid://dv47ggfyq0b3w"]
 
 [ext_resource type="Script" path="res://levels/LevelObjects/Exit/Exit.gd" id="1_egq0x"]
-[ext_resource type="Texture2D" uid="uid://dm80yr3336ye2" path="res://levels/LevelObjects/Exit/door_frame.png" id="2_l1htr"]
-[ext_resource type="Texture2D" uid="uid://b8c0a0pl0pbil" path="res://levels/LevelObjects/Exit/door_iron.png" id="3_vr6mn"]
-[ext_resource type="Texture2D" uid="uid://bo5l82g51nx5d" path="res://levels/LevelObjects/Exit/door_frame_gold.png" id="4_d4oqa"]
-[ext_resource type="Texture2D" uid="uid://ctgqvm7n02ebp" path="res://levels/LevelObjects/Exit/door_gold.png" id="5_1g157"]
-[ext_resource type="Texture2D" uid="uid://7p1jejdde3pn" path="res://levels/LevelObjects/Exit/door_frame_waveroom.png" id="6_ddexp"]
+[ext_resource type="Texture2D" uid="uid://brdgkf7rnqgvh" path="res://levels/LevelObjects/Exit/door_frame.png" id="2_l1htr"]
+[ext_resource type="Texture2D" uid="uid://1ssjdv8828bc" path="res://levels/LevelObjects/Exit/door_iron.png" id="3_vr6mn"]
+[ext_resource type="Texture2D" uid="uid://cdhd3ecxj76n2" path="res://levels/LevelObjects/Exit/door_frame_gold.png" id="4_d4oqa"]
+[ext_resource type="Texture2D" uid="uid://daevlw83322ny" path="res://levels/LevelObjects/Exit/door_gold.png" id="5_1g157"]
+[ext_resource type="Texture2D" uid="uid://dlo28k1udgjuo" path="res://levels/LevelObjects/Exit/door_frame_waveroom.png" id="6_ddexp"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="6_h3y5o"]
-[ext_resource type="Texture2D" uid="uid://cf26ty4lo5fyc" path="res://levels/LevelObjects/Exit/door_waveroom.png" id="7_r8h54"]
+[ext_resource type="Texture2D" uid="uid://dlh1r68eqqcv1" path="res://levels/LevelObjects/Exit/door_waveroom.png" id="7_r8h54"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u6s5x"]
-size = Vector2(16, 16)
+size = Vector2(90, 90)
 
-[node name="Exit" type="Node2D"]
-z_index = 4
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_50ttd"]
+size = Vector2(45, 45)
+
+[node name="Exit" type="StaticBody2D"]
+z_index = 2
+y_sort_enabled = true
 script = ExtResource("1_egq0x")
 open_door = ExtResource("2_l1htr")
 closed_door = ExtResource("3_vr6mn")
@@ -25,15 +29,21 @@ closed_door_waveroom = ExtResource("7_r8h54")
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_u6s5x")
 
 [node name="ExitSprite" type="Sprite2D" parent="."]
+y_sort_enabled = true
 texture = ExtResource("3_vr6mn")
+offset = Vector2(0, -25)
 
 [node name="InteractionSymbol" parent="." instance=ExtResource("6_h3y5o")]
 visible = false
 z_index = 5
 position = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_50ttd")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

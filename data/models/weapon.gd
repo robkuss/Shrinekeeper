@@ -25,10 +25,19 @@ class_name Weapon extends Resource
 @export var wind_spriteframes : SpriteFrames
 @export var poison_spriteframes : SpriteFrames
 
+@export_subgroup("Icons")
+@export var neutral_icon : Texture2D
+@export var electro_icon : Texture2D
+@export var ice_icon : Texture2D
+@export var fire_icon : Texture2D
+@export var nature_icon : Texture2D
+@export var wind_icon : Texture2D
+@export var poison_icon : Texture2D
 
 var _current_spriteframes: SpriteFrames
 var _elements: ElementHandler
 
+signal element_changed
 ############################## FUNCTIONS ##############################
 
 func get_element_spriteframes(element: Elements.ElementType) -> SpriteFrames:
@@ -53,6 +62,11 @@ func get_current_spriteframes() -> SpriteFrames:
 func set_current_spriteframes(spriteframes: SpriteFrames):
 	_current_spriteframes = spriteframes
 	
+func get_icon() -> Texture2D:
+	if _elements.element_stacks.keys().front() != null:
+		return get(Elements.get_element_string(_elements.element_stacks.keys().front().value).to_lower() + "_icon")
+	else:
+		return neutral_icon
 
 func get_elements() -> ElementHandler:
 	return _elements
@@ -66,4 +80,5 @@ func add_element(element: Elements.ElementType) -> SpriteFrames:
 func remove_element(element: Elements.ElementType) -> SpriteFrames:
 	_elements.remove_element(element)
 	set_current_spriteframes(get_neutral_spriteframes())
+	element_changed.emit()
 	return get_current_spriteframes()

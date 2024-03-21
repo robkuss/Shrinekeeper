@@ -1,4 +1,4 @@
-extends Node2D
+extends StaticBody2D
 
 var is_active = true
 var dungeon_enter_menu = load("res://ui/Menus/DungeonEnterMenu/DungeonEnterMenu.tscn")

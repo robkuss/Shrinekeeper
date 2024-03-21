@@ -1,11 +1,13 @@
-[gd_scene load_steps=10 format=3 uid="uid://b6cdb0pmc0gq5"]
+[gd_scene load_steps=12 format=3 uid="uid://b6cdb0pmc0gq5"]
 
 [ext_resource type="Script" path="res://ui/WeaponDisplay/weaponDialogue.gd" id="1_lkhyt"]
 [ext_resource type="PackedScene" uid="uid://c867fb2x8pmk1" path="res://ui/WeaponDisplay/weaponSelect.tscn" id="2_nuyt2"]
 [ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="3_jf7q3"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="4_2esbs"]
 [ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="4_x6bpd"]
+[ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="7_2mhv6"]
 [ext_resource type="PackedScene" uid="uid://bmxi4u6ddhr5w" path="res://ui/WeaponDisplay/ElementSelect.tscn" id="7_p8prn"]
+[ext_resource type="Texture2D" uid="uid://xoecrkwbscko" path="res://assets/Keyboard/Keyboard7.png" id="8_8uef0"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0pepq"]
 texture = ExtResource("3_jf7q3")
@@ -140,6 +142,7 @@ theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 10
 
 [node name="FocusedWeaponContent" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 45
 
@@ -171,7 +174,6 @@ stretch_mode = 5
 
 [node name="DataArea1" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent"]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -226,6 +228,7 @@ text = "Enhance"
 
 [node name="DataArea2" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -273,7 +276,94 @@ size_flags_stretch_ratio = 2.0
 disabled = true
 text = "Enhance"
 
+[node name="FocusedArmorContent" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 45
+
+[node name="OverviewArea" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ArmorName" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/OverviewArea"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_x6bpd")
+theme_override_font_sizes/font_size = 32
+text = "Armor
+"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/OverviewArea"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="ArmorIcon" type="TextureRect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/OverviewArea/Control"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+offset_right = 150.0
+offset_bottom = 150.0
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DataArea2" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent"]
+custom_minimum_size = Vector2(236, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ElementSelectionArea" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2"]
+custom_minimum_size = Vector2(0, 159)
+layout_mode = 2
+alignment = 1
+
+[node name="ArmorSelectElementsLabel" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/ElementSelectionArea"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_x6bpd")
+theme_override_font_sizes/font_size = 32
+text = "Select Element"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/ElementSelectionArea"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="ArmorElementSelection" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/ElementSelectionArea/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="ElementSelect" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/ElementSelectionArea/ScrollContainer/ArmorElementSelection" instance_placeholder="res://ui/WeaponDisplay/ElementSelect.tscn"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2"]
+layout_mode = 2
+
+[node name="ArmorCancelButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/HBoxContainer" instance=ExtResource("4_2esbs")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancel"
+
+[node name="ArmorAcceptButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/HBoxContainer" instance=ExtResource("4_2esbs")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+disabled = true
+text = "Enhance"
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 "": SubResource("AnimationLibrary_nl5tr")
 }
+
+[node name="InteractionSymbol" parent="." instance=ExtResource("7_2mhv6")]
+z_index = 5
+position = Vector2(599, 48)
+texture = ExtResource("8_8uef0")
+is_clickable = true
+play_on_start = false
