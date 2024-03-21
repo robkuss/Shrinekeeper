@@ -33,6 +33,7 @@ var SPEED = BASE_SPEED
 signal health_updated
 signal flask_update
 signal orb_collected
+signal armor_enhanced
 
 @onready var dash_timer = %DashTimer
 @onready var element_handler: ElementHandler = %ElementHandler
@@ -277,6 +278,7 @@ func get_current_sprite():
 func add_element(element : Elements.ElementType):
 	armor_element.add_element(element)
 	current_sprite = get(Elements.get_element_string(element).to_lower() + "_img")
+	armor_enhanced.emit(element)
 
 func remove_element():
 	var current_element = armor_element.element_stacks.keys().front().value

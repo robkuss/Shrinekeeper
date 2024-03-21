@@ -17,6 +17,7 @@ var noElements : bool = true
 
 func _ready():
 	player.orb_collected.connect(_on_orb_collected)
+	player.armor_enhanced.connect(_on_dialog_enhancement)
 	element_handler = player.get_node("ElementHandler")
 	weapon_handler = player.get_node("WeaponHandler")
 	weapon_handler.dialog_enhancement.connect(_on_dialog_enhancement)
@@ -97,8 +98,8 @@ func _on_timeout():
 	$AnimationPlayer.play_backwards("fade_in")
 	outOfFocus = true
 	#$CanvasLayer.visible = false
-	pass
-	
+
+#Originaly used to react to dialog enhancement now too armor enhancement
 func _on_dialog_enhancement(element):
 	elements_count[element] -= 1
 	if elements_count.all(func(x): return x == 0):
