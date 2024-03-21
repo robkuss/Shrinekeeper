@@ -20,6 +20,8 @@ const DASH_COOLDOWN = 2.5
 @export var base_armor = 10.0
 @export var base_flask = 1.0
 
+@onready var  armor_element: ElementHandler = $ArmorElementHandler
+
 
 
 @onready var stats_array : Array[float] = [
@@ -88,6 +90,7 @@ func _ready():
 	position.x = 320
 	position.y = 180
 	apply_perm_upgrades()
+	add_element(Elements.ElementType.ELECTRO)
 
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack"):
@@ -133,16 +136,18 @@ func _physics_process(delta):
 			if (velocity.x > SPEED if velocity.x > 0 else velocity.x < -SPEED):
 				velocity.x = SPEED if velocity.x > 0 else -SPEED
 			velocity.x = move_toward(velocity.x, 0, SPEED / INERTIA)
-		%AnimatedSprite2D.play("idle" if velocity.x == 0 and velocity.y == 0 else "run")
+			
+		var current_element_string : String = Elements.get_element_string(armor_element.element_stacks.keys().front().value).to_lower()
+		%AnimatedSprite2D.play(current_element_string + "_idle" if velocity.x == 0 and velocity.y == 0 else current_element_string + "_run")
 		
 		if get_global_mouse_position().x > position.x:
 			%AnimatedSprite2D.flip_h = false
 			if velocity.x < 0:
-				$AnimatedSprite2D.play_backwards("run")
+				$AnimatedSprite2D.play_backwards(current_element_string +"_run")
 		else:
 			%AnimatedSprite2D.flip_h = true
 			if velocity.x > 0:
-				$AnimatedSprite2D.play_backwards("run")
+				$AnimatedSprite2D.play_backwards(current_element_string + "_run")
 	if Input.is_action_just_pressed("interact"):
 		interact.emit()
 		
@@ -178,8 +183,10 @@ func receive_healing(heal : float):
 	health_updated.emit()
 	print("healed: ", heal, " health\n ", "Health: ", health)
 		
-func take_damage(dmg : float):
-	var total_dmg: float = dmg * (100/(100 + stats_array[7])) # armor calc like LoL
+func take_damage(dmg : float, temp_handler: ElementHandler):
+	var eff = temp_handler.calculate_effectiveness(armor_element)
+	var total_dmg: float = (eff * dmg) * (100/(100 + stats_array[7])) # armor calc like LoL
+	
 	taking_damage.emit(total_dmg)
 	health -= total_dmg
 	%AnimationPlayer.play("hit_effect")
@@ -264,3 +271,11 @@ func switch_weapon():
 func get_current_sprite():
 	return current_sprite
 	
+func add_element(element : Elements.ElementType):
+	armor_element.add_element(element)
+	current_sprite = get(Elements.get_element_string(element).to_lower() + "_img")
+
+func remove_element():
+	var current_element = armor_element.element_stacks.keys().front().value
+	armor_element.remove_element(current_element)
+	current_sprite = neutral_img

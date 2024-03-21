@@ -28,6 +28,7 @@ var _focused_weapon: WeaponSelect
 @onready var select_elements_label = %SelectElementsLabel
 @onready var element_selection: HBoxContainer = %ElementSelection
 # Armor Selection
+@onready var armor_select_elements_label = %ArmorSelectElementsLabel
 @onready var focused_armor_content = %FocusedArmorContent
 @onready var armor_icon: TextureRect = %ArmorIcon
 @onready var armor_element_selection = %ArmorElementSelection
@@ -49,6 +50,7 @@ func _ready():
 	enhance_button.pressed.connect(_on_enhance_button_pressed)
 	cancel_button.pressed.connect(_on_cancel_button_pressed)
 	accept_button.pressed.connect(_on_accept_button_pressed)
+	armor_accept_button.pressed.connect(_on_armor_accept_button_pressed)
 
 # I know this sucks but it works
 func _process(delta):
@@ -68,7 +70,8 @@ func open(weapon_handler: WeaponHandler, element_handler: ElementHandler):
 func close():
 	for child in weapon_list.get_children():
 		child.queue_free()
-	_delete_element_choices()
+	_delete_element_choices(element_selection)
+	_delete_element_choices(armor_element_selection)
 	hide()
 
 func _load_armor():
@@ -120,8 +123,8 @@ func _update_focused_weapon():
 func _on_weaponselect_selected(instance: WeaponSelect):
 	_focused_weapon.unfocus()
 	_armor_select.unfocus()
-	#focused_armor_content.hide()
-	#focused_weapon_content.show()
+	focused_armor_content.hide()
+	focused_weapon_content.show()
 	_focused_weapon = instance
 	_update_focused_weapon()
 	
@@ -131,6 +134,8 @@ func _on_armor_selected():
 	armor_icon.texture = player.get_current_sprite()
 	focused_armor_content.show()
 	focused_weapon_content.hide()
+	_on_elementarmor_unselected()
+	_delete_element_choices(armor_element_selection)
 	
 	var available_elements = _element_handler.element_stacks
 	if !available_elements.is_empty():
@@ -141,10 +146,10 @@ func _on_armor_selected():
 			instance.set_amount(_element_handler.element_stacks[element])
 			instance.set_el_name(Elements.get_element_string(element.value))
 			instance.selected.connect(_on_elementarmor_selected.bind(instance))
-			instance.unselected.connect(_on_elementweapon_unselected)
+			instance.unselected.connect(_on_elementarmor_unselected)
 			armor_element_selection.add_child(instance)
 	else:
-		select_elements_label.text = "No available elements."
+		armor_select_elements_label.text = "No available elements."
 	
 	
 	pass
@@ -169,12 +174,13 @@ func _on_elementweapon_selected(instance: ElementSelect):
 			
 func _on_elementarmor_selected(instance: ElementSelect):
 	selected_element = instance
-	if Elements.is_valid_element(_focused_weapon.get_element()):
-		print(Elements.get_element_string(_focused_weapon.get_element()))
+	var current_armor_element = player.armor_element.element_stacks.keys().front().value
+	if Elements.is_valid_element(current_armor_element):
+		print(Elements.get_element_string(current_armor_element))
 	else:
 		print("NEUTRAL")
 	
-	if _focused_weapon.get_element() != instance.get_element():
+	if current_armor_element != instance.get_element():
 		armor_accept_button.disabled = false
 		armor_accept_button.text = "Use 1 " + instance._el_name
 	else:
@@ -190,7 +196,10 @@ func _on_elementweapon_unselected():
 	accept_button.disabled = true
 	accept_button.text = "Enhance"
 	
-	
+func _on_elementarmor_unselected():
+	selected_element = null
+	armor_accept_button.disabled = true
+	armor_accept_button.text = "Enhance"
 
 # Executed when player presses Enhance button.
 # Display element menu for focused weapon.
@@ -198,7 +207,7 @@ func _on_enhance_button_pressed():
 	# Area switch
 	data_area_1.hide()
 	data_area_2.show()
-	_delete_element_choices()
+	_delete_element_choices(element_selection)
 	# Element Selection Area
 	var available_elements = _element_handler.element_stacks
 	if !available_elements.is_empty():
@@ -221,7 +230,7 @@ func _on_cancel_button_pressed():
 	# Area switch
 	data_area_1.show()
 	data_area_2.hide()
-	_delete_element_choices()
+	_delete_element_choices(element_selection)
 
 #Executed when player presses Accept button
 #Enhances Weapon with selected Element
@@ -236,10 +245,16 @@ func _on_accept_button_pressed():
 	_update_focused_weapon()
 	$AnimationPlayer.play("Enhance")
 
+func _on_armor_accept_button_pressed():
+	player.add_element(selected_element.get_element())
+	_element_handler.remove_element(selected_element.get_element())
+	_on_elementarmor_unselected()
+	_on_armor_selected()
+	
+	
 # Delete all displayed element choices and reset label.
-func _delete_element_choices():
-	select_elements_label.text = "Select Element"
-	for child in element_selection.get_children():
+func _delete_element_choices(selection : Node):
+	for child in selection.get_children():
 		child.queue_free()
 
 func adjust_icon_position():
@@ -256,3 +271,4 @@ func adjust_icon_position():
 		"Bow":
 			weapon_icon.position.x = -4
 			weapon_icon.position.y = -4
+

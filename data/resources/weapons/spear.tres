@@ -1,21 +1,28 @@
-[gd_resource type="Resource" script_class="Weapon" load_steps=59 format=3 uid="uid://bpdbnbfm4yg2u"]
+[gd_resource type="Resource" script_class="Weapon" load_steps=66 format=3 uid="uid://bpdbnbfm4yg2u"]
 
-[ext_resource type="Texture2D" uid="uid://cbh47bjd2mmpd" path="res://assets/weapons/spear/spear_hit/spear_hit_electric.png" id="1_4ry8c"]
-[ext_resource type="Texture2D" uid="uid://dl6plkd7wvm64" path="res://assets/weapons/spear/spear_idle/spear_electric.png" id="2_5o4tu"]
-[ext_resource type="Texture2D" uid="uid://bfc3bcntm511e" path="res://assets/weapons/spear/spear_hit/spear_hit_fire.png" id="3_miv2j"]
-[ext_resource type="Texture2D" uid="uid://ci5xd5vvky2xw" path="res://assets/weapons/spear/spear_idle/spear_fire.png" id="4_nglu3"]
-[ext_resource type="Texture2D" uid="uid://dfd2uod86icpu" path="res://assets/weapons/spear/spear_hit/spear_hit_ice.png" id="5_ssuuf"]
-[ext_resource type="Texture2D" uid="uid://4lcrgdwfjj45" path="res://assets/weapons/spear/spear_idle/spear_ice.png" id="6_c6unv"]
+[ext_resource type="Texture2D" uid="uid://blbxsjxljqrp3" path="res://assets/weapons/spear/spear_hit/spear_hit_electric.png" id="1_4ry8c"]
+[ext_resource type="Texture2D" uid="uid://rf81lgr5s3r0" path="res://assets/weapons/spear/spear/icons1.png" id="1_mwj6d"]
+[ext_resource type="Texture2D" uid="uid://dxc3jr675wjye" path="res://assets/weapons/spear/spear_idle/spear_electric.png" id="2_5o4tu"]
+[ext_resource type="Texture2D" uid="uid://cui0anpdjrrwq" path="res://assets/weapons/spear/spear_hit/spear_hit_fire.png" id="3_miv2j"]
+[ext_resource type="Texture2D" uid="uid://b4p3cljdujvob" path="res://assets/weapons/spear/spear/icons2.png" id="4_mstl3"]
+[ext_resource type="Texture2D" uid="uid://b2scgfcie15s0" path="res://assets/weapons/spear/spear_idle/spear_fire.png" id="4_nglu3"]
+[ext_resource type="Texture2D" uid="uid://b07orlb1qqblh" path="res://assets/weapons/spear/spear_hit/spear_hit_ice.png" id="5_ssuuf"]
+[ext_resource type="Texture2D" uid="uid://br6b5ueaxdimr" path="res://assets/weapons/spear/spear_idle/spear_ice.png" id="6_c6unv"]
 [ext_resource type="PackedScene" uid="uid://qsk8bl181spx" path="res://entities/weapons/melee/spear.tscn" id="7_1vvqf"]
-[ext_resource type="Texture2D" uid="uid://bwcga4ieidnyr" path="res://assets/weapons/spear/spear_hit/spear_hit_nature.png" id="7_y3gb0"]
-[ext_resource type="Texture2D" uid="uid://ddyyawvtj8t4n" path="res://assets/weapons/spear/spear_idle/spear_nature.png" id="8_uxcdf"]
+[ext_resource type="Texture2D" uid="uid://b4fqq4070aedv" path="res://assets/weapons/spear/spear/icons3.png" id="7_dwqkr"]
+[ext_resource type="Texture2D" uid="uid://bvlru2voyil22" path="res://assets/weapons/spear/spear_hit/spear_hit_nature.png" id="7_y3gb0"]
+[ext_resource type="Texture2D" uid="uid://bvddgneukj4p6" path="res://assets/weapons/spear/spear_idle/spear_nature.png" id="8_uxcdf"]
 [ext_resource type="Script" path="res://data/models/weapon.gd" id="8_xrqcn"]
-[ext_resource type="Texture2D" uid="uid://ccmirusj8a4f6" path="res://assets/weapons/spear/spear_hit/spear_hit_neutral.png" id="9_0nfbu"]
-[ext_resource type="Texture2D" uid="uid://b8n78e1084uu2" path="res://assets/weapons/spear/spear_idle/spear_neutral.png" id="10_3m3ih"]
-[ext_resource type="Texture2D" uid="uid://cqvtwxgt8xsa8" path="res://assets/weapons/spear/spear_hit/spear_hit_poison.png" id="11_0x3rm"]
-[ext_resource type="Texture2D" uid="uid://dft32pegyap74" path="res://assets/weapons/spear/spear_idle/spear_poison.png" id="12_a65aq"]
-[ext_resource type="Texture2D" uid="uid://q7sbobo86vg" path="res://assets/weapons/spear/spear_hit/spear_hit_wind.png" id="15_tivcc"]
-[ext_resource type="Texture2D" uid="uid://fcfieah1vqg0" path="res://assets/weapons/spear/spear_idle/spear_wind.png" id="16_ydq5a"]
+[ext_resource type="Texture2D" uid="uid://ys4yhjay865w" path="res://assets/weapons/spear/spear_hit/spear_hit_neutral.png" id="9_0nfbu"]
+[ext_resource type="Texture2D" uid="uid://b7bgcuv040yee" path="res://assets/weapons/spear/spear_idle/spear_neutral.png" id="10_3m3ih"]
+[ext_resource type="Texture2D" uid="uid://bmneb8b0p20tv" path="res://assets/weapons/spear/spear/icons4.png" id="10_wk6i8"]
+[ext_resource type="Texture2D" uid="uid://cf2ia4d61th1" path="res://assets/weapons/spear/spear_hit/spear_hit_poison.png" id="11_0x3rm"]
+[ext_resource type="Texture2D" uid="uid://d2vffgl0c5jw7" path="res://assets/weapons/spear/spear_idle/spear_poison.png" id="12_a65aq"]
+[ext_resource type="Texture2D" uid="uid://b5f5bnrwbhytc" path="res://assets/weapons/spear/spear/icons5.png" id="13_to5we"]
+[ext_resource type="Texture2D" uid="uid://c1q0vghitqgox" path="res://assets/weapons/spear/spear_hit/spear_hit_wind.png" id="15_tivcc"]
+[ext_resource type="Texture2D" uid="uid://bt2rbscttgygy" path="res://assets/weapons/spear/spear/icons6.png" id="16_ig0tg"]
+[ext_resource type="Texture2D" uid="uid://bm3vxxxv8idgi" path="res://assets/weapons/spear/spear_idle/spear_wind.png" id="16_ydq5a"]
+[ext_resource type="Texture2D" uid="uid://2btnumfrc7j8" path="res://assets/weapons/spear/spear/icons7.png" id="21_cl43e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2kt0d"]
 atlas = ExtResource("1_4ry8c")
@@ -368,3 +375,10 @@ fire_spriteframes = SubResource("SpriteFrames_57ytw")
 nature_spriteframes = SubResource("SpriteFrames_lyeui")
 wind_spriteframes = SubResource("SpriteFrames_5jvkr")
 poison_spriteframes = SubResource("SpriteFrames_pgnje")
+neutral_icon = ExtResource("13_to5we")
+electro_icon = ExtResource("1_mwj6d")
+ice_icon = ExtResource("7_dwqkr")
+fire_icon = ExtResource("4_mstl3")
+nature_icon = ExtResource("10_wk6i8")
+wind_icon = ExtResource("21_cl43e")
+poison_icon = ExtResource("16_ig0tg")

@@ -1,15 +1,16 @@
-[gd_scene load_steps=13 format=3 uid="uid://dehmjtykpt0w6"]
+[gd_scene load_steps=14 format=3 uid="uid://dehmjtykpt0w6"]
 
 [ext_resource type="Script" path="res://ui/Menus/ShopkeeperMenu/ShopkeeperMenu.gd" id="1_3rbv6"]
 [ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="1_e5jsi"]
 [ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="2_2ytny"]
 [ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="2_y5d68"]
-[ext_resource type="Resource" path="res://data/resources/weapons/spear.tres" id="3_68ixb"]
+[ext_resource type="Resource" uid="uid://bpdbnbfm4yg2u" path="res://data/resources/weapons/spear.tres" id="3_68ixb"]
 [ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="3_p1uyb"]
-[ext_resource type="Resource" path="res://data/resources/weapons/magic_staff.tres" id="4_b0khw"]
-[ext_resource type="Resource" path="res://data/resources/weapons/bow.tres" id="5_33f3p"]
+[ext_resource type="Resource" uid="uid://7ocsrr80gb30" path="res://data/resources/weapons/magic_staff.tres" id="4_b0khw"]
+[ext_resource type="Resource" uid="uid://cxhnirxhkcpdh" path="res://data/resources/weapons/bow.tres" id="5_33f3p"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="5_atrts"]
-[ext_resource type="Resource" path="res://data/resources/weapons/axe.tres" id="6_v7j22"]
+[ext_resource type="Resource" uid="uid://baf7ply6gqu2n" path="res://data/resources/weapons/axe.tres" id="6_v7j22"]
+[ext_resource type="Texture2D" uid="uid://bwy4elrm88p5d" path="res://assets/weapons/sword1/sword/icons5.png" id="11_75ume"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="11_vqksh"]
 [ext_resource type="Texture2D" uid="uid://xoecrkwbscko" path="res://assets/Keyboard/Keyboard7.png" id="12_bumfh"]
 
@@ -106,7 +107,7 @@ layout_mode = 2
 theme_override_constants/separation = -1
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer"]
-custom_minimum_size = Vector2(320, 64)
+custom_minimum_size = Vector2(320, 66)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("2_2ytny")
@@ -117,8 +118,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -146.0
+offset_top = -5.0
 offset_right = 146.0
-offset_bottom = 29.0
+offset_bottom = 24.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
@@ -152,6 +154,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 disabled = true
 text = "Weapon 1"
+icon = ExtResource("11_75ume")
 
 [node name="Equip2" parent="CanvasLayer/Control/VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer/TextureRect/HBoxContainer2" instance=ExtResource("5_atrts")]
 unique_name_in_owner = true
@@ -161,6 +164,10 @@ size_flags_horizontal = 3
 disabled = true
 text = "Weapon 2
 "
+icon = ExtResource("11_75ume")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer/TextureRect/HBoxContainer2"]
+layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/VBoxContainer/MarginContainer2/HBoxContainer"]
 custom_minimum_size = Vector2(100, 64)
@@ -194,9 +201,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -146.0
+offset_left = -59.0
 offset_top = -37.0
-offset_right = 146.0
+offset_right = 59.0
 offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 0

@@ -22,5 +22,7 @@ func set_direction(dir : Vector2):
 
 func on_hitbox_entered(body):
 	if body.is_in_group("Player"):
-		body.take_damage(damage)
+		var element_handler: ElementHandler = ElementHandler.new()
+		element_handler.add_element(element)
+		body.take_damage(damage, element_handler)
 		queue_free()

@@ -5,12 +5,16 @@ class_name WeaponQuickMenu
 var weapon1 : TextureRect
 var weapon2 : TextureRect
 var swapped: bool = false
-# Called when the node enters the scene tree for the first time.
+
+
 func load_images():
 	weapon1 = $CanvasLayer/Control/FirstWeaponBG/MarginContainer/FirstWeapon
 	weapon2 = $CanvasLayer/Control/SecondWeaponBG/MarginContainer/SecondWeapon
-	weapon1.texture = weapon_handler.weapons[0].get_current_sprite()
-	weapon2.texture = weapon_handler.weapons[1].get_current_sprite()
+	weapon1.texture = weapon_handler.weapons[0].get_icon()
+	weapon2.texture = weapon_handler.weapons[1].get_icon()
+	weapon_handler.weapons[0].element_changed.connect(load_images)
+	weapon_handler.weapons[1].element_changed.connect(load_images)
+	
 	
 	if weapon_handler.active_weapon == weapon_handler.weapons[1] && !swapped:
 		swap_weapon()
@@ -18,7 +22,6 @@ func load_images():
 		swap_weapon()
 
 func swap_weapon():
-	print(swapped)
 	if !swapped:
 		$AnimationPlayer.play("swap")
 	else:

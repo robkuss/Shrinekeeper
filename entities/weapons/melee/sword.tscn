@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3 uid="uid://b2gs8nbt0sx0s"]
 
-[ext_resource type="Texture2D" uid="uid://b4ynrjoqnjxt2" path="res://assets/weapons/sword1/sword_hit/sword_hit_neutral.png" id="1_bu3oa"]
-[ext_resource type="Texture2D" uid="uid://bvxnopju2yvcs" path="res://assets/weapons/sword1/sword_idle/sword_neutral.png" id="1_rf6o7"]
+[ext_resource type="Texture2D" uid="uid://csakqvvsfwi14" path="res://assets/weapons/sword1/sword_hit/sword_hit_neutral.png" id="1_bu3oa"]
+[ext_resource type="Texture2D" uid="uid://byixw4ewujg5h" path="res://assets/weapons/sword1/sword_idle/sword_neutral.png" id="1_rf6o7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rngqe"]
 atlas = ExtResource("1_bu3oa")
@@ -61,9 +61,7 @@ z_index = 1
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_vpyfd")
-animation = &"hit"
-frame = 3
-frame_progress = 1.0
+animation = &"idle"
 
 [node name="Hitbox" type="Area2D" parent="." groups=["WeaponHitbox"]]
 unique_name_in_owner = true
