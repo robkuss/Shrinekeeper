@@ -30,6 +30,7 @@ func _ready():
 	total_cost_btn.pressed.connect(_on_total_cost_btn_pressed)
 	reset_btn = $CanvasLayer/Reset
 	reset_btn.pressed.connect(_on_reset_btn_pressed)
+	material_handler.process_mode = Node.PROCESS_MODE_ALWAYS
 	material_handler.show_amount()
 	load_stats()
 	pass
@@ -159,12 +160,14 @@ func update_total_cost(cost):
 		total_cost_btn.text = "Total: " + str(total_cost)
 	else:
 		total_cost_btn.text = "Close"
-	total_cost_btn.disabled = total_cost > material_handler.amount
+#	total_cost_btn.disabled = total_cost > material_handler.amount
 
 func _on_total_cost_btn_pressed():
 	material_handler.sub_material(total_cost_btn.text.to_int())
 	apply_upgrades()
 	get_tree().paused = false
+	material_handler.process_mode = Node.PROCESS_MODE_INHERIT
+	material_handler.unshow_amount()
 	queue_free()
 	
 func _on_reset_btn_pressed():
