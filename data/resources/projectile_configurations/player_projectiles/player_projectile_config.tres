@@ -12,3 +12,5 @@ projectile_count = 1
 angle = 0.0
 spawn_distance = 32.0
 name = "player_projectile"
+damage = 0.0
+speed = 0.0

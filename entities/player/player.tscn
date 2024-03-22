@@ -1,4 +1,4 @@
-[gd_scene load_steps=103 format=3 uid="uid://dde7o0dvhsr0o"]
+[gd_scene load_steps=105 format=3 uid="uid://dde7o0dvhsr0o"]
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
 [ext_resource type="Texture2D" uid="uid://dq57jwoajlj27" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
@@ -33,7 +33,9 @@
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="20_by5m7"]
 [ext_resource type="Texture2D" uid="uid://g4nbbeiv5ywy" path="res://assets/player/run/player_run_poison.png" id="21_pp8t4"]
 [ext_resource type="Script" path="res://util/elementalSystem/elementHandler.gd" id="27_otbv3"]
+[ext_resource type="Resource" uid="uid://cohghjy661fxt" path="res://data/resources/projectile_configurations/test_projectile_config.tres" id="33_px7pt"]
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="34_q5n5e"]
+[ext_resource type="Resource" uid="uid://cstwd3x55e0rw" path="res://data/resources/projectile_configurations/player_projectiles/arrow.tres" id="34_t5wd1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wr7bx"]
 size = Vector2(18, 18.5)
@@ -685,6 +687,7 @@ limit_bottom = 320
 
 [node name="ProjectileEmiter" parent="." instance=ExtResource("20_by5m7")]
 position = Vector2(0, 0)
+projectile_configs = Array[Resource("res://data/models/projectile_config.gd")]([ExtResource("34_t5wd1"), ExtResource("33_px7pt")])
 
 [node name="ArmorElementHandler" type="Node" parent="."]
 script = ExtResource("27_otbv3")

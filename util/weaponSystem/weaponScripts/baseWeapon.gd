@@ -49,6 +49,10 @@ func _initialize_weapon():
 	instance.set_rotation_degrees(45)
 	instance.position.x = 55
 	instance.position.y = 16
+	
+	if (weapon.name == "Bow"):
+		instance.position.x = 55
+		instance.position.y = 0
 	# Add to tree
 	add_child(instance)
 	
@@ -93,9 +97,9 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 		# Perform an attack
 		if (weapon.name == "Bow"):
 			var damage_scaler = (float) (frame + 1) / sprite.sprite_frames.get_frame_count("charge")
-			var damage = base_dmg * damage_scaler
+			var damage = (base_dmg + weapon.damage) * damage_scaler
 			print("Bow Hit: ", damage)
-			perform_attack(damage)
+			perform_shot(damage, damage_scaler, element_handler)
 		else:
 			perform_attack(base_dmg)
 		
@@ -109,7 +113,7 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 func calc_total_scale_dmg(scalings : Array[float]) -> float:
 	return weapon.str_scaling * scalings[0] + weapon.dex_scaling * scalings[1] + weapon.mag_scaling * scalings[2]
 
-func handle_charge(base_dmg: float, attack_speed: float):
+func handle_charge(scaling: Array[float], attack_speed: float):
 	# Check if the weapon is on Combat Speed cooldown
 	if !is_on_cooldown:
 		get_node(weapon.name + "/AnimatedSprite2D").play("charge")
@@ -119,6 +123,8 @@ func perform_attack(base_dmg: float):
 	on_attack.emit()
 	pass
 
+func perform_shot(base_dmg: float, charge: float, element_handler: ElementHandler):
+	pass
 	
 ############################## SIGNAL HANDLING ##############################
 

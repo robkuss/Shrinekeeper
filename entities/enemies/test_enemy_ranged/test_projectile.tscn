@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://dh2hurjbae4mm"]
 
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/projectile.gd" id="1_b243h"]
-[ext_resource type="Texture2D" uid="uid://lbadft4ky8qh" path="res://assets/projectiles/test_projectile/test_projectile.png" id="1_wdrp3"]
+[ext_resource type="Texture2D" uid="uid://d3jsovw4tvd2p" path="res://assets/projectiles/test_projectile/test_projectile.png" id="1_wdrp3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fusay"]
 animations = [{

@@ -103,7 +103,7 @@ func _physics_process(delta):
 		
 	if Input.is_action_just_released("attack"):
 		if ($WeaponHandler.active_weapon.name == "Bow"):
-			attack.emit(stats_array.slice(1,3), stats_array[5])
+			attack.emit(stats_array.slice(1,4), stats_array[5])
 	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
 	var direction_ud = Input.get_axis("ui_up", "ui_down")

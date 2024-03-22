@@ -9,3 +9,5 @@ enum FireModes {SINGLE, BURST, CIRCLE}
 @export var angle : float
 @export var spawn_distance : float
 @export var name : String
+@export var damage : float
+@export var speed : float
