@@ -1,5 +1,5 @@
 extends StateMachine
-var attack_is_ready: bool = true
+var attack_is_ready: bool = false
 var element_changed: bool = false
 var rage_mode: bool = false
 @export var change_attack_count: int = 3
@@ -15,7 +15,7 @@ var can_spawn = false
 func setup():
 	max_health = enemy.health
 	timer = Timer.new()
-	timer.autostart = true
+	timer.autostart = false
 	timer.one_shot = true
 	timer.wait_time = spawn_timer
 	timer.timeout.connect(timer_out)
@@ -25,7 +25,7 @@ func setup():
 	current_state = $Roaming
 	state_to_state_table = {
 		$Roaming: {
-			"burst_attack_is_ready" : $BurstShot,
+			"burst_attack_ready" : $BurstShot,
 			"element_attack_ready" : $ElementShot,
 			"attack_count_reached" : $ChangeElement,
 			"spawn_is_ready" : $SpawnEnemy,
@@ -67,7 +67,7 @@ func element_got_changed() -> bool:
 	return element_changed
 	
 func enemy_got_spawned() -> bool:
-	return timer.is_stopped()
+	return  false # timer.is_stopped()
 	
 func spawn_is_ready() -> bool:
 	return can_spawn
@@ -75,7 +75,7 @@ func spawn_is_ready() -> bool:
 func is_in_rage_mode() -> bool:
 	return rage_mode
 	
-func get_element()-> Elements.ElementType:
+func get_element():
 	return %ElementHandler.get_elements_values().front()
 	
 func enemy_is_low() -> bool:
