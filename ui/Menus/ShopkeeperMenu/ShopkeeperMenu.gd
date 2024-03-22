@@ -7,14 +7,11 @@ var selected_slot: ShopSlot
 @onready var material_handler : MaterialHandler = player.find_child("material_handler")
 
 func _ready():
-	material_handler.add_material(15000)
 	get_tree().paused = true
 	for i in range(8):
 		var shop_slot: ShopSlot = load("res://ui/Menus/ShopkeeperMenu/shop_slot.tscn").instantiate()
 		if weapons.size() > i:
 			shop_slot.weapon = weapons[i]
-			if i > 2:
-				shop_slot.is_owned = false
 		%Weapons.add_child(shop_slot)
 	for connecting_slot in %Weapons.get_children():
 		connecting_slot.selected.connect(weapon_selected)

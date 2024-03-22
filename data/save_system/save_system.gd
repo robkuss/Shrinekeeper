@@ -1,6 +1,7 @@
 class_name SaveSystem extends Node
 
 @onready var upgrade_handler = get_tree().get_first_node_in_group("Player").find_child("PermUpgradeHandler")
+@onready var material_handler = get_tree().get_first_node_in_group("Player").find_child("material_handler")
 var current_save : Save
 signal save_loaded
 
@@ -16,12 +17,13 @@ func save_game():
 	else:
 		save = current_save
 	save.perm_upgrade_idx = upgrade_handler.get_upgrade_progression()
-	
+	save.materials = material_handler.amount
 	ResourceSaver.save(save, "user://save_file.tres")
 	
-	print("Saved: ", save.perm_upgrade_idx)
-	print("Saved: ", save.dungeons_unlocked)
-	print("Saved: ", save.dungeons_cleared)
+	print("Saved Upgrades: ", save.perm_upgrade_idx)
+	print("Saved dUnlocked: ", save.dungeons_unlocked)
+	print("Saved dCleared: ", save.dungeons_cleared)
+	print("Saved Weapons: ", save.unlocked_weapons)
 	
 
 func get_all_cleared_dungeons():
@@ -51,7 +53,7 @@ func load_game():
 			get_tree().call_group("load_event", "_on_save_loaded", current_save)
 			get_unlocked_dungeons()
 			print("Dungeon Unlocked?:", current_save.dungeons_unlocked)
-			print("Dungeon Unlocked?:", current_save.unlocked_weapons)
+			print("Weapon Unlocked?:", current_save.unlocked_weapons)
 		else:
 			DirAccess.remove_absolute("user://save_file.tres")
 			load_game()
@@ -68,3 +70,18 @@ func _on_stat_upgrade(index: int, value : float):
 	
 func _on_stats_upgrade():
 	save_game()
+
+func unlock_weapon(weapon_name: String):
+	print(weapon_name)
+	match weapon_name:
+		"Sword":
+			current_save.unlocked_weapons[0] = true
+		"Bow":
+			current_save.unlocked_weapons[1] = true
+		"Spear":
+			current_save.unlocked_weapons[2] = true
+		"Axe":
+			current_save.unlocked_weapons[3] = true
+		"MagicStaff":
+			current_save.unlocked_weapons[4] = true
+	

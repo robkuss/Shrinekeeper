@@ -82,7 +82,6 @@ func _ready():
 	position.x = 320
 	position.y = 180
 	apply_perm_upgrades()
-	add_element(Elements.ElementType.ELECTRO)
 
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack"):
@@ -129,7 +128,11 @@ func _physics_process(delta):
 				velocity.x = SPEED if velocity.x > 0 else -SPEED
 			velocity.x = move_toward(velocity.x, 0, SPEED / INERTIA)
 			
-		var current_element_string : String = Elements.get_element_string(armor_element.element_stacks.keys().front().value).to_lower()
+		var current_element_string : String
+		if !armor_element.get_elements_values().is_empty():
+			current_element_string = Elements.get_element_string(armor_element.get_elements_values().front()).to_lower()
+		else:
+			current_element_string = "neutral"
 		%AnimatedSprite2D.play(current_element_string + "_idle" if velocity.x == 0 and velocity.y == 0 else current_element_string + "_run")
 		
 		if get_global_mouse_position().x > position.x:

@@ -85,6 +85,8 @@ func _process(delta):
 		
 		
 func _on_button_pressed():
+	player.find_child("ElementHandler").clear()
+	player.find_child("ArmorElementHandler").clear()
 	var hub_world = load("res://levels/Dungeon/Hubworld/Hubworld.tscn").instantiate()
 	dungeon.remove_child(player)
 	hub_world.add_child(player)
@@ -126,4 +128,5 @@ func save_dungeon_settings():
 	save.dungeons_cleared[index + 1] = true #dungeons_cleared has one member more currently
 	if index != 4:
 		save.dungeons_unlocked[index + 2] = true
+	save.materials = player.find_child("material_handler").amount
 	save_system.save_game()
