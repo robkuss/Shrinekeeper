@@ -2,14 +2,17 @@ extends State
 @export var back_up_speed_mult = 2
 
 func enter():
-	enemy.movement_speed *= back_up_speed_mult
-	$"../../AnimatedSprite2D".speed_scale = back_up_speed_mult
+	if !get_parent().backup_is_finished:
+		enemy.movement_speed *= back_up_speed_mult
+		$"../../AnimatedSprite2D".speed_scale = back_up_speed_mult
 	pass#print("entered: ", name)
 	
 func exit():
-	$"../../AnimatedSprite2D".speed_scale = 1
-	enemy.movement_speed /= back_up_speed_mult
-	get_parent().start_timer()
+	
+	if !get_parent().backup_is_finished:
+		$"../../AnimatedSprite2D".speed_scale = 1
+		enemy.movement_speed /= back_up_speed_mult
+		get_parent().backup_is_finished = true
 	pass#print("exited: ", name)
 	
 func update():

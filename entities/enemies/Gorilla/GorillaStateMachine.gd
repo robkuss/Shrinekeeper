@@ -1,7 +1,8 @@
 extends StateMachine
-@export var idle_time: float = 1.5
+@onready var idle_time: float = 1/enemy.attack_speed
 var idle_timer: Timer
 var _idle_time_over: bool = true
+var backup_is_finished : bool = true
 
 func _ready():
 	super._ready()
@@ -28,7 +29,8 @@ func setup():
 		"attack_is_not_ready" : $BackUp
 	},
 	$BackUp: {
-		"is_out_run_range" : $Strafe
+		"is_out_run_range" : $Strafe,
+		"can_run_to_player": $RunToPlayer
 	}
 }
 
@@ -36,7 +38,7 @@ func can_run_to_player():
 	return is_in_run_range() && attack_is_ready()
 	
 func is_out_run_range() -> bool:
-	if get_range() > enemy.min_dist:
+	if get_range() > enemy.min_distance:
 		return true
 	return false
 	
@@ -49,7 +51,7 @@ func get_range():
 	return (player.global_position - enemy.global_position).length()
 
 func is_in_run_range() -> bool:
-	if get_range() < enemy.min_dist:
+	if get_range() < enemy.min_distance:
 		return true
 	return false
 	
