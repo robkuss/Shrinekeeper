@@ -3,6 +3,9 @@ class_name Weapon extends Resource
 @export var name : String
 @export var type : Weapons.WeaponType
 @export var price : int = 10000
+@export var str_scaling : int
+@export var dex_scaling : int
+@export var mag_scaling : int
 
 @export_group("Stats")
 @export_range(Weapons.StatBoundaries.MIN_DAMAGE,
@@ -72,5 +75,10 @@ func get_elements() -> ElementHandler:
 func add_element(element: Elements.ElementType) -> SpriteFrames:
 	_elements.add_element(element)
 	set_current_spriteframes(get_element_spriteframes(element))
+	return get_current_spriteframes()	
+
+func remove_element(element: Elements.ElementType) -> SpriteFrames:
+	_elements.remove_element(element)
+	set_current_spriteframes(get_neutral_spriteframes())
 	element_changed.emit()
 	return get_current_spriteframes()

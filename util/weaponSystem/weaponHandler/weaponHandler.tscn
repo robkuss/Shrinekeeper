@@ -1,8 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://yvu6sau0q2wv"]
+[gd_scene load_steps=5 format=3 uid="uid://yvu6sau0q2wv"]
 
 [ext_resource type="Script" path="res://util/weaponSystem/weaponHandler/weaponHandler.gd" id="1_nn65j"]
-[ext_resource type="PackedScene" uid="uid://bkcl7kojtix7s" path="res://entities/weapons/equippedWeapon.tscn" id="2_8yl5f"]
+[ext_resource type="PackedScene" uid="uid://bkcl7kojtix7s" path="res://entities/weapons/equippedWeapon.tscn" id="2_kmcwl"]
+[ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="2_p0x3d"]
+[ext_resource type="Resource" uid="uid://baf7ply6gqu2n" path="res://data/resources/weapons/axe.tres" id="3_72ogp"]
 
 [node name="WeaponHandler" type="Node2D"]
 script = ExtResource("1_nn65j")
-_weapon_scene = ExtResource("2_8yl5f")
+weapons = Array[Resource("res://data/models/weapon.gd")]([ExtResource("2_p0x3d"), ExtResource("3_72ogp")])
+_weapon_scene = ExtResource("2_kmcwl")

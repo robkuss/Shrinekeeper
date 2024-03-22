@@ -7,8 +7,8 @@
 script = ExtResource("1_67yae")
 stun_time = 0.75
 cool_down = 10.0
-item_name = "Stun Runestone"
-description = "A mystic rune. When equipped your next damage stuns enemys for 0.75 seconds. Cooldown is 10 seconds."
+item_name = "Stun Rune Stone"
+description = "A mystic rune. When equipped, your next damage stuns enemies for 0.75 seconds. Cooldown is 10 seconds."
 stats = Array[Resource("res://items/Stat.gd")]([])
 rarity = 0
 sprite = ExtResource("2_446ij")

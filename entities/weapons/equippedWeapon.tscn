@@ -12,3 +12,6 @@ unique_name_in_owner = true
 
 [node name="ElementHandler" parent="WeaponUtils" instance=ExtResource("3_pvv8o")]
 unique_name_in_owner = true
+
+[node name="ElementCountdown" type="Timer" parent="WeaponUtils"]
+unique_name_in_owner = true
