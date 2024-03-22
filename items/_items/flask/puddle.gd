@@ -1,6 +1,7 @@
 extends Node2D
 class_name Puddle
 var element: Element
+var _element_handler: ElementHandler = ElementHandler.new()
 var damage: float
 var enemy_list : Array[Enemy]
 @export var life_time: float
@@ -25,12 +26,12 @@ func _ready():
 			$Sprite2D.texture = load("res://assets/InRunItems/Flasks/puddles5.png")
 		Elements.ElementType.WIND:
 			$Sprite2D.texture = load("res://assets/InRunItems/Flasks/puddles6.png")
-			
+	_element_handler.add_element(element.value)
 
 
 func effect():
 	for enemy in enemy_list:
-		enemy.take_damage(damage / (life_time / proc_delay) ,element, self)
+		enemy.take_damage(damage / (life_time / proc_delay) , _element_handler, self)
 
 
 func _on_area_2d_body_entered(body):
