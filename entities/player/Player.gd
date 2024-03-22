@@ -192,7 +192,8 @@ func take_damage(dmg : float, temp_handler: ElementHandler):
 		game_over()
 		print("I guess I died")
 		
-func update_stats(item : InRunItem):
+func update_stats(inv_item : ItemHandler.InventoryItem):
+	var item = inv_item.item
 	var item_stats : Array[Stat] = item.stats
 	print("Collected: ", item.item_name,"With Stat: ",item.stats)
 	for stat in item_stats:
