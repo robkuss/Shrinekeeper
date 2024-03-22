@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="InRunItem" load_steps=5 format=3 uid="uid://da5380ik28s6s"]
 
 [ext_resource type="Script" path="res://items/InRunItem.gd" id="1_uyxoo"]
-[ext_resource type="Texture2D" uid="uid://c60smjrvcjvv6" path="res://assets/InRunItems/rough_gem7.png" id="2_pj3c5"]
+[ext_resource type="Texture2D" uid="uid://djnxsj45tx05e" path="res://assets/InRunItems/rough_gem2.png" id="2_otg0m"]
 [ext_resource type="Script" path="res://items/Stat.gd" id="3_tcbwo"]
 
 [sub_resource type="Resource" id="Resource_hyxqm"]
@@ -15,4 +15,4 @@ item_name = "Rough Gem of Muscularity"
 description = "A Raw Gemstone. With some work this could become a powerfull Relic. But even now you can feel its strengthening power...."
 stats = Array[ExtResource("3_tcbwo")]([SubResource("Resource_hyxqm")])
 rarity = 1
-sprite = ExtResource("2_pj3c5")
+sprite = ExtResource("2_otg0m")

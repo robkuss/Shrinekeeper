@@ -17,7 +17,7 @@ value = -0.05
 [resource]
 script = ExtResource("1_g4ixg")
 item_name = "Piece of Meat"
-description = "This delicious piece of meat will increase your hp. But with a full belly you cant fight as dexterous..."
+description = "This delicious piece of meat will increase your hp. But with a full belly, you can't fight as dexterous..."
 stats = Array[ExtResource("2_n2nqn")]([SubResource("Resource_rejr2"), SubResource("Resource_iwqtj")])
 rarity = 1
 sprite = ExtResource("2_r324l")

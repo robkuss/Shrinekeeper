@@ -17,7 +17,7 @@ value = -0.05
 [resource]
 script = ExtResource("1_khv6r")
 item_name = "Magical Mushrooms"
-description = "This mushroom radiates a strong magical Power but consuming it, wont be good for your reflexes..."
+description = "This mushroom radiates a strong magical Power but consuming it, won't be good for your reflexes.."
 stats = Array[ExtResource("2_fol0y")]([SubResource("Resource_x0mrx"), SubResource("Resource_c078c")])
 rarity = 1
 sprite = ExtResource("2_l3hb4")

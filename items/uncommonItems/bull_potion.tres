@@ -17,7 +17,7 @@ value = -10.0
 [resource]
 script = ExtResource("1_n80f3")
 item_name = "Bull Potion"
-description = "This strange potion will give you wings... So dashing feels much easier but your health will take a hit..."
+description = "This strange potion will give you wings... So dashing feels much easier, but your health will take a hit..."
 stats = Array[ExtResource("2_sqc6m")]([SubResource("Resource_amwob"), SubResource("Resource_vk2bw")])
 rarity = 1
 sprite = ExtResource("2_cikil")

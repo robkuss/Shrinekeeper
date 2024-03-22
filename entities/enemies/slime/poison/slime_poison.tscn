@@ -221,7 +221,8 @@ animations = [{
 }]
 
 [node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
-z_index = 4
+z_index = 2
+y_sort_enabled = true
 texture_filter = 1
 material = SubResource("ShaderMaterial_cm4ki")
 collision_layer = 7

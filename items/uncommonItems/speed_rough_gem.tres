@@ -12,7 +12,7 @@ value = 0.1
 [resource]
 script = ExtResource("1_1sscx")
 item_name = "Rough Gem of Agility"
-description = "A Raw Gemstone. With some work this could become a powerfull Relic. But even now you can feel its speeding power...."
+description = "A Raw Gemstone. With some work, this could become a powerful Relic. But even now you can feel its speeding power...."
 stats = Array[ExtResource("3_bu0xr")]([SubResource("Resource_hyxqm")])
 rarity = 1
 sprite = ExtResource("2_68i15")

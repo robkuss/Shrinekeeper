@@ -17,7 +17,7 @@ value = -0.05
 [resource]
 script = ExtResource("1_dov4b")
 item_name = "Weighted Belt"
-description = "A Belt with heavy weights. Wearing this belt will increase your strength but slow you down"
+description = "A belt with heavy weights. Wearing this belt will increase your strength but slow you down..."
 stats = Array[ExtResource("3_q7xyv")]([SubResource("Resource_w14s0"), SubResource("Resource_84sgy")])
 rarity = 1
 sprite = ExtResource("2_b1j0n")
