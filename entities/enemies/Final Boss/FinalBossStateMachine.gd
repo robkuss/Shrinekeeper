@@ -2,8 +2,9 @@ extends StateMachine
 var attack_is_ready: bool = false
 var element_changed: bool = false
 var rage_mode: bool = false
+var just_spawned = false
 @export var change_attack_count: int = 3
-@export var spawn_timer : float = 5
+@export var spawn_timer : float = 15
 @export var low_health_value: float = 0.33
 var max_health: float
 var current_attack_count: int = 0
@@ -15,7 +16,7 @@ var can_spawn = false
 func setup():
 	max_health = enemy.health
 	timer = Timer.new()
-	timer.autostart = false
+	timer.autostart = true
 	timer.one_shot = true
 	timer.wait_time = spawn_timer
 	timer.timeout.connect(timer_out)
@@ -67,7 +68,7 @@ func element_got_changed() -> bool:
 	return element_changed
 	
 func enemy_got_spawned() -> bool:
-	return  false # timer.is_stopped()
+	return just_spawned
 	
 func spawn_is_ready() -> bool:
 	return can_spawn
@@ -79,6 +80,6 @@ func get_element():
 	return %ElementHandler.get_elements_values().front()
 	
 func enemy_is_low() -> bool:
-	return enemy.health <= max_health * low_health_value 
+	return enemy.health <= max_health * low_health_value && !rage_mode
 func timer_out():
 	can_spawn = true

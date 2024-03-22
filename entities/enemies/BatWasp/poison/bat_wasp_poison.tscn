@@ -167,6 +167,8 @@ height = 42.0
 
 [node name="Enemy" instance=ExtResource("1_vwi8a")]
 scale = Vector2(1, 1)
+collision_layer = 1
+collision_mask = 1
 script = ExtResource("2_ho6d0")
 min_distance = 75.0
 movement_speed = 40.0

@@ -9,4 +9,4 @@ func _ready():
 	update()
 	
 func update():
-	value = player.flasks[player.flask_level]["uses"] * 100 / player.flasks[player.flask_level]["max_amount"]
+	value = player.current_flask_uses * 100 / player.total_flask_uses

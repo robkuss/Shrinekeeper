@@ -39,20 +39,7 @@ signal armor_enhanced
 @onready var element_handler: ElementHandler = %ElementHandler
 
 #variables for healing flask
-var flask_level = 2
-var flasks = {
-	1 : {
-		"heals" : 50,
-		"max_amount" : 1,
-		"uses" : 1
-	},
-	2 : {
-		"heals" : 75,
-		"max_amount" : 2,
-		"uses" : 2
-	}
-	
-}
+
 
 @onready var stat_index_dict = {
 	ItemHandler.StatType.HEALTH : 0,
@@ -65,6 +52,9 @@ var flasks = {
 	ItemHandler.StatType.ARMOR : 7,
 	ItemHandler.StatType.FLASK : 8
 }
+
+var total_flask_uses = 2
+var current_flask_uses = 2
 
 var dashing = false
 var dash_blocked = false
@@ -173,9 +163,9 @@ func _on_dash_timer_timeout():
 		
 
 func use_flask():
-	if flasks[flask_level]["uses"] > 0:
-		receive_healing(flasks[flask_level]["heals"])
-		flasks[flask_level]["uses"] -= 1
+	if current_flask_uses > 0:
+		receive_healing(stats_array[8])
+		current_flask_uses -= 1
 		flask_update.emit()
 	else:
 		print("flask is empty")
