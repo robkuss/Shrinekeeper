@@ -38,12 +38,10 @@ signal floor_changed
 func _ready():
 	load_floor_settings()
 	if dungeon_settings.dungeon_name=="Tutorial":
-		current_floor_height = 1
-		current_pos= [2,0]
-		generate_layout(true)
+		generate_fixed_layout("Tutorial")
 	else:
 		current_pos = [int(current_floor_width/2),int(current_floor_height/2)] # start pos always in the middle of the array
-		generate_layout(false)
+		generate_layout()
 	load_layout()
 	current_room = room_array[current_pos[0]][current_pos[1]]
 	add_child(current_room)
@@ -217,29 +215,76 @@ func get_folder_path(pos,x_offset : int, y_offset : int):
 	
 func room_cleared():
 	current_room.room_cleared()
-	
-func generate_layout(fixed : bool):
+
+#generates a randomized layout for the dungeon with a starting room, item room, boss room and basic rooms
+func generate_layout():
 	layout_array = []
 	for i in range(current_floor_width):
 		layout_array.append([])
 		for j in current_floor_height:
 			layout_array[i].append(Room.RoomTypes.EMPTY)
-	if (fixed):
-		layout_array[2][0] = Room.RoomTypes.START
-		layout_array[1][0] = Room.RoomTypes.BASIC
-		layout_array[0][0] = Room.RoomTypes.BOSS
-	else:
-		layout_array[current_pos[0]][current_pos[1]] = Room.RoomTypes.START
-		for i in current_room_count - 1:
-			add_room(Room.RoomTypes.BASIC)
-		add_room(Room.RoomTypes.BOSS)
-		add_room(Room.RoomTypes.ITEM)
+	layout_array[current_pos[0]][current_pos[1]] = Room.RoomTypes.START
+	for i in current_room_count - 1:
+		add_room(Room.RoomTypes.BASIC)
+	add_room(Room.RoomTypes.BOSS)
+	add_room(Room.RoomTypes.ITEM)
 	print_2D_array(layout_array)
 	
 	fill_random_rooms()
 	print(dungeon_array)
-	
-	
+
+#assigns a random room to each position in the dungeons from the available pool for each room type
+func fill_random_rooms():
+	dungeon_array = []
+	for i in range(current_floor_width):
+		dungeon_array.append([])
+		for j in current_floor_height:
+			if layout_array[i][j] == Room.RoomTypes.BASIC:
+				dungeon_array[i].append(seeded_rng.randi_range(1,basic_room_count))
+			elif layout_array[i][j] == Room.RoomTypes.BOSS:
+				dungeon_array[i].append(seeded_rng.randi_range(1,boss_room_count))
+			elif layout_array[i][j] == Room.RoomTypes.ITEM:
+				dungeon_array[i].append(seeded_rng.randi_range(1,item_room_count))
+				
+			elif layout_array[i][j] == Room.RoomTypes.START:
+				dungeon_array[i].append(seeded_rng.randi_range(1,start_room_count))
+			else:
+				dungeon_array[i].append(null)
+
+#used to generate a dungeon layout with fixed positions and room types
+func generate_fixed_layout(dungeon_name):
+	layout_array = []
+	var room_ids = []
+	for i in range(current_floor_width):
+		layout_array.append([])
+		room_ids.append([])
+		for j in current_floor_height:
+			layout_array[i].append(Room.RoomTypes.EMPTY)
+			room_ids[i].append(1)
+	if (dungeon_name == "Tutorial"):
+		current_pos = [2,0]
+		layout_array[2][0] = Room.RoomTypes.START
+		layout_array[1][0] = Room.RoomTypes.BASIC
+		layout_array[0][0] = Room.RoomTypes.BOSS
+	fill_fixed_rooms(room_ids)
+
+#assigns a fixed room to each position in the dungeon
+func fill_fixed_rooms(room_ids):
+	dungeon_array = []
+	for i in range(current_floor_width):
+		dungeon_array.append([])
+		for j in current_floor_height:
+			if layout_array[i][j] == Room.RoomTypes.BASIC:
+				dungeon_array[i].append(room_ids[i][j])
+			elif layout_array[i][j] == Room.RoomTypes.BOSS:
+				dungeon_array[i].append(room_ids[i][j])
+			elif layout_array[i][j] == Room.RoomTypes.ITEM:
+				dungeon_array[i].append(room_ids[i][j])
+			elif layout_array[i][j] == Room.RoomTypes.START:
+				dungeon_array[i].append(room_ids[i][j])
+			else:
+				dungeon_array[i].append(null)
+
 func add_room(room_type : Room.RoomTypes):
 	var possible_rooms = get_possible_rooms()
 	var random_room = possible_rooms[seeded_rng.randi_range(0,possible_rooms.size()-1)]
@@ -264,24 +309,7 @@ func count_neighbours(i,j):
 	if j > 0 && (layout_array[i][j - 1] == Room.RoomTypes.BASIC || layout_array[i][j - 1] == Room.RoomTypes.START):
 		neighbours += 1
 	return neighbours
-	
-func fill_random_rooms():
-	dungeon_array = []
-	for i in range(current_floor_width):
-		dungeon_array.append([])
-		for j in current_floor_height:
-			if layout_array[i][j] == Room.RoomTypes.BASIC:
-				dungeon_array[i].append(seeded_rng.randi_range(1,basic_room_count))
-			elif layout_array[i][j] == Room.RoomTypes.BOSS:
-				dungeon_array[i].append(seeded_rng.randi_range(1,boss_room_count))
-			elif layout_array[i][j] == Room.RoomTypes.ITEM:
-				dungeon_array[i].append(seeded_rng.randi_range(1,item_room_count))
-				
-			elif layout_array[i][j] == Room.RoomTypes.START:
-				dungeon_array[i].append(seeded_rng.randi_range(1,start_room_count))
-			else:
-				dungeon_array[i].append(null)
-	
+
 func print_2D_array(array: Array):
 	for i in range(array.size()):
 		var stri = ""

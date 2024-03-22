@@ -26,12 +26,13 @@ func _ready():
 			_initialize_weapon(w)
 		# Set active weapon
 		_set_weapon_as_active(weapons.front())
-	# Connect signal
-	if holder.has_signal("attack"):
-		holder.attack.connect(_on_holder_attack)
-	if holder.has_signal("charge"):
-		holder.charge.connect(_on_holder_charge)
-	quick_menu.load_images()
+		# Connect signal
+		if holder.has_signal("attack"):
+			holder.attack.connect(_on_holder_attack)
+		if holder.has_signal("charge"):
+			holder.charge.connect(_on_holder_charge)
+		
+		quick_menu.load_images()
 
 
 # Create and add a new EquippedWeapon instance.
@@ -66,7 +67,29 @@ func switch_to_weapon(weapon: Weapon):
 	_set_weapon_as_active(weapon)
 	quick_menu.swap_weapon()
 
+func update_weapon_cooldown_bar(atk_spd):
+	if weapons.is_empty():
+		return
+	var weapon_node = _get_active_weapon_node()
+	var weapon = active_weapon
+	if weapon_node == null:
+		return
+	if weapon_node.is_on_cooldown:
+		$ProgressBar.visible = true
+		$ProgressBar.value = $ProgressBar.max_value - (weapon_node.get_node("WeaponUtils/CombatSpeed").time_left * 100 /
+		((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed * atk_spd) as float /
+		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC) as float)
+#		print((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed) as float /
+#		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC)
+	else:
+		$ProgressBar.visible = false
 
+func switch_weapon():
+	if !$ProgressBar.visible and !weapons.is_empty():
+		if active_weapon == weapons[0]:
+			switch_to_weapon(weapons[1])
+		else:
+			switch_to_weapon(weapons[0])
 
 # Add a new weapon to the handler.
 func add_weapon(weapon: Weapon):
