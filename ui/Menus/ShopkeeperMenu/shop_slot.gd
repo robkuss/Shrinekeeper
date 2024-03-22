@@ -5,10 +5,12 @@ var is_hovered: bool = false
 var is_selected: bool = false
 var is_active: bool = true
 var is_owned: bool = true
+@onready var save_system: SaveSystem = get_tree().root.get_child(0).find_child("SaveSystem")
 
 signal selected(shop_slot: ShopSlot)
 signal unselected(shop_slot: ShopSlot)
 func _ready():
+	unlock_saved_weapon()
 	$ColorRect.color = Color(1,1,1,0.2)
 	if weapon:
 		$WeaponName.text = weapon.name
@@ -71,5 +73,22 @@ func unselect():
 	modulate = Color(1,1,1,1)
 
 func buy():
+	save_system.current_save.materials = get_tree().get_first_node_in_group("Player").find_child("material_handler").amount
+	save_system.unlock_weapon(weapon.name)
+	save_system.save_game()
 	is_owned = true
 	$HBoxContainer/Price.text = "SOLD"
+	
+func unlock_saved_weapon():
+	if weapon:
+		match weapon.name:
+			"Sword":
+				is_owned = save_system.current_save.unlocked_weapons[0]
+			"Bow":
+				is_owned = save_system.current_save.unlocked_weapons[1]
+			"Spear":
+				is_owned = save_system.current_save.unlocked_weapons[2]
+			"Axe":
+				is_owned = save_system.current_save.unlocked_weapons[3]
+			"MagicStaff":
+				is_owned = save_system.current_save.unlocked_weapons[4]

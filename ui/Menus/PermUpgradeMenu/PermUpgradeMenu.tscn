@@ -1,10 +1,10 @@
 [gd_scene load_steps=15 format=3 uid="uid://c7qxwqfab8qrl"]
 
-[ext_resource type="Texture2D" uid="uid://ra86jb3cgltf" path="res://assets/ui/UpgradeSelectionPaper.png" id="1_gisgn"]
+[ext_resource type="Texture2D" uid="uid://cta4hcit8yeyo" path="res://assets/ui/UpgradeSelectionPaper.png" id="1_gisgn"]
 [ext_resource type="Script" path="res://ui/Menus/PermUpgradeMenu/PermUpgrade.gd" id="1_mn4sw"]
 [ext_resource type="Theme" uid="uid://d3h3e0fsfxbn6" path="res://ui/Menus/PermUpgradeMenu/UpgradeStats.tres" id="3_qy361"]
 [ext_resource type="PackedScene" uid="uid://d0ux30a08vckb" path="res://ui/Menus/PermUpgradeMenu/HeaderRow.tscn" id="4_lgfkb"]
-[ext_resource type="FontFile" uid="uid://c8wyjkiorepmc" path="res://assets/fonts/m5x7.ttf" id="5_l48vq"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="5_l48vq"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mayxn"]
 texture = ExtResource("1_gisgn")

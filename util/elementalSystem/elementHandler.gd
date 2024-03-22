@@ -101,3 +101,8 @@ func _calc(element: Element, opponents_elements: Array, value: float) -> float:
 # Basic multiply function.
 func _mul(value1: float, value2: float) -> float:
 	return value1 * value2
+
+
+# Clears current elements
+func clear():
+	element_stacks.clear()

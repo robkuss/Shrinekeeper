@@ -36,6 +36,12 @@ func _ready():
 	$AnimationPlayer.animation_finished.connect(test)
 	
 func _on_btn_pressed():
+	player.find_child("ElementHandler").clear()
+	player.find_child("ArmorElementHandler").clear()
+	var save_system : SaveSystem = get_tree().root.get_node("Main/SaveSystem") as SaveSystem
+	var save : Save = save_system.current_save
+	save.materials = player.find_child("material_handler").amount
+	save_system.save_game()
 	var hub_world = load("res://levels/Dungeon/Hubworld/Hubworld.tscn").instantiate()
 	dungeon.remove_child(player)
 	hub_world.add_child(player)
