@@ -29,7 +29,9 @@ func _ready():
 	$HitBox/CollisionShape2D.shape.radius = attack_range
 	damage_taken.connect(dungeon.add_damage_dealt)
 	is_killed.connect(dungeon.add_kill)
-
+	attack_power *= dungeon.dungeon_settings.enemy_strength_mult
+	health *= dungeon.dungeon_settings.enemy_strength_mult
+	print(health)
 # also mit der funktion sollen gegner gemoved werden. fuer stuns undso
 func move(dir: Vector2, speed: float = movement_speed):
 	speed *= speed_factor

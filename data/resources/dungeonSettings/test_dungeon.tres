@@ -11,6 +11,7 @@ preview = ExtResource("1_lfidb")
 is_locked = false
 is_cleared = true
 unlocks = ExtResource("3_a2swe")
+enemy_strength_mult = 1.5
 total_floor_count = 1
 start_room_count = 1
 room_increase = 2

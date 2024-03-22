@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="DungeonSettings" load_steps=4 format=3 uid="uid://b7fqmre5jh22f"]
+[gd_resource type="Resource" script_class="DungeonSettings" load_steps=4 format=3 uid="uid://xgwgjap0u0rs"]
 
-[ext_resource type="Texture2D" uid="uid://dkdpi521c1wqy" path="res://assets/Tiles/Previews/CliffPreview.png" id="1_6obph"]
+[ext_resource type="Texture2D" uid="uid://ba8kleo35qx0e" path="res://assets/Tiles/Previews/CliffPreview.png" id="1_6obph"]
 [ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="2_4s2w7"]
-[ext_resource type="Resource" uid="uid://qoo746sgsj7f" path="res://data/resources/dungeonSettings/volcano_dungeon.tres" id="3_pjxqu"]
+[ext_resource type="Resource" uid="uid://lmwdkg62qw0u" path="res://data/resources/dungeonSettings/volcano_dungeon.tres" id="3_pjxqu"]
 
 [resource]
 script = ExtResource("2_4s2w7")
@@ -11,6 +11,7 @@ preview = ExtResource("1_6obph")
 is_locked = true
 is_cleared = false
 unlocks = ExtResource("3_pjxqu")
+enemy_strength_mult = 1.7
 total_floor_count = 1
 start_room_count = 5
 room_increase = 2
