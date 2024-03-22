@@ -11,8 +11,6 @@ class_name Enemy
 @export_category("DropChance")
 @export_range(0.0, 1.0) var element_dc: float = 1
 @export_range(0.0, 1.0) var heart_dc: float
-var in_weapon_range: bool = false
-var cur_weapon: Node = null
 @onready var element_handler: ElementHandler = %ElementHandler
 @onready var dungeon: Dungeon = get_tree().root.get_node("Main/Dungeon")
 
@@ -62,10 +60,8 @@ func drops():
 		dungeon.current_room.add_child(heart_node)
 		print("I dropped a heart")
 
-func take_damage(damage : float, element : Element = null, source = null, temp_handler : ElementHandler = ElementHandler.new()):
-	if element != null:
-		temp_handler.add_element(element.value)
-	var eff = temp_handler.calculate_effectiveness(element_handler)
+func take_damage(damage : float, elements : ElementHandler = ElementHandler.new(), source = null):
+	var eff = elements.calculate_effectiveness(element_handler)
 	var new_damage = damage * eff
 	damage_taken.emit(new_damage,self,source)
 	spawn_dmg_number(new_damage, eff)
@@ -76,18 +72,10 @@ func take_damage(damage : float, element : Element = null, source = null, temp_h
 	if health == 0:
 		death()
 
-func _on_weapon_hit(properties: Dictionary):
-	if in_weapon_range:
-		take_damage(properties["damage"], null, cur_weapon, properties["elements"])
-		
-#		var eff = properties["elements"].calculate_effectiveness(element_handler)
-#		var damage = properties["damage"] * eff
-#		print("Damage: ", properties["damage"], " - Factor: ", eff, " - Damage total: ", damage)
-#		health = max(0, health - damage)
-#		$AnimationPlayer.play("hit_effect")
-#		print("New health: ", health)
-#		if health == 0:
-#			death()
+
+func _on_weapon_hit(damage: float, elements: ElementHandler, weapon: BaseWeapon):
+	take_damage(damage, elements, weapon)
+
 
 func spawn_dmg_number(dmg: float, eff:float):
 	var color: Color
@@ -110,14 +98,16 @@ func spawn_status_text(text:String, color:Color):
 	
 func _on_area_2d_area_entered(area):
 	if area.is_in_group("WeaponHitbox"):
-		cur_weapon = area.get_parent().get_parent()
-		in_weapon_range = true
+		var weapon = area.get_parent().get_parent()
+		if weapon.has_signal("hit"):
+			weapon.hit.connect(_on_weapon_hit)
 
 
 func _on_area_2d_area_exited(area):
 	if area.is_in_group("WeaponHitbox"):
-		in_weapon_range = false
-		cur_weapon = null
+		var weapon = area.get_parent().get_parent()
+		if weapon.has_signal("hit"):
+			weapon.hit.disconnect(_on_weapon_hit)
 
 #braucht keine erklaerung i guess
 func stun():

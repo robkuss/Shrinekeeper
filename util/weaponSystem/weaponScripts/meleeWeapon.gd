@@ -3,7 +3,7 @@ class_name MeleeWeapon extends BaseWeapon
 ############################## DECLARATIONS ##############################
 
 # Signals
-signal hit
+signal hit(dmg: float, elements: ElementHandler, weapon: MeleeWeapon)
 
 # Required Nodes
 var hitbox : Area2D
@@ -20,4 +20,4 @@ func _ready():
 # Perform an attack.
 func perform_attack(base_dmg: float):
 	super.perform_attack(base_dmg)
-	hit.emit({ "damage": weapon.damage + base_dmg, "elements": element_handler })
+	hit.emit(weapon.damage + base_dmg, element_handler, self)
