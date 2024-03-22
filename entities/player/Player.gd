@@ -32,6 +32,8 @@ var SPEED = BASE_SPEED
 
 signal health_updated
 signal flask_update
+signal orb_collected
+signal armor_enhanced
 
 @onready var dash_timer = %DashTimer
 @onready var element_handler: ElementHandler = %ElementHandler
@@ -95,13 +97,13 @@ func _ready():
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack"):
 		if ($WeaponHandler.active_weapon.name == "Bow"):
-			charge.emit(BASE_ATK, stats_array[5])
+			charge.emit(stats_array.slice(1,4), stats_array[5])
 		else:
-			attack.emit(BASE_ATK, stats_array[5])
+			attack.emit(stats_array.slice(1,4), stats_array[5])
 		
 	if Input.is_action_just_released("attack"):
 		if ($WeaponHandler.active_weapon.name == "Bow"):
-			attack.emit(BASE_ATK, stats_array[5])
+			attack.emit(stats_array.slice(1,3), stats_array[5])
 	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
 	var direction_ud = Input.get_axis("ui_up", "ui_down")
@@ -155,7 +157,8 @@ func _physics_process(delta):
 		use_flask()
 	
 	if Input.is_action_just_pressed("switchWeapon"):
-		switch_weapon()	
+		if !$ProgressBar.visible:
+			switch_weapon()	
 	##Attack CoolDown Progressbar:
 	update_weapon_cooldown_bar()
 		
@@ -209,6 +212,9 @@ func update_stats(item : InRunItem):
 
 func reset_temp_stats():
 	health = stats_array[0]
+	
+func reset_elements():
+	print("remove all elements")
 
 func apply_perm_upgrades():
 	var upgrade_stats : Array[float] = $PermUpgradeHandler.get_current_upgrades()
@@ -257,6 +263,7 @@ func _on_stats_upgrade():
 # Add the orb's element to Element Handler.
 func collect_element_orb(type: Elements.ElementType):
 	element_handler.add_element(type)
+	orb_collected.emit(type)
 
 func toggle_camera():
 	var camera = find_child("Camera2D")
@@ -274,6 +281,7 @@ func get_current_sprite():
 func add_element(element : Elements.ElementType):
 	armor_element.add_element(element)
 	current_sprite = get(Elements.get_element_string(element).to_lower() + "_img")
+	armor_enhanced.emit(element)
 
 func remove_element():
 	var current_element = armor_element.element_stacks.keys().front().value

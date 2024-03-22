@@ -1,11 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://icxr385lyu0m"]
+[gd_scene load_steps=8 format=3 uid="uid://icxr385lyu0m"]
 
-[ext_resource type="Texture2D" uid="uid://beainm65tgf0o" path="res://assets/ui/InventorySlot.png" id="1_2ebxe"]
+[ext_resource type="Texture2D" uid="uid://c13q82gltd0aq" path="res://assets/ui/InventorySlot.png" id="1_2ebxe"]
 [ext_resource type="Script" path="res://ui/WeaponQuickMenu/WeaponQuickMenu.gd" id="1_vobc5"]
-[ext_resource type="Texture2D" uid="uid://ci7xr5252eh22" path="res://assets/weapons/sword1/sword1_neutral.png" id="2_qrg5i"]
-[ext_resource type="Texture2D" uid="uid://doduc008crjap" path="res://assets/ui/swap_arrow.png" id="3_swapd"]
+[ext_resource type="Texture2D" uid="uid://dfcs4ceix4ib1" path="res://assets/ui/swap_arrow.png" id="3_swapd"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="4_y4cey"]
-[ext_resource type="Texture2D" uid="uid://dkdyqtxdcre4c" path="res://assets/Keyboard/Keyboard3.png" id="5_k2xfa"]
+[ext_resource type="Texture2D" uid="uid://1ir1eotfw5i4" path="res://assets/Keyboard/Keyboard3.png" id="5_k2xfa"]
 
 [sub_resource type="Animation" id="Animation_smk73"]
 resource_name = "swap"
@@ -140,7 +139,6 @@ theme_override_constants/margin_bottom = 3
 
 [node name="FirstWeapon" type="TextureRect" parent="CanvasLayer/Control/FirstWeaponBG/MarginContainer"]
 layout_mode = 2
-texture = ExtResource("2_qrg5i")
 expand_mode = 1
 
 [node name="SecondWeaponBG" type="TextureRect" parent="CanvasLayer/Control"]
@@ -166,7 +164,6 @@ theme_override_constants/margin_bottom = 3
 
 [node name="SecondWeapon" type="TextureRect" parent="CanvasLayer/Control/SecondWeaponBG/MarginContainer"]
 layout_mode = 2
-texture = ExtResource("2_qrg5i")
 expand_mode = 1
 
 [node name="SwapArrow" type="TextureRect" parent="CanvasLayer/Control"]

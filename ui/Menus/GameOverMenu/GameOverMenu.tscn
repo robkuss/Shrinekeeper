@@ -99,6 +99,7 @@ script = ExtResource("1_sawnb")
 layer = 3
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0)
 offset_left = -1670.0
 offset_top = -1835.0
 offset_right = 2330.0
@@ -123,6 +124,7 @@ layout_mode = 2
 alignment = 1
 
 [node name="Label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_irk0g")
@@ -132,6 +134,7 @@ text = "Game Over"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -231,6 +234,7 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.5
 
 [node name="Button" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 focus_mode = 0
 text = "Back to the Village"

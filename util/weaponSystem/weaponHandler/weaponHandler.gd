@@ -13,7 +13,8 @@ var active_weapon: Weapon
 # Required nodes
 @onready var holder: Player = get_parent()
 @onready var quick_menu: WeaponQuickMenu = holder.find_child("WeaponQuickMenu")
-
+# Signal
+signal dialog_enhancement
 ############################## FUNCTIONS ##############################
 
 func _ready():
@@ -91,11 +92,11 @@ func remove_weapon(weapon: Weapon):
 
 # Executed when the holder emits an attack.
 # Perform an attck by the active weapon.
-func _on_holder_attack(player_dmg: float, player_attack_speed : float):
-	_get_active_weapon_node().handle_attack(player_dmg, player_attack_speed)
+func _on_holder_attack(player_scaling: Array[float], player_attack_speed : float):
+	_get_active_weapon_node().handle_attack(player_scaling, player_attack_speed)
 
-func _on_holder_charge(player_dmg: float, player_attack_speed: float):
-	_get_active_weapon_node().handle_charge(player_dmg, player_attack_speed)
+func _on_holder_charge(player_scaling: Array[float], player_attack_speed: float):
+	_get_active_weapon_node().handle_charge(player_scaling, player_attack_speed)
 
 # Add the provided element to the selected weapon.
 func add_element_to_weapon(weapon: Weapon, element: Elements.ElementType):
@@ -103,8 +104,13 @@ func add_element_to_weapon(weapon: Weapon, element: Elements.ElementType):
 	assert(weapons.has(weapon), "Provided weapon is not included!")
 	assert(Elements.is_valid_element(element), "Provided invalid element!")
 	# Add element to weapon
-	_get_weapon_node(weapon).infuse_with_elemental_energy(element)
+	if _get_weapon_node(weapon).enhanceable:
+		_get_weapon_node(weapon).infuse_with_elemental_energy(element)
+		return true
+	return false
 
+func enhanced_with_dialog(element):
+	dialog_enhancement.emit(element)
 
 # Return the weapon type script of the given weapon.
 func _get_weapon_script(weapon: Weapon) -> Script:

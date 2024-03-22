@@ -46,6 +46,7 @@ func _ready():
 		unlocked_label.text = "All Dungeons!"
 	
 	dungeon.dungeon_settings.is_cleared = true
+	save_dungeon_settings()
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -116,3 +117,13 @@ func _on_animation_player_animation_finished(anim_name):
 		"taken":
 			taken_anim = true
 			pass
+			
+func save_dungeon_settings():
+	var save_system : SaveSystem = get_tree().root.get_node("Main/SaveSystem") as SaveSystem
+	var save : Save = save_system.current_save
+	var dungeon_index = ["River Dungeon", "Forest Dungeon", "Swamp Dungeon", "Cliff Dungeon", "Volcano Dungeon"]
+	var index = dungeon_index.find(dungeon.dungeon_settings.dungeon_name)
+	save.dungeons_cleared[index + 1] = true #dungeons_cleared has one member more currently
+	if index != 4:
+		save.dungeons_unlocked[index + 2] = true
+	save_system.save_game()
