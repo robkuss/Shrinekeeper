@@ -52,6 +52,8 @@ func _ready():
 	if current_floor == 0 && item_giver != null:
 		item_giver.give_items()
 	
+	player.current_flask_uses = player.total_flask_uses
+	player.flask_update.emit()
 
 func _on_animation_player_animation_finished(anim_name):
 	# starts fade in animation when fade out animation ends
@@ -146,8 +148,8 @@ func exit_floor():
 		var exit_menu = load("res://ui/Menus/DungeonExitMenu/DungeonExitMenu.tscn").instantiate()
 		add_child(exit_menu)
 		get_tree().paused = true
-		print("gz")
-	
+	player.current_flask_uses = player.total_flask_uses
+	player.flask_update.emit()
 
 # loads room at pos and sets the correct exits
 func load_room(pos) -> Room:
