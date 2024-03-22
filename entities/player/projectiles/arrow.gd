@@ -5,11 +5,17 @@ class_name Arrow extends Node2D
 var direction : Vector2
 var origin : Node2D
 var element_handler : ElementHandler
+var timer : Timer
 
 func _ready():
 	$AnimatedSprite2D.play("default")
 	$HitBox.body_entered.connect(on_hitbox_entered)
 	look_at(direction * 10000)
+	timer = Timer.new()
+	timer.timeout.connect(_on_timer_timeout)
+	add_child(timer)
+	timer.start(5.0)
+	print(timer)
 
 func _process(delta):
 #	if (direction.x < 0):
@@ -33,9 +39,13 @@ func set_origin(_origin : Node2D):
 	
 func update_element():
 	var element : String = element_handler.get_elements_string().front() as String
-	$AnimatedSprite2D.animation = element.to_lower()
+	#$AnimatedSprite2D.animation = element.to_lower()
+	$AnimatedSprite2D.play(element.to_lower())
 
 func on_hitbox_entered(body):
 	if body is Enemy:
 		body.take_damage(damage, element_handler)
 		queue_free()
+		
+func _on_timer_timeout():
+	queue_free()

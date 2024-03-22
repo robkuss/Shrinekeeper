@@ -50,7 +50,7 @@ func _initialize_weapon():
 	instance.position.x = 55
 	instance.position.y = 16
 	
-	if (weapon.name == "Bow"):
+	if (weapon.name == "Bow") || (weapon.name == "MagicStaff"):
 		instance.position.x = 55
 		instance.position.y = 0
 	# Add to tree
@@ -100,6 +100,8 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 			var damage = (base_dmg + weapon.damage) * damage_scaler
 			print("Bow Hit: ", damage)
 			perform_shot(damage, damage_scaler, element_handler)
+		if (weapon.name == "MagicStaff"):
+			perform_shot(base_dmg, 1.0, element_handler)
 		else:
 			perform_attack(base_dmg)
 		
