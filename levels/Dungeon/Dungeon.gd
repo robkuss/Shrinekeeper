@@ -37,8 +37,13 @@ signal floor_changed
 
 func _ready():
 	load_floor_settings()
-	current_pos = [int(current_floor_width/2),int(current_floor_height/2)] # start pos always in the middle of the array
-	generate_layout()
+	if dungeon_settings.dungeon_name=="Tutorial":
+		current_floor_height = 1
+		current_pos= [2,0]
+		generate_layout(true)
+	else:
+		current_pos = [int(current_floor_width/2),int(current_floor_height/2)] # start pos always in the middle of the array
+		generate_layout(false)
 	load_layout()
 	current_room = room_array[current_pos[0]][current_pos[1]]
 	add_child(current_room)
@@ -213,17 +218,22 @@ func get_folder_path(pos,x_offset : int, y_offset : int):
 func room_cleared():
 	current_room.room_cleared()
 	
-func generate_layout():
+func generate_layout(fixed : bool):
 	layout_array = []
 	for i in range(current_floor_width):
 		layout_array.append([])
 		for j in current_floor_height:
 			layout_array[i].append(Room.RoomTypes.EMPTY)
-	layout_array[current_pos[0]][current_pos[1]] = Room.RoomTypes.START
-	for i in current_room_count - 1:
-		add_room(Room.RoomTypes.BASIC)
-	add_room(Room.RoomTypes.BOSS)
-	add_room(Room.RoomTypes.ITEM)
+	if (fixed):
+		layout_array[2][0] = Room.RoomTypes.START
+		layout_array[1][0] = Room.RoomTypes.BASIC
+		layout_array[0][0] = Room.RoomTypes.BOSS
+	else:
+		layout_array[current_pos[0]][current_pos[1]] = Room.RoomTypes.START
+		for i in current_room_count - 1:
+			add_room(Room.RoomTypes.BASIC)
+		add_room(Room.RoomTypes.BOSS)
+		add_room(Room.RoomTypes.ITEM)
 	print_2D_array(layout_array)
 	
 	fill_random_rooms()
