@@ -1,29 +1,30 @@
-[gd_scene load_steps=113 format=3 uid="uid://c15v147yu1css"]
+[gd_scene load_steps=114 format=3 uid="uid://c15v147yu1css"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_uqijg"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/final_boss.gd" id="2_l2yjx"]
-[ext_resource type="Texture2D" uid="uid://b0ihpfbl0ldqm" path="res://icon.svg" id="3_ss0us"]
+[ext_resource type="Texture2D" uid="uid://c5u8sfb40npfl" path="res://icon.svg" id="3_ss0us"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/FinalBossStateMachine.gd" id="4_8v0vj"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/Roaming.gd" id="5_idxki"]
+[ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="5_mjpu0"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/ChangeElement.gd" id="6_kmprw"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/SpawnEnemy.gd" id="7_mgscv"]
-[ext_resource type="Texture2D" uid="uid://d1bvaoqenjhoy" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_electric.png" id="8_57f5m"]
+[ext_resource type="Texture2D" uid="uid://cu0kravbmc74f" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_electric.png" id="8_57f5m"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_nqlo4"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/ChangeRageMode.gd" id="8_omwq3"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/BurstShot.gd" id="9_5homg"]
-[ext_resource type="Texture2D" uid="uid://buuyk8bi1mpm7" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_fire.png" id="9_bunjq"]
-[ext_resource type="Texture2D" uid="uid://b42sntpcpn0hf" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_ice.png" id="10_8fmqm"]
+[ext_resource type="Texture2D" uid="uid://f0oi0q8b1o7q" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_fire.png" id="9_bunjq"]
+[ext_resource type="Texture2D" uid="uid://dl6q4p66k2lf1" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_ice.png" id="10_8fmqm"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/ElementShot.gd" id="10_u6ick"]
-[ext_resource type="Texture2D" uid="uid://qcjg6u20yy8h" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_nature.png" id="11_3d0fq"]
-[ext_resource type="Texture2D" uid="uid://dqxbb20xp8uvv" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_poison.png" id="12_1hqi3"]
-[ext_resource type="Texture2D" uid="uid://8dyfnexbsd2f" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_wind.png" id="13_jkkon"]
-[ext_resource type="Texture2D" uid="uid://c58xycitviyky" path="res://assets/enemies/final_boss/final_boss_single_mode/final_boss_single_mode.png" id="14_ofs74"]
-[ext_resource type="Texture2D" uid="uid://jch4lc63qn3t" path="res://assets/enemies/final_boss/final_boss_transition/final_boss_transition_electric.png" id="15_q40nm"]
-[ext_resource type="Texture2D" uid="uid://cj5e5snpshrlp" path="res://assets/enemies/final_boss/final_boss_transition/final_boss_transition_fire.png" id="16_0gnta"]
-[ext_resource type="Texture2D" uid="uid://dbiu1861hk1df" path="res://assets/enemies/final_boss/final_boss_transition/final_boss_transition_ice.png" id="17_t1vwl"]
-[ext_resource type="Texture2D" uid="uid://5e7oxq526c2n" path="res://assets/enemies/final_boss/final_boss_transition/final_boss_transition_nature.png" id="18_uw0o5"]
-[ext_resource type="Texture2D" uid="uid://ccvixbwiwe2sd" path="res://assets/enemies/final_boss/final_boss_transition/final_boss_transition_poison.png" id="19_fpw84"]
-[ext_resource type="Texture2D" uid="uid://bqb8bw03bsdmc" path="res://assets/enemies/final_boss/final_boss_transition/final_boss_transition_wind.png" id="20_k5i67"]
+[ext_resource type="Texture2D" uid="uid://bv3gfp1c36vqv" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_nature.png" id="11_3d0fq"]
+[ext_resource type="Texture2D" uid="uid://chernbo8h4xoe" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_poison.png" id="12_1hqi3"]
+[ext_resource type="Texture2D" uid="uid://bkau4jyu1r4ec" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_wind.png" id="13_jkkon"]
+[ext_resource type="Texture2D" uid="uid://dqrdh1ljs4jk5" path="res://assets/enemies/final_boss/final_boss_single_mode/final_boss_single_mode.png" id="14_ofs74"]
+[ext_resource type="Texture2D" uid="uid://d2dggnghqwi3s" path="res://assets/enemies/final_boss/final_boss_transition/final_boss_transition_electric.png" id="15_q40nm"]
+[ext_resource type="Texture2D" uid="uid://bxkrcnwfv8mue" path="res://assets/enemies/final_boss/final_boss_transition/final_boss_transition_fire.png" id="16_0gnta"]
+[ext_resource type="Texture2D" uid="uid://bfycyvj3smq8u" path="res://assets/enemies/final_boss/final_boss_transition/final_boss_transition_ice.png" id="17_t1vwl"]
+[ext_resource type="Texture2D" uid="uid://ck34jpdyngs51" path="res://assets/enemies/final_boss/final_boss_transition/final_boss_transition_nature.png" id="18_uw0o5"]
+[ext_resource type="Texture2D" uid="uid://bjiu8tqyip1md" path="res://assets/enemies/final_boss/final_boss_transition/final_boss_transition_poison.png" id="19_fpw84"]
+[ext_resource type="Texture2D" uid="uid://do17gb08mfs6f" path="res://assets/enemies/final_boss/final_boss_transition/final_boss_transition_wind.png" id="20_k5i67"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_uqijg")
@@ -587,7 +588,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7qtn8")
 }],
-"loop": true,
+"loop": false,
 "name": &"transition_electro",
 "speed": 8.0
 }, {
@@ -610,7 +611,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_chtdv")
 }],
-"loop": true,
+"loop": false,
 "name": &"transition_fire",
 "speed": 8.0
 }, {
@@ -633,7 +634,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ixp36")
 }],
-"loop": true,
+"loop": false,
 "name": &"transition_ice",
 "speed": 8.0
 }, {
@@ -656,7 +657,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_u4siu")
 }],
-"loop": true,
+"loop": false,
 "name": &"transition_nature",
 "speed": 8.0
 }, {
@@ -679,7 +680,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_m2lmg")
 }],
-"loop": true,
+"loop": false,
 "name": &"transition_poison",
 "speed": 8.0
 }, {
@@ -702,7 +703,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_w3v7x")
 }],
-"loop": true,
+"loop": false,
 "name": &"transition_wind",
 "speed": 8.0
 }]
@@ -731,8 +732,13 @@ texture = ExtResource("3_ss0us")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_clhal")
 
-[node name="StateMachine" type="Node" parent="."]
+[node name="ElementHandler" parent="." instance=ExtResource("8_nqlo4")]
+unique_name_in_owner = true
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("5_mjpu0")])
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("enemy")]
 script = ExtResource("4_8v0vj")
+enemy = NodePath("..")
 
 [node name="Roaming" type="Node" parent="StateMachine"]
 script = ExtResource("5_idxki")
@@ -757,19 +763,16 @@ script = ExtResource("10_u6ick")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_3128e")
 
-[node name="ElementHandler" parent="." instance=ExtResource("8_nqlo4")]
-unique_name_in_owner = true
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 "": SubResource("AnimationLibrary_d56jm")
 }
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
 material = SubResource("ShaderMaterial_jsc78")
 sprite_frames = SubResource("SpriteFrames_e0gj7")
-animation = &"multi_mode_poison"
-frame_progress = 0.37851
+animation = &"multi_mode_electro"
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered" flags=18]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited" flags=18]
