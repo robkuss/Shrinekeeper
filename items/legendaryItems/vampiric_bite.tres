@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="VampiricBite" load_steps=3 format=3 uid="uid://ck2444bnxcgkf"]
+
+[ext_resource type="Script" path="res://items/_items/VampiricBite/vampiric_bite.gd" id="1_lqy63"]
+[ext_resource type="Texture2D" uid="uid://bdg3ikw6oiwdx" path="res://assets/InRunItems/VampireTeeth/VampireTeeth.png" id="2_6m3pv"]
+
+[resource]
+script = ExtResource("1_lqy63")
+heal_amount = 3.0
+item_name = "Vampiric Bite"
+description = "You feel animalistic desire for blood... Heal 3 hp on kill"
+stats = Array[Resource("res://items/Stat.gd")]([])
+rarity = 3
+sprite = ExtResource("2_6m3pv")

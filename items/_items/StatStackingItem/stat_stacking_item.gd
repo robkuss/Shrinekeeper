@@ -17,6 +17,7 @@ func _on_equip(pl: Player):
 	
 func _on_unequip():
 	dungeon.room_changed.disconnect(get_enemies)
+	reset_damage()
 	super._on_unequip()
 
 func get_enemies():

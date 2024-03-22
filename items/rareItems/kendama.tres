@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="StatStackingItem" load_steps=6 format=3 uid="uid://bxlgrrneipth"]
+
+[ext_resource type="Script" path="res://items/_items/StatStackingItem/stat_stacking_item.gd" id="1_miwf0"]
+[ext_resource type="Texture2D" uid="uid://crxsw83hpt3ud" path="res://assets/InRunItems/StatStackingItems/Kendama.png" id="2_b52nl"]
+[ext_resource type="Script" path="res://items/Stat.gd" id="3_s7via"]
+
+[sub_resource type="Resource" id="Resource_shpqe"]
+script = ExtResource("3_s7via")
+stat_type = 2
+value = 0.01
+
+[sub_resource type="Resource" id="Resource_6lyni"]
+script = ExtResource("3_s7via")
+stat_type = 2
+value = 5.0
+
+[resource]
+script = ExtResource("1_miwf0")
+stat_per_kill = SubResource("Resource_shpqe")
+item_name = "Kendama"
+description = "A simple toy. Used to train your dexterity. Gain 1% dexterity per kill. The gained dexterity resets every floor."
+stats = Array[ExtResource("3_s7via")]([SubResource("Resource_6lyni")])
+rarity = 2
+sprite = ExtResource("2_b52nl")
