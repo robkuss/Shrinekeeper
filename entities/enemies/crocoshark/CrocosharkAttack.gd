@@ -29,6 +29,6 @@ func update():
 func attack():
 
 	if !enemy.is_stunned && (enemy.position - player.position).length() <= enemy.attack_range / 2:
-		player.take_damage(enemy.attack_power)
+		player.take_damage(enemy.attack_power,enemy.find_child("ElementHandler"))
 	collision_shape.disabled = false
 	

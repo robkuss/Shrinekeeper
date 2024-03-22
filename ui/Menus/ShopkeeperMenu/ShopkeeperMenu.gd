@@ -19,13 +19,18 @@ func _ready():
 	for connecting_slot in %Weapons.get_children():
 		connecting_slot.selected.connect(weapon_selected)
 		connecting_slot.unselected.connect(weapon_unselected)
-	
+	update_icons()
+
 
 func weapon_selected(shop_slot : ShopSlot):
 	selected_slot = shop_slot
 	if shop_slot.is_owned:
-		%Equip1.disabled = false
-		%Equip2.disabled = false
+		if !weapon_is_equipped(selected_slot.weapon):
+			%Equip1.disabled = false
+			%Equip2.disabled = false
+		else:
+			%Equip1.disabled = true
+			%Equip2.disabled = true
 		%BuyButton.disabled = true
 		%BuyButton.text = "SOLD"
 	else:
@@ -45,19 +50,22 @@ func weapon_unselected(shop_slot: ShopSlot):
 		%BuyButton.disabled = true
 		selected_slot = null
 		%BuyButton.text = "SOLD"
+		
 func _on_equip_1_pressed():
 	if selected_slot:
-		weapon_handler.remove_weapon(weapon_handler.weapons[0])
-		weapon_handler.add_weapon(selected_slot.weapon)
-		var temp: Weapon = weapon_handler.weapons[0]
-		weapon_handler.weapons[0] = weapon_handler.weapons[1]
-		weapon_handler.weapons[1] = temp
-		weapon_handler.switch_to_weapon(selected_slot.weapon)
+		weapon_handler.equip_weapon_1(selected_slot.weapon)
+	update_icons()
+	selected_slot.unselect()
+	weapon_unselected(selected_slot)
+		
 
 
 func _on_equip_2_pressed():
-	weapon_handler.remove_weapon(weapon_handler.weapons[1])
-	weapon_handler.add_weapon(selected_slot.weapon)
+	if selected_slot:
+		weapon_handler.equip_weapon_2(selected_slot.weapon)
+	update_icons()
+	selected_slot.unselect()
+	weapon_unselected(selected_slot)
 
 
 func _on_buy_button_pressed():
@@ -72,3 +80,12 @@ func _on_interaction_symbol_button_pressed():
 	queue_free()
 	
 	pass # Replace with function body.
+
+func update_icons():
+	%Equip1.icon = weapon_handler.weapons[0].get_icon()
+	%Equip2.icon = weapon_handler.weapons[1].get_icon()
+
+func weapon_is_equipped(weapon: Weapon):
+	if weapon == weapon_handler.weapons[0] || weapon == weapon_handler.weapons[1]:
+		return true
+	return false

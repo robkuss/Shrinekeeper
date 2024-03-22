@@ -1,18 +1,24 @@
-[gd_scene load_steps=5 format=3 uid="uid://dcgxecb2wtr8k"]
+[gd_scene load_steps=6 format=3 uid="uid://dcgxecb2wtr8k"]
 
 [ext_resource type="Script" path="res://levels/LevelObjects/DungeonEntrance/DungeonEntrance.gd" id="1_y0383"]
-[ext_resource type="Texture2D" uid="uid://ck1r6pfou011p" path="res://levels/LevelObjects/FloorExit/trapdoor_open.png" id="2_3uq5q"]
+[ext_resource type="Texture2D" uid="uid://s1l0rt2tmsbk" path="res://levels/LevelObjects/FloorExit/trapdoor_open.png" id="2_3uq5q"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="2_fixtu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jgf0i"]
-size = Vector2(16, 16)
+size = Vector2(46, 37)
 
-[node name="DungeonEntrance" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ol4x4"]
+size = Vector2(40, 10)
+
+[node name="DungeonEntrance" type="StaticBody2D"]
+z_index = 2
+y_sort_enabled = true
 script = ExtResource("1_y0383")
 
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 18.5)
 shape = SubResource("RectangleShape2D_jgf0i")
 
 [node name="ExitSprite" type="Sprite2D" parent="."]
@@ -20,7 +26,12 @@ texture = ExtResource("2_3uq5q")
 
 [node name="InteractionSymbol" parent="." instance=ExtResource("2_fixtu")]
 visible = false
-position = Vector2(0, 0)
+z_index = 2
+position = Vector2(0, -33)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_ol4x4")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

@@ -1,27 +1,36 @@
-[gd_scene load_steps=5 format=3 uid="uid://ck0boyin5s5vc"]
+[gd_scene load_steps=6 format=3 uid="uid://ck0boyin5s5vc"]
 
 [ext_resource type="Script" path="res://levels/LevelObjects/FloorExit/FloorExit.gd" id="1_548kq"]
-[ext_resource type="Texture2D" uid="uid://ck1r6pfou011p" path="res://levels/LevelObjects/FloorExit/trapdoor_open.png" id="2_jagbd"]
+[ext_resource type="Texture2D" uid="uid://s1l0rt2tmsbk" path="res://levels/LevelObjects/FloorExit/trapdoor_open.png" id="2_jagbd"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="3_hloa3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u6s5x"]
-size = Vector2(16, 16)
+size = Vector2(42, 37)
 
-[node name="FloorExit" type="Node2D"]
-z_index = 4
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8k6fu"]
+size = Vector2(38, 10)
+
+[node name="FloorExit" type="StaticBody2D"]
+z_index = 2
+y_sort_enabled = true
 script = ExtResource("1_548kq")
 
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 18.5)
 shape = SubResource("RectangleShape2D_u6s5x")
 
 [node name="ExitSprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_jagbd")
 
 [node name="InteractionSymbol" parent="." instance=ExtResource("3_hloa3")]
-visible = false
-position = Vector2(0, 0)
+z_index = 2
+position = Vector2(0, -34)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_8k6fu")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

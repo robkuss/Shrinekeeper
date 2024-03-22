@@ -7,12 +7,12 @@
 [sub_resource type="Resource" id="Resource_x0mrx"]
 script = ExtResource("2_fol0y")
 stat_type = 3
-value = 15.0
+value = 0.2
 
 [sub_resource type="Resource" id="Resource_c078c"]
 script = ExtResource("2_fol0y")
 stat_type = 5
-value = -5.0
+value = -0.05
 
 [resource]
 script = ExtResource("1_khv6r")

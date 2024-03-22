@@ -1,10 +1,10 @@
 [gd_scene load_steps=13 format=3 uid="uid://cbx6ivf2ywav3"]
 
-[ext_resource type="Texture2D" uid="uid://y1u8cfr2rter" path="res://assets/ui/EmptyMenuBackGround.png" id="1_0kg48"]
+[ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="1_0kg48"]
 [ext_resource type="Script" path="res://ui/Menus/DungeonExitMenu/DungeonExitMenu.gd" id="1_s71an"]
-[ext_resource type="Texture2D" uid="uid://b6ljhwril6cgq" path="res://assets/ui/HeaderBackground.png" id="2_2rfsq"]
-[ext_resource type="FontFile" uid="uid://c8wyjkiorepmc" path="res://assets/fonts/m5x7.ttf" id="3_ego4h"]
-[ext_resource type="Texture2D" uid="uid://d3yygyuo52vsb" path="res://assets/ui/UpgradeSelectionBackground.png" id="4_6gvhi"]
+[ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="2_2rfsq"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="3_ego4h"]
+[ext_resource type="Texture2D" uid="uid://cmspdegs74vcy" path="res://assets/ui/UpgradeSelectionBackground.png" id="4_6gvhi"]
 [ext_resource type="PackedScene" uid="uid://qwv0f6jq5ht7" path="res://ui/Menus/UpgradeMenu/stat_box.tscn" id="5_t2c4m"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="7_drerv"]
 

@@ -7,6 +7,7 @@ func _ready():
 	sub_goals = get_child_count()
 	for c in get_children():
 		c.room_cleared.connect(sub_goal_cleared)
+		c.y_sort_enabled = true
 		
 
 func sub_goal_cleared():

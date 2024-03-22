@@ -12,16 +12,21 @@ func _ready():
 	_weapon_dialogue = weapon_dialogue_scene.instantiate()
 	_weapon_dialogue.hide()
 	add_child(_weapon_dialogue)
+	_weapon_dialogue.find_child("InteractionSymbol").button_pressed.connect(close_current)
 
 
 func _input(event):
 	if currently_open:
 		if event.is_action_pressed("ui_cancel") || event.is_action_pressed(currently_open.input):
-			get_tree().paused = false
-			currently_open.close()
-			currently_open = null
+			close_current()
 	elif event.is_action_pressed("openWeaponry"):
 		if !get_tree().paused:
 			get_tree().paused = true
 			currently_open = _weapon_dialogue
 			currently_open.open(weapon_handler, element_handler)
+
+
+func close_current():
+	get_tree().paused = false
+	currently_open.close()
+	currently_open = null
