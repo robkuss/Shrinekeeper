@@ -36,25 +36,32 @@ func get_unlocked_dungeons():
 	for i in current_save.dungeons_cleared.size() -1:
 		dungeons_unlocked[i + 1] = current_save.dungeons_cleared[i]
 	current_save.dungeons_unlocked = dungeons_unlocked
+	
+func set_unlocked_weapons():
+	#sword 0, bow 1, spear 2, axe 3, magic staff 4
+	var unlocked_weapons = [true, true, false, false, false]
+	current_save.unlocked_weapons = unlocked_weapons
 
 func load_game():
 	var save: Save = load("user://save_file.tres")
 	print("Loaded: ", save)
 	if save != null && "version" in save:
-		if save.version == 1:
+		if save.version == 2:
 			current_save = save
 			get_tree().call_group("load_event", "_on_save_loaded", current_save)
 			get_unlocked_dungeons()
 			print("Dungeon Unlocked?:", current_save.dungeons_unlocked)
+			print("Dungeon Unlocked?:", current_save.unlocked_weapons)
 		else:
 			DirAccess.remove_absolute("user://save_file.tres")
 			load_game()
 	else:
 		save = Save.new()
-		save.version = 1
+		save.version = 2
 		current_save = save
 		get_all_cleared_dungeons()
 		get_unlocked_dungeons()
+		set_unlocked_weapons()
 
 func _on_stat_upgrade(index: int, value : float):
 	save_game()

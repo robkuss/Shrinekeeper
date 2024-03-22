@@ -212,6 +212,9 @@ func update_stats(item : InRunItem):
 
 func reset_temp_stats():
 	health = stats_array[0]
+	
+func reset_elements():
+	print("remove all elements")
 
 func apply_perm_upgrades():
 	var upgrade_stats : Array[float] = $PermUpgradeHandler.get_current_upgrades()
