@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://m5jjmfmael2o"]
+
+[ext_resource type="PackedScene" uid="uid://iu1cq7cc72i0" path="res://entities/enemies/test_enemy_ranged/neutral_projectile/neutral_projectile.tscn" id="1_bmcfb"]
+[ext_resource type="Script" path="res://data/models/projectile_config.gd" id="2_s5hcq"]
+
+[resource]
+script = ExtResource("2_s5hcq")
+projectile_scene = ExtResource("1_bmcfb")
+fire_mode = 0
+fire_rate = 1.0
+projectile_count = 1
+angle = 0.0
+spawn_distance = 0.0
+name = "neutral_projectile"
