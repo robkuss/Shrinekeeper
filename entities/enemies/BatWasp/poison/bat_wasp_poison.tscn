@@ -184,7 +184,6 @@ shape = SubResource("CircleShape2D_fvgqa")
 material = SubResource("ShaderMaterial_345uj")
 position = Vector2(0, 16)
 sprite_frames = SubResource("SpriteFrames_kmp0k")
-animation = &"idle"
 autoplay = "idle"
 offset = Vector2(0, -16)
 

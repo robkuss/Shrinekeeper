@@ -154,7 +154,6 @@ health = 100.0
 movement_speed = 40.0
 attack_speed = 0.75
 attack_range = 24.0
-can_fly = null
 
 [node name="ProjectileEmiter" parent="." instance=ExtResource("3_tt186")]
 z_index = 2

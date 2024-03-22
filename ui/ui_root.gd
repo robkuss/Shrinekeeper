@@ -27,6 +27,7 @@ func _input(event):
 
 
 func close_current():
+	_weapon_dialogue.find_child("InteractionSymbol").is_hovering = false
 	get_tree().paused = false
 	currently_open.close()
 	currently_open = null
