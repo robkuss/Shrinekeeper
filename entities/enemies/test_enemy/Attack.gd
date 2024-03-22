@@ -11,6 +11,7 @@ func enter():
 	add_child(timer)
 	timer.timeout.connect(attack)
 	timer.start(1.0)
+	$"../../AnimatedSprite2D".animation_finished.connect(on_anim_finished)
 	#print("entered: ", name)
 	
 func exit():
@@ -19,8 +20,6 @@ func exit():
 	#print("exited: ", name)
 	
 func update():
-	if $"../../AnimatedSprite2D".get_sprite_frames().has_animation("attack"):
-		$"../../AnimatedSprite2D".play("attack")
 	#print(timer.time_left)
 	if timer.is_stopped():
 		timer.start(enemy.attack_speed)
@@ -34,6 +33,12 @@ func update():
 	
 func attack():
 	
-	if !enemy.is_stunned && (enemy.position - player.position).length() <= enemy.attack_range / 2:
+	if !enemy.is_stunned && (enemy.position - player.position).length() <= enemy.attack_range:
+		if $"../../AnimatedSprite2D".get_sprite_frames().has_animation("attack"):
+			$"../../AnimatedSprite2D".play("attack")
 		player.take_damage(enemy.attack_power,enemy.find_child("ElementHandler"))
 	collision_shape.disabled = false
+
+func on_anim_finished():
+	if $"../../AnimatedSprite2D".animation == "attack":
+		$"../../AnimatedSprite2D".play("move")

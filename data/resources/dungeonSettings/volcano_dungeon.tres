@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="DungeonSettings" load_steps=3 format=3 uid="uid://qoo746sgsj7f"]
+[gd_resource type="Resource" script_class="DungeonSettings" load_steps=3 format=3 uid="uid://lmwdkg62qw0u"]
 
-[ext_resource type="Texture2D" uid="uid://dtrppsgr7fn8l" path="res://assets/Tiles/Previews/VolcanoPreview.png" id="1_vyptb"]
+[ext_resource type="Texture2D" uid="uid://bts13dwvrikbi" path="res://assets/Tiles/Previews/VolcanoPreview.png" id="1_vyptb"]
 [ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="2_82wh2"]
 
 [resource]
@@ -9,6 +9,7 @@ dungeon_name = "Volcano Dungeon"
 preview = ExtResource("1_vyptb")
 is_locked = true
 is_cleared = false
+enemy_strength_mult = 2.0
 total_floor_count = 1
 start_room_count = 5
 room_increase = 2

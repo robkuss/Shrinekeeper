@@ -4,6 +4,7 @@ class_name DungeonSettings extends Resource
 @export var is_locked: bool
 @export var is_cleared = false
 @export var unlocks: DungeonSettings
+@export var enemy_strength_mult: float = 1
 
 @export_category("Floor Settings")
 @export var total_floor_count = 5

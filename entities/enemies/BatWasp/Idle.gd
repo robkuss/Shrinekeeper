@@ -14,4 +14,6 @@ func update():
 	var dir = (player.position - enemy.position).normalized()
 	dir = dir.rotated(deg_to_rad(90))
 	dir = mult * dir
-	enemy.move(-dir)
+	if (player.position - enemy.position).length() > enemy.min_distance:
+		dir -= (player.position - enemy.position).normalized()/2
+	enemy.move(-dir.normalized())

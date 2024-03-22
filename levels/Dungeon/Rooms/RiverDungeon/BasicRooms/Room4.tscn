@@ -1,8 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://dm486v4mv6mqf"]
+[gd_scene load_steps=7 format=3 uid="uid://dm486v4mv6mqf"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_paj6x"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_71a00"]
-[ext_resource type="PackedScene" uid="uid://rjf7t02ngxc5" path="res://levels/Dungeon/Goals/CombinationGoal/CombinationGoal.tscn" id="3_rtnyp"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="5_5bp8w"]
 [ext_resource type="PackedScene" uid="uid://b6k42ddu5hd34" path="res://entities/enemies/slime/fire/slime_fire.tscn" id="6_bdexq"]
 [ext_resource type="PackedScene" uid="uid://jo26eryc0jtk" path="res://entities/enemies/slime/ice/slime_ice.tscn" id="7_ewelt"]
@@ -37,21 +36,19 @@ layer_2/y_sort_origin = 0
 layer_2/z_index = 1
 layer_2/tile_data = PackedInt32Array(1, 327689, 0, 2, 327689, 0, 3, 327689, 0, 4, 327689, 0, 5, 327689, 0, 6, 327689, 0, 7, 327689, 0, 8, 327689, 0, 9, 327689, 0, 10, 327689, 0, 11, 327689, 0, 12, 327689, 0, 13, 327689, 0, 14, 327689, 0, 15, 327689, 0, 16, 327689, 0, 17, 327689, 0, 18, 327689, 0, 19, 393225, 0, 65555, 393225, 1, 131091, 393225, 1, 196627, 393225, 1, 262163, 393225, 1, 327699, 393225, 1, 393235, 393225, 1, 458771, 393225, 1, 524307, 393225, 1, 589843, 393225, 1, 458752, 262153, 1, 393216, 262153, 1, 327680, 262153, 1, 262144, 262153, 1, 196608, 262153, 1, 131072, 262153, 1, 65536, 262153, 1, 0, 262153, 0, 655379, 393225, 2, 655378, 327689, 2, 655377, 327689, 2, 655376, 327689, 2, 655375, 327689, 2, 655374, 327689, 2, 655373, 327689, 2, 655372, 327689, 2, 655371, 327689, 2, 655370, 327689, 2, 655369, 327689, 2, 655368, 327689, 2, 655367, 327689, 2, 655366, 327689, 2, 655365, 327689, 2, 655364, 327689, 2, 655363, 327689, 2, 655362, 327689, 2, 655361, 327689, 2, 655360, 327689, 2)
 
-[node name="CombinationGoal" parent="." instance=ExtResource("3_rtnyp")]
+[node name="EnemyGoal" parent="." instance=ExtResource("5_5bp8w")]
 
-[node name="EnemyGoal" parent="CombinationGoal" instance=ExtResource("5_5bp8w")]
-
-[node name="Enemy2" parent="CombinationGoal/EnemyGoal" instance=ExtResource("6_bdexq")]
+[node name="Enemy2" parent="EnemyGoal" instance=ExtResource("6_bdexq")]
 z_index = 2
 y_sort_enabled = true
 position = Vector2(528, 256)
 
-[node name="Enemy" parent="CombinationGoal/EnemyGoal" instance=ExtResource("7_ewelt")]
+[node name="Enemy" parent="EnemyGoal" instance=ExtResource("7_ewelt")]
 z_index = 2
 y_sort_enabled = true
 position = Vector2(152, 217)
 
-[node name="Enemy3" parent="CombinationGoal/EnemyGoal" instance=ExtResource("7_xuaf6")]
+[node name="Enemy3" parent="EnemyGoal" instance=ExtResource("7_xuaf6")]
 z_index = 2
 y_sort_enabled = true
 position = Vector2(337, 83)

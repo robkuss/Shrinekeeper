@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="DungeonSettings" load_steps=4 format=3 uid="uid://tnusgib7h8ky"]
+[gd_resource type="Resource" script_class="DungeonSettings" load_steps=4 format=3 uid="uid://dujhhupfwwedq"]
 
-[ext_resource type="Texture2D" uid="uid://drkeddj2nfm7d" path="res://assets/Tiles/Previews/SwampPreview.png" id="1_x2r6y"]
+[ext_resource type="Texture2D" uid="uid://dol2m5ejoyn6x" path="res://assets/Tiles/Previews/SwampPreview.png" id="1_x2r6y"]
 [ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="2_4wr4w"]
-[ext_resource type="Resource" uid="uid://b7fqmre5jh22f" path="res://data/resources/dungeonSettings/cliff_dungeon.tres" id="3_i3kss"]
+[ext_resource type="Resource" uid="uid://xgwgjap0u0rs" path="res://data/resources/dungeonSettings/cliff_dungeon.tres" id="3_i3kss"]
 
 [resource]
 script = ExtResource("2_4wr4w")
@@ -11,6 +11,7 @@ preview = ExtResource("1_x2r6y")
 is_locked = true
 is_cleared = false
 unlocks = ExtResource("3_i3kss")
+enemy_strength_mult = 1.4
 total_floor_count = 1
 start_room_count = 5
 room_increase = 2

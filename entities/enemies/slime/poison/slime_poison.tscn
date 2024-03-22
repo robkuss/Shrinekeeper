@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://byu5wqbgung7q"]
+[gd_scene load_steps=41 format=3 uid="uid://byu5wqbgung7q"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_702i1"]
 [ext_resource type="Script" path="res://entities/enemies/slime/poison/slime_poison.gd" id="2_ritpx"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_5enha"]
 [ext_resource type="Texture2D" uid="uid://t1t71mftvy2w" path="res://assets/enemies/slime/slime_move_poison.png" id="9_fux3j"]
 [ext_resource type="Resource" uid="uid://dgjts4c01m832" path="res://data/resources/elements/poison.tres" id="9_jfqi5"]
+[ext_resource type="Texture2D" uid="uid://1r4bkf73yqkt" path="res://assets/enemies/slime/slime_attack.png" id="10_fim38"]
 [ext_resource type="Texture2D" uid="uid://deh3ouba4p5ma" path="res://assets/objects/misc/dropshadow.png" id="10_trsti"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
@@ -80,6 +81,46 @@ shader_parameter/green_blue = 0.2
 shader_parameter/darkening = null
 shader_parameter/hit_opacity = 0.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_vw781"]
+atlas = ExtResource("10_fim38")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iix4s"]
+atlas = ExtResource("10_fim38")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sv1jj"]
+atlas = ExtResource("10_fim38")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wg2wm"]
+atlas = ExtResource("10_fim38")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aus8i"]
+atlas = ExtResource("10_fim38")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5nyl"]
+atlas = ExtResource("10_fim38")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvf1f"]
+atlas = ExtResource("10_fim38")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c42hd"]
+atlas = ExtResource("10_fim38")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y62c4"]
+atlas = ExtResource("10_fim38")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwii5"]
+atlas = ExtResource("10_fim38")
+region = Rect2(288, 0, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_m1ww1"]
 atlas = ExtResource("9_fux3j")
 region = Rect2(0, 0, 32, 32)
@@ -114,6 +155,41 @@ region = Rect2(224, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_224ws"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vw781")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iix4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sv1jj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wg2wm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aus8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5nyl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvf1f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c42hd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y62c4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwii5")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 25.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_m1ww1")
@@ -155,7 +231,7 @@ script = ExtResource("2_ritpx")
 movement_speed = 40.0
 attack_power = 5.0
 attack_speed = 1.5
-attack_range = 100.0
+attack_range = 32.0
 
 [node name="HitBox" type="Area2D" parent="."]
 
@@ -201,7 +277,9 @@ libraries = {
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 material = SubResource("ShaderMaterial_c5nuj")
 sprite_frames = SubResource("SpriteFrames_224ws")
-animation = &"move"
+animation = &"attack"
+frame = 9
+frame_progress = 1.0
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
 show_behind_parent = true
