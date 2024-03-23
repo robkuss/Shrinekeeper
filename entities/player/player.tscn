@@ -1,4 +1,4 @@
-[gd_scene load_steps=106 format=3 uid="uid://dde7o0dvhsr0o"]
+[gd_scene load_steps=108 format=3 uid="uid://dde7o0dvhsr0o"]
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
 [ext_resource type="Texture2D" uid="uid://dqakswnxqxf6r" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
@@ -39,6 +39,8 @@
 [ext_resource type="Resource" uid="uid://n07t6mgjy2eb" path="res://data/resources/projectile_configurations/player_projectiles/magic.tres" id="35_7e2h2"]
 [ext_resource type="AudioStream" uid="uid://dejp7u147tjy7" path="res://sounds/creatures/player_hurt.wav" id="35_nmdnm"]
 [ext_resource type="AudioStream" uid="uid://dtyql5oo4mkfb" path="res://sounds/minecraft/Grass_hit1.ogg" id="36_8abjn"]
+[ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="38_fvb3m"]
+[ext_resource type="Resource" uid="uid://cxhnirxhkcpdh" path="res://data/resources/weapons/bow.tres" id="39_7q3ck"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wr7bx"]
 size = Vector2(18, 18.5)
@@ -678,6 +680,7 @@ projectile_configs = Array[Resource("res://data/models/projectile_config.gd")]([
 script = ExtResource("27_otbv3")
 
 [node name="WeaponHandler" parent="." instance=ExtResource("34_q5n5e")]
+weapons = Array[Resource("res://data/models/weapon.gd")]([ExtResource("38_fvb3m"), ExtResource("39_7q3ck")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("35_nmdnm")
