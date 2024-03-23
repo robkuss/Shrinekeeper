@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Player
 
-const BASE_SPEED = 250.0
+const BASE_SPEED = 175.0
 const BASE_ATK = 30
 #speeding up or slowing down from 0 to SPEED takes this many frames
 const INERTIA = 6
