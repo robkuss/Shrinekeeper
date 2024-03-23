@@ -1,2 +1,2 @@
 extends Enemy
-@export var follow_distance: float = 250
+@export var min_distance = 250

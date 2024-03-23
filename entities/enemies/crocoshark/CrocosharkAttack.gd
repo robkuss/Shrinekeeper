@@ -1,34 +1,31 @@
 extends State
 
-var collision_shape : CollisionShape2D
-var direction: Vector2 = Vector2.ZERO
-var timer: Timer
 
 func enter():
-	collision_shape = get_node(str(enemy.get_path()) + "/HitBox/CollisionShape2D")
 	attack()
-	timer = Timer.new()
-	add_child(timer)
-	timer.timeout.connect(attack)
-	timer.start(0.3)
-	#print("entered: ", name)
+	
 	
 func exit():
-	get_node(timer.get_path()).queue_free()
-	collision_shape.disabled = true
-	#print("exited: ", name)
+	pass
 	
 func update():
-	if $"../../AnimatedSprite2D".get_sprite_frames().has_animation("attack"):
-		$"../../AnimatedSprite2D".play("attack")
-	#print(timer.time_left)
-	if timer.is_stopped():
-		timer.start(enemy.attack_speed)
-	collision_shape.disabled = true
-	
-func attack():
+	pass
 
-	if !enemy.is_stunned && (enemy.position - player.position).length() <= enemy.attack_range / 2:
+func attack():
+	if $"../../AnimatedSprite2D".get_sprite_frames().has_animation("attack"):
+			$"../../AnimatedSprite2D".play("attack")
+	if !enemy.is_stunned && (enemy.position - player.position).length() <= enemy.attack_range && get_y_dist() < 32:
 		player.take_damage(enemy.attack_power,enemy.find_child("ElementHandler"))
-	collision_shape.disabled = false
+		
 	
+
+
+func _on_animated_sprite_2d_animation_finished():
+	if $"../../AnimatedSprite2D".animation == "attack":
+		get_parent().start_timer()
+
+func get_y_dist() -> float:
+	var y_dist = player.position.y - enemy.position.y
+	if y_dist < 0:
+		y_dist*= -1
+	return y_dist
