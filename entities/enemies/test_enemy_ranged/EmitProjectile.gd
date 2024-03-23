@@ -110,7 +110,7 @@ func spawn_circle(projectile_conf : projectile_config, origin : Node2D = null):
 	for i in range(count):
 		new_direction = get_new_direction(direction, count, degree, i)#direction.rotated(deg_to_rad(degree))
 		projectile_node = projectile_conf.projectile_scene.instantiate()
-		projectile_node.global_position = global_position + new_direction * test_projectiles[projectile].spawn_distance
+		projectile_node.global_position = global_position + new_direction * projectile_conf.spawn_distance
 		if projectile_node.has_method("set_direction"):
 			projectile_node.set_direction(new_direction)
 		if projectile_node.has_method("set_speed") && speed != 0:

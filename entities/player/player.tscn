@@ -1,4 +1,4 @@
-[gd_scene load_steps=106 format=3 uid="uid://dde7o0dvhsr0o"]
+[gd_scene load_steps=108 format=3 uid="uid://dde7o0dvhsr0o"]
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
 [ext_resource type="Texture2D" uid="uid://dq57jwoajlj27" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
@@ -37,8 +37,8 @@
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="34_q5n5e"]
 [ext_resource type="Resource" uid="uid://cstwd3x55e0rw" path="res://data/resources/projectile_configurations/player_projectiles/arrow.tres" id="34_t5wd1"]
 [ext_resource type="Resource" uid="uid://n07t6mgjy2eb" path="res://data/resources/projectile_configurations/player_projectiles/magic.tres" id="35_7e2h2"]
-[ext_resource type="AudioStream" uid="uid://hqug0iewoynd" path="res://sounds/creatures/player_hurt.wav" id="35_nmdnm"]
-[ext_resource type="AudioStream" uid="uid://d3divw33knbu5" path="res://sounds/minecraft/Grass_hit1.ogg" id="36_8abjn"]
+[ext_resource type="AudioStream" uid="uid://bjas3g8q2bhcr" path="res://sounds/creatures/player_hurt.wav" id="35_nmdnm"]
+[ext_resource type="AudioStream" uid="uid://ctcdem8dyqyv1" path="res://sounds/minecraft/Grass_hit1.ogg" id="36_8abjn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wr7bx"]
 size = Vector2(18, 18.5)
