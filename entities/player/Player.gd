@@ -78,6 +78,8 @@ signal taking_damage(dmg:float)
 var walk_sound_dir = "res://sounds/minecraft/"
 var number_grass_sounds = 6
 
+var has_charged = false
+
 var current_element_string : String
 
 func _ready():
@@ -93,12 +95,13 @@ func _ready():
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack"):
 		if ($WeaponHandler.active_weapon.name == "Bow"):
+			has_charged = true
 			charge.emit(stats_array.slice(1,4), stats_array[5])
 		else:
 			attack.emit(stats_array.slice(1,4), stats_array[5])
 		
 	if Input.is_action_just_released("attack"):
-		if ($WeaponHandler.active_weapon.name == "Bow"):
+		if ($WeaponHandler.active_weapon.name == "Bow" && has_charged):
 			attack.emit(stats_array.slice(1,4), stats_array[5])
 	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
@@ -157,10 +160,9 @@ func _physics_process(delta):
 		use_flask()
 	
 	if Input.is_action_just_pressed("switchWeapon"):
-		if !$ProgressBar.visible:
-			switch_weapon()	
+		$WeaponHandler.switch_weapon()
 	##Attack CoolDown Progressbar:
-	update_weapon_cooldown_bar()
+	$WeaponHandler.update_weapon_cooldown_bar(stats_array[5])
 		
 	move_and_slide()
 
@@ -256,6 +258,7 @@ func update_weapon_cooldown_bar():
 	if weapon_node == null:
 		return
 	if weapon_node.is_on_cooldown:
+		has_charged = false
 		$ProgressBar.visible = true
 		$ProgressBar.value = $ProgressBar.max_value - (weapon_node.get_node("WeaponUtils/CombatSpeed").time_left * 100 /
 		((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed * stats_array[5]) as float /
@@ -281,12 +284,6 @@ func collect_element_orb(type: Elements.ElementType):
 func toggle_camera():
 	var camera = find_child("Camera2D")
 	camera.enabled = !camera.enabled
-
-func switch_weapon():
-	if $WeaponHandler.active_weapon == $WeaponHandler.weapons[0]:
-		$WeaponHandler.switch_to_weapon($WeaponHandler.weapons[1])
-	else:
-		$WeaponHandler.switch_to_weapon($WeaponHandler.weapons[0])
 
 func get_current_sprite():
 	return current_sprite

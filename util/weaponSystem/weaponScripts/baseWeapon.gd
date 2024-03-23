@@ -17,6 +17,9 @@ var enhanceable: bool = true
 var current_enhancement : Elements.ElementType
 var frame = 0
 
+var charge_sound = preload("res://sounds/weapons/bow_charge.wav")
+var shot_sound = preload("res://sounds/weapons/bow_shot.wav")
+
 #signals
 signal on_attack
 ############################## FUNCTIONS ##############################
@@ -95,6 +98,7 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 	var base_dmg : float = calc_total_scale_dmg(scaling)
 	if !is_on_cooldown:
 		var sprite = get_node(weapon.name + "/AnimatedSprite2D")
+		var audio_player = get_node(weapon.name + "/AudioStreamPlayer")
 		
 		# flip weapon sprite if necessary before attacking
 		if (weapon.name == "Sword" || weapon.name == "Axe"):
@@ -105,8 +109,9 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 			else:
 				sprite.flip_v = true
 				sprite.play("hit")
-		
-		var audio_player = get_node(weapon.name + "/AudioStreamPlayer")
+		elif (weapon.name == "Bow"):
+			audio_player.stream = shot_sound
+					
 		audio_player.play()
 		
 		# Perform an attack
@@ -118,6 +123,7 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 		if (weapon.name == "MagicStaff"):
 			perform_shot(base_dmg, 1.0, element_handler)
 		else:
+			sprite.play("hit")
 			perform_attack(base_dmg)
 		
 		# Start cooldown timer
@@ -135,9 +141,8 @@ func handle_charge(scaling: Array[float], attack_speed: float):
 	if !is_on_cooldown:
 		get_node(weapon.name + "/AnimatedSprite2D").play("charge")
 		var audio_player = get_node(weapon.name + "/AudioStreamPlayer")
-		audio_player.stream = preload("res://sounds/weapons/bow_charge.wav")
+		audio_player.stream = charge_sound
 		audio_player.play()
-		audio_player.stream = preload("res://sounds/weapons/bow_shot.wav")
 
 # Overwritten by child scripts.
 func perform_attack(base_dmg: float):
