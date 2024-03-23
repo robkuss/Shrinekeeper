@@ -135,7 +135,16 @@ func get_new_direction(old_direction : Vector2, count : int, angle : float,index
 	return new_direction
 
 
-func set_new_configs(projectile_name, speed, damage, angle, spawn_distance):
+func set_new_configs(projectile_name, speed, damage, angle, spawn_distance, count):
+	pass
+	
+func modify_configs(projectile_name, speed, damage, angle, spawn_distance, count):
+	if test_projectiles.has(projectile_name):
+		var projectile_conf : projectile_config = test_projectiles[projectile_name]
+		projectile_conf.projectile_count += count
+		projectile_conf.angle += angle
+		projectile_conf.damage += damage
+		projectile_conf.speed += speed
 	pass
 	
 #func _process(delta):#debug code
