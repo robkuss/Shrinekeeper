@@ -11,3 +11,4 @@ enum FireModes {SINGLE, BURST, CIRCLE}
 @export var name : String
 @export var damage : float
 @export var speed : float
+@export var new_script : GDScript

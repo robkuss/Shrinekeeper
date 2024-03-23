@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://we5tofi27wbx"]
+
+[ext_resource type="PackedScene" uid="uid://ccvjrayd8ah7a" path="res://entities/enemies/Final Boss/projectiles/fb_projectile.tscn" id="1_dfa6l"]
+[ext_resource type="Script" path="res://data/models/projectile_config.gd" id="2_qbqrp"]
+
+[resource]
+script = ExtResource("2_qbqrp")
+projectile_scene = ExtResource("1_dfa6l")
+fire_mode = 0
+fire_rate = 50.0
+projectile_count = 1
+angle = 10.0
+spawn_distance = 50.0
+name = "nature"
+damage = 50.0
+speed = 50.0

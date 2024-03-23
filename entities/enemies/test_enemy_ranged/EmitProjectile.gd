@@ -21,12 +21,21 @@ signal shoot
 #}
 @export var test_projectile : projectile_config
 @export var projectile_configs : Array[projectile_config] = []
+var sub_root : Node
+#@onready var 
 var test_projectiles : Dictionary
 var projectile = "test_projectile"
 
 func _ready():
 	timer.timeout.connect(timer.stop)
 	create_dictionary()
+	sub_root = get_tree().root.get_node("Main/Dungeon")
+	if sub_root == null:
+		sub_root = get_tree().root.get_node("Main/Hubworld")
+	else:
+		sub_root = (sub_root as Dungeon).current_room
+	if sub_root == null:
+		sub_root = get_parent()
 	#insert_key_in_dictionary(test_projectile)
 
 func insert_key_in_dictionary(projectile_conf : projectile_config):# will change dictionary to array
@@ -57,6 +66,7 @@ func shoot_projectile(projectile_name : String, direction : Vector2, origin : No
 		
 
 func spawn_singular(projectile_conf : projectile_config, direction : Vector2, origin : Node2D = null):
+	var projectiles : Array[Node2D]
 	var projectile_node : Node2D
 	var new_direction : Vector2
 	var degree = projectile_conf.angle
@@ -71,6 +81,9 @@ func spawn_singular(projectile_conf : projectile_config, direction : Vector2, or
 	for i in range(count):
 		new_direction = get_new_direction(direction, count, degree, i)#direction.rotated(deg_to_rad(degree))
 		projectile_node = projectile_conf.projectile_scene.instantiate()
+		if projectile_conf.new_script != null:
+			projectile_node.set_script(projectile_conf.new_script)
+			projectile_node.set_process(true)
 		projectile_node.global_position = global_position + new_direction * projectile_conf.spawn_distance
 		if projectile_node.has_method("set_direction"):
 			projectile_node.set_direction(new_direction)
@@ -80,8 +93,11 @@ func spawn_singular(projectile_conf : projectile_config, direction : Vector2, or
 			projectile_node.set_damage(damage)
 		if projectile_node.has_method("set_origin"):
 			projectile_node.set_origin(origin)
-		get_node("../../../").add_child(projectile_node)#TODO: better solutions
-		return projectile_node
+		#get_node("../../../").add_child(projectile_node)#TODO: better solutions
+		sub_root.add_child(projectile_node)
+		projectiles.append(projectile_node)
+		print("Test: ",global_position)
+	return projectiles
 		#get_tree().root.add_child(projectile_node) #Test for Emiter itself
 	
 func spawn_burst(projectile : projectile_config, direction : Vector2):## unfinished might scrap it
@@ -99,6 +115,7 @@ func spawn_burst(projectile : projectile_config, direction : Vector2):## unfinis
 	pass
 	
 func spawn_circle(projectile_conf : projectile_config, origin : Node2D = null):
+	var projectiles : Array[Node2D]
 	var projectile_node : Node2D
 	var direction = Vector2.RIGHT
 	var new_direction : Vector2
@@ -106,10 +123,14 @@ func spawn_circle(projectile_conf : projectile_config, origin : Node2D = null):
 	var degree = 360.0 / count
 	var speed = test_projectiles[projectile].speed
 	var damage = test_projectiles[projectile].damage
+
 	
 	for i in range(count):
 		new_direction = get_new_direction(direction, count, degree, i)#direction.rotated(deg_to_rad(degree))
 		projectile_node = projectile_conf.projectile_scene.instantiate()
+		if projectile_conf.new_script != null:
+			projectile_node.set_script(projectile_conf.new_script)
+			projectile_node.set_process(true)
 		projectile_node.global_position = global_position + new_direction * projectile_conf.spawn_distance
 		if projectile_node.has_method("set_direction"):
 			projectile_node.set_direction(new_direction)
@@ -119,8 +140,11 @@ func spawn_circle(projectile_conf : projectile_config, origin : Node2D = null):
 			projectile_node.set_damage(damage)
 		if projectile_node.has_method("set_origin"):
 			projectile_node.set_origin(origin)
-		get_node("../../../").add_child(projectile_node)#TODO: better solutions
-		return projectile_node
+		#get_node("../../../").add_child(projectile_node)#TODO: better solutions
+		sub_root.add_child(projectile_node)
+		projectiles.append(projectile_node)
+	return projectiles
+		
 		#get_tree().root.add_child(projectile_node) #Test for Emiter itself
 	
 func get_new_direction(old_direction : Vector2, count : int, angle : float,index : int) -> Vector2:

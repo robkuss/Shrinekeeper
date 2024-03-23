@@ -1,20 +1,29 @@
-[gd_scene load_steps=204 format=3 uid="uid://c15v147yu1css"]
+[gd_scene load_steps=213 format=3 uid="uid://c15v147yu1css"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_uqijg"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/final_boss.gd" id="2_l2yjx"]
+[ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="3_rqbav"]
 [ext_resource type="Texture2D" uid="uid://bbk843e311f3t" path="res://icon.svg" id="3_ss0us"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/FinalBossStateMachine.gd" id="4_8v0vj"]
+[ext_resource type="Resource" uid="uid://cohghjy661fxt" path="res://data/resources/projectile_configurations/test_projectile_config.tres" id="4_ckkeg"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/Roaming.gd" id="5_idxki"]
+[ext_resource type="Resource" uid="uid://c2glkkuawvlcr" path="res://data/resources/projectile_configurations/final_boss_projectiles/fb_ice_projectile_config.tres" id="5_iknj0"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/ChangeElement.gd" id="6_kmprw"]
+[ext_resource type="Resource" uid="uid://bithvub4i53vf" path="res://data/resources/projectile_configurations/final_boss_projectiles/fb_electro_projectile_config.tres" id="6_rhc2o"]
+[ext_resource type="Resource" uid="uid://dbt3rhc3f7ui5" path="res://data/resources/projectile_configurations/final_boss_projectiles/fb_fire_projectile_config.tres" id="7_4l4be"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/SpawnEnemy.gd" id="7_mgscv"]
 [ext_resource type="Texture2D" uid="uid://enqskhxl1vek" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_electric.png" id="8_57f5m"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_nqlo4"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/ChangeRageMode.gd" id="8_omwq3"]
+[ext_resource type="Resource" uid="uid://we5tofi27wbx" path="res://data/resources/projectile_configurations/final_boss_projectiles/fb_nature_projectile_config.tres" id="8_r5l0n"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/BurstShot.gd" id="9_5homg"]
+[ext_resource type="Resource" uid="uid://c2gtep2vfc6de" path="res://data/resources/projectile_configurations/final_boss_projectiles/fb_neutral_projectile_config.tres" id="9_a005g"]
 [ext_resource type="Texture2D" uid="uid://cnymno4q8aw7p" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_fire.png" id="9_bunjq"]
 [ext_resource type="Texture2D" uid="uid://csxgmr1s0nfsn" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_ice.png" id="10_8fmqm"]
+[ext_resource type="Resource" uid="uid://bqcoi5pi22lcs" path="res://data/resources/projectile_configurations/final_boss_projectiles/fb_poison_projectile_config.tres" id="10_eppw0"]
 [ext_resource type="Script" path="res://entities/enemies/Final Boss/ElementShot.gd" id="10_u6ick"]
 [ext_resource type="Texture2D" uid="uid://b0die25xmxipd" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_nature.png" id="11_3d0fq"]
+[ext_resource type="Resource" uid="uid://d2hln8owct5kw" path="res://data/resources/projectile_configurations/final_boss_projectiles/fb_wind_projectile_config.tres" id="11_sl2st"]
 [ext_resource type="Texture2D" uid="uid://d4d3yfefqtsif" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_poison.png" id="12_1hqi3"]
 [ext_resource type="Texture2D" uid="uid://ddxnj3tgs5gdr" path="res://assets/enemies/final_boss/final_boss_multi_mode/final_boss_multi_mode_wind.png" id="13_jkkon"]
 [ext_resource type="Texture2D" uid="uid://b2uuprpf2ws0b" path="res://assets/enemies/final_boss/final_boss_multi_mode_enraged/final_boss_multi_mode_enraged_electric.png" id="14_jka3o"]
@@ -1340,6 +1349,10 @@ motion_mode = 1
 script = ExtResource("2_l2yjx")
 movement_speed = 80.0
 
+[node name="ProjectileEmiter" parent="." instance=ExtResource("3_rqbav")]
+position = Vector2(0, 0)
+projectile_configs = Array[Resource("res://data/models/projectile_config.gd")]([ExtResource("4_ckkeg"), ExtResource("5_iknj0"), ExtResource("6_rhc2o"), ExtResource("7_4l4be"), ExtResource("8_r5l0n"), ExtResource("9_a005g"), ExtResource("10_eppw0"), ExtResource("11_sl2st")])
+
 [node name="HitBox" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
@@ -1463,6 +1476,9 @@ script = ExtResource("8_omwq3")
 
 [node name="BurstShot" type="Node" parent="StateMachine"]
 script = ExtResource("9_5homg")
+
+[node name="BurstCoolDown" type="Timer" parent="StateMachine/BurstShot"]
+one_shot = true
 
 [node name="ElementShot" type="Node" parent="StateMachine"]
 script = ExtResource("10_u6ick")

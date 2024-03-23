@@ -18,20 +18,22 @@ func perform_shot(base_dmg: float, charge: float, element_handler: ElementHandle
 		#super.perform_attack(base_atk)
 	var mouse_direction = player.get_local_mouse_position().normalized()
 	if weapon.name == "Bow":
-		var arrow : Arrow = emiter.shoot_projectile("arrow", mouse_direction, self)
-		print("Arrow? : ",arrow)
-		if arrow != null:
-			arrow.set_speed(arrow.speed * charge)
-			arrow.set_damage(base_dmg)
-			arrow.element_handler = element_handler
-			arrow.update_element()
+		var arrows : Array[Node2D] = emiter.shoot_projectile("arrow", mouse_direction, self)
+		print("Arrows? : ",arrows)
+		if arrows != null:
+			for arrow in arrows:
+				arrow.set_speed(arrow.speed * charge)
+				arrow.set_damage(base_dmg)
+				arrow.element_handler = element_handler
+				arrow.update_element()
 	if weapon.name == "MagicStaff":
-		var magic : Magic_Projectile = emiter.shoot_projectile("magic", mouse_direction, self)
-		print("Arrow? : ",magic)
-		if magic != null:
-			magic.set_damage(base_dmg + weapon.damage)
-			magic.element_handler = element_handler
-			magic.update_element()
+		var magics : Array[Node2D] = emiter.shoot_projectile("magic", mouse_direction, self)
+		print("Arrow? : ",magics)
+		if magics != null:
+			for magic in magics:
+				magic.set_damage(base_dmg + weapon.damage)
+				magic.element_handler = element_handler
+				magic.update_element()
 	#emiter.shoot_projectile("arrow", mouse_direction, self)
 	pass
 
