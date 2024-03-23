@@ -1,0 +1,46 @@
+extends CanvasLayer
+@onready var ui = get_parent().find_child("UI")
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	get_tree().paused = true
+
+
+func _on_continue_pressed():
+	load_game()
+	get_tree().paused = false
+	queue_free()
+
+
+func _on_new_game_pressed():
+	var sure: AreYouSureMenu = load("res://ui/AreYouSureWindow/are_you_sure.tscn").instantiate()
+	sure.accepted.connect(new_game)
+	add_child(sure)
+
+
+
+func _on_credits_pressed():
+	pass # Replace with function body.
+
+
+func _on_quit_pressed():
+	get_tree().quit()
+
+func load_game():
+	var hub_world: HubWorld = load("res://levels/Dungeon/Hubworld/Hubworld.tscn").instantiate()
+	var player : Player = load("res://entities/player/player.tscn").instantiate()
+	var save_system: SaveSystem = load("res://util/save_system.tscn").instantiate()
+	player.add_to_group("Player")
+	save_system.add_to_group("SaveSystem")
+	hub_world.add_child(player)
+	get_parent().add_child(hub_world)
+	get_parent().add_child(save_system)
+	save_system.load_game()
+	ui.load()
+
+func new_game():
+	SaveSystem.delete_save()
+	load_game()
+	get_tree().paused = false
+	queue_free()

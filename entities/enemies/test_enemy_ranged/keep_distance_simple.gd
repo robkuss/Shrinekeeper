@@ -1,7 +1,7 @@
 extends State
-
+@onready var sprite : AnimatedSprite2D = $"../../AnimatedSprite2D"
 func enter():
-	#called when State is entered
+	sprite.play("move")
 	pass
 	
 func update():

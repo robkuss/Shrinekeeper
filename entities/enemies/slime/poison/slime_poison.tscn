@@ -279,8 +279,6 @@ libraries = {
 material = SubResource("ShaderMaterial_c5nuj")
 sprite_frames = SubResource("SpriteFrames_224ws")
 animation = &"attack"
-frame = 9
-frame_progress = 1.0
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
 show_behind_parent = true
