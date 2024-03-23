@@ -75,10 +75,16 @@ signal charge
 signal interact
 signal taking_damage(dmg:float)
 
+var walk_sound_dir = "res://sounds/minecraft/"
+var number_grass_sounds = 6
+
+var current_element_string : String
+
 func _ready():
 	$ItemHandler.item_equipped.connect(update_stats)
 	$PermUpgradeHandler.stat_upgraded.connect(_on_stat_upgrade)
 	$PermUpgradeHandler.stats_upgraded.connect(_on_stats_upgrade)
+	%AnimatedSprite2D.connect("frame_changed", _change_walk_sound)
 	position.x = 320
 	position.y = 180
 	apply_perm_upgrades()
@@ -128,7 +134,6 @@ func _physics_process(delta):
 				velocity.x = SPEED if velocity.x > 0 else -SPEED
 			velocity.x = move_toward(velocity.x, 0, SPEED / INERTIA)
 			
-		var current_element_string : String
 		if !armor_element.get_elements_values().is_empty():
 			current_element_string = Elements.get_element_string(armor_element.get_elements_values().front()).to_lower()
 		else:
@@ -143,6 +148,7 @@ func _physics_process(delta):
 			%AnimatedSprite2D.flip_h = true
 			if velocity.x > 0:
 				$AnimatedSprite2D.play_backwards(current_element_string + "_run")
+				
 	if Input.is_action_just_pressed("interact"):
 		interact.emit()
 		
@@ -185,7 +191,9 @@ func take_damage(dmg : float, temp_handler: ElementHandler):
 	
 	taking_damage.emit(total_dmg)
 	health -= total_dmg
+	$AudioStreamPlayer.play()
 	%AnimationPlayer.play("hit_effect")
+	
 	health_updated.emit()
 	print("Health Left: ", health)
 	if health <= 0:
@@ -280,3 +288,10 @@ func remove_element():
 	var current_element = armor_element.element_stacks.keys().front().value
 	armor_element.remove_element(current_element)
 	current_sprite = neutral_img
+
+func _change_walk_sound():
+	if (%AnimatedSprite2D.animation == current_element_string + "_run"):
+		if (%AnimatedSprite2D.frame == 1 || %AnimatedSprite2D.frame == 4):	# if foot on ground
+			var random_index = (randi() % number_grass_sounds) + 1
+			$WalkSoundPlayer.stream = load(walk_sound_dir + "Grass_hit" + str(random_index) + ".ogg")
+			$WalkSoundPlayer.play()

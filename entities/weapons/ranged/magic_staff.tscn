@@ -1,7 +1,8 @@
-[gd_scene load_steps=13 format=3 uid="uid://b4v2s3475dtce"]
+[gd_scene load_steps=14 format=3 uid="uid://b4v2s3475dtce"]
 
-[ext_resource type="Texture2D" uid="uid://hk7ggifl5f86" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_neutral.png" id="1_j7olp"]
-[ext_resource type="Texture2D" uid="uid://4yo7brxymc74" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_neutral.png" id="2_30q00"]
+[ext_resource type="Texture2D" uid="uid://dsyuqdunbnki4" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_neutral.png" id="1_j7olp"]
+[ext_resource type="Texture2D" uid="uid://c4ndvw3ijgi4q" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_neutral.png" id="2_30q00"]
+[ext_resource type="AudioStream" uid="uid://c4swhs4vslkxc" path="res://sounds/weapons/magic_staff_hit.wav" id="3_6jik0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wosct"]
 atlas = ExtResource("1_j7olp")
@@ -92,3 +93,6 @@ process_mode = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 rotation = 0.785398
 shape = SubResource("CapsuleShape2D_g4kqh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_6jik0")

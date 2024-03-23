@@ -82,6 +82,11 @@ func _ready():
 		right_exit.set_process(false)
 		add_child(right_exit)
 		pass
+		
+func _process(delta):
+	var audio_player = get_parent().get_node("AudioStreamPlayer")
+	if (!audio_player.is_playing()):
+		audio_player.play()
 
 #called when room is entered
 func enter_room(exit_position):

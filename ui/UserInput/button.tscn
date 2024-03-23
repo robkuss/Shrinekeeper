@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://dgbrqott1f7h"]
 
-[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="1_ld631"]
-[ext_resource type="Texture2D" uid="uid://bnam71n3mg5u3" path="res://assets/ui/Button2.png" id="1_ra0u8"]
+[ext_resource type="FontFile" uid="uid://d0lfimtcihobq" path="res://assets/fonts/m5x7.ttf" id="1_ld631"]
+[ext_resource type="Texture2D" uid="uid://pyknxgd36f0g" path="res://assets/ui/Button2.png" id="1_ra0u8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ld5w3"]
 texture = ExtResource("1_ra0u8")

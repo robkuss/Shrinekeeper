@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://csw1i2d5r05vr"]
+[gd_scene load_steps=11 format=3 uid="uid://csw1i2d5r05vr"]
 
-[ext_resource type="Texture2D" uid="uid://bgn2pg74yx38l" path="res://assets/weapons/bow/bow_hit/bow_hit_neutral.png" id="1_tr4fe"]
-[ext_resource type="Texture2D" uid="uid://bwxul0wybuxqv" path="res://assets/weapons/bow/bow_idle/bow_neutral.png" id="2_pi43u"]
+[ext_resource type="Texture2D" uid="uid://xvhgyxgxfk7a" path="res://assets/weapons/bow/bow_hit/bow_hit_neutral.png" id="1_tr4fe"]
+[ext_resource type="Texture2D" uid="uid://cyd60k6iywysb" path="res://assets/weapons/bow/bow_idle/bow_neutral.png" id="2_pi43u"]
+[ext_resource type="AudioStream" uid="uid://m6jeo0n0vuxb" path="res://sounds/weapons/bow_shot.wav" id="3_yxnsv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jbimx"]
 atlas = ExtResource("1_tr4fe")
@@ -72,3 +73,6 @@ process_mode = 4
 position = Vector2(5, -5)
 rotation = -0.785398
 shape = SubResource("CapsuleShape2D_g4kqh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_yxnsv")

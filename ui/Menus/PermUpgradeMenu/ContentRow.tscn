@@ -1,10 +1,10 @@
 [gd_scene load_steps=16 format=3 uid="uid://tefwc1vaa5tm"]
 
 [ext_resource type="Theme" uid="uid://d3h3e0fsfxbn6" path="res://ui/Menus/PermUpgradeMenu/UpgradeStats.tres" id="1_3qthl"]
-[ext_resource type="Texture2D" uid="uid://kvw78ajd4ocx" path="res://assets/Keyboard/KeyboardMinus.png" id="2_2p5g2"]
-[ext_resource type="Texture2D" uid="uid://dcparv2ehaygy" path="res://assets/Keyboard/KeyboardPlus.png" id="3_n4kd4"]
-[ext_resource type="Texture2D" uid="uid://c0vrcx2v55yn7" path="res://assets/Keyboard/KeyboardMinusGrey.png" id="4_5mcjm"]
-[ext_resource type="Texture2D" uid="uid://b17rpmw3i4etb" path="res://assets/Keyboard/KeyboardPlusGrey.png" id="4_md8xm"]
+[ext_resource type="Texture2D" uid="uid://bi0ul11j8pw7b" path="res://assets/Keyboard/KeyboardMinus.png" id="2_2p5g2"]
+[ext_resource type="Texture2D" uid="uid://ck15mectenqf3" path="res://assets/Keyboard/KeyboardPlus.png" id="3_n4kd4"]
+[ext_resource type="Texture2D" uid="uid://f2h73141g4i8" path="res://assets/Keyboard/KeyboardMinusGrey.png" id="4_5mcjm"]
+[ext_resource type="Texture2D" uid="uid://cmpfvep5stjce" path="res://assets/Keyboard/KeyboardPlusGrey.png" id="4_md8xm"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nrewp"]
 load_path = "res://.godot/imported/KeyboardMinus.png-22a7f8abf60164323bbce642c6a41413.ctex"

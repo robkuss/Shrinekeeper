@@ -8,6 +8,7 @@ var direction : Vector2
 func _ready():
 	$AnimatedSprite2D.play("default")
 	$HitBox.body_entered.connect(on_hitbox_entered)
+	$AudioStreamPlayer.play()
 
 func _process(delta):
 	if (direction.x < 0):

@@ -90,6 +90,9 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 		var sprite = get_node(weapon.name + "/AnimatedSprite2D")
 		sprite.play("hit")
 		
+		var audio_player = get_node(weapon.name + "/AudioStreamPlayer")
+		audio_player.play()
+		
 		# Perform an attack
 		if (weapon.name == "Bow"):
 			var damage_scaler = (float) (frame + 1) / sprite.sprite_frames.get_frame_count("charge")
@@ -113,6 +116,10 @@ func handle_charge(base_dmg: float, attack_speed: float):
 	# Check if the weapon is on Combat Speed cooldown
 	if !is_on_cooldown:
 		get_node(weapon.name + "/AnimatedSprite2D").play("charge")
+		var audio_player = get_node(weapon.name + "/AudioStreamPlayer")
+		audio_player.stream = preload("res://sounds/weapons/bow_charge.wav")
+		audio_player.play()
+		audio_player.stream = preload("res://sounds/weapons/bow_shot.wav")
 
 # Overwritten by child scripts.
 func perform_attack(base_dmg: float):

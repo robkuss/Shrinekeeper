@@ -24,6 +24,9 @@ var kills_anim = false
 var dealt_anim = false
 var taken_anim = false
 
+var ui_audio_player: AudioStreamPlayer
+var big_button_sound = load("res://sounds/ui/big_button.wav")
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	$AnimationPlayer.play("mats")
@@ -85,6 +88,9 @@ func _process(delta):
 		
 		
 func _on_button_pressed():
+	ui_audio_player = get_parent().get_node("UIAudioPlayer")
+	ui_audio_player.stream = big_button_sound
+	ui_audio_player.play()
 	player.find_child("ElementHandler").clear()
 	player.find_child("ArmorElementHandler").clear()
 	var hub_world = load("res://levels/Dungeon/Hubworld/Hubworld.tscn").instantiate()
@@ -100,11 +106,6 @@ func _on_button_pressed():
 	item_handler.reset_bonus_stats()
 	dungeon.queue_free()
 	
-	
-	
-
-
-
 func _on_animation_player_animation_finished(anim_name):
 	match anim_name:
 		"mats":

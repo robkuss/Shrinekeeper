@@ -1,13 +1,14 @@
-[gd_scene load_steps=12 format=3 uid="uid://b6cdb0pmc0gq5"]
+[gd_scene load_steps=13 format=3 uid="uid://b6cdb0pmc0gq5"]
 
 [ext_resource type="Script" path="res://ui/WeaponDisplay/weaponDialogue.gd" id="1_lkhyt"]
 [ext_resource type="PackedScene" uid="uid://c867fb2x8pmk1" path="res://ui/WeaponDisplay/weaponSelect.tscn" id="2_nuyt2"]
-[ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="3_jf7q3"]
+[ext_resource type="Texture2D" uid="uid://ckfchl6dnlgiw" path="res://assets/ui/EmptyMenuBackGround.png" id="3_jf7q3"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="4_2esbs"]
-[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="4_x6bpd"]
+[ext_resource type="FontFile" uid="uid://d0lfimtcihobq" path="res://assets/fonts/m5x7.ttf" id="4_x6bpd"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="7_2mhv6"]
 [ext_resource type="PackedScene" uid="uid://bmxi4u6ddhr5w" path="res://ui/WeaponDisplay/ElementSelect.tscn" id="7_p8prn"]
-[ext_resource type="Texture2D" uid="uid://xoecrkwbscko" path="res://assets/Keyboard/Keyboard7.png" id="8_8uef0"]
+[ext_resource type="Texture2D" uid="uid://n2nsgny6ye4u" path="res://assets/Keyboard/Keyboard7.png" id="8_8uef0"]
+[ext_resource type="AudioStream" uid="uid://c3wfldo4nligg" path="res://sounds/ui/small_button.wav" id="10_j31jg"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0pepq"]
 texture = ExtResource("3_jf7q3")
@@ -367,3 +368,6 @@ position = Vector2(599, 48)
 texture = ExtResource("8_8uef0")
 is_clickable = true
 play_on_start = false
+
+[node name="UIAudioPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_j31jg")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://6333trjjmbgv"]
+[gd_scene load_steps=11 format=3 uid="uid://6333trjjmbgv"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Dungeon.gd" id="1_ie4o2"]
 [ext_resource type="PackedScene" uid="uid://deths10ddiw54" path="res://ui/ItemDisplay/ItemDisplay.tscn" id="4_nd208"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cf8lnlrpeiv5u" path="res://levels/Dungeon/Minimap/Minimap.tscn" id="6_boy4a"]
 [ext_resource type="PackedScene" uid="uid://b8kymgo87740o" path="res://ui/QuickAction/QuickAction.tscn" id="6_gk5fg"]
 [ext_resource type="PackedScene" uid="uid://dt0vxv3j2vahe" path="res://ui/flasks/flasks.tscn" id="6_xgwfd"]
+[ext_resource type="AudioStream" uid="uid://c3wfldo4nligg" path="res://sounds/ui/small_button.wav" id="7_mum4w"]
 
 [sub_resource type="Animation" id="Animation_7jrok"]
 resource_name = "fade_in"
@@ -76,5 +77,10 @@ reveal_map = true
 
 [node name="QuickAction" parent="." instance=ExtResource("6_gk5fg")]
 position = Vector2(294, 144)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="UIAudioPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_mum4w")
 
 [connection signal="animation_finished" from="ColorRect/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

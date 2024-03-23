@@ -9,3 +9,8 @@ func _ready():
 	player.reset_elements()
 	player.find_child("AnimationPlayer").play("RESET")
 
+func _process(delta):
+	if (!$AudioStreamPlayer.is_playing()):
+		$AudioStreamPlayer.play()
+	if (!$RiverSoundPlayer.is_playing()):
+		$RiverSoundPlayer.play()
