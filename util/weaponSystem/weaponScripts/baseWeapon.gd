@@ -118,6 +118,7 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 		if (weapon.name == "MagicStaff"):
 			perform_shot(base_dmg, 1.0, element_handler)
 		else:
+			sprite.play("hit")
 			perform_attack(base_dmg)
 		
 		# Start cooldown timer
