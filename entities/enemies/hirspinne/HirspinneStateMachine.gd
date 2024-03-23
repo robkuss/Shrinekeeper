@@ -90,4 +90,3 @@ func timer_over():
 func hit(dmg: float, enemy: Enemy, source):
 	if current_state == $KeepDistance || current_state == $Strafe:
 		just_got_hit = true
-		start_timer()

@@ -27,7 +27,6 @@ func _on_mouse_entered():
 	$Background.modulate = hover_color
 	$HoverBox.visible = true
 
-
 func _on_mouse_exited():
 	mouse_is_over = false
 	$Background.modulate = basic_color
