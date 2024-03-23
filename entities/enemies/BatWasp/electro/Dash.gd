@@ -1,5 +1,5 @@
 extends State
-@export var dash_mult: float = 5
+var dash_mult: float = 3
 var dir : Vector2
 func enter():
 	get_parent().dash_over = false
