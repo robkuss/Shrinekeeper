@@ -19,7 +19,7 @@ var small_button_sound = load("res://sounds/ui/small_button.wav")
 var menu_open_sound = load("res://sounds/ui/menu_open.wav")
 	
 func _ready():
-	ui_audio_player = get_parent().get_parent().get_node("UIAudioPlayer")
+	ui_audio_player = get_parent().get_parent().get_parent().get_node("UIAudioPlayer")
 	ui_audio_player.stream = menu_open_sound
 	ui_audio_player.play()
 	
