@@ -71,7 +71,6 @@ var dash_blocked = false
 @onready var current_sprite : Texture2D = neutral_img
 
 signal attack
-signal charge
 signal interact
 signal taking_damage(dmg:float)
 
@@ -160,10 +159,9 @@ func _physics_process(delta):
 		use_flask()
 	
 	if Input.is_action_just_pressed("switchWeapon"):
-		if !$ProgressBar.visible:
-			switch_weapon()	
+		$WeaponHandler.switch_weapon()
 	##Attack CoolDown Progressbar:
-	update_weapon_cooldown_bar()
+	$WeaponHandler.update_weapon_cooldown_bar(stats_array[5])
 		
 	move_and_slide()
 
@@ -285,12 +283,6 @@ func collect_element_orb(type: Elements.ElementType):
 func toggle_camera():
 	var camera = find_child("Camera2D")
 	camera.enabled = !camera.enabled
-
-func switch_weapon():
-	if $WeaponHandler.active_weapon == $WeaponHandler.weapons[0]:
-		$WeaponHandler.switch_to_weapon($WeaponHandler.weapons[1])
-	else:
-		$WeaponHandler.switch_to_weapon($WeaponHandler.weapons[0])
 
 func get_current_sprite():
 	return current_sprite

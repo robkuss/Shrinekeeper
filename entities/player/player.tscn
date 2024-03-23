@@ -1,37 +1,37 @@
 [gd_scene load_steps=108 format=3 uid="uid://dde7o0dvhsr0o"]
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
-[ext_resource type="Texture2D" uid="uid://dq57jwoajlj27" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
+[ext_resource type="Texture2D" uid="uid://dpm4yrr04unl" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="2_qvwax"]
-[ext_resource type="Texture2D" uid="uid://6wbfnm6fhyqd" path="res://assets/InRunItems/Flasks/Flasks1.png" id="3_h5arc"]
-[ext_resource type="Texture2D" uid="uid://bkr3oprgmjg7p" path="res://assets/player/run/player_run_neutral.png" id="3_r0feu"]
+[ext_resource type="Texture2D" uid="uid://csmx8dwas8i0n" path="res://assets/InRunItems/Flasks/Flasks1.png" id="3_h5arc"]
+[ext_resource type="Texture2D" uid="uid://46abew1gi0sc" path="res://assets/player/run/player_run_neutral.png" id="3_r0feu"]
 [ext_resource type="PackedScene" uid="uid://bl16qq0ntuwen" path="res://util/UpgradeSystems/InRunUS/ItemHandler.tscn" id="4_kl8wl"]
-[ext_resource type="Texture2D" uid="uid://jsqv7sy5x7y3" path="res://assets/InRunItems/Flasks/Flasks2.png" id="4_yl2lj"]
+[ext_resource type="Texture2D" uid="uid://cfoq5uncksfu1" path="res://assets/InRunItems/Flasks/Flasks2.png" id="4_yl2lj"]
 [ext_resource type="PackedScene" uid="uid://dfd0keysud6tx" path="res://util/materialSystem/material_handler.tscn" id="5_6aydu"]
-[ext_resource type="Texture2D" uid="uid://c8ddw3nj7803g" path="res://assets/InRunItems/Flasks/Flasks4.png" id="5_qb2kh"]
-[ext_resource type="Texture2D" uid="uid://cohp7wkilae22" path="res://assets/InRunItems/Flasks/Flasks3.png" id="6_u7h3s"]
+[ext_resource type="Texture2D" uid="uid://dbshque0nww2h" path="res://assets/InRunItems/Flasks/Flasks4.png" id="5_qb2kh"]
+[ext_resource type="Texture2D" uid="uid://cwxokrrbdcvnj" path="res://assets/InRunItems/Flasks/Flasks3.png" id="6_u7h3s"]
 [ext_resource type="PackedScene" uid="uid://cr7frw6d5wpov" path="res://items/ItemGiver.tscn" id="6_uprof"]
-[ext_resource type="Texture2D" uid="uid://bkuktfkc0rxyy" path="res://assets/InRunItems/Flasks/Flasks5.png" id="7_w8tx5"]
-[ext_resource type="Texture2D" uid="uid://crdyio817pj7s" path="res://assets/InRunItems/Flasks/Flasks6.png" id="8_acjj1"]
+[ext_resource type="Texture2D" uid="uid://b0sn1qhxpvj02" path="res://assets/InRunItems/Flasks/Flasks5.png" id="7_w8tx5"]
+[ext_resource type="Texture2D" uid="uid://ceequ1h83yf5t" path="res://assets/InRunItems/Flasks/Flasks6.png" id="8_acjj1"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="9_866w0"]
-[ext_resource type="Texture2D" uid="uid://crs5m18malqu5" path="res://assets/InRunItems/Flasks/Flasks7.png" id="9_qx65r"]
+[ext_resource type="Texture2D" uid="uid://dwvg7icfosrdt" path="res://assets/InRunItems/Flasks/Flasks7.png" id="9_qx65r"]
 [ext_resource type="Script" path="res://entities/player/ElevatorNode.gd" id="9_ttmhv"]
-[ext_resource type="Texture2D" uid="uid://dkb6wqv8rk4gk" path="res://assets/player/idle/player_idle_electric.png" id="11_v1ngm"]
-[ext_resource type="Texture2D" uid="uid://dj5n7sej0fq7i" path="res://assets/player/idle/player_idle_fire.png" id="12_4hhh3"]
-[ext_resource type="Texture2D" uid="uid://c8y826m68rtif" path="res://assets/player/run/player_run_electric.png" id="12_ddu7n"]
-[ext_resource type="Texture2D" uid="uid://bjoq2npytr4s" path="res://assets/player/idle/player_idle_ice.png" id="13_ygkb4"]
-[ext_resource type="Texture2D" uid="uid://h2mt861frdxq" path="res://assets/player/idle/player_idle_nature.png" id="14_ew34a"]
-[ext_resource type="Texture2D" uid="uid://bx47370w6ri46" path="res://assets/player/run/player_run_fire.png" id="14_pbqc2"]
+[ext_resource type="Texture2D" uid="uid://cflwtjk6m0v23" path="res://assets/player/idle/player_idle_electric.png" id="11_v1ngm"]
+[ext_resource type="Texture2D" uid="uid://dyy4koqfnic00" path="res://assets/player/idle/player_idle_fire.png" id="12_4hhh3"]
+[ext_resource type="Texture2D" uid="uid://bq1yb677sab0o" path="res://assets/player/run/player_run_electric.png" id="12_ddu7n"]
+[ext_resource type="Texture2D" uid="uid://degr8ijuhrar1" path="res://assets/player/idle/player_idle_ice.png" id="13_ygkb4"]
+[ext_resource type="Texture2D" uid="uid://kyhuwtcco536" path="res://assets/player/idle/player_idle_nature.png" id="14_ew34a"]
+[ext_resource type="Texture2D" uid="uid://cwyg6s7c7q61y" path="res://assets/player/run/player_run_fire.png" id="14_pbqc2"]
 [ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="15_ael2x"]
-[ext_resource type="Texture2D" uid="uid://dcl1a2h4qy482" path="res://assets/player/run/player_run_ice.png" id="16_fm3w1"]
+[ext_resource type="Texture2D" uid="uid://b1ap1ky00pvy1" path="res://assets/player/run/player_run_ice.png" id="16_fm3w1"]
 [ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="16_vdybe"]
-[ext_resource type="Texture2D" uid="uid://bc0g7g2y0dj0e" path="res://assets/player/idle/player_idle_poison.png" id="17_iiidt"]
+[ext_resource type="Texture2D" uid="uid://bosy38wawtsxk" path="res://assets/player/idle/player_idle_poison.png" id="17_iiidt"]
 [ext_resource type="PackedScene" uid="uid://bgrsc2c1evvc" path="res://ui/Menus/StatMenu/StatMenu.tscn" id="18_64xpu"]
-[ext_resource type="Texture2D" uid="uid://cpygh4ernykqn" path="res://assets/player/run/player_run_nature.png" id="18_ymbkg"]
+[ext_resource type="Texture2D" uid="uid://cuchhaswdjqpm" path="res://assets/player/run/player_run_nature.png" id="18_ymbkg"]
 [ext_resource type="PackedScene" uid="uid://icxr385lyu0m" path="res://ui/WeaponQuickMenu/WeaponQuickMenu.tscn" id="19_es1ad"]
 [ext_resource type="Script" path="res://entities/player/UpgradeHandler.gd" id="19_vrp6f"]
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="20_by5m7"]
-[ext_resource type="Texture2D" uid="uid://g4nbbeiv5ywy" path="res://assets/player/run/player_run_poison.png" id="21_pp8t4"]
+[ext_resource type="Texture2D" uid="uid://c0yi01saurypx" path="res://assets/player/run/player_run_poison.png" id="21_pp8t4"]
 [ext_resource type="Script" path="res://util/elementalSystem/elementHandler.gd" id="27_otbv3"]
 [ext_resource type="Resource" uid="uid://cohghjy661fxt" path="res://data/resources/projectile_configurations/test_projectile_config.tres" id="33_px7pt"]
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="34_q5n5e"]
@@ -594,12 +594,6 @@ _data = {
 "hit_effect": SubResource("Animation_pivfd")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trlqq"]
-bg_color = Color(0, 0, 0, 0.439216)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7034h"]
-bg_color = Color(0.909804, 0.909804, 0.909804, 1)
-
 [node name="Player" type="CharacterBody2D"]
 z_index = 5
 y_sort_enabled = true
@@ -664,18 +658,6 @@ elements = Array[Resource("res://data/models/element.gd")]([ExtResource("15_ael2
 
 [node name="ElevatorNode" type="Node" parent="."]
 script = ExtResource("9_ttmhv")
-
-[node name="ProgressBar" type="ProgressBar" parent="."]
-visible = false
-z_index = 6
-offset_left = -24.0
-offset_top = -58.0
-offset_right = 24.0
-offset_bottom = -54.0
-theme_override_styles/background = SubResource("StyleBoxFlat_trlqq")
-theme_override_styles/fill = SubResource("StyleBoxFlat_7034h")
-value = 50.0
-show_percentage = false
 
 [node name="StatMenu" parent="." instance=ExtResource("18_64xpu")]
 

@@ -22,7 +22,7 @@ func _input(event):
 	if currently_open:
 		if event.is_action_pressed("ui_cancel") || event.is_action_pressed(currently_open.input):
 			close_current()
-	elif event.is_action_pressed("openWeaponry"):
+	elif event.is_action_pressed("openWeaponry") and !weapon_handler.weapons.is_empty():
 		if !get_tree().paused:
 			get_tree().paused = true
 			currently_open = _weapon_dialogue
