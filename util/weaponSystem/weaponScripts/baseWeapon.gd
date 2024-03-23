@@ -98,6 +98,7 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 	var base_dmg : float = calc_total_scale_dmg(scaling)
 	if !is_on_cooldown:
 		var sprite = get_node(weapon.name + "/AnimatedSprite2D")
+		var audio_player = get_node(weapon.name + "/AudioStreamPlayer")
 		
 		# flip weapon sprite if necessary before attacking
 		if (weapon.name == "Sword" || weapon.name == "Axe"):
@@ -108,9 +109,9 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 			else:
 				sprite.flip_v = true
 				sprite.play("hit")
-		
-		var audio_player = get_node(weapon.name + "/AudioStreamPlayer")
-		audio_player.stream = shot_sound
+		elif (weapon.name == "Bow"):
+			audio_player.stream = shot_sound
+					
 		audio_player.play()
 		
 		# Perform an attack

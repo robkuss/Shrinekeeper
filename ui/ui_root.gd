@@ -8,9 +8,6 @@ var currently_open: Control
 var entities: Array[Control] = []
 
 
-
-
-
 func load():
 	weapon_handler = get_tree().get_first_node_in_group("Player").find_child("WeaponHandler")
 	element_handler = get_tree().get_first_node_in_group("Player").find_child("ElementHandler")
