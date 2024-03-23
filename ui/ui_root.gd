@@ -6,6 +6,7 @@ var element_handler : ElementHandler
 var _weapon_dialogue: WeaponDialogue
 var currently_open: Control
 var entities: Array[Control] = []
+var _esc_menu: EscMenu
 
 
 
@@ -14,6 +15,8 @@ var entities: Array[Control] = []
 func load():
 	weapon_handler = get_tree().get_first_node_in_group("Player").find_child("WeaponHandler")
 	element_handler = get_tree().get_first_node_in_group("Player").find_child("ElementHandler")
+	_esc_menu = load("res://ui/Menus/EscMenu/EscMenu.tscn").instantiate()
+	add_child(_esc_menu)
 	
 	_weapon_dialogue = weapon_dialogue_scene.instantiate()
 	_weapon_dialogue.hide()
@@ -30,6 +33,11 @@ func _input(event):
 			get_tree().paused = true
 			currently_open = _weapon_dialogue
 			currently_open.open(weapon_handler, element_handler)
+	elif event.is_action_pressed("ui_cancel"):
+		if !get_tree().paused:
+			get_tree().paused = true
+			currently_open = _esc_menu
+			currently_open.open()
 
 
 func close_current():

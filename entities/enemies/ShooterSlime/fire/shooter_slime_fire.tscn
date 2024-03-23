@@ -29,6 +29,8 @@ projectile_count = 1
 angle = 0.0
 spawn_distance = 0.0
 name = "test_projectile"
+damage = 0.0
+speed = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rjfo4"]
 radius = 15.5242

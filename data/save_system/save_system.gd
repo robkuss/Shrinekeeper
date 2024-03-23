@@ -86,5 +86,4 @@ func unlock_weapon(weapon_name: String):
 		"Axe":
 			current_save.unlocked_weapons[3] = true
 		"MagicStaff":
-			current_save.unlocked_weapons[4] = true
-	
+			current_save.unlocked_weapons[4] = true	
