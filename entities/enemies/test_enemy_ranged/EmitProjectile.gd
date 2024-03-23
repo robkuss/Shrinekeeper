@@ -21,7 +21,6 @@ signal shoot
 #}
 @export var test_projectile : projectile_config
 @export var projectile_configs : Array[projectile_config] = []
-var sub_root : Node
 #@onready var 
 var test_projectiles : Dictionary
 var projectile = "test_projectile"
@@ -29,13 +28,6 @@ var projectile = "test_projectile"
 func _ready():
 	timer.timeout.connect(timer.stop)
 	create_dictionary()
-	sub_root = get_tree().root.get_node("Main/Dungeon")
-	if sub_root == null:
-		sub_root = get_tree().root.get_node("Main/Hubworld")
-	else:
-		sub_root = (sub_root as Dungeon).current_room
-	if sub_root == null:
-		sub_root = get_parent()
 	#insert_key_in_dictionary(test_projectile)
 
 func insert_key_in_dictionary(projectile_conf : projectile_config):# will change dictionary to array
@@ -94,6 +86,7 @@ func spawn_singular(projectile_conf : projectile_config, direction : Vector2, or
 		if projectile_node.has_method("set_origin"):
 			projectile_node.set_origin(origin)
 		#get_node("../../../").add_child(projectile_node)#TODO: better solutions
+		var sub_root = get_tree().root.get_node("Main/Dungeon").current_room if get_tree().root.get_node("Main/Dungeon") else get_parent().get_parent()
 		sub_root.add_child(projectile_node)
 		projectiles.append(projectile_node)
 		print("Test: ",global_position)
@@ -141,6 +134,7 @@ func spawn_circle(projectile_conf : projectile_config, origin : Node2D = null):
 		if projectile_node.has_method("set_origin"):
 			projectile_node.set_origin(origin)
 		#get_node("../../../").add_child(projectile_node)#TODO: better solutions
+		var sub_root = get_tree().root.get_node("Main/Dungeon").current_room if get_tree().root.get_node("Main/Dungeon") else get_parent().get_parent()
 		sub_root.add_child(projectile_node)
 		projectiles.append(projectile_node)
 	return projectiles

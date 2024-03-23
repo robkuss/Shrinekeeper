@@ -1,19 +1,19 @@
 [gd_scene load_steps=15 format=3 uid="uid://bioudpu137yal"]
 
-[ext_resource type="Texture2D" uid="uid://ckfchl6dnlgiw" path="res://assets/ui/EmptyMenuBackGround.png" id="1_jupbw"]
+[ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="1_jupbw"]
 [ext_resource type="Script" path="res://ui/Menus/DungeonEnterMenu/DungeonEnterMenu.gd" id="1_ybokr"]
-[ext_resource type="Resource" uid="uid://biwatvdljr3sk" path="res://data/resources/dungeonSettings/test_dungeon.tres" id="2_ar0kc"]
-[ext_resource type="Texture2D" uid="uid://bal833y8kofcv" path="res://assets/ui/HeaderBackground.png" id="2_f3fqt"]
+[ext_resource type="Resource" path="res://data/resources/dungeonSettings/tutorial_dungeon.tres" id="2_518yp"]
+[ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="2_f3fqt"]
 [ext_resource type="Resource" uid="uid://heurv62uptvc" path="res://data/resources/dungeonSettings/river_dungeon.tres" id="3_6f3hh"]
 [ext_resource type="PackedScene" uid="uid://ivqxchx60j4j" path="res://ui/UserInput/text_input.tscn" id="3_rnl37"]
 [ext_resource type="Resource" uid="uid://b637bgnpqtgpr" path="res://data/resources/dungeonSettings/forest_dungeon.tres" id="4_bxo7f"]
-[ext_resource type="FontFile" uid="uid://d0lfimtcihobq" path="res://assets/fonts/m5x7.ttf" id="4_l5y0p"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="4_l5y0p"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="5_en51l"]
 [ext_resource type="Resource" uid="uid://dujhhupfwwedq" path="res://data/resources/dungeonSettings/swamp_dungeon.tres" id="5_nyl1p"]
 [ext_resource type="PackedScene" uid="uid://x0prm3gxsa07" path="res://ui/arrow_button.tscn" id="5_qpcqr"]
 [ext_resource type="Resource" uid="uid://xgwgjap0u0rs" path="res://data/resources/dungeonSettings/cliff_dungeon.tres" id="6_8gwom"]
 [ext_resource type="Resource" uid="uid://lmwdkg62qw0u" path="res://data/resources/dungeonSettings/volcano_dungeon.tres" id="7_7hu7g"]
-[ext_resource type="Texture2D" uid="uid://d15vqxgp8ftc4" path="res://assets/Tiles/Previews/WIPPreview.png" id="12_ag68h"]
+[ext_resource type="Texture2D" uid="uid://cpyww85jq2vhi" path="res://assets/Tiles/Previews/WIPPreview.png" id="12_ag68h"]
 
 [node name="CanvasLayer" type="CanvasLayer"]
 
@@ -22,7 +22,7 @@ process_mode = 3
 z_index = 10
 position = Vector2(320, 180)
 script = ExtResource("1_ybokr")
-dungeon_settings = Array[Resource("res://data/models/dungeonSettings.gd")]([ExtResource("2_r0c76"), ExtResource("3_6f3hh"), ExtResource("4_bxo7f"), ExtResource("5_nyl1p"), ExtResource("6_8gwom"), ExtResource("7_7hu7g")])
+dungeon_settings = Array[Resource("res://data/models/dungeonSettings.gd")]([ExtResource("2_518yp"), ExtResource("3_6f3hh"), ExtResource("4_bxo7f"), ExtResource("5_nyl1p"), ExtResource("6_8gwom"), ExtResource("7_7hu7g")])
 
 [node name="Background" type="TextureRect" parent="DungeonEnterMenu"]
 texture_filter = 1

@@ -14,12 +14,6 @@ var small_button_sound = load("res://sounds/ui/small_button.wav")
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	# lock all dungeons except Test and River Dungeon
-	#for settings in dungeon_settings:
-	#	if (settings.dungeon_name != "Test Dungeon" && settings.dungeon_name != "River Dungeon"):
-	#		settings.set_locked(true)
-	#	else:
-	#		settings.set_locked(false)
 	ui_audio_player = get_parent().get_parent().get_node("UIAudioPlayer")
 	load_save_data()
 	cur_index = 0

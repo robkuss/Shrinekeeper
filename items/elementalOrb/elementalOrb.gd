@@ -1,6 +1,8 @@
 extends Node2D
 class_name  ElementalOrb
 @export var type: Elements.ElementType
+var move_to_player = false
+@onready var player : Player = get_tree().get_first_node_in_group("Player")
 
 func _ready():
 	match type:
@@ -19,8 +21,12 @@ func _ready():
 		_:
 			$AnimatedSprite2D.play("default")
 	$AnimationPlayer.play("default")
+	await get_tree().create_timer(0.5).timeout
+	move_to_player = true
 
-
+func _process(delta):
+	if move_to_player:
+		position = position.lerp(player.position, delta * 5)
 func _on_area_2d_body_entered(body):
 	if body.name == "Player" && body.has_method("collect_element_orb"):
 		body.collect_element_orb(type)

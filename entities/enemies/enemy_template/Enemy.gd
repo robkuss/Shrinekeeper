@@ -9,7 +9,7 @@ class_name Enemy
 @export var attack_speed: float = 1.0
 @export var attack_range: float = 200.0;
 @export_category("DropChance")
-@export_range(0.0, 1.0) var element_dc: float = 1
+@export_range(0.0, 1.0) var element_dc: float = 0.5
 @export_range(0.0, 1.0) var heart_dc: float
 @onready var element_handler: ElementHandler = %ElementHandler
 @onready var dungeon: Dungeon = get_tree().root.get_node("Main/Dungeon")
