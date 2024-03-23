@@ -113,10 +113,10 @@ func spawn_circle(projectile_conf : projectile_config, origin : Node2D = null):
 	var new_direction : Vector2
 	var count = projectile_conf.projectile_count
 	var degree = 360.0 / count
-	var speed = test_projectiles[projectile].speed
-	var damage = test_projectiles[projectile].damage
+	var speed = projectile_conf.speed
+	var damage = projectile_conf.damage
 
-	
+	direction = direction.rotated(randf() * PI)
 	for i in range(count):
 		new_direction = get_new_direction(direction, count, degree, i)#direction.rotated(deg_to_rad(degree))
 		projectile_node = projectile_conf.projectile_scene.instantiate()

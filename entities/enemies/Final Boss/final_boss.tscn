@@ -1483,6 +1483,8 @@ one_shot = true
 [node name="ElementShot" type="Node" parent="StateMachine"]
 script = ExtResource("10_u6ick")
 
+[node name="ShotTimer" type="Timer" parent="StateMachine/ElementShot"]
+
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]

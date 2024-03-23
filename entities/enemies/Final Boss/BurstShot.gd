@@ -4,6 +4,7 @@ extends State
 @onready var emiter : ProjectileEmiter = $"../../ProjectileEmiter" as ProjectileEmiter
 @onready var element_handler : ElementHandler = %ElementHandler
 @export var burst : int = 3
+@export var max_attacks = 6
 var shot_counter : int = 0
 var num_attacks : int
 var player_direction : Vector2
@@ -14,9 +15,8 @@ func _ready():
 	timer.timeout.connect(_on_timeout)
 
 func enter():
-	num_attacks = randi_range(3, 6)
+	num_attacks = randi_range(3, max_attacks)
 	print("About to fire")
-	pass
 	
 func update():
 	if timer.is_stopped():
@@ -33,7 +33,6 @@ func exit():
 	#called when State is exited
 	get_parent().current_attack_count += 1
 	get_parent().attack_timer.start(get_parent().time_till_attack)
-	pass
 	
 func setup_projectile(projectiles):
 	for projectile in projectiles: 

@@ -3,7 +3,7 @@ var attack_is_ready: bool = false
 var element_changed: bool = false
 var rage_mode: bool = false
 var just_spawned = false
-@export var change_attack_count: int = 1
+@export var change_attack_count: int = 2
 @export var spawn_timer : float = 15
 @export var low_health_value: float = 0.33
 @export var time_till_attack: int = 2
@@ -37,7 +37,7 @@ func setup():
 	state_to_state_table = {
 		$Roaming: {
 			"burst_attack_ready" : $BurstShot,
-			#"element_attack_ready" : $ElementShot,
+			"element_attack_ready" : $ElementShot,
 			"attack_count_reached" : $ChangeElement,
 			#"spawn_is_ready" : $SpawnEnemy,
 			"enemy_is_low" : $ChangeRageMode	
