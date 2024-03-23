@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=43 format=3 uid="uid://dm1it856r7ue3"]
+[gd_resource type="TileSet" load_steps=45 format=3 uid="uid://dm1it856r7ue3"]
 
 [ext_resource type="Texture2D" uid="uid://cer4032dfncyb" path="res://assets/Tiles/CaveTiles/Dirt.png" id="1_5vcdi"]
 [ext_resource type="Texture2D" uid="uid://d0eohqs6ekdmg" path="res://assets/Tiles/CaveTiles/DirtGrassTransition2.png" id="2_6vxqg"]
@@ -8,19 +8,20 @@
 [ext_resource type="Texture2D" uid="uid://og7n3vdchaq1" path="res://assets/Tiles/CaveTiles/Grass.png" id="5_0eulv"]
 [ext_resource type="Texture2D" uid="uid://b1assmk1fr1n7" path="res://assets/buildings/weapon_shop.png" id="5_6w42e"]
 [ext_resource type="Texture2D" uid="uid://crklkav2rv7d3" path="res://assets/Tiles/CaveTiles/RockTransitions.png" id="6_4mrce"]
-[ext_resource type="Texture2D" uid="uid://sixlra2w3xui" path="res://assets/Tiles/ForestTiles/SpruceTrees.png" id="6_jxba6"]
-[ext_resource type="Texture2D" uid="uid://dp5fit06vtybg" path="res://assets/Tiles/ForestTiles/ForestTiles.png" id="7_jfvt2"]
-[ext_resource type="Texture2D" uid="uid://dpvgia1w48i5n" path="res://assets/Tiles/ForestTiles/Mushroom2.png" id="7_r4kce"]
-[ext_resource type="Texture2D" uid="uid://bvl5kfilrsqew" path="res://assets/Tiles/ForestTiles/Mushroom.png" id="8_25ayi"]
-[ext_resource type="Texture2D" uid="uid://kfci0kydsx0k" path="res://assets/Tiles/ForestTiles/Stones.png" id="8_j37rd"]
-[ext_resource type="Texture2D" uid="uid://bcfx287rdrjbt" path="res://assets/Tiles/VolcanoTiles/Stalagmite.png" id="9_4j0up"]
-[ext_resource type="Texture2D" uid="uid://df2mkv4nvxek0" path="res://assets/Tiles/RiverTiles/RiverTiles.png" id="9_c6dxt"]
-[ext_resource type="Texture2D" uid="uid://2lgw5psb2l8w" path="res://assets/Tiles/VolcanoTiles/Holes.png" id="10_8jenk"]
-[ext_resource type="Texture2D" uid="uid://cq21v2dmm40j" path="res://assets/Tiles/RiverTiles/Tree.png" id="10_sjo1b"]
-[ext_resource type="Texture2D" uid="uid://j8tqsyaxw8rl" path="res://assets/Tiles/SwampTiles/SwampTiles.png" id="11_53dev"]
-[ext_resource type="Texture2D" uid="uid://dsvo8a8y3w5gr" path="res://assets/objects/Elemental/ElementExplanationBoards.png" id="11_uafj3"]
-[ext_resource type="Texture2D" uid="uid://8ei4f87ew06e" path="res://assets/Tiles/SwampTiles/DeadTree.png" id="12_dgxtf"]
-[ext_resource type="Texture2D" uid="uid://cgopmys2neenb" path="res://assets/Tiles/CliffTiles/cliff_faces.png" id="14_pwd6y"]
+[ext_resource type="Texture2D" uid="uid://bi2pomw7sh0ro" path="res://assets/Tiles/ForestTiles/SpruceTrees.png" id="6_jxba6"]
+[ext_resource type="Texture2D" uid="uid://d05i0mqooorov" path="res://assets/Tiles/ForestTiles/ForestTiles.png" id="7_jfvt2"]
+[ext_resource type="Texture2D" uid="uid://cfj44ngork8h3" path="res://assets/Tiles/ForestTiles/Mushroom2.png" id="7_r4kce"]
+[ext_resource type="Texture2D" uid="uid://b45heym6rsyic" path="res://assets/Tiles/ForestTiles/Mushroom.png" id="8_25ayi"]
+[ext_resource type="Texture2D" uid="uid://cp0a1gu62ry16" path="res://assets/Tiles/ForestTiles/Stones.png" id="8_j37rd"]
+[ext_resource type="Texture2D" uid="uid://cd0u1tc6qnntd" path="res://assets/Tiles/VolcanoTiles/Stalagmite.png" id="9_4j0up"]
+[ext_resource type="Texture2D" uid="uid://bkqopt1skjx5g" path="res://assets/Tiles/RiverTiles/RiverTiles.png" id="9_c6dxt"]
+[ext_resource type="Texture2D" uid="uid://btq0toaxgsr0l" path="res://assets/Tiles/VolcanoTiles/Holes.png" id="10_8jenk"]
+[ext_resource type="Texture2D" uid="uid://bhopi1uoymaay" path="res://assets/Tiles/RiverTiles/Tree.png" id="10_sjo1b"]
+[ext_resource type="Texture2D" uid="uid://bqimakpseh0el" path="res://assets/Tiles/SwampTiles/SwampTiles.png" id="11_53dev"]
+[ext_resource type="Texture2D" uid="uid://v81wgcswsp2g" path="res://assets/objects/Elemental/ElementExplanationBoards.png" id="11_uafj3"]
+[ext_resource type="Texture2D" uid="uid://e2m4kinoelmv" path="res://assets/Tiles/SwampTiles/DeadTree.png" id="12_dgxtf"]
+[ext_resource type="Texture2D" uid="uid://d2gd8vnfpm017" path="res://assets/Tiles/CliffTiles/cliff_faces.png" id="14_pwd6y"]
+[ext_resource type="Texture2D" uid="uid://diusvyuevrbsi" path="res://assets/buildings/weapon_shop_with_shopkeeper.png" id="15_2s2r0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j01y4"]
 texture = ExtResource("1_5vcdi")
@@ -843,6 +844,21 @@ texture_region_size = Vector2i(32, 32)
 3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, 16, 16, 16, 16, -16, 0, -16)
 3:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 3:0/0/physics_layer_1/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_axf5a"]
+texture = ExtResource("15_2s2r0")
+texture_region_size = Vector2i(160, 128)
+0:0/animation_columns = 2
+0:0/animation_speed = 2.0
+0:0/animation_frame_0/duration = 1.0
+0:0/animation_frame_1/duration = 1.0
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 16)
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, -16, -80, 48, 80, 48, 80, -16)
+0:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_1/angular_velocity = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aryru"]
 texture = ExtResource("5_0eulv")
@@ -2008,3 +2024,4 @@ sources/17 = SubResource("TileSetAtlasSource_dtab6")
 sources/18 = SubResource("TileSetAtlasSource_6q236")
 sources/19 = SubResource("TileSetAtlasSource_k1tpk")
 sources/20 = SubResource("TileSetAtlasSource_megco")
+sources/22 = SubResource("TileSetAtlasSource_axf5a")
