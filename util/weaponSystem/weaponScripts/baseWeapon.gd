@@ -36,6 +36,7 @@ func _ready():
 func _process(delta):
 	var sprite = get_node(weapon.name + "/AnimatedSprite2D")
 	if (sprite.animation == "hit" && !sprite.is_playing()):
+		sprite.flip_v = false
 		sprite.play("idle")
 	elif (sprite.animation == "charge"):
 		if (sprite.frame != frame):
@@ -61,6 +62,8 @@ func set_framerates(sprite_frames: SpriteFrames):
 	# set animation framerates
 	sprite_frames.set_animation_speed("idle", 12)
 	sprite_frames.set_animation_speed("hit", 18)
+	if (sprite_frames.has_animation("hit_flipped")):
+		sprite_frames.set_animation_speed("hit_flipped", 18)
 	if (sprite_frames.has_animation("charge")):
 		sprite_frames.set_animation_speed("charge", 8)
 
@@ -88,7 +91,16 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 	var base_dmg : float = calc_total_scale_dmg(scaling)
 	if !is_on_cooldown:
 		var sprite = get_node(weapon.name + "/AnimatedSprite2D")
-		sprite.play("hit")
+		
+		# flip weapon sprite if necessary before attacking
+		if (weapon.name == "Sword" || weapon.name == "Axe"):
+			var weapon_node = get_parent()._get_active_weapon_node()
+			if (abs(weapon_node.global_rotation) < PI / 2):
+				sprite.flip_v = false
+				sprite.play("hit")
+			else:
+				sprite.flip_v = true
+				sprite.play("hit")
 		
 		var audio_player = get_node(weapon.name + "/AudioStreamPlayer")
 		audio_player.play()

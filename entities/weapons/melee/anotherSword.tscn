@@ -63,8 +63,6 @@ z_index = 1
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_24fo0")
 animation = &"hit"
-frame = 3
-frame_progress = 1.0
 
 [node name="Hitbox" type="Area2D" parent="." groups=["WeaponHitbox"]]
 unique_name_in_owner = true
