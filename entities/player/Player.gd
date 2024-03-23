@@ -71,6 +71,7 @@ var dash_blocked = false
 @onready var current_sprite : Texture2D = neutral_img
 
 signal attack
+signal charge
 signal interact
 signal taking_damage(dmg:float)
 
