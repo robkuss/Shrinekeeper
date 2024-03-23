@@ -5,7 +5,8 @@ var is_in_state: bool = false
 func enter():
 	is_in_state = true
 	animated_sprite.play("attack")
-	
+	await get_tree().create_timer(0.2).timeout
+	attack()
 	
 func update():
 	#called every frame
@@ -19,8 +20,8 @@ func attack():
 	if is_in_state:
 		var dir = (player.position - enemy.position).normalized()
 		emiter.shoot_projectile("on_hit_shot", dir)
-	get_parent().just_got_hit = false
+	
 		
 
 func _on_animated_sprite_2d_animation_finished():
-	attack()
+	get_parent().just_got_hit = false
