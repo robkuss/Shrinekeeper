@@ -16,6 +16,7 @@ func _on_continue_pressed():
 func _on_new_game_pressed():
 	var sure: AreYouSureMenu = load("res://ui/AreYouSureWindow/are_you_sure.tscn").instantiate()
 	sure.accepted.connect(new_game)
+	sure.text = "If You proceed all of your progress will be deleted!"
 	add_child(sure)
 
 

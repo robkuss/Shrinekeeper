@@ -336,11 +336,11 @@ shape = SubResource("CircleShape2D_clhal")
 script = ExtResource("8_wyj28")
 enemy = NodePath("..")
 
+[node name="RangedAttack" type="Node" parent="StateMachine"]
+script = ExtResource("9_3dpdp")
+
 [node name="Strafe" type="Node" parent="StateMachine"]
 script = ExtResource("10_dcupy")
-
-[node name="RangedAttack" type="Node" parent="StateMachine/Strafe"]
-script = ExtResource("9_3dpdp")
 
 [node name="KeepDistance" type="Node" parent="StateMachine"]
 script = ExtResource("11_5pyqr")
