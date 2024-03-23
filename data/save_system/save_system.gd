@@ -64,7 +64,10 @@ func load_game():
 		get_all_cleared_dungeons()
 		get_unlocked_dungeons()
 		set_unlocked_weapons()
-
+		
+static func delete_save():
+	DirAccess.remove_absolute("user://save_file.tres")
+	
 func _on_stat_upgrade(index: int, value : float):
 	save_game()
 	

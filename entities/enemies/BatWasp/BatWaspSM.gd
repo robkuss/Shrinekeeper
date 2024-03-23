@@ -3,6 +3,7 @@ extends StateMachine
 var has_just_shot : bool = false
 var idle_timer: Timer
 var _idle_time_over: bool = true
+var dash_over : bool = true
 
 func _ready():
 	super._ready()
@@ -22,11 +23,14 @@ func setup():
 	},
 	$Range_Attack : {
 		"is_close" : $Keep_Distance,
-		"just_shot" : $Idle
+		"just_shot" : $Dash
 	},
 	$Idle : {
 		"is_close" : $Keep_Distance,
 		"idle_time_over" : $Range_Attack
+	},
+	$Dash : {
+		"dash_is_over" : $Idle
 	}
 		
 }
@@ -55,6 +59,9 @@ func get_range():
 func timer_over():
 	has_just_shot = false
 	_idle_time_over = true
+
+func dash_is_over() -> bool:
+	return dash_over
 	
 func _on_projectile_emiter_shoot():
 	idle_timer.start()

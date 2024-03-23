@@ -5,7 +5,7 @@ var is_hovered: bool = false
 var is_selected: bool = false
 var is_active: bool = true
 var is_owned: bool = true
-@onready var save_system: SaveSystem = get_tree().root.get_child(0).find_child("SaveSystem")
+@onready var save_system: SaveSystem = get_tree().get_first_node_in_group("SaveSystem")
 
 signal selected(shop_slot: ShopSlot)
 signal unselected(shop_slot: ShopSlot)
