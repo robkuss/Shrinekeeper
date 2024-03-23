@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsbd4k8dfvjwc"]
+
+[ext_resource type="Script" path="res://entities/player/projectiles/magic_projectile.gd" id="1_ednsx"]
+[ext_resource type="SpriteFrames" uid="uid://dyny00pe30my1" path="res://entities/player/projectiles/element_projectiles_sf.tres" id="2_1vaoe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1nsau"]
+radius = 17.0
+
+[node name="magic_projectile" type="Node2D"]
+script = ExtResource("1_ednsx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_1vaoe")
+animation = &"neutral"
+frame_progress = 0.677998
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CircleShape2D_1nsau")

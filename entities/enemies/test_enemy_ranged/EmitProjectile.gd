@@ -20,13 +20,22 @@ signal shoot
 #	}
 #}
 @export var test_projectile : projectile_config
-@export var projectile_configs : Array[projectile_config]
+@export var projectile_configs : Array[projectile_config] = []
+var sub_root : Node
+#@onready var 
 var test_projectiles : Dictionary
 var projectile = "test_projectile"
 
 func _ready():
 	timer.timeout.connect(timer.stop)
 	create_dictionary()
+	sub_root = get_tree().root.get_node("Main/Dungeon")
+	if sub_root == null:
+		sub_root = get_tree().root.get_node("Main/Hubworld")
+	else:
+		sub_root = (sub_root as Dungeon).current_room
+	if sub_root == null:
+		sub_root = get_parent()
 	#insert_key_in_dictionary(test_projectile)
 
 func insert_key_in_dictionary(projectile_conf : projectile_config):# will change dictionary to array
@@ -41,8 +50,7 @@ func create_dictionary():
 	for conf in projectile_configs:
 		insert_key_in_dictionary(conf)
 
-func shoot_projectile(projectile_name : String, direction : Vector2) :
-	
+func shoot_projectile(projectile_name : String, direction : Vector2, origin : Node2D = null) :
 	if test_projectiles.has(projectile_name):
 		var projectile_conf : projectile_config = test_projectiles[projectile_name]
 		if timer.is_stopped():
@@ -50,18 +58,21 @@ func shoot_projectile(projectile_name : String, direction : Vector2) :
 			print(projectile_conf.name)
 			timer.start(1 / projectile_conf.fire_rate)
 			if projectile_conf.fire_mode == projectile_config.FireModes.SINGLE:
-				spawn_singular(projectile_conf, direction)
+				return spawn_singular(projectile_conf, direction, origin)
 			if projectile_conf.fire_mode == projectile_config.FireModes.BURST:
-				spawn_burst(projectile_conf, direction)
+				return spawn_burst(projectile_conf, direction)
 			if projectile_conf.fire_mode == projectile_config.FireModes.CIRCLE:
-				spawn_circle(projectile_conf)
+				return spawn_circle(projectile_conf)
 		
 
-func spawn_singular(projectile_conf : projectile_config, direction : Vector2):
+func spawn_singular(projectile_conf : projectile_config, direction : Vector2, origin : Node2D = null):
+	var projectiles : Array[Node2D]
 	var projectile_node : Node2D
 	var new_direction : Vector2
 	var degree = projectile_conf.angle
 	var count = projectile_conf.projectile_count
+	var speed = projectile_conf.speed
+	var damage = projectile_conf.damage
 	#var tx = direction.x * cos(deg_to_rad(degree)) + direction.y * -sin(deg_to_rad(degree))
 	#var ty = direction.x * sin(deg_to_rad(degree)) + direction.y * cos(deg_to_rad(degree))
 	#direction = Vector2(tx, ty)
@@ -70,10 +81,23 @@ func spawn_singular(projectile_conf : projectile_config, direction : Vector2):
 	for i in range(count):
 		new_direction = get_new_direction(direction, count, degree, i)#direction.rotated(deg_to_rad(degree))
 		projectile_node = projectile_conf.projectile_scene.instantiate()
+		if projectile_conf.new_script != null:
+			projectile_node.set_script(projectile_conf.new_script)
+			projectile_node.set_process(true)
 		projectile_node.global_position = global_position + new_direction * projectile_conf.spawn_distance
 		if projectile_node.has_method("set_direction"):
 			projectile_node.set_direction(new_direction)
-		get_node("../../../").add_child(projectile_node)#TODO: better solutions
+		if projectile_node.has_method("set_speed") && speed != 0:
+			projectile_node.set_speed(speed)
+		if projectile_node.has_method("set_damage") && damage != 0:
+			projectile_node.set_damage(damage)
+		if projectile_node.has_method("set_origin"):
+			projectile_node.set_origin(origin)
+		#get_node("../../../").add_child(projectile_node)#TODO: better solutions
+		sub_root.add_child(projectile_node)
+		projectiles.append(projectile_node)
+		print("Test: ",global_position)
+	return projectiles
 		#get_tree().root.add_child(projectile_node) #Test for Emiter itself
 	
 func spawn_burst(projectile : projectile_config, direction : Vector2):## unfinished might scrap it
@@ -90,20 +114,37 @@ func spawn_burst(projectile : projectile_config, direction : Vector2):## unfinis
 #		get_tree().root.add_child(projectile_node)
 	pass
 	
-func spawn_circle(projectile_conf : projectile_config):
+func spawn_circle(projectile_conf : projectile_config, origin : Node2D = null):
+	var projectiles : Array[Node2D]
 	var projectile_node : Node2D
 	var direction = Vector2.RIGHT
 	var new_direction : Vector2
 	var count = projectile_conf.projectile_count
 	var degree = 360.0 / count
+	var speed = test_projectiles[projectile].speed
+	var damage = test_projectiles[projectile].damage
+
 	
 	for i in range(count):
 		new_direction = get_new_direction(direction, count, degree, i)#direction.rotated(deg_to_rad(degree))
 		projectile_node = projectile_conf.projectile_scene.instantiate()
-		projectile_node.global_position = global_position + new_direction * test_projectiles[projectile].spawn_distance
+		if projectile_conf.new_script != null:
+			projectile_node.set_script(projectile_conf.new_script)
+			projectile_node.set_process(true)
+		projectile_node.global_position = global_position + new_direction * projectile_conf.spawn_distance
 		if projectile_node.has_method("set_direction"):
 			projectile_node.set_direction(new_direction)
-		get_node("../../../").add_child(projectile_node)#TODO: better solutions
+		if projectile_node.has_method("set_speed") && speed != 0:
+			projectile_node.set_speed(speed)
+		if projectile_node.has_method("set_damage") && damage != 0:
+			projectile_node.set_damage(damage)
+		if projectile_node.has_method("set_origin"):
+			projectile_node.set_origin(origin)
+		#get_node("../../../").add_child(projectile_node)#TODO: better solutions
+		sub_root.add_child(projectile_node)
+		projectiles.append(projectile_node)
+	return projectiles
+		
 		#get_tree().root.add_child(projectile_node) #Test for Emiter itself
 	
 func get_new_direction(old_direction : Vector2, count : int, angle : float,index : int) -> Vector2:
@@ -117,6 +158,19 @@ func get_new_direction(old_direction : Vector2, count : int, angle : float,index
 	new_direction = old_direction.rotated(deg_to_rad(angle * (count - index)))
 	return new_direction
 
+
+func set_new_configs(projectile_name, speed, damage, angle, spawn_distance, count):
+	pass
+	
+func modify_configs(projectile_name, speed, damage, angle, spawn_distance, count):
+	if test_projectiles.has(projectile_name):
+		var projectile_conf : projectile_config = test_projectiles[projectile_name]
+		projectile_conf.projectile_count += count
+		projectile_conf.angle += angle
+		projectile_conf.damage += damage
+		projectile_conf.speed += speed
+	pass
+	
 #func _process(delta):#debug code
 #	if Input.is_action_just_pressed("ui_accept"):
 #		shoot_projectile(projectile, get_local_mouse_position().normalized())

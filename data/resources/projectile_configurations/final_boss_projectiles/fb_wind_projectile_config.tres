@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://d2hln8owct5kw"]
+
+[ext_resource type="PackedScene" uid="uid://ccvjrayd8ah7a" path="res://entities/enemies/Final Boss/projectiles/fb_projectile.tscn" id="1_ihwjt"]
+[ext_resource type="Script" path="res://data/models/projectile_config.gd" id="2_dcu68"]
+
+[resource]
+script = ExtResource("2_dcu68")
+projectile_scene = ExtResource("1_ihwjt")
+fire_mode = 2
+fire_rate = 1.0
+projectile_count = 6
+angle = 20.0
+spawn_distance = 50.0
+name = "wind"
+damage = 50.0
+speed = 50.0

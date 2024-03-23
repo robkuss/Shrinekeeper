@@ -55,6 +55,7 @@ func _on_btn_pressed():
 	for item in items:
 		item_handler.unequip_item(item.item)
 	item_handler.reset_bonus_stats()
+	player.reset_temp_stats()
 	dungeon.queue_free()
 	$AnimationPlayer.play("fade_out")
 		

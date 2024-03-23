@@ -82,6 +82,7 @@ var current_element_string : String
 
 func _ready():
 	$ItemHandler.item_equipped.connect(update_stats)
+	$ItemHandler.item_unequipped.connect(_on_item_unequip)
 	$PermUpgradeHandler.stat_upgraded.connect(_on_stat_upgrade)
 	$PermUpgradeHandler.stats_upgraded.connect(_on_stats_upgrade)
 	%AnimatedSprite2D.connect("frame_changed", _change_walk_sound)
@@ -98,7 +99,7 @@ func _physics_process(delta):
 		
 	if Input.is_action_just_released("attack"):
 		if ($WeaponHandler.active_weapon.name == "Bow"):
-			attack.emit(stats_array.slice(1,3), stats_array[5])
+			attack.emit(stats_array.slice(1,4), stats_array[5])
 	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
 	var direction_ud = Input.get_axis("ui_up", "ui_down")
@@ -200,7 +201,8 @@ func take_damage(dmg : float, temp_handler: ElementHandler):
 		game_over()
 		print("I guess I died")
 		
-func update_stats(item : InRunItem):
+func update_stats(inv_item : ItemHandler.InventoryItem):
+	var item = inv_item.item
 	var item_stats : Array[Stat] = item.stats
 	print("Collected: ", item.item_name,"With Stat: ",item.stats)
 	for stat in item_stats:
@@ -211,8 +213,18 @@ func update_stats(item : InRunItem):
 		print("Enhanced ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
 		
 
+func _on_item_unequip(item : InRunItem):
+	print("Unequiped Item: ", item.item_name)
+	var item_stats : Array[Stat] = item.stats
+	for stat in item_stats:
+		var index = stat_index_dict[stat.stat_type]
+		print("Old Value: ", stats_array[index])
+		stats_array[index] -= stat.value
+		print("New Value: ", stats_array[index])
+		print("Changed ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
+
 func reset_temp_stats():
-	health = stats_array[0]
+	apply_perm_upgrades()
 	
 func reset_elements():
 	print("remove all elements")

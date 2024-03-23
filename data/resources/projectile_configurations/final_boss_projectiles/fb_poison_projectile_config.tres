@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://bqcoi5pi22lcs"]
+
+[ext_resource type="PackedScene" uid="uid://ccvjrayd8ah7a" path="res://entities/enemies/Final Boss/projectiles/fb_projectile.tscn" id="1_ulxby"]
+[ext_resource type="Script" path="res://data/models/projectile_config.gd" id="2_hgiqn"]
+
+[resource]
+script = ExtResource("2_hgiqn")
+projectile_scene = ExtResource("1_ulxby")
+fire_mode = 0
+fire_rate = 1.0
+projectile_count = 3
+angle = 90.0
+spawn_distance = 50.0
+name = "poison"
+damage = 50.0
+speed = 50.0

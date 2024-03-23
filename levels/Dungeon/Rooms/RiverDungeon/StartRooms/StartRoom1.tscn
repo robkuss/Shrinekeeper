@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_y7w0g"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_2rdud"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_7srud"]
-[ext_resource type="PackedScene" uid="uid://dq0ppxt3omfdk" path="res://entities/enemies/BatWasp/fire/bat_wasp_fire.tscn" id="4_glorf"]
+[ext_resource type="PackedScene" uid="uid://c15v147yu1css" path="res://entities/enemies/Final Boss/final_boss.tscn" id="4_xee6a"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -43,5 +43,5 @@ layer_3/tile_data = PackedInt32Array(262150, 196619, 0, 327686, 196619, 1, 26215
 
 [node name="EnemyGoal" parent="." instance=ExtResource("3_7srud")]
 
-[node name="Enemy" parent="." instance=ExtResource("4_glorf")]
-position = Vector2(125, 193)
+[node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_xee6a")]
+position = Vector2(109, 143)

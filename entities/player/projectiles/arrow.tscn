@@ -1,0 +1,93 @@
+[gd_scene load_steps=12 format=3 uid="uid://clp6kyt6kke6m"]
+
+[ext_resource type="Script" path="res://entities/player/projectiles/arrow.gd" id="1_5nuv5"]
+[ext_resource type="Texture2D" uid="uid://bcm4a26kvevx5" path="res://assets/projectiles/arrow/arrow_neutral.png" id="1_iirkd"]
+[ext_resource type="Texture2D" uid="uid://dlgwdeadsy25h" path="res://assets/projectiles/arrow/arrow_electric.png" id="2_jg6qr"]
+[ext_resource type="Texture2D" uid="uid://dooalfem0akqg" path="res://assets/projectiles/arrow/arrow_fire.png" id="3_wf1lb"]
+[ext_resource type="Texture2D" uid="uid://bc21nv60fwnf4" path="res://assets/projectiles/arrow/arrow_ice.png" id="4_nkut0"]
+[ext_resource type="Texture2D" uid="uid://vhqlpnfkth78" path="res://assets/projectiles/arrow/arrow_nature.png" id="5_coa5t"]
+[ext_resource type="Texture2D" uid="uid://e6qvaa5o6qio" path="res://assets/projectiles/arrow/arrow_poison.png" id="6_a4flc"]
+[ext_resource type="Texture2D" uid="uid://msjoym18nwka" path="res://assets/projectiles/arrow/arrow_wind.png" id="7_fy30e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjd38"]
+atlas = ExtResource("2_jg6qr")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yfuly"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjd38")
+}],
+"loop": true,
+"name": &"electro",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_wf1lb")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_nkut0")
+}],
+"loop": true,
+"name": &"ice",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_coa5t")
+}],
+"loop": true,
+"name": &"nature",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_iirkd")
+}],
+"loop": true,
+"name": &"neutral",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_a4flc")
+}],
+"loop": true,
+"name": &"poison",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_fy30e")
+}],
+"loop": true,
+"name": &"wind",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxhud"]
+size = Vector2(21, 11.3333)
+
+[node name="arrow" type="Node2D"]
+z_index = 2
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_5nuv5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+rotation = 0.785398
+sprite_frames = SubResource("SpriteFrames_yfuly")
+animation = &"neutral"
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(0.5, -0.333333)
+shape = SubResource("RectangleShape2D_wxhud")

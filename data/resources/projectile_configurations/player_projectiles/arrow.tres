@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://cstwd3x55e0rw"]
+
+[ext_resource type="Script" path="res://data/models/projectile_config.gd" id="1_4iyyg"]
+[ext_resource type="PackedScene" uid="uid://clp6kyt6kke6m" path="res://entities/player/projectiles/arrow.tscn" id="1_06ahl"]
+
+[resource]
+script = ExtResource("1_4iyyg")
+projectile_scene = ExtResource("1_06ahl")
+fire_mode = 0
+fire_rate = 100.0
+projectile_count = 1
+angle = 10.0
+spawn_distance = 55.0
+name = "arrow"
+damage = 100.0
+speed = 500.0
