@@ -77,6 +77,7 @@ signal taking_damage(dmg:float)
 
 func _ready():
 	$ItemHandler.item_equipped.connect(update_stats)
+	$ItemHandler.item_unequipped.connect(_on_item_unequip)
 	$PermUpgradeHandler.stat_upgraded.connect(_on_stat_upgrade)
 	$PermUpgradeHandler.stats_upgraded.connect(_on_stats_upgrade)
 	position.x = 320
@@ -204,8 +205,18 @@ func update_stats(inv_item : ItemHandler.InventoryItem):
 		print("Enhanced ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
 		
 
+func _on_item_unequip(item : InRunItem):
+	print("Unequiped Item: ", item.item_name)
+	var item_stats : Array[Stat] = item.stats
+	for stat in item_stats:
+		var index = stat_index_dict[stat.stat_type]
+		print("Old Value: ", stats_array[index])
+		stats_array[index] -= stat.value
+		print("New Value: ", stats_array[index])
+		print("Changed ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
+
 func reset_temp_stats():
-	health = stats_array[0]
+	apply_perm_upgrades()
 	
 func reset_elements():
 	print("remove all elements")
