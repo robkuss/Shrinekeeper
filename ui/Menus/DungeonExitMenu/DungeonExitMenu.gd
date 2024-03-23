@@ -104,6 +104,7 @@ func _on_button_pressed():
 	for item in items:
 		item_handler.unequip_item(item.item)
 	item_handler.reset_bonus_stats()
+	player.reset_temp_stats()
 	dungeon.queue_free()
 	
 func _on_animation_player_animation_finished(anim_name):

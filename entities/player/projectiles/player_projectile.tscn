@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://cxmnlbsy04e4v"]
 
 [ext_resource type="Script" path="res://entities/player/projectiles/player_projectile.gd" id="1_2dfkn"]
-[ext_resource type="Texture2D" uid="uid://iea8usoned1s" path="res://assets/projectiles/test_projectile/test_projectile.png" id="2_5fc33"]
+[ext_resource type="Texture2D" uid="uid://d3jsovw4tvd2p" path="res://assets/projectiles/test_projectile/test_projectile.png" id="2_5fc33"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h30to"]
 animations = [{

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://n07t6mgjy2eb"]
+
+[ext_resource type="PackedScene" uid="uid://dsbd4k8dfvjwc" path="res://entities/player/projectiles/magic_projectile.tscn" id="1_cbmeh"]
+[ext_resource type="Script" path="res://data/models/projectile_config.gd" id="1_emxdv"]
+
+[resource]
+script = ExtResource("1_emxdv")
+projectile_scene = ExtResource("1_cbmeh")
+fire_mode = 0
+fire_rate = 2.0
+projectile_count = 1
+angle = 10.0
+spawn_distance = 70.0
+name = "magic"
+damage = 1.0
+speed = 300.0
