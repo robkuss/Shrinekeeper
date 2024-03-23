@@ -22,7 +22,7 @@ process_mode = 3
 z_index = 10
 position = Vector2(320, 180)
 script = ExtResource("1_ybokr")
-dungeon_settings = Array[Resource("res://data/models/dungeonSettings.gd")]([ExtResource("2_ar0kc"), ExtResource("3_6f3hh"), ExtResource("4_bxo7f"), ExtResource("5_nyl1p"), ExtResource("6_8gwom"), ExtResource("7_7hu7g")])
+dungeon_settings = Array[Resource("res://data/models/dungeonSettings.gd")]([ExtResource("2_r0c76"), ExtResource("3_6f3hh"), ExtResource("4_bxo7f"), ExtResource("5_nyl1p"), ExtResource("6_8gwom"), ExtResource("7_7hu7g")])
 
 [node name="Background" type="TextureRect" parent="DungeonEnterMenu"]
 texture_filter = 1
