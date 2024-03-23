@@ -1,7 +1,7 @@
 extends State
 
 func enter():
-	#called when State is entered
+	get_parent().rage_mode = true
 	pass
 	
 func update():

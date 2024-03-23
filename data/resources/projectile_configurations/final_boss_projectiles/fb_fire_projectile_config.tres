@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://dbt3rhc3f7ui5"]
+
+[ext_resource type="Script" path="res://data/models/projectile_config.gd" id="1_gaby1"]
+[ext_resource type="PackedScene" uid="uid://ccvjrayd8ah7a" path="res://entities/enemies/Final Boss/projectiles/fb_projectile.tscn" id="1_tx3qv"]
+
+[resource]
+script = ExtResource("1_gaby1")
+projectile_scene = ExtResource("1_tx3qv")
+fire_mode = 0
+fire_rate = 1.0
+projectile_count = 2
+angle = 90.0
+spawn_distance = 50.0
+name = "fire"
+damage = 50.0
+speed = 50.0

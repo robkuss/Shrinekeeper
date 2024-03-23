@@ -1,12 +1,12 @@
 [gd_scene load_steps=17 format=3 uid="uid://deths10ddiw54"]
 
-[ext_resource type="Texture2D" uid="uid://c11wqva2jy5br" path="res://assets/ui/left_arrow.png" id="1_3o66s"]
-[ext_resource type="Texture2D" uid="uid://kkuq84pgt40t" path="res://assets/ui/Button.png" id="1_crmif"]
+[ext_resource type="Texture2D" uid="uid://bmqw5bd4fv7t8" path="res://assets/ui/left_arrow.png" id="1_3o66s"]
+[ext_resource type="Texture2D" uid="uid://cg2ae6ai0okod" path="res://assets/ui/Button.png" id="1_crmif"]
 [ext_resource type="Script" path="res://ui/ItemDisplay/ItemDisplay.gd" id="1_hwprc"]
 [ext_resource type="StyleBox" uid="uid://wy3wisrj5cy2" path="res://assets/ui/ItemDisplayPanel.tres" id="2_glq7d"]
 [ext_resource type="Script" path="res://ui/ItemDisplay/ArrowButton.gd" id="2_udfst"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="5_tbc71"]
-[ext_resource type="Texture2D" uid="uid://dbjr2qdmpdfu6" path="res://assets/Keyboard/Keyboard4.png" id="6_dm1fm"]
+[ext_resource type="Texture2D" uid="uid://4no1o4qnt0on" path="res://assets/Keyboard/Keyboard4.png" id="6_dm1fm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_acvgt"]
 bg_color = Color(0.560784, 0, 0, 1)

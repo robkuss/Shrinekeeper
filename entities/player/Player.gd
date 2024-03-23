@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Player
 
-const BASE_SPEED = 250.0
+const BASE_SPEED = 175.0
 const BASE_ATK = 30
 #speeding up or slowing down from 0 to SPEED takes this many frames
 const INERTIA = 6
@@ -39,20 +39,7 @@ signal armor_enhanced
 @onready var element_handler: ElementHandler = %ElementHandler
 
 #variables for healing flask
-var flask_level = 2
-var flasks = {
-	1 : {
-		"heals" : 50,
-		"max_amount" : 1,
-		"uses" : 1
-	},
-	2 : {
-		"heals" : 75,
-		"max_amount" : 2,
-		"uses" : 2
-	}
-	
-}
+
 
 @onready var stat_index_dict = {
 	ItemHandler.StatType.HEALTH : 0,
@@ -65,6 +52,9 @@ var flasks = {
 	ItemHandler.StatType.ARMOR : 7,
 	ItemHandler.StatType.FLASK : 8
 }
+
+var total_flask_uses = 2
+var current_flask_uses = 2
 
 var dashing = false
 var dash_blocked = false
@@ -84,21 +74,34 @@ signal attack
 signal interact
 signal taking_damage(dmg:float)
 
+var walk_sound_dir = "res://sounds/minecraft/"
+var number_grass_sounds = 6
+
+var has_charged = false
+
+var current_element_string : String
+
 func _ready():
 	$ItemHandler.item_equipped.connect(update_stats)
+	$ItemHandler.item_unequipped.connect(_on_item_unequip)
 	$PermUpgradeHandler.stat_upgraded.connect(_on_stat_upgrade)
 	$PermUpgradeHandler.stats_upgraded.connect(_on_stats_upgrade)
+	%AnimatedSprite2D.connect("frame_changed", _change_walk_sound)
 	position.x = 320
 	position.y = 180
 	apply_perm_upgrades()
-	add_element(Elements.ElementType.ELECTRO)
 
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack"):
-		attack.emit(stats_array.slice(1,4), stats_array[5])
+		if ($WeaponHandler.active_weapon.name == "Bow"):
+			has_charged = true
+			charge.emit(stats_array.slice(1,4), stats_array[5])
+		else:
+			attack.emit(stats_array.slice(1,4), stats_array[5])
 		
 	if Input.is_action_just_released("attack"):
-		attack.emit(stats_array.slice(1,3), stats_array[5])
+		if ($WeaponHandler.active_weapon.name == "Bow" && has_charged):
+			attack.emit(stats_array.slice(1,4), stats_array[5])
 	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
 	var direction_ud = Input.get_axis("ui_up", "ui_down")
@@ -134,7 +137,10 @@ func _physics_process(delta):
 				velocity.x = SPEED if velocity.x > 0 else -SPEED
 			velocity.x = move_toward(velocity.x, 0, SPEED / INERTIA)
 			
-		var current_element_string : String = Elements.get_element_string(armor_element.element_stacks.keys().front().value).to_lower()
+		if !armor_element.get_elements_values().is_empty():
+			current_element_string = Elements.get_element_string(armor_element.get_elements_values().front()).to_lower()
+		else:
+			current_element_string = "neutral"
 		%AnimatedSprite2D.play(current_element_string + "_idle" if velocity.x == 0 and velocity.y == 0 else current_element_string + "_run")
 		
 		if get_global_mouse_position().x > position.x:
@@ -145,6 +151,7 @@ func _physics_process(delta):
 			%AnimatedSprite2D.flip_h = true
 			if velocity.x > 0:
 				$AnimatedSprite2D.play_backwards(current_element_string + "_run")
+				
 	if Input.is_action_just_pressed("interact"):
 		interact.emit()
 		
@@ -167,9 +174,9 @@ func _on_dash_timer_timeout():
 		
 
 func use_flask():
-	if flasks[flask_level]["uses"] > 0:
-		receive_healing(flasks[flask_level]["heals"])
-		flasks[flask_level]["uses"] -= 1
+	if current_flask_uses > 0:
+		receive_healing(stats_array[8])
+		current_flask_uses -= 1
 		flask_update.emit()
 	else:
 		print("flask is empty")
@@ -186,14 +193,17 @@ func take_damage(dmg : float, temp_handler: ElementHandler):
 	
 	taking_damage.emit(total_dmg)
 	health -= total_dmg
+	$AudioStreamPlayer.play()
 	%AnimationPlayer.play("hit_effect")
+	
 	health_updated.emit()
 	print("Health Left: ", health)
 	if health <= 0:
 		game_over()
 		print("I guess I died")
 		
-func update_stats(item : InRunItem):
+func update_stats(inv_item : ItemHandler.InventoryItem):
+	var item = inv_item.item
 	var item_stats : Array[Stat] = item.stats
 	print("Collected: ", item.item_name,"With Stat: ",item.stats)
 	for stat in item_stats:
@@ -204,8 +214,18 @@ func update_stats(item : InRunItem):
 		print("Enhanced ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
 		
 
+func _on_item_unequip(item : InRunItem):
+	print("Unequiped Item: ", item.item_name)
+	var item_stats : Array[Stat] = item.stats
+	for stat in item_stats:
+		var index = stat_index_dict[stat.stat_type]
+		print("Old Value: ", stats_array[index])
+		stats_array[index] -= stat.value
+		print("New Value: ", stats_array[index])
+		print("Changed ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
+
 func reset_temp_stats():
-	health = stats_array[0]
+	apply_perm_upgrades()
 	
 func reset_elements():
 	print("remove all elements")
@@ -229,6 +249,23 @@ func game_over():
 	var go_node = game_over_screen.instantiate()
 	get_tree().get_root().get_node("Main").add_child(go_node)
 	#get_tree().paused = true
+	
+func update_weapon_cooldown_bar():
+	#print(weapon.combat_speed, weapon_node.get_node("WeaponUtils/CombatSpeed").time_left)
+	var weapon_node = $WeaponHandler._get_active_weapon_node()
+	var weapon = $WeaponHandler.active_weapon
+	if weapon_node == null:
+		return
+	if weapon_node.is_on_cooldown:
+		has_charged = false
+		$ProgressBar.visible = true
+		$ProgressBar.value = $ProgressBar.max_value - (weapon_node.get_node("WeaponUtils/CombatSpeed").time_left * 100 /
+		((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed * stats_array[5]) as float /
+		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC) as float)
+#		print((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed) as float /
+#		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC)
+	else:
+		$ProgressBar.visible = false
 
 func _on_stat_upgrade(index: int, value : float):
 	stats_array[index] = value #would override temp upgrades but perm upgrades can only be done outside dungeons
@@ -259,3 +296,10 @@ func remove_element():
 	var current_element = armor_element.element_stacks.keys().front().value
 	armor_element.remove_element(current_element)
 	current_sprite = neutral_img
+
+func _change_walk_sound():
+	if (%AnimatedSprite2D.animation == current_element_string + "_run"):
+		if (%AnimatedSprite2D.frame == 1 || %AnimatedSprite2D.frame == 4):	# if foot on ground
+			var random_index = (randi() % number_grass_sounds) + 1
+			$WalkSoundPlayer.stream = load(walk_sound_dir + "Grass_hit" + str(random_index) + ".ogg")
+			$WalkSoundPlayer.play()

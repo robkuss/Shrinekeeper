@@ -1,0 +1,1 @@
+class_name Magic_Projectile extends Arrow

@@ -74,6 +74,7 @@ func enhance_weapon():
 				handle_empty_slot()
 				#noElements = true
 				#$CanvasLayer.visible = false
+		$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
 	else:
 		print("Already enhanced")
 	

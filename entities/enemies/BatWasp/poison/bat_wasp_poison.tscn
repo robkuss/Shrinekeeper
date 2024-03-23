@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://vb4t5wgic3qs"]
+[gd_scene load_steps=34 format=3 uid="uid://vb4t5wgic3qs"]
 
 [ext_resource type="PackedScene" uid="uid://dyhf33w1lh1rk" path="res://entities/enemies/test_enemy_ranged/test_enemy_ranged.tscn" id="1_vwi8a"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/bat_wasp.gd" id="2_ho6d0"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/BatWaspSM.gd" id="6_gb7qb"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="7_u4ibc"]
 [ext_resource type="Resource" uid="uid://dgjts4c01m832" path="res://data/resources/elements/poison.tres" id="8_u6y5w"]
+[ext_resource type="Script" path="res://entities/enemies/BatWasp/electro/Dash.gd" id="9_fhkn1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fvgqa"]
 
@@ -167,9 +168,11 @@ height = 42.0
 
 [node name="Enemy" instance=ExtResource("1_vwi8a")]
 scale = Vector2(1, 1)
+collision_layer = 1
+collision_mask = 1
 script = ExtResource("2_ho6d0")
-min_distance = 75.0
-movement_speed = 40.0
+min_distance = 128.0
+movement_speed = 64.0
 element_dc = 1.0
 heart_dc = 0.0
 
@@ -197,6 +200,9 @@ idle_time = 1.5
 
 [node name="Idle" type="Node" parent="StateMachine" index="2"]
 script = ExtResource("7_u4ibc")
+
+[node name="Dash" type="Node" parent="StateMachine" index="3"]
+script = ExtResource("9_fhkn1")
 
 [node name="CollisionShape2D" parent="Area2D" index="0"]
 position = Vector2(0, 3)

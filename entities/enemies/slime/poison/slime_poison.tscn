@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_5enha"]
 [ext_resource type="Texture2D" uid="uid://t1t71mftvy2w" path="res://assets/enemies/slime/slime_move_poison.png" id="9_fux3j"]
 [ext_resource type="Resource" uid="uid://dgjts4c01m832" path="res://data/resources/elements/poison.tres" id="9_jfqi5"]
-[ext_resource type="Texture2D" uid="uid://1r4bkf73yqkt" path="res://assets/enemies/slime/slime_attack.png" id="10_fim38"]
+[ext_resource type="Texture2D" uid="uid://y2u4utefdakl" path="res://assets/enemies/slime/slime_attack/slime_attack_poison.png" id="10_ptkdi"]
 [ext_resource type="Texture2D" uid="uid://deh3ouba4p5ma" path="res://assets/objects/misc/dropshadow.png" id="10_trsti"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
@@ -81,44 +81,44 @@ shader_parameter/green_blue = 0.2
 shader_parameter/darkening = null
 shader_parameter/hit_opacity = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vw781"]
-atlas = ExtResource("10_fim38")
+[sub_resource type="AtlasTexture" id="AtlasTexture_4sgvt"]
+atlas = ExtResource("10_ptkdi")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_iix4s"]
-atlas = ExtResource("10_fim38")
+[sub_resource type="AtlasTexture" id="AtlasTexture_cpflv"]
+atlas = ExtResource("10_ptkdi")
 region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_sv1jj"]
-atlas = ExtResource("10_fim38")
+[sub_resource type="AtlasTexture" id="AtlasTexture_obrlp"]
+atlas = ExtResource("10_ptkdi")
 region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wg2wm"]
-atlas = ExtResource("10_fim38")
+[sub_resource type="AtlasTexture" id="AtlasTexture_kte0w"]
+atlas = ExtResource("10_ptkdi")
 region = Rect2(96, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_aus8i"]
-atlas = ExtResource("10_fim38")
+[sub_resource type="AtlasTexture" id="AtlasTexture_vja5y"]
+atlas = ExtResource("10_ptkdi")
 region = Rect2(128, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_p5nyl"]
-atlas = ExtResource("10_fim38")
+[sub_resource type="AtlasTexture" id="AtlasTexture_crr7h"]
+atlas = ExtResource("10_ptkdi")
 region = Rect2(160, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rvf1f"]
-atlas = ExtResource("10_fim38")
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8jvw"]
+atlas = ExtResource("10_ptkdi")
 region = Rect2(192, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_c42hd"]
-atlas = ExtResource("10_fim38")
+[sub_resource type="AtlasTexture" id="AtlasTexture_vy1vd"]
+atlas = ExtResource("10_ptkdi")
 region = Rect2(224, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_y62c4"]
-atlas = ExtResource("10_fim38")
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfjo2"]
+atlas = ExtResource("10_ptkdi")
 region = Rect2(256, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nwii5"]
-atlas = ExtResource("10_fim38")
+[sub_resource type="AtlasTexture" id="AtlasTexture_afpqo"]
+atlas = ExtResource("10_ptkdi")
 region = Rect2(288, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m1ww1"]
@@ -157,34 +157,34 @@ region = Rect2(224, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_vw781")
+"texture": SubResource("AtlasTexture_4sgvt")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_iix4s")
+"texture": SubResource("AtlasTexture_cpflv")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_sv1jj")
+"texture": SubResource("AtlasTexture_obrlp")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wg2wm")
+"texture": SubResource("AtlasTexture_kte0w")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_aus8i")
+"texture": SubResource("AtlasTexture_vja5y")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_p5nyl")
+"texture": SubResource("AtlasTexture_crr7h")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_rvf1f")
+"texture": SubResource("AtlasTexture_l8jvw")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_c42hd")
+"texture": SubResource("AtlasTexture_vy1vd")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_y62c4")
+"texture": SubResource("AtlasTexture_hfjo2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_nwii5")
+"texture": SubResource("AtlasTexture_afpqo")
 }],
 "loop": false,
 "name": &"attack",
@@ -279,8 +279,6 @@ libraries = {
 material = SubResource("ShaderMaterial_c5nuj")
 sprite_frames = SubResource("SpriteFrames_224ws")
 animation = &"attack"
-frame = 9
-frame_progress = 1.0
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
 show_behind_parent = true

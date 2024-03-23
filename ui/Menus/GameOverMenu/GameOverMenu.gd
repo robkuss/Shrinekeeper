@@ -33,9 +33,16 @@ func _ready():
 	dmg_dealt_label.text = str(cur_dealt)
 	dmg_recv_label.text = str(cur_taken)
 	$AnimationPlayer.play("fade_in")
+	$AudioStreamPlayer.play()
 	$AnimationPlayer.animation_finished.connect(test)
 	
 func _on_btn_pressed():
+	player.find_child("ElementHandler").clear()
+	player.find_child("ArmorElementHandler").clear()
+	var save_system : SaveSystem = get_tree().root.get_node("Main/SaveSystem") as SaveSystem
+	var save : Save = save_system.current_save
+	save.materials = player.find_child("material_handler").amount
+	save_system.save_game()
 	var hub_world = load("res://levels/Dungeon/Hubworld/Hubworld.tscn").instantiate()
 	dungeon.remove_child(player)
 	hub_world.add_child(player)
@@ -48,6 +55,7 @@ func _on_btn_pressed():
 	for item in items:
 		item_handler.unequip_item(item.item)
 	item_handler.reset_bonus_stats()
+	player.reset_temp_stats()
 	dungeon.queue_free()
 	$AnimationPlayer.play("fade_out")
 		

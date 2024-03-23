@@ -61,6 +61,8 @@ func drops():
 		print("I dropped a heart")
 
 func take_damage(damage : float, elements : ElementHandler = ElementHandler.new(), source = null):
+	if elements == null:
+		elements = ElementHandler.new()
 	var eff = elements.calculate_effectiveness(element_handler)
 	var new_damage = damage * eff
 	damage_taken.emit(new_damage,self,source)

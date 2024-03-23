@@ -1,20 +1,26 @@
 extends CanvasLayer
 
-@onready var weapon_handler = get_tree().get_first_node_in_group("Player").find_child("WeaponHandler")
-@onready var element_handler = get_tree().get_first_node_in_group("Player").find_child("ElementHandler")
+var weapon_handler: WeaponHandler
+var element_handler : ElementHandler
 @export var weapon_dialogue_scene: PackedScene
 var _weapon_dialogue: WeaponDialogue
 var currently_open: Control
 var entities: Array[Control] = []
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
+
+
+
+
+func load():
+	weapon_handler = get_tree().get_first_node_in_group("Player").find_child("WeaponHandler")
+	element_handler = get_tree().get_first_node_in_group("Player").find_child("ElementHandler")
+	
 	_weapon_dialogue = weapon_dialogue_scene.instantiate()
 	_weapon_dialogue.hide()
 	add_child(_weapon_dialogue)
 	_weapon_dialogue.find_child("InteractionSymbol").button_pressed.connect(close_current)
-
-
+	
+	
 func _input(event):
 	if currently_open:
 		if event.is_action_pressed("ui_cancel") || event.is_action_pressed(currently_open.input):

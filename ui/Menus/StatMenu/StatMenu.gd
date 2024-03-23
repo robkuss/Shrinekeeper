@@ -6,7 +6,13 @@ var seperator = load("res://ui/Menus/StatMenu/StatSeperator.tscn")
 @onready var item_handler: ItemHandler = get_tree().get_first_node_in_group("Player").find_child("ItemHandler")
 var new_position = position
 
+var ui_audio_player: AudioStreamPlayer
+var menu_open_sound = load("res://sounds/ui/menu_open.wav")
+
 func load_stats():
+	ui_audio_player = get_parent().get_parent().get_node("UIAudioPlayer")
+	ui_audio_player.stream = menu_open_sound
+	ui_audio_player.play()
 	for c in $CanvasLayer/Background/MarginContainer/VBoxContainer/Stats.get_children():
 		c.queue_free()
 	for stat in range(ItemHandler.StatType.size()):

@@ -29,3 +29,8 @@ func _input(event):
 		else:
 			show_amount()
 		menu_is_open = !menu_is_open
+
+func _on_save_loaded(save : Save):
+	if save != null:
+		print("Loaded Data: ", save.materials)
+		amount = save.materials

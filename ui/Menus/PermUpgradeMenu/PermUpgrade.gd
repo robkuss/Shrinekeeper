@@ -18,6 +18,10 @@ var cost_hboxes : Array[HBoxContainer] = []
 var index : int = 0
 var total_cost : int = 0
 
+var ui_audio_player: AudioStreamPlayer
+var big_button_sound = load("res://sounds/ui/big_button.wav")
+var small_button_sound = load("res://sounds/ui/small_button.wav")
+var menu_open_sound = load("res://sounds/ui/menu_open.wav")
 
 func _ready():
 	get_tree().paused = true
@@ -36,6 +40,9 @@ func _ready():
 	pass
 
 func load_stats():
+	ui_audio_player = get_parent().get_parent().get_node("UIAudioPlayer")
+	ui_audio_player.stream = menu_open_sound
+	ui_audio_player.play()
 	index = 0
 	if current_upgrades.all(func(level): return level == 0):
 		print("No reset needed")
@@ -94,6 +101,8 @@ func set_ui(stat):
 	pass
 
 func _on_plus_btn_pressed(btn, index):
+	ui_audio_player.stream = small_button_sound
+	ui_audio_player.play()
 	print("Plus Button Pressed: ", btn)
 	print("Increase Values for: ", item_handler.get_stat_name(index))
 	var content_row = btn.get_parent().get_parent().get_parent()
@@ -113,6 +122,8 @@ func _on_plus_btn_pressed(btn, index):
 	#update_total_cost(true, calc_cost(index, 0))
 	
 func _on_minus_btn_pressed(btn, index):
+	ui_audio_player.stream = small_button_sound
+	ui_audio_player.play()
 	print("Minus Button Pressed:", btn)
 	print("Decrease Values for: ", item_handler.get_stat_name(index))
 	var content_row = btn.get_parent().get_parent().get_parent()
@@ -163,6 +174,8 @@ func update_total_cost(cost):
 #	total_cost_btn.disabled = total_cost > material_handler.amount
 
 func _on_total_cost_btn_pressed():
+	ui_audio_player.stream = big_button_sound
+	ui_audio_player.play()
 	material_handler.sub_material(total_cost_btn.text.to_int())
 	apply_upgrades()
 	get_tree().paused = false
@@ -171,6 +184,8 @@ func _on_total_cost_btn_pressed():
 	queue_free()
 	
 func _on_reset_btn_pressed():
+	ui_audio_player.stream = big_button_sound
+	ui_audio_player.play()
 	#Hacky Solution; I don't like it; might change later
 	new_upgrades.fill(0)
 	apply_upgrades()
