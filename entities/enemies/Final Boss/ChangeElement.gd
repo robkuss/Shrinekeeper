@@ -2,17 +2,18 @@ extends State
 
 func enter():
 	var current_element = get_parent().get_element()
+	print("Entered: ChangeElement")
 	# If neutral, add random element
 	if current_element == null:
 		var random_element = Elements.get_all_possible_elements().pick_random()
 		%ElementHandler.add_element(random_element)
-		%AnimatedSprite2D.play("transition_" + Elements.get_element_string(random_element).to_lower() + "_enraged" if get_parent().rage_mode  else "")
+		%AnimatedSprite2D.play("transition_" + Elements.get_element_string(random_element).to_lower() + ("_enraged" if get_parent().rage_mode  else ""))
 	# else return to neutral
 	else:
 		%ElementHandler.remove_element(current_element)
 		%AnimatedSprite2D.play_backwards("transition_" + Elements.get_element_string(current_element).to_lower() + "_enraged" if get_parent().rage_mode  else "")
 	# indicate change once transition finished
-	%AnimatedSprite2D.animation_finished.connect(func(): get_parent().element_changed = true)
+	%AnimatedSprite2D.animation_finished.connect(func(): get_parent().element_changed = true; get_parent().current_attack_count = 0)
 
 func update():
 	#called every frame

@@ -3,9 +3,10 @@ var attack_is_ready: bool = false
 var element_changed: bool = false
 var rage_mode: bool = false
 var just_spawned = false
-@export var change_attack_count: int = 3
+@export var change_attack_count: int = 1
 @export var spawn_timer : float = 15
 @export var low_health_value: float = 0.33
+@export var time_till_attack: int = 2
 var max_health: float
 var current_attack_count: int = 0
 var timer: Timer

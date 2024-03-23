@@ -89,7 +89,6 @@ func spawn_singular(projectile_conf : projectile_config, direction : Vector2, or
 		var sub_root = get_tree().root.get_node("Main/Dungeon").current_room if get_tree().root.get_node("Main/Dungeon") else get_parent().get_parent()
 		sub_root.add_child(projectile_node)
 		projectiles.append(projectile_node)
-		print("Test: ",global_position)
 	return projectiles
 		#get_tree().root.add_child(projectile_node) #Test for Emiter itself
 	
