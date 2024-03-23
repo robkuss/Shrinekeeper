@@ -1,7 +1,8 @@
-[gd_scene load_steps=17 format=3 uid="uid://dya2f8qxtksx3"]
+[gd_scene load_steps=18 format=3 uid="uid://dya2f8qxtksx3"]
 
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/projectile.gd" id="1_y12yu"]
 [ext_resource type="Texture2D" uid="uid://tw60wihadeqo" path="res://assets/projectiles/poison.png" id="2_svr0k"]
+[ext_resource type="AudioStream" uid="uid://c0p53y5idy7fl" path="res://sounds/effects/poison_cast.wav" id="3_e185x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j7skm"]
 atlas = ExtResource("2_svr0k")
@@ -112,3 +113,6 @@ sprite_frames = SubResource("SpriteFrames_fusay")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
 shape = SubResource("RectangleShape2D_dt17k")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_e185x")

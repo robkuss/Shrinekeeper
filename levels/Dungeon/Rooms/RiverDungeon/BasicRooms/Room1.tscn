@@ -49,9 +49,8 @@ layer_3/tile_data = PackedInt32Array(196619, 11, 0, 262155, 11, 1, 196620, 65547
 position = Vector2(543, 202)
 
 [node name="Enemy3" parent="EnemyGoal" instance=ExtResource("5_jdmpv")]
-z_index = 2
-y_sort_enabled = true
 position = Vector2(340, 192)
+attack_range = 32.0
 
 [node name="Enemy2" parent="EnemyGoal" instance=ExtResource("6_vd2t7")]
 position = Vector2(104, 145)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://dehmjtykpt0w6"]
+[gd_scene load_steps=15 format=3 uid="uid://dehmjtykpt0w6"]
 
 [ext_resource type="Script" path="res://ui/Menus/ShopkeeperMenu/ShopkeeperMenu.gd" id="1_3rbv6"]
 [ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="1_e5jsi"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bwy4elrm88p5d" path="res://assets/weapons/sword1/sword/icons5.png" id="11_75ume"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="11_vqksh"]
 [ext_resource type="Texture2D" uid="uid://xoecrkwbscko" path="res://assets/Keyboard/Keyboard7.png" id="12_bumfh"]
+[ext_resource type="AudioStream" uid="uid://c424acpxkqe1" path="res://sounds/ui/small_button.wav" id="14_pu72e"]
 
 [node name="ShopkeeperMenu" type="Node2D"]
 process_mode = 3
@@ -222,6 +223,9 @@ position = Vector2(545, 35)
 texture = ExtResource("12_bumfh")
 is_clickable = true
 play_on_start = false
+
+[node name="UIAudioPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_pu72e")
 
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer/TextureRect/HBoxContainer2/Equip1" to="." method="_on_equip_1_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer/TextureRect/HBoxContainer2/Equip2" to="." method="_on_equip_2_pressed"]

@@ -54,6 +54,8 @@ func _ready():
 	
 	player.current_flask_uses = player.total_flask_uses
 	player.flask_update.emit()
+	
+	play_background_sound()
 
 func _on_animation_player_animation_finished(anim_name):
 	# starts fade in animation when fade out animation ends
@@ -334,3 +336,20 @@ func get_random_item_from_folder(path: String):
 	var rng = seeded_rng.randi_range(0,item_count - 1)
 	print(path+files[rng])
 	return path + files[rng]
+
+func play_background_sound():
+	var sound: AudioStream
+	match (dungeon_settings.dungeon_name):
+		"Test Dungeon", "River Dungeon":
+			sound = preload("res://sounds/ambience/river_ambience.wav")
+		"Forest Dungeon":
+			sound = preload("res://sounds/ambience/forest_ambience.wav")
+		"Swamp Dungeon":
+			sound = preload("res://sounds/ambience/swamp_ambience.wav")
+		"Cliff Dungeon":
+			sound = preload("res://sounds/ambience/cliff_ambience.wav")
+		"Volcano Dungeon":
+			sound = preload("res://sounds/ambience/volcano_ambience.wav")
+	$AudioStreamPlayer.stream = sound
+	$AudioStreamPlayer.volume_db = -10.0
+	$AudioStreamPlayer.play()

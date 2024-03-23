@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://h7ydm5wa2eve"]
+
+[ext_resource type="Script" path="res://levels/LevelObjects/ShopKeeper/ShopKeeper.gd" id="1_2vci6"]
+[ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="1_th7wn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1acx"]
+size = Vector2(96, 32)
+
+[node name="ShopKeeper" type="Node2D"]
+z_index = 4
+script = ExtResource("1_2vci6")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_b1acx")
+
+[node name="InteractionSymbol" parent="." instance=ExtResource("1_th7wn")]
+visible = false
+position = Vector2(0, -96)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

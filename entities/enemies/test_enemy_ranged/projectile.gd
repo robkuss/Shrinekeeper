@@ -9,6 +9,7 @@ var origin : Node2D
 func _ready():
 	$AnimatedSprite2D.play("default")
 	$HitBox.body_entered.connect(on_hitbox_entered)
+	$AudioStreamPlayer.play()
 
 func _process(delta):
 	if (direction.x < 0):

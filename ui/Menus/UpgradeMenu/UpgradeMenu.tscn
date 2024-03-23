@@ -1,10 +1,10 @@
 [gd_scene load_steps=7 format=3 uid="uid://btd6xhvpah2o8"]
 
 [ext_resource type="Script" path="res://ui/Menus/UpgradeMenu/UpgradeMenu.gd" id="1_d7ekj"]
-[ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="1_yi1gy"]
-[ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="2_dqxrl"]
+[ext_resource type="Texture2D" uid="uid://ckfchl6dnlgiw" path="res://assets/ui/EmptyMenuBackGround.png" id="1_yi1gy"]
+[ext_resource type="Texture2D" uid="uid://bal833y8kofcv" path="res://assets/ui/HeaderBackground.png" id="2_dqxrl"]
 [ext_resource type="PackedScene" uid="uid://ciu1fwjwyxvu4" path="res://ui/Menus/UpgradeMenu/UpgradeOption.tscn" id="3_71b7r"]
-[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="4_geptl"]
+[ext_resource type="FontFile" uid="uid://d0lfimtcihobq" path="res://assets/fonts/m5x7.ttf" id="4_geptl"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="5_gt1ym"]
 
 [node name="UpgradeMenu" type="Node2D"]

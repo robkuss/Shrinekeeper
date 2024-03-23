@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://banvuavpk4frk"]
+[gd_scene load_steps=35 format=3 uid="uid://banvuavpk4frk"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_5js0d"]
 [ext_resource type="Script" path="res://entities/enemies/crocoshark/crocoshark.gd" id="2_7rq40"]
@@ -138,7 +138,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dcr02")
 }],
-"loop": true,
+"loop": false,
 "name": &"attack",
 "speed": 18.0
 }, {
@@ -165,9 +165,6 @@ animations = [{
 "name": &"idle",
 "speed": 6.0
 }]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_clhal"]
-radius = 13.3417
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3128e"]
 radius = 54.1202
@@ -230,11 +227,8 @@ shape = SubResource("CircleShape2D_rjfo4")
 material = SubResource("ShaderMaterial_c3uuh")
 sprite_frames = SubResource("SpriteFrames_cy01u")
 animation = &"attack"
-frame = 4
-frame_progress = 0.78302
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_clhal")
+frame = 11
+frame_progress = 1.0
 
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("enemy")]
 script = ExtResource("4_wm26y")
@@ -258,5 +252,6 @@ libraries = {
 "": SubResource("AnimationLibrary_d56jm")
 }
 
+[connection signal="animation_finished" from="AnimatedSprite2D" to="StateMachine/Attack" method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

@@ -8,6 +8,10 @@ var dungeon = preload("res://levels/Dungeon/Dungeon.tscn")
 var cur_setting: DungeonSettings
 var cur_index
 
+var ui_audio_player: AudioStreamPlayer
+var big_button_sound = load("res://sounds/ui/big_button.wav")
+var small_button_sound = load("res://sounds/ui/small_button.wav")
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	# lock all dungeons except Test and River Dungeon
@@ -16,16 +20,13 @@ func _ready():
 	#		settings.set_locked(true)
 	#	else:
 	#		settings.set_locked(false)
-			
+	ui_audio_player = get_parent().get_parent().get_node("UIAudioPlayer")
 	load_save_data()
 	cur_index = 0
 	seed_input_field = $VBoxContainer/MarginContainer2/SeedInput
 	seed_input_field.set_text(Dungeon.generate_random_seed())
 	load_dungeon(cur_index)
 	get_tree().paused = true
-	
-		
-	
 
 
 func _on_seed_input_text_changed(new_text):
@@ -45,16 +46,22 @@ func _on_seed_input_text_changed(new_text):
 	
 
 func _on_random_seed_button_button_up():
+	ui_audio_player.stream = small_button_sound
+	ui_audio_player.play()
 	seed_input_field.set_text(Dungeon.generate_random_seed())
 	$VBoxContainer/Buttons/StartButton.disabled = cur_setting.is_locked
 
 
 func _on_cancel_button_pressed():
+	ui_audio_player.stream = big_button_sound
+	ui_audio_player.play()
 	get_tree().paused = false
 	queue_free()
 
 
 func _on_start_button_pressed():
+	ui_audio_player.stream = big_button_sound
+	ui_audio_player.play()
 	var dungeon_scene : Dungeon = dungeon.instantiate()
 	dungeon_scene.dungeon_settings = cur_setting
 	dungeon_scene.set_rng(seed_input_field.text)
@@ -128,11 +135,15 @@ func load_save_data():
 	
 
 func _on_left_button_pressed():
+	ui_audio_player.stream = small_button_sound
+	ui_audio_player.play()
 	cur_index -= 1
 	load_dungeon(cur_index)
 
 
 func _on_right_button_pressed():
+	ui_audio_player.stream = small_button_sound
+	ui_audio_player.play()
 	cur_index += 1
 	load_dungeon(cur_index)
 	pass # Replace with function body.

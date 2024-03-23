@@ -22,6 +22,10 @@ func load_images():
 		swap_weapon()
 
 func swap_weapon():
+	var ui_audio_player = get_parent().get_parent().get_node("UIAudioPlayer")
+	ui_audio_player.stream = load("res://sounds/ui/small_button.wav")
+	ui_audio_player.play()
+	
 	if !swapped:
 		$AnimationPlayer.play("swap")
 	else:

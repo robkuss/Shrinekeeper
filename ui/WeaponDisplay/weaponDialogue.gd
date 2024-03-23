@@ -42,6 +42,11 @@ var _focused_weapon: WeaponSelect
 @onready var _armor_select : ArmorSelect
 #Variables
 var selected_element: ElementSelect
+
+var big_button_sound = load("res://sounds/ui/big_button.wav")
+var small_button_sound = load("res://sounds/ui/small_button.wav")
+var menu_open_sound = load("res://sounds/ui/menu_open.wav")
+
 ############################## FUNCTIONS ##############################
 
 # Called when the node enters the scene tree for the first time.
@@ -58,6 +63,8 @@ func _process(delta):
 
 # Open WeaponDialogue.
 func open(weapon_handler: WeaponHandler, element_handler: ElementHandler):
+	$UIAudioPlayer.stream = menu_open_sound
+	$UIAudioPlayer.play()
 	_element_handler = element_handler
 	_weapon_handler = weapon_handler
 	_load_armor()
@@ -121,6 +128,8 @@ func _update_focused_weapon():
 # Exceuted when player presses on a weapon in the list.
 # Display information on the selected weapon.
 func _on_weaponselect_selected(instance: WeaponSelect):
+	$UIAudioPlayer.stream = small_button_sound
+	$UIAudioPlayer.play()
 	_focused_weapon.unfocus()
 	_armor_select.unfocus()
 	focused_armor_content.hide()
@@ -129,6 +138,8 @@ func _on_weaponselect_selected(instance: WeaponSelect):
 	_update_focused_weapon()
 	
 func _on_armor_selected():
+	$UIAudioPlayer.stream = small_button_sound
+	$UIAudioPlayer.play()
 	_focused_weapon.unfocus()
 	_armor_select.focus()
 	armor_icon.texture = player.get_current_sprite()
@@ -156,6 +167,8 @@ func _on_armor_selected():
 
 # Exceuted when player selects an element to enhance with
 func _on_elementweapon_selected(instance: ElementSelect):
+	$UIAudioPlayer.stream = small_button_sound
+	$UIAudioPlayer.play()
 	selected_element = instance
 	if Elements.is_valid_element(_focused_weapon.get_element()):
 		print(Elements.get_element_string(_focused_weapon.get_element()))
@@ -173,6 +186,8 @@ func _on_elementweapon_selected(instance: ElementSelect):
 			element.unfocus()
 			
 func _on_elementarmor_selected(instance: ElementSelect):
+	$UIAudioPlayer.stream = small_button_sound
+	$UIAudioPlayer.play()
 	selected_element = instance
 	var current_armor_element = player.armor_element.element_stacks.keys().front().value
 	if Elements.is_valid_element(current_armor_element):
@@ -204,6 +219,8 @@ func _on_elementarmor_unselected():
 # Executed when player presses Enhance button.
 # Display element menu for focused weapon.
 func _on_enhance_button_pressed():
+	$UIAudioPlayer.stream = big_button_sound
+	$UIAudioPlayer.play()
 	# Area switch
 	data_area_1.hide()
 	data_area_2.show()
@@ -227,6 +244,8 @@ func _on_enhance_button_pressed():
 # Executed when player presses Cancel button.
 # Cancel element choice and return to stat display.
 func _on_cancel_button_pressed():
+	$UIAudioPlayer.stream = big_button_sound
+	$UIAudioPlayer.play()
 	# Area switch
 	data_area_1.show()
 	data_area_2.hide()
@@ -235,6 +254,7 @@ func _on_cancel_button_pressed():
 #Executed when player presses Accept button
 #Enhances Weapon with selected Element
 func _on_accept_button_pressed():
+	play_element_effect_sound()
 	# Add element to focused weapon
 	_weapon_handler.add_element_to_weapon(_focused_weapon.weapon, selected_element.get_element())
 	_weapon_handler.enhanced_with_dialog(selected_element.get_element())
@@ -247,6 +267,8 @@ func _on_accept_button_pressed():
 	$AnimationPlayer.play("Enhance")
 
 func _on_armor_accept_button_pressed():
+	$UIAudioPlayer.stream = big_button_sound
+	$UIAudioPlayer.play()
 	player.add_element(selected_element.get_element())
 	_element_handler.remove_element(selected_element.get_element())
 	_on_elementarmor_unselected()
@@ -273,3 +295,8 @@ func adjust_icon_position():
 			weapon_icon.position.x = -4
 			weapon_icon.position.y = -4
 
+func play_element_effect_sound():
+	var sound_resource = "res://sounds/effects/" + (selected_element._el_name).to_lower() + "_cast.wav"
+	var sound = load(sound_resource)
+	$UIAudioPlayer.stream = sound
+	$UIAudioPlayer.play()

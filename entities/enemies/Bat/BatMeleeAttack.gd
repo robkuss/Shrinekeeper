@@ -19,9 +19,8 @@ func update():
 	
 	
 func attack():
-	
 	if !enemy.is_stunned && (enemy.position - player.position).length() <= enemy.attack_range * 1.25:
 		player.take_damage(enemy.attack_power,enemy.find_child("ElementHandler"))
-		get_parent().backup_is_finished = false
-		get_parent().start_timer()
+	get_parent().backup_is_finished = false
+	get_parent().start_timer()
 		

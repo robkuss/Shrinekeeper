@@ -37,6 +37,8 @@
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="34_q5n5e"]
 [ext_resource type="Resource" uid="uid://cstwd3x55e0rw" path="res://data/resources/projectile_configurations/player_projectiles/arrow.tres" id="34_t5wd1"]
 [ext_resource type="Resource" uid="uid://n07t6mgjy2eb" path="res://data/resources/projectile_configurations/player_projectiles/magic.tres" id="35_7e2h2"]
+[ext_resource type="AudioStream" uid="uid://hqug0iewoynd" path="res://sounds/creatures/player_hurt.wav" id="35_nmdnm"]
+[ext_resource type="AudioStream" uid="uid://d3divw33knbu5" path="res://sounds/minecraft/Grass_hit1.ogg" id="36_8abjn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wr7bx"]
 size = Vector2(18, 18.5)
@@ -627,7 +629,7 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_cb8qp")
 position = Vector2(0, 9)
 sprite_frames = SubResource("SpriteFrames_b3w12")
-animation = &"electro_idle"
+animation = &"electro_run"
 offset = Vector2(0, -28)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
@@ -694,5 +696,12 @@ projectile_configs = Array[Resource("res://data/models/projectile_config.gd")]([
 script = ExtResource("27_otbv3")
 
 [node name="WeaponHandler" parent="." instance=ExtResource("34_q5n5e")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("35_nmdnm")
+
+[node name="WalkSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("36_8abjn")
+volume_db = -5.0
 
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

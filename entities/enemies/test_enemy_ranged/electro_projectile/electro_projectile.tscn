@@ -1,7 +1,8 @@
-[gd_scene load_steps=25 format=3 uid="uid://cgpbhd1dtejs4"]
+[gd_scene load_steps=26 format=3 uid="uid://cgpbhd1dtejs4"]
 
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/projectile.gd" id="1_oav6h"]
 [ext_resource type="Texture2D" uid="uid://bln1tuli56oc2" path="res://assets/projectiles/electro.png" id="2_mawlu"]
+[ext_resource type="AudioStream" uid="uid://ccd4wy0a5ik6t" path="res://sounds/effects/electro_cast.wav" id="3_kllr2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_du775"]
 atlas = ExtResource("2_mawlu")
@@ -170,3 +171,6 @@ frame_progress = 0.988663
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
 position = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_dt17k")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_kllr2")

@@ -3,7 +3,7 @@ class_name StateMachine
 
 @onready var state_to_state_table :Dictionary = {}
 @onready var player: Node2D = get_tree().get_first_node_in_group("Player")
-@export var enemy: CharacterBody2D
+@export var enemy: Enemy
 var current_state: State
 
 

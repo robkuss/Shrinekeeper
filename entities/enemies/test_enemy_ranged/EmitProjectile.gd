@@ -98,19 +98,19 @@ func spawn_burst(projectile : projectile_config, direction : Vector2):## unfinis
 #		get_tree().root.add_child(projectile_node)
 	pass
 	
-func spawn_circle(projectile : projectile_config, origin : Node2D = null):
+func spawn_circle(projectile_conf : projectile_config, origin : Node2D = null):
 	var projectile_node : Node2D
 	var direction = Vector2.RIGHT
 	var new_direction : Vector2
-	var count = test_projectiles[projectile].projectile_count
+	var count = projectile_conf.projectile_count
 	var degree = 360.0 / count
 	var speed = test_projectiles[projectile].speed
 	var damage = test_projectiles[projectile].damage
 	
 	for i in range(count):
 		new_direction = get_new_direction(direction, count, degree, i)#direction.rotated(deg_to_rad(degree))
-		projectile_node = projectile.instantiate()
-		projectile_node.position = position + new_direction * test_projectiles[projectile].spawn_distance
+		projectile_node = projectile_conf.projectile_scene.instantiate()
+		projectile_node.global_position = global_position + new_direction * test_projectiles[projectile].spawn_distance
 		if projectile_node.has_method("set_direction"):
 			projectile_node.set_direction(new_direction)
 		if projectile_node.has_method("set_speed") && speed != 0:

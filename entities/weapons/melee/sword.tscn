@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://b2gs8nbt0sx0s"]
+[gd_scene load_steps=15 format=3 uid="uid://b2gs8nbt0sx0s"]
 
-[ext_resource type="Texture2D" uid="uid://csakqvvsfwi14" path="res://assets/weapons/sword1/sword_hit/sword_hit_neutral.png" id="1_bu3oa"]
-[ext_resource type="Texture2D" uid="uid://byixw4ewujg5h" path="res://assets/weapons/sword1/sword_idle/sword_neutral.png" id="1_rf6o7"]
+[ext_resource type="Texture2D" uid="uid://dpsx40k1qmv6h" path="res://assets/weapons/sword1/sword_hit/sword_hit_neutral.png" id="1_bu3oa"]
+[ext_resource type="Texture2D" uid="uid://d0c2up3buo3c8" path="res://assets/weapons/sword1/sword_idle/sword_neutral.png" id="1_rf6o7"]
+[ext_resource type="AudioStream" uid="uid://dv4tvikvohdr1" path="res://sounds/weapons/sword_hit.wav" id="3_i68aq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rngqe"]
 atlas = ExtResource("1_bu3oa")
@@ -17,6 +18,18 @@ region = Rect2(128, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hj4ci"]
 atlas = ExtResource("1_bu3oa")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gagyr"]
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6iji6"]
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uc8ga"]
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tkyf"]
 region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_akumm"]
@@ -44,6 +57,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_gagyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6iji6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uc8ga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tkyf")
+}],
+"loop": false,
+"name": &"hit_flipped",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_akumm")
 }],
 "loop": true,
@@ -61,7 +91,7 @@ z_index = 1
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_vpyfd")
-animation = &"idle"
+animation = &"hit_flipped"
 
 [node name="Hitbox" type="Area2D" parent="." groups=["WeaponHitbox"]]
 unique_name_in_owner = true
@@ -71,3 +101,6 @@ process_mode = 4
 position = Vector2(0, 4.76837e-07)
 rotation = -0.532325
 shape = SubResource("CapsuleShape2D_vwpda")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_i68aq")

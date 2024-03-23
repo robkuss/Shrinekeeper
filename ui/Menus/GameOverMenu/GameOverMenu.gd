@@ -33,6 +33,7 @@ func _ready():
 	dmg_dealt_label.text = str(cur_dealt)
 	dmg_recv_label.text = str(cur_taken)
 	$AnimationPlayer.play("fade_in")
+	$AudioStreamPlayer.play()
 	$AnimationPlayer.animation_finished.connect(test)
 	
 func _on_btn_pressed():
