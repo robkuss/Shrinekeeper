@@ -4,10 +4,10 @@
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/test_enemy_ranged.gd" id="2_ptc40"]
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="3_ivat4"]
 [ext_resource type="PackedScene" uid="uid://dwvglb28si25x" path="res://entities/enemies/test_enemy_ranged/wind_projectile/wind_projectile.tscn" id="4_d2oon"]
-[ext_resource type="Texture2D" uid="uid://ctqhanfsi5a2t" path="res://assets/enemies/ShooterSlime/shooter_slime_attack/shooter_slime_attack_wind.png" id="4_md4i2"]
+[ext_resource type="Texture2D" uid="uid://uc27ck8w8pv4" path="res://assets/enemies/ShooterSlime/shooter_slime_attack/shooter_slime_attack_wind.png" id="4_md4i2"]
 [ext_resource type="Script" path="res://data/models/projectile_config.gd" id="5_f8ybo"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/TestStateMachineRanged.gd" id="6_lthk6"]
-[ext_resource type="Texture2D" uid="uid://djt18uwnx178g" path="res://assets/enemies/ShooterSlime/shooter_slime_idle/shooter_slime_idle_wind.png" id="7_7siuy"]
+[ext_resource type="Texture2D" uid="uid://k3kx1dwcegfa" path="res://assets/enemies/ShooterSlime/shooter_slime_idle/shooter_slime_idle_wind.png" id="7_7siuy"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/simple_range_attack.gd" id="7_dejs0"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/keep_distance_simple.gd" id="8_0vum8"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="9_xl7at"]
@@ -20,7 +20,7 @@ shader_parameter/green_blue = 0.192
 shader_parameter/darkening = 0.0
 shader_parameter/hit_opacity = 0.0
 
-[sub_resource type="Resource" id="Resource_uq78x"]
+[sub_resource type="Resource" id="Resource_gjceo"]
 script = ExtResource("5_f8ybo")
 projectile_scene = ExtResource("4_d2oon")
 fire_mode = 0
@@ -241,7 +241,7 @@ heart_dc = 0.8
 
 [node name="ProjectileEmiter" parent="." instance=ExtResource("3_ivat4")]
 position = Vector2(0, 0)
-test_projectile = SubResource("Resource_uq78x")
+test_projectile = SubResource("Resource_gjceo")
 
 [node name="HitBox" type="Area2D" parent="."]
 

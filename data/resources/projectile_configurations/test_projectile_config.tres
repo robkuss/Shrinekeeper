@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://cohghjy661fxt"]
 
 [ext_resource type="Script" path="res://data/models/projectile_config.gd" id="1_fil4f"]
-[ext_resource type="PackedScene" uid="uid://iu1cq7cc72i0" path="res://entities/enemies/test_enemy_ranged/neutral_projectile/neutral_projectile.tscn" id="1_glp67"]
+[ext_resource type="PackedScene" uid="uid://dy4cu5b3osri6" path="res://entities/enemies/test_enemy_ranged/nature_projectile/nature_projectile.tscn" id="1_g58n4"]
 
 [resource]
 script = ExtResource("1_fil4f")
-projectile_scene = ExtResource("1_glp67")
+projectile_scene = ExtResource("1_g58n4")
 fire_mode = 0
 fire_rate = 1.0
 projectile_count = 1
