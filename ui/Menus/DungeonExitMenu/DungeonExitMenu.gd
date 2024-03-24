@@ -99,6 +99,7 @@ func _on_button_pressed():
 	get_tree().root.get_node("Main").add_child(hub_world)
 	get_tree().paused = false
 	player.toggle_camera()
+	player.set_camera_limits(1504, 320)
 	var item_handler : ItemHandler = player.find_child("ItemHandler")
 	var items = item_handler.items
 	for item in items:

@@ -265,6 +265,11 @@ func collect_element_orb(type: Elements.ElementType):
 func toggle_camera():
 	var camera = find_child("Camera2D")
 	camera.enabled = !camera.enabled
+	
+func set_camera_limits(x: int, y: int):
+	var camera = find_child("Camera2D")
+	camera.limit_right = x
+	camera.limit_bottom = y
 
 func get_current_sprite():
 	return current_sprite
