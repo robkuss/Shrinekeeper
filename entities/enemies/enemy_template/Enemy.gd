@@ -49,7 +49,8 @@ func death():
 func drops():
 	if !element_handler.get_elements_values().is_empty() && randf() <= element_dc:
 		var element_orb: ElementalOrb = load("res://items/elementalOrb/elementalOrb.tscn").instantiate()
-		element_orb.type = element_handler.get_elements_values().pick_random()
+		
+		element_orb.type = choose_element()#element_handler.get_elements_values().pick_random()
 		element_orb.global_position = global_position
 		dungeon.current_room.add_child(element_orb)
 		print("I dropped my Element")
@@ -59,6 +60,14 @@ func drops():
 		heart_node.global_position = global_position
 		dungeon.current_room.add_child(heart_node)
 		print("I dropped a heart")
+
+func choose_element():
+	var own_element = element_handler.get_elements_values().front()
+	var type = randf()
+	if type >= 0.5:
+		return own_element
+	else:
+		return (type as int * 10) if type != own_element else Elements.ElementType.POISON
 
 func take_damage(damage : float, elements : ElementHandler = ElementHandler.new(), source = null):
 	if elements == null:
