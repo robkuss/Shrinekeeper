@@ -90,7 +90,6 @@ func spawn_singular(projectile_conf : projectile_config, direction : Vector2, or
 		var sub_root = get_tree().root.get_node("Main/Dungeon").current_room if get_tree().root.get_node("Main/Dungeon") else get_parent().get_parent()
 		sub_root.add_child(projectile_node)
 		projectiles.append(projectile_node)
-		print("Test: ",global_position)
 	return projectiles
 		#get_tree().root.add_child(projectile_node) #Test for Emiter itself
 	
@@ -115,10 +114,10 @@ func spawn_circle(projectile_conf : projectile_config, origin : Node2D = null):
 	var new_direction : Vector2
 	var count = projectile_conf.projectile_count
 	var degree = 360.0 / count
-	var speed = test_projectiles[projectile].speed
-	var damage = test_projectiles[projectile].damage
+	var speed = projectile_conf.speed
+	var damage = projectile_conf.damage
 
-	
+	direction = direction.rotated(randf() * PI)
 	for i in range(count):
 		new_direction = get_new_direction(direction, count, degree, i)#direction.rotated(deg_to_rad(degree))
 		projectile_node = projectile_conf.projectile_scene.instantiate()
