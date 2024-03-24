@@ -5,7 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_qyw7i"]
 [ext_resource type="PackedScene" uid="uid://jo26eryc0jtk" path="res://entities/enemies/slime/ice/slime_ice.tscn" id="4_6khje"]
 [ext_resource type="PackedScene" uid="uid://omi0tpj7c4dr" path="res://entities/enemies/slime/wind/slime_wind.tscn" id="5_m84jv"]
-[ext_resource type="PackedScene" uid="uid://ce8ttlp5m08jp" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_posion.tscn" id="6_ciwad"]
+[ext_resource type="PackedScene" uid="uid://ce8ttlp5m08jp" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_poison.tscn" id="6_ciwad"]
+
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -27,7 +28,7 @@ layer_1/modulate = Color(1, 1, 1, 1)
 layer_1/y_sort_enabled = true
 layer_1/y_sort_origin = 0
 layer_1/z_index = 2
-layer_1/tile_data = PackedInt32Array(65551, 8, 0, 131088, 8, 0, 17, 8, 0, 65538, 8, 0, 65536, 8, 0, 131073, 8, 0, 524290, 8, 0, 589827, 8, 0, 589826, 8, 0, 589825, 8, 0, 524289, 8, 0, 524288, 8, 0, 458767, 15, 0, 655366, 65551, 0, 262146, 262151, 2, 131089, 15, 0, 131081, 65551, 0, 131075, 262151, 5, 589834, 262151, 5, 327690, 262151, 5, 262160, 262151, 5, 131091, 262151, 5, 524307, 262151, 5, 655375, 262151, 5, 65544, 262151, 5, 393217, 262151, 5, 655370, 262151, 2, 655378, 8, 0)
+layer_1/tile_data = PackedInt32Array(65551, 8, 0, 131088, 8, 0, 17, 8, 0, 65538, 8, 0, 65536, 8, 0, 131073, 8, 0, 524290, 8, 0, 589827, 8, 0, 589826, 8, 0, 589825, 8, 0, 524289, 8, 0, 524288, 8, 0, 458767, 262154, 2, 655366, 65551, 0, 262146, 262154, 2, 131089, 15, 0, 131081, 65551, 0, 131075, 262151, 5, 327690, 262151, 5, 262160, 262151, 5, 131091, 262151, 5, 524307, 262151, 5, 655375, 262151, 5, 65544, 262151, 5, 393217, 262151, 5, 655378, 8, 0, 589834, 262151, 5)
 layer_2/name = "Walls"
 layer_2/enabled = true
 layer_2/modulate = Color(1, 1, 1, 1)

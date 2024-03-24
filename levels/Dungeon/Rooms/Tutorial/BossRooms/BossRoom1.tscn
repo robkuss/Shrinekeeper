@@ -45,3 +45,4 @@ position = Vector2(255, 159)
 position = Vector2(389, 163)
 
 [node name="DialogueBox" parent="." instance=ExtResource("6_bhe2k")]
+file_name = "t_boss.txt"

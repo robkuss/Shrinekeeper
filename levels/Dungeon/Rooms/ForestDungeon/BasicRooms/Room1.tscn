@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://5esgtr46c7k0"]
+[gd_scene load_steps=6 format=3 uid="uid://5esgtr46c7k0"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_jjbua"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="1_tido1"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="2_wu00m"]
 [ext_resource type="PackedScene" uid="uid://sjjalkknbrmy" path="res://entities/enemies/slime/nature/slime_nature.tscn" id="3_xrl43"]
+[ext_resource type="PackedScene" uid="uid://bmsg52weym1jq" path="res://entities/enemies/ShooterSlime/fire/shooter_slime_fire.tscn" id="5_nqstu"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -25,7 +26,7 @@ layer_1/modulate = Color(1, 1, 1, 1)
 layer_1/y_sort_enabled = true
 layer_1/y_sort_origin = 0
 layer_1/z_index = 2
-layer_1/tile_data = PackedInt32Array(131074, 6, 0, 196623, 6, 0, -65536, 8, 0, -65535, 8, 0, -65534, 8, 0, -65533, 8, 0, -65532, 8, 0, -65531, 8, 0, -65530, 8, 0, 0, 8, 0, 1, 8, 0, 2, 8, 0, 65536, 8, 0, -65523, 8, 0, -65522, 8, 0, -65521, 8, 0, -65520, 8, 0, -65519, 8, 0, -65518, 8, 0, -65517, 8, 0, 16, 8, 0, 17, 8, 0, 18, 8, 0, 19, 8, 0, 65554, 8, 0, 65555, 8, 0, 720909, 8, 0, 720910, 8, 0, 720911, 8, 0, 720912, 8, 0, 720913, 8, 0, 720914, 8, 0, 720915, 8, 0, 655375, 8, 0, 655376, 8, 0, 655377, 8, 0, 655378, 8, 0, 655379, 8, 0, 589841, 8, 0, 589842, 8, 0, 589843, 8, 0, 720896, 8, 0, 720897, 8, 0, 720898, 8, 0, 720899, 8, 0, 720900, 8, 0, 720901, 8, 0, 720902, 8, 0, 655360, 8, 0, 655361, 8, 0, 655362, 8, 0, 655363, 8, 0, 655364, 8, 0, 589824, 8, 0, 589825, 8, 0, 589836, 14, 0, 524301, 14, 0, 327684, 65551, 0, 65548, 65551, 0)
+layer_1/tile_data = PackedInt32Array(131074, 6, 0, 196623, 6, 0, -65536, 8, 0, -65535, 8, 0, -65534, 8, 0, -65533, 8, 0, -65532, 8, 0, -65531, 8, 0, -65530, 8, 0, 0, 8, 0, 1, 8, 0, 2, 8, 0, 65536, 8, 0, -65523, 8, 0, -65522, 8, 0, -65521, 8, 0, -65520, 8, 0, -65519, 8, 0, -65518, 8, 0, -65517, 8, 0, 16, 8, 0, 17, 8, 0, 18, 8, 0, 19, 8, 0, 65554, 8, 0, 65555, 8, 0, 720909, 8, 0, 720910, 8, 0, 720911, 8, 0, 720912, 8, 0, 720913, 8, 0, 720914, 8, 0, 720915, 8, 0, 655375, 8, 0, 655376, 8, 0, 655377, 8, 0, 655378, 8, 0, 655379, 8, 0, 589841, 8, 0, 589842, 8, 0, 589843, 8, 0, 720896, 8, 0, 720897, 8, 0, 720898, 8, 0, 720899, 8, 0, 720900, 8, 0, 720901, 8, 0, 720902, 8, 0, 655360, 8, 0, 655361, 8, 0, 655362, 8, 0, 655363, 8, 0, 655364, 8, 0, 589824, 8, 0, 589825, 8, 0, 327684, 65551, 0, 65548, 65551, 0, 327687, 8, 0, 393222, 8, 0, 327685, 8, 0, 262150, 8, 0, 327695, 8, 0, 262158, 8, 0, 393230, 8, 0, 327693, 8, 0, 393228, 8, 0, 262156, 8, 0, 393220, 8, 0, 262147, 8, 0, 65550, 6, 0, 131089, 6, 0, 65540, 6, 0, 458757, 6, 0, 458765, 6, 0, 589836, 262151, 5, 458768, 262151, 5, 196624, 262151, 5, 131084, 262151, 5, 196609, 262151, 5, 393218, 262151, 5, 65542, 262151, 5)
 layer_2/name = "Walls"
 layer_2/enabled = true
 layer_2/modulate = Color(1, 1, 1, 1)
@@ -47,4 +48,7 @@ layer_3/tile_data = PackedInt32Array(196609, 327689, 3, 196612, 393225, 3, 19661
 position = Vector2(189, 100)
 
 [node name="Enemy2" parent="EnemyGoal" instance=ExtResource("3_xrl43")]
-position = Vector2(439, 193)
+position = Vector2(346, 197)
+
+[node name="Enemy3" parent="EnemyGoal" instance=ExtResource("5_nqstu")]
+position = Vector2(255, 300)

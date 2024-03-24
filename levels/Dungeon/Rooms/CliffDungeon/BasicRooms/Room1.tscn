@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://badshpt321vqw"]
+[gd_scene load_steps=6 format=3 uid="uid://badshpt321vqw"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_etc4l"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_sjih4"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_wguuu"]
 [ext_resource type="PackedScene" uid="uid://d12mutnhsv6be" path="res://entities/enemies/BatWasp/wind/bat_wasp_wind.tscn" id="4_fxm6m"]
+[ext_resource type="PackedScene" uid="uid://c6g3bwr2jf3j3" path="res://entities/enemies/Bat/fire/bat_fire.tscn" id="5_cf47s"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -25,7 +26,7 @@ layer_1/modulate = Color(1, 1, 1, 1)
 layer_1/y_sort_enabled = true
 layer_1/y_sort_origin = 0
 layer_1/z_index = 2
-layer_1/tile_data = PackedInt32Array(7, 65551, 0, 589836, 65551, 0, 589831, 16, 0)
+layer_1/tile_data = PackedInt32Array(7, 65551, 0, 589836, 65551, 0, 589831, 16, 0, 1, 8, 0, 65538, 8, 0, 18, 8, 0, 196609, 262151, 5, 589833, 262151, 5, 589842, 262151, 5, 458769, 262151, 5, 262162, 262151, 5, 589825, 262151, 5, 262153, 262151, 2, 393227, 262151, 2)
 layer_2/name = "Walls"
 layer_2/enabled = true
 layer_2/modulate = Color(1, 1, 1, 1)
@@ -45,7 +46,10 @@ layer_3/tile_data = PackedInt32Array(458755, 65547, 0, 524291, 65547, 1, 458756,
 position = Vector2(-74.4011, 101.118)
 
 [node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_fxm6m")]
-position = Vector2(332.401, 138.882)
+position = Vector2(345.401, 105.882)
 
 [node name="Enemy2" parent="EnemyGoal" instance=ExtResource("4_fxm6m")]
-position = Vector2(464.401, -3.118)
+position = Vector2(446.401, 18.882)
+
+[node name="Bat" parent="EnemyGoal" instance=ExtResource("5_cf47s")]
+position = Vector2(238.401, 0.882004)
