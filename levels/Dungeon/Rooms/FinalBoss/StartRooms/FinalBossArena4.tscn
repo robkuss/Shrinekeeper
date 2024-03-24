@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c15v147yu1css" path="res://entities/enemies/Final Boss/final_boss.tscn" id="3_lh52o"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="4_tu4d7"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="5_l7rqt"]
-[ext_resource type="AudioStream" uid="uid://c424acpxkqe1" path="res://sounds/ui/small_button.wav" id="6_r3myx"]
+[ext_resource type="AudioStream" uid="uid://cra2qw458nvd8" path="res://sounds/ui/small_button.wav" id="6_r3myx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_d6jvs"]
 resource_local_to_scene = true
