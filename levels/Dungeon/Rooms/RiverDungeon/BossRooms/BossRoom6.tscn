@@ -41,32 +41,32 @@ layer_2/tile_data = PackedInt32Array(-1, 65538, 3, 65535, 65538, 3, 131071, 6553
 
 [node name="SequenceGoal" parent="." instance=ExtResource("3_8fnxa")]
 
-[node name="EnemyGoal" parent="." instance=ExtResource("4_pd8dx")]
+[node name="EnemyGoal" parent="SequenceGoal" instance=ExtResource("4_pd8dx")]
 
-[node name="Enemy3" parent="EnemyGoal" instance=ExtResource("5_1detq")]
+[node name="Enemy3" parent="SequenceGoal/EnemyGoal" instance=ExtResource("5_1detq")]
 position = Vector2(493, 256)
 
-[node name="Enemy" parent="EnemyGoal" instance=ExtResource("5_1detq")]
+[node name="Enemy" parent="SequenceGoal/EnemyGoal" instance=ExtResource("5_1detq")]
 position = Vector2(104, 262)
 
-[node name="Enemy2" parent="EnemyGoal" instance=ExtResource("5_1detq")]
+[node name="Enemy2" parent="SequenceGoal/EnemyGoal" instance=ExtResource("5_1detq")]
 position = Vector2(510, 79)
 
-[node name="EnemyGoal2" parent="." instance=ExtResource("4_pd8dx")]
+[node name="EnemyGoal2" parent="SequenceGoal" instance=ExtResource("4_pd8dx")]
 
-[node name="Enemy" parent="EnemyGoal2" instance=ExtResource("6_olmd6")]
+[node name="Enemy" parent="SequenceGoal/EnemyGoal2" instance=ExtResource("6_olmd6")]
 position = Vector2(208, 235)
 
-[node name="Enemy2" parent="EnemyGoal2" instance=ExtResource("7_20v0u")]
+[node name="Enemy2" parent="SequenceGoal/EnemyGoal2" instance=ExtResource("7_20v0u")]
 position = Vector2(475, 114)
 
-[node name="EnemyGoal3" parent="." instance=ExtResource("4_pd8dx")]
+[node name="EnemyGoal3" parent="SequenceGoal" instance=ExtResource("4_pd8dx")]
 
-[node name="Enemy" parent="EnemyGoal3" instance=ExtResource("6_olmd6")]
+[node name="Enemy" parent="SequenceGoal/EnemyGoal3" instance=ExtResource("6_olmd6")]
 position = Vector2(469, 240)
 
-[node name="Enemy2" parent="EnemyGoal3" instance=ExtResource("7_20v0u")]
+[node name="Enemy2" parent="SequenceGoal/EnemyGoal3" instance=ExtResource("7_20v0u")]
 position = Vector2(191, 62)
 
-[node name="Enemy3" parent="EnemyGoal3" instance=ExtResource("8_kjdfa")]
+[node name="Enemy3" parent="SequenceGoal/EnemyGoal3" instance=ExtResource("8_kjdfa")]
 position = Vector2(65, 171)
