@@ -14,5 +14,5 @@ angle = 0.0
 spawn_distance = 50.0
 name = "wind"
 damage = 50.0
-speed = 50.0
+speed = 80.0
 new_script = ExtResource("1_jmryd")

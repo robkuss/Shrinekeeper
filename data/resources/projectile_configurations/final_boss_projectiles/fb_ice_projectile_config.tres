@@ -8,11 +8,11 @@
 script = ExtResource("2_603hp")
 projectile_scene = ExtResource("1_6njdm")
 fire_mode = 0
-fire_rate = 0.5
+fire_rate = 0.75
 projectile_count = 6
-angle = 10.0
+angle = 30.0
 spawn_distance = 1.0
 name = "ice"
 damage = 50.0
-speed = 50.0
+speed = 120.0
 new_script = ExtResource("1_5di53")
