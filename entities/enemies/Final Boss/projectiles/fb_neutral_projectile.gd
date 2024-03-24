@@ -15,7 +15,6 @@ func _ready():
 	timer.timeout.connect(_on_timer_timeout)
 	add_child(timer)
 	timer.start(5.0)
-	print(timer)
 
 func _process(delta):
 #	if (direction.x < 0):
