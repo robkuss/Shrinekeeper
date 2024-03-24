@@ -53,4 +53,5 @@ z_index = 1
 position = Vector2(-155.5, 70)
 
 [node name="ButtonObject3" parent="ButtonGoal" instance=ExtResource("4_k5n3i")]
+z_index = 1
 position = Vector2(-327.5, -142)

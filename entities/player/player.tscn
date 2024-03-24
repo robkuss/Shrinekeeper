@@ -604,13 +604,13 @@ position = Vector2(0, 4)
 collision_layer = 7
 collision_mask = 5
 script = ExtResource("1_0gyog")
-neutral_img = ExtResource("3_h5arc")
-electro_img = ExtResource("4_yl2lj")
-ice_img = ExtResource("5_qb2kh")
-fire_img = ExtResource("6_u7h3s")
-nature_img = ExtResource("7_w8tx5")
-wind_img = ExtResource("8_acjj1")
-poison_img = ExtResource("9_qx65r")
+neutral_img = ExtResource("2_6lnh1")
+electro_img = ExtResource("3_hfxjs")
+ice_img = ExtResource("4_vbhrn")
+fire_img = ExtResource("5_ya8tk")
+nature_img = ExtResource("6_ggm3d")
+wind_img = ExtResource("7_5gd1p")
+poison_img = ExtResource("8_cj6n2")
 
 [node name="WeaponQuickMenu" parent="." instance=ExtResource("19_es1ad")]
 

@@ -1,13 +1,21 @@
-[gd_scene load_steps=5 format=3 uid="uid://b5wc8gswfrxro"]
+[gd_scene load_steps=7 format=3 uid="uid://b5wc8gswfrxro"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_6bcgn"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_qunnk"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_5x3cw"]
 [ext_resource type="PackedScene" uid="uid://banvuavpk4frk" path="res://entities/enemies/crocoshark/crocoshark.tscn" id="4_kud7k"]
+[ext_resource type="PackedScene" uid="uid://bmkm7gphrh12u" path="res://ui/DialogueBox/DialogueBox.tscn" id="6_neb3a"]
+[ext_resource type="PackedScene" uid="uid://nvii6w2sg3ri" path="res://levels/LevelObjects/StartingWeapons/StartingWeapons.tscn" id="6_vefec"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_6bcgn")
+
+[node name="EnemyGoal" parent="." instance=ExtResource("3_5x3cw")]
+
+[node name="StartingWeapons" parent="EnemyGoal" instance=ExtResource("6_vefec")]
+z_index = 1
+position = Vector2(320, 163)
 
 [node name="TileMap" type="TileMap" parent="."]
 y_sort_enabled = true
@@ -41,7 +49,7 @@ layer_3/y_sort_origin = 0
 layer_3/z_index = 2
 layer_3/tile_data = PackedInt32Array(262150, 196619, 0, 327686, 196619, 1, 262151, 262155, 0, 327687, 262155, 1, 262152, 327691, 0, 327688, 327691, 1, 262155, 11, 0, 327691, 11, 1, 262156, 65547, 0, 327692, 65547, 1, 262157, 131083, 0, 327693, 131083, 1, 262149, 11, 0, 327685, 11, 1, 262158, 327691, 0, 327694, 327691, 1)
 
-[node name="EnemyGoal" parent="." instance=ExtResource("3_5x3cw")]
-
 [node name="Enemy" parent="." instance=ExtResource("4_kud7k")]
 position = Vector2(186, 218)
+
+[node name="DialogueBox" parent="." instance=ExtResource("6_neb3a")]

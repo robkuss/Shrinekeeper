@@ -272,7 +272,9 @@ func generate_fixed_layout(dungeon_name):
 		current_pos = [2,0]
 		layout_array[2][0] = Room.RoomTypes.START
 		layout_array[1][0] = Room.RoomTypes.BASIC
-		layout_array[0][0] = Room.RoomTypes.BOSS
+		room_ids[1][0] = 2
+		layout_array[1][1] = Room.RoomTypes.BASIC
+		layout_array[0][1] = Room.RoomTypes.BOSS
 	fill_fixed_rooms(room_ids)
 
 #assigns a fixed room to each position in the dungeon
