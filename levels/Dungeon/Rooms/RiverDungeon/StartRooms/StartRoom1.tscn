@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://bghcp306oosei"]
+[gd_scene load_steps=5 format=3 uid="uid://bghcp306oosei"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_y7w0g"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_2rdud"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_7srud"]
+[ext_resource type="PackedScene" uid="uid://c15v147yu1css" path="res://entities/enemies/Final Boss/final_boss.tscn" id="4_4b777"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -41,3 +42,6 @@ layer_3/z_index = 2
 layer_3/tile_data = PackedInt32Array(262150, 196619, 0, 327686, 196619, 1, 262151, 262155, 0, 327687, 262155, 1, 262152, 327691, 0, 327688, 327691, 1, 262155, 11, 0, 327691, 11, 1, 262156, 65547, 0, 327692, 65547, 1, 262157, 131083, 0, 327693, 131083, 1, 262149, 11, 0, 327685, 11, 1, 262158, 327691, 0, 327694, 327691, 1)
 
 [node name="EnemyGoal" parent="." instance=ExtResource("3_7srud")]
+
+[node name="Enemy" parent="." instance=ExtResource("4_4b777")]
+position = Vector2(115, 136)

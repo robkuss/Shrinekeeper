@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="1_jupbw"]
 [ext_resource type="Script" path="res://ui/Menus/DungeonEnterMenu/DungeonEnterMenu.gd" id="1_ybokr"]
-[ext_resource type="Resource" path="res://data/resources/dungeonSettings/tutorial_dungeon.tres" id="2_518yp"]
+[ext_resource type="Resource" uid="uid://bqh8phtm5s34j" path="res://data/resources/dungeonSettings/final_boss.tres" id="2_21322"]
 [ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="2_f3fqt"]
 [ext_resource type="Resource" uid="uid://heurv62uptvc" path="res://data/resources/dungeonSettings/river_dungeon.tres" id="3_6f3hh"]
 [ext_resource type="PackedScene" uid="uid://ivqxchx60j4j" path="res://ui/UserInput/text_input.tscn" id="3_rnl37"]
@@ -22,7 +22,7 @@ process_mode = 3
 z_index = 10
 position = Vector2(320, 180)
 script = ExtResource("1_ybokr")
-dungeon_settings = Array[Resource("res://data/models/dungeonSettings.gd")]([ExtResource("2_518yp"), ExtResource("3_6f3hh"), ExtResource("4_bxo7f"), ExtResource("5_nyl1p"), ExtResource("6_8gwom"), ExtResource("7_7hu7g")])
+dungeon_settings = Array[Resource("res://data/models/dungeonSettings.gd")]([ExtResource("2_21322"), ExtResource("3_6f3hh"), ExtResource("4_bxo7f"), ExtResource("5_nyl1p"), ExtResource("6_8gwom"), ExtResource("7_7hu7g")])
 
 [node name="Background" type="TextureRect" parent="DungeonEnterMenu"]
 texture_filter = 1

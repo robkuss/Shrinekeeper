@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="DungeonSettings" load_steps=3 format=3 uid="uid://bqh8phtm5s34j"]
+
+[ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="1_ufgb0"]
+[ext_resource type="Resource" uid="uid://heurv62uptvc" path="res://data/resources/dungeonSettings/river_dungeon.tres" id="2_0uoxd"]
+
+[resource]
+script = ExtResource("1_ufgb0")
+dungeon_name = "FinalBoss"
+is_locked = false
+is_cleared = false
+unlocks = ExtResource("2_0uoxd")
+enemy_strength_mult = 1.8
+total_floor_count = 1
+start_room_count = 1
+room_increase = 0
+room_path = "res://levels/Dungeon/Rooms/FinalBoss/"
+common_start_chance = 80
+uncommon_start_chance = 20
+rare_start_chance = 0
+legendary_start_chance = 0
+common_chance_grow = 0
+uncommon_chance_grow = 15
+rare_chance_grow = 10
+legendary_chance_grow = 5
+basic_room_amount = 50
+boss_room_amount = 50
