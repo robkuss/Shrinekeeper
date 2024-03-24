@@ -2,19 +2,19 @@
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
 [ext_resource type="Texture2D" uid="uid://gq3tgs7ak22e" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
+[ext_resource type="Texture2D" uid="uid://d668q5gb7pq8" path="res://assets/player/player_armor/player_armor_neutral.png" id="2_6lnh1"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="2_qvwax"]
-[ext_resource type="Texture2D" uid="uid://doi45dkhq1gm7" path="res://assets/InRunItems/Flasks/Flasks1.png" id="3_h5arc"]
+[ext_resource type="Texture2D" uid="uid://drjh4awdyn4ca" path="res://assets/player/player_armor/player_armor_electric.png" id="3_hfxjs"]
 [ext_resource type="Texture2D" uid="uid://dgiei1ktkjsqn" path="res://assets/player/run/player_run_neutral.png" id="3_r0feu"]
 [ext_resource type="PackedScene" uid="uid://bl16qq0ntuwen" path="res://util/UpgradeSystems/InRunUS/ItemHandler.tscn" id="4_kl8wl"]
-[ext_resource type="Texture2D" uid="uid://bdccgiexf8inb" path="res://assets/InRunItems/Flasks/Flasks2.png" id="4_yl2lj"]
+[ext_resource type="Texture2D" uid="uid://spegjhidkrgm" path="res://assets/player/player_armor/player_armor_ice.png" id="4_vbhrn"]
 [ext_resource type="PackedScene" uid="uid://dfd0keysud6tx" path="res://util/materialSystem/material_handler.tscn" id="5_6aydu"]
-[ext_resource type="Texture2D" uid="uid://dfgky7kxb6f3n" path="res://assets/InRunItems/Flasks/Flasks4.png" id="5_qb2kh"]
-[ext_resource type="Texture2D" uid="uid://bddphbtcxvq7i" path="res://assets/InRunItems/Flasks/Flasks3.png" id="6_u7h3s"]
+[ext_resource type="Texture2D" uid="uid://bdmpeu31oyjn2" path="res://assets/player/player_armor/player_armor_fire.png" id="5_ya8tk"]
+[ext_resource type="Texture2D" uid="uid://dwked0321yv87" path="res://assets/player/player_armor/player_armor_nature.png" id="6_ggm3d"]
 [ext_resource type="PackedScene" uid="uid://cr7frw6d5wpov" path="res://items/ItemGiver.tscn" id="6_uprof"]
-[ext_resource type="Texture2D" uid="uid://d3m0cn3nne4o8" path="res://assets/InRunItems/Flasks/Flasks5.png" id="7_w8tx5"]
-[ext_resource type="Texture2D" uid="uid://jiqtnesmke43" path="res://assets/InRunItems/Flasks/Flasks6.png" id="8_acjj1"]
+[ext_resource type="Texture2D" uid="uid://bxyw1n56n5036" path="res://assets/player/player_armor/player_armor_wind.png" id="7_5gd1p"]
+[ext_resource type="Texture2D" uid="uid://bsmn4uftpxfbi" path="res://assets/player/player_armor/player_armor_poison.png" id="8_cj6n2"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="9_866w0"]
-[ext_resource type="Texture2D" uid="uid://cq4pvoq6xw0sx" path="res://assets/InRunItems/Flasks/Flasks7.png" id="9_qx65r"]
 [ext_resource type="Script" path="res://entities/player/ElevatorNode.gd" id="9_ttmhv"]
 [ext_resource type="Texture2D" uid="uid://d08o1ql6sas0u" path="res://assets/player/idle/player_idle_electric.png" id="11_v1ngm"]
 [ext_resource type="Texture2D" uid="uid://n27itr7mec2l" path="res://assets/player/idle/player_idle_fire.png" id="12_4hhh3"]
@@ -690,7 +690,7 @@ stream = ExtResource("36_8abjn")
 volume_db = -5.0
 
 [node name="ITimer" type="Timer" parent="."]
-wait_time = 0.5
+wait_time = 0.4
 one_shot = true
 
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

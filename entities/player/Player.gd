@@ -102,6 +102,7 @@ func _physics_process(delta):
 	var SPEED = BASE_SPEED * stats_array[6]
 	
 	if Input.is_action_just_pressed("ui_accept") and not dash_blocked:
+		$ITimer.start(DASH_DURATION)
 		dashing = true
 		dash_blocked = true
 		velocity.x = direction_lr * SPEED * DASH_BOOST / (1.414 if direction_ud else 1)

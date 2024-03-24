@@ -3,10 +3,10 @@
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_biwmr"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_6ukoi"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_i0lym"]
-[ext_resource type="PackedScene" uid="uid://4krpmnpoqy4v" path="res://entities/enemies/Gorilla/gorilla.tscn" id="4_ub07n"]
 [ext_resource type="PackedScene" uid="uid://5mt6yblbkbti" path="res://entities/enemies/Bat/ice/bat_ice.tscn" id="4_yd0k0"]
 [ext_resource type="PackedScene" uid="uid://b7wkpgacufmb2" path="res://entities/enemies/Bat/wind/bat_wind.tscn" id="6_ebmx1"]
 [ext_resource type="PackedScene" uid="uid://c60vjfd3bdxxj" path="res://entities/enemies/Bat/electro/bat_electro.tscn" id="7_kjpah"]
+[ext_resource type="PackedScene" uid="uid://d3k2ev1bw0m3a" path="res://entities/enemies/Gorilla/fire/gorilla_fire.tscn" id="7_kwvjg"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -49,11 +49,11 @@ layer_3/tile_data = PackedInt32Array(589835, 11, 1, 589836, 65547, 1, 589837, 13
 [node name="Bat2" parent="EnemyGoal" instance=ExtResource("4_yd0k0")]
 position = Vector2(313, 57)
 
-[node name="Gorilla" parent="EnemyGoal" instance=ExtResource("4_ub07n")]
-position = Vector2(62, 78)
-
 [node name="Bat" parent="EnemyGoal" instance=ExtResource("6_ebmx1")]
 position = Vector2(126, 272)
 
-[node name="Bat" parent="." instance=ExtResource("7_kjpah")]
+[node name="Bat3" parent="EnemyGoal" instance=ExtResource("7_kjpah")]
 position = Vector2(577, 194)
+
+[node name="Gorilla" parent="EnemyGoal" instance=ExtResource("7_kwvjg")]
+position = Vector2(78, 112)
