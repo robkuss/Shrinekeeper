@@ -5,9 +5,11 @@ class_name WeaponQuickMenu
 var weapon1 : TextureRect
 var weapon2 : TextureRect
 var swapped: bool = false
+var current_anim
 
 
 func load_images():
+	$AnimationPlayer2.play("fade_in")
 	weapon1 = $CanvasLayer/Control/FirstWeaponBG/MarginContainer/FirstWeapon
 	weapon2 = $CanvasLayer/Control/SecondWeaponBG/MarginContainer/SecondWeapon
 	weapon1.texture = weapon_handler.weapons[0].get_icon()
@@ -22,6 +24,7 @@ func load_images():
 		swap_weapon()
 
 func swap_weapon():
+	
 	var ui_audio_player = get_parent().get_parent().get_node("UIAudioPlayer")
 	ui_audio_player.stream = load("res://sounds/ui/small_button.wav")
 	ui_audio_player.play()
@@ -31,3 +34,17 @@ func swap_weapon():
 	else:
 		$AnimationPlayer.play_backwards("swap")
 	swapped = !swapped
+	if current_anim == "fade_out":
+		$AnimationPlayer2.play("fade_in")
+
+
+func _on_animation_player_2_animation_finished(anim_name):
+	var last_a
+	if anim_name == "fade_in":
+		await get_tree().create_timer(1).timeout
+		$AnimationPlayer2.play("fade_out")
+
+
+func _on_animation_player_2_animation_started(anim_name):
+	current_anim = anim_name
+	pass # Replace with function body.
