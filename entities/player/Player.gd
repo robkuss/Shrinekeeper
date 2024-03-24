@@ -71,14 +71,12 @@ var dash_blocked = false
 @onready var current_sprite : Texture2D = neutral_img
 
 signal attack
-signal charge
+signal attack_release
 signal interact
 signal taking_damage(dmg:float)
 
 var walk_sound_dir = "res://sounds/minecraft/"
 var number_grass_sounds = 6
-
-var has_charged = false
 
 var current_element_string : String
 
@@ -94,15 +92,10 @@ func _ready():
 
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack"):
-		if ($WeaponHandler.active_weapon.name == "Bow"):
-			has_charged = true
-			charge.emit(stats_array.slice(1,4), stats_array[5])
-		else:
-			attack.emit(stats_array.slice(1,4), stats_array[5])
+		attack.emit(stats_array.slice(1,4), stats_array[5])
 		
 	if Input.is_action_just_released("attack"):
-		if ($WeaponHandler.active_weapon.name == "Bow" && has_charged):
-			attack.emit(stats_array.slice(1,4), stats_array[5])
+		attack_release.emit(stats_array.slice(1,4), stats_array[5])
 	
 	var direction_lr = Input.get_axis("ui_left", "ui_right")
 	var direction_ud = Input.get_axis("ui_up", "ui_down")
@@ -250,23 +243,6 @@ func game_over():
 	var go_node = game_over_screen.instantiate()
 	get_tree().get_root().get_node("Main").add_child(go_node)
 	#get_tree().paused = true
-	
-func update_weapon_cooldown_bar():
-	#print(weapon.combat_speed, weapon_node.get_node("WeaponUtils/CombatSpeed").time_left)
-	var weapon_node = $WeaponHandler._get_active_weapon_node()
-	var weapon = $WeaponHandler.active_weapon
-	if weapon_node == null:
-		return
-	if weapon_node.is_on_cooldown:
-		has_charged = false
-		$ProgressBar.visible = true
-		$ProgressBar.value = $ProgressBar.max_value - (weapon_node.get_node("WeaponUtils/CombatSpeed").time_left * 100 /
-		((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed * stats_array[5]) as float /
-		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC) as float)
-#		print((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed) as float /
-#		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC)
-	else:
-		$ProgressBar.visible = false
 
 func _on_stat_upgrade(index: int, value : float):
 	stats_array[index] = value #would override temp upgrades but perm upgrades can only be done outside dungeons

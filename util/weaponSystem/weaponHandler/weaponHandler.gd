@@ -29,8 +29,8 @@ func _ready():
 		# Connect signal
 		if holder.has_signal("attack"):
 			holder.attack.connect(_on_holder_attack)
-		if holder.has_signal("charge"):
-			holder.charge.connect(_on_holder_charge)
+		if holder.has_signal("attack_release"):
+			holder.attack_release.connect(_on_holder_attack_release)
 		
 		quick_menu.load_images()
 
@@ -60,10 +60,16 @@ func _physics_process(delta):
 func switch_to_weapon(weapon: Weapon):
 	# Exception handling
 	assert(weapons.has(weapon), "Cannot switch to non-present weapon!")
+	
+	var cur_weapon_node = _get_active_weapon_node()
+	# If current weapons is charging bow, fire
+	if cur_weapon_node.name == "Bow" and bow_charging:
+		bow_charging = false
+		#TBA reset bow sprite
 	# Hide current weapon
-	_get_active_weapon_node().hide()
+	cur_weapon_node.hide()
 	# Set new active weapon
-	_get_active_weapon_node().get_child(1).find_child("Hitbox").process_mode = Node.PROCESS_MODE_DISABLED
+	cur_weapon_node.get_child(1).find_child("Hitbox").process_mode = Node.PROCESS_MODE_DISABLED
 	_set_weapon_as_active(weapon)
 	quick_menu.swap_weapon()
 
@@ -112,14 +118,26 @@ func remove_weapon(weapon: Weapon):
 	if active_weapon == weapon:
 		_set_weapon_as_active(weapons.front())
 
+var bow_charging
 
 # Executed when the holder emits an attack.
-# Perform an attck by the active weapon.
+# Perform an attack by the active weapon.
 func _on_holder_attack(player_scaling: Array[float], player_attack_speed : float):
-	_get_active_weapon_node().handle_attack(player_scaling, player_attack_speed)
+	if weapons.is_empty():
+		return
+	var weapon_node = _get_active_weapon_node()
+	if active_weapon.name != "Bow":
+		weapon_node.handle_attack(player_scaling, player_attack_speed)
+	elif !weapon_node.is_on_cooldown:
+		weapon_node.handle_charge(player_scaling, player_attack_speed)
+		bow_charging = true
 
-func _on_holder_charge(player_scaling: Array[float], player_attack_speed: float):
-	_get_active_weapon_node().handle_charge(player_scaling, player_attack_speed)
+func _on_holder_attack_release(player_scaling: Array[float], player_attack_speed: float):
+	if weapons.is_empty() or !bow_charging:
+		return
+	if active_weapon.name == "Bow":
+		_get_active_weapon_node().handle_attack(player_scaling, player_attack_speed)
+		bow_charging = false
 
 # Add the provided element to the selected weapon.
 func add_element_to_weapon(weapon: Weapon, element: Elements.ElementType):
