@@ -42,7 +42,7 @@ layer_3/modulate = Color(1, 1, 1, 1)
 layer_3/y_sort_enabled = false
 layer_3/y_sort_origin = 0
 layer_3/z_index = 2
-layer_3/tile_data = PackedInt32Array(262158, 11, 0, 327694, 11, 1, 262159, 65547, 0, 327695, 65547, 1, 262160, 262155, 0, 327696, 262155, 1, 262161, 327691, 0, 327697, 327691, 1)
+layer_3/tile_data = PackedInt32Array(262158, 65547, 0, 327694, 65547, 1, 262159, 131083, 0, 327695, 131083, 1, 262160, 196619, 0, 327696, 196619, 1, 262161, 262155, 0, 327697, 262155, 1, 262157, 11, 0, 327693, 11, 1, 262162, 327691, 0, 327698, 327691, 1)
 
 [node name="EnemyGoal" parent="." instance=ExtResource("3_0bxgj")]
 
