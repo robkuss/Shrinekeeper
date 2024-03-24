@@ -5,6 +5,10 @@ extends CanvasLayer
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	get_tree().paused = true
+	if !load("user://save_file.tres"):
+		$Background/MenuBackground/Buttons/Continue.disabled = true
+		$AnimationPlayer.stop()
+	
 
 
 func _on_continue_pressed():

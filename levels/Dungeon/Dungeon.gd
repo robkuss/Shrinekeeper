@@ -246,7 +246,10 @@ func fill_random_rooms():
 			if layout_array[i][j] == Room.RoomTypes.BASIC:
 				dungeon_array[i].append(seeded_rng.randi_range(1,basic_room_count))
 			elif layout_array[i][j] == Room.RoomTypes.BOSS:
-				dungeon_array[i].append(seeded_rng.randi_range(1,boss_room_count))
+				if current_floor < dungeon_settings.total_floor_count-1:
+					dungeon_array[i].append(seeded_rng.randi_range(2,boss_room_count))
+				else:
+					dungeon_array[i].append(1)
 			elif layout_array[i][j] == Room.RoomTypes.ITEM:
 				dungeon_array[i].append(seeded_rng.randi_range(1,item_room_count))
 				
