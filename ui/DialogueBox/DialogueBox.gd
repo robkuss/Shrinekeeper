@@ -8,14 +8,13 @@ var dialogue_length : int
 var active : bool = false
 var waiting : bool = false
 var index : int
-var timer_default : float = 0.01
-var timer_duration : float
+var timer_duration : float = 0.01
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	timer_duration = timer_default
 	await get_tree().create_timer(0.01).timeout
 	display_dialogue(file_name)
+	get_tree().root.get_node("Main/Dungeon").room_changed.connect(fade_trigger)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -25,15 +24,19 @@ func _process(delta):
 			waiting = false
 			$Timer.start(timer_duration)
 		else:
-			active = false
-			$Label.visible = false
-			$TextureRect.visible = false
 			get_tree().paused = false
+			queue_free()
+
+func fade_trigger():
+	if active:
+		get_tree().paused = true
 
 # Reads the file and starts the process of displaying the read dialogue
+# Returns true if the dialogue successfully starts, false otherwise
 func display_dialogue(file_name):
 	if active or !FileAccess.file_exists(_DIALOGUE_PATH + file_name):
 		return false
+	active = true
 	get_tree().paused = true
 	$TextureRect.visible = true
 	$Label.visible = true
@@ -42,19 +45,17 @@ func display_dialogue(file_name):
 	dialogue_file.close()
 	dialogue_length = len(dialogue_array)
 	index = 0
-	active = true
 	waiting = false
 	$Timer.start(timer_duration)
 	return true
 
 # Adds a character to the text and either starts the timer again or waits for player input
 func _on_timer_timeout():
-	if active and !waiting:
+	if !waiting:
 		if dialogue_array[index] != '\n':
 			$Label.text = $Label.text + dialogue_array[index]
 			$Timer.start(timer_duration)
 		else:
-			timer_duration = timer_default
 			waiting = true
 		index += 1
 		if index == dialogue_length:
