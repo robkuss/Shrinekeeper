@@ -1,14 +1,14 @@
-[gd_scene load_steps=41 format=3 uid="uid://l6utlu5chcwj"]
+[gd_scene load_steps=42 format=3 uid="uid://l6utlu5chcwj"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_1y3fo"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/test_enemy_ranged.gd" id="2_xoyfa"]
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="3_km78a"]
-[ext_resource type="Texture2D" uid="uid://dkrqibsegiejp" path="res://assets/enemies/ShooterSlime/shooter_slime_attack/shooter_slime_attack_ice.png" id="4_8hlg5"]
+[ext_resource type="Texture2D" uid="uid://cfuy27ajk2bb0" path="res://assets/enemies/ShooterSlime/shooter_slime_attack/shooter_slime_attack_ice.png" id="4_8hlg5"]
 [ext_resource type="PackedScene" uid="uid://bpho5sseysfsh" path="res://entities/enemies/test_enemy_ranged/ice_projectile/ice_projectile.tscn" id="4_c0lcb"]
 [ext_resource type="Script" path="res://data/models/projectile_config.gd" id="5_3jmcv"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/TestStateMachineRanged.gd" id="6_74jse"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/simple_range_attack.gd" id="7_8cakh"]
-[ext_resource type="Texture2D" uid="uid://c5fukqfscjp17" path="res://assets/enemies/ShooterSlime/shooter_slime_idle/shooter_slime_idle_ice.png" id="7_nbrr1"]
+[ext_resource type="Texture2D" uid="uid://drnm732ufsnwc" path="res://assets/enemies/ShooterSlime/shooter_slime_idle/shooter_slime_idle_ice.png" id="7_nbrr1"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/keep_distance_simple.gd" id="8_kxtkc"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="9_803k4"]
 [ext_resource type="Resource" uid="uid://negheiw4hos8" path="res://data/resources/elements/ice.tres" id="10_awjwq"]
@@ -19,6 +19,18 @@ shader_parameter/redness = 1.0
 shader_parameter/green_blue = 0.192
 shader_parameter/darkening = 0.0
 shader_parameter/hit_opacity = 0.0
+
+[sub_resource type="Resource" id="Resource_d7usg"]
+script = ExtResource("5_3jmcv")
+projectile_scene = ExtResource("4_c0lcb")
+fire_mode = 0
+fire_rate = 1.0
+projectile_count = 1
+angle = 0.0
+spawn_distance = 30.0
+name = "test_projectile"
+damage = 0.0
+speed = 0.0
 
 [sub_resource type="Resource" id="Resource_rscja"]
 script = ExtResource("5_3jmcv")
@@ -241,6 +253,7 @@ heart_dc = 0.8
 
 [node name="ProjectileEmiter" parent="." instance=ExtResource("3_km78a")]
 position = Vector2(0, 0)
+test_projectile = SubResource("Resource_d7usg")
 projectile_configs = Array[ExtResource("5_3jmcv")]([SubResource("Resource_rscja")])
 
 [node name="HitBox" type="Area2D" parent="."]
