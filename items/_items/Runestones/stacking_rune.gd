@@ -23,7 +23,7 @@ func stack(damage: float, enemy: Enemy,source):
 	if !(source is BaseWeapon):
 		return
 	if stacked_enemy == enemy :
-		enemy.take_damage(damage * (current_stack * bonus_damage_per_stack), null, self)
+		enemy.take_damage(damage * ((current_stack * bonus_damage_per_stack) * player.get_stat(ItemHandler.StatType.MAGIC)), null, self)
 		if current_stack < 10:
 			current_stack += 1
 		enemy.spawn_status_text(str(current_stack), Color.DEEP_PINK)

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="3_0mrsg"]
 [ext_resource type="Resource" uid="uid://bx1xmgy1d1jqw" path="res://data/resources/projectile_configurations/electro_projectile_config.tres" id="4_btn24"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/BatStateMachine.gd" id="5_6s2q1"]
-[ext_resource type="Texture2D" uid="uid://b11o5nlhfl6b2" path="res://assets/enemies/bat/bat_idle/bat_idle_electric.png" id="5_k1bwt"]
+[ext_resource type="Texture2D" uid="uid://5iy6vqocikwv" path="res://assets/enemies/bat/bat_idle/bat_idle_electric.png" id="5_k1bwt"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/RangeAttack.gd" id="6_0dbk3"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/BackUp.gd" id="7_g3ohg"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="8_qo5op"]

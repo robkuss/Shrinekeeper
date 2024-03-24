@@ -17,7 +17,6 @@ func enter():
 	dashing = true
 	await get_tree().create_timer(0.15).timeout
 	dashing = false
-	await get_tree().create_timer(0.1).timeout
 	attack()
 	
 	pass
@@ -37,7 +36,7 @@ func update():
 	
 func attack():
 	print("attack")
-	if !enemy.is_stunned && (enemy.position - player.position).length() <= enemy.attack_range / 2:
+	if !enemy.is_stunned && (enemy.position - player.position).length() <= enemy.attack_range:
 		player.take_damage(enemy.attack_power,enemy.find_child("ElementHandler"))
 	
 		

@@ -1,28 +1,28 @@
 [gd_resource type="Resource" script_class="Weapon" load_steps=87 format=3 uid="uid://7ocsrr80gb30"]
 
-[ext_resource type="Texture2D" uid="uid://ccc0mhvyr7s01" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_electric.png" id="1_j0ci1"]
-[ext_resource type="Texture2D" uid="uid://dbbj1wqtd3dmm" path="res://assets/weapons/magic_staff/magic_staff/icons1.png" id="1_r2h5a"]
-[ext_resource type="Texture2D" uid="uid://blfyblvxkep5i" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_electric.png" id="2_tyku4"]
-[ext_resource type="Texture2D" uid="uid://dd34f8pfg1fpv" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_fire.png" id="3_tqdkg"]
-[ext_resource type="Texture2D" uid="uid://bopxe7vy75jqw" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_fire.png" id="4_ef10q"]
-[ext_resource type="Texture2D" uid="uid://vtobdrg55mak" path="res://assets/weapons/magic_staff/magic_staff/icons2.png" id="4_mtjei"]
-[ext_resource type="Texture2D" uid="uid://dsr47qyk2i7rh" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_ice.png" id="5_dpk0e"]
-[ext_resource type="Texture2D" uid="uid://cfq8sjsorsnqu" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_ice.png" id="6_26ova"]
+[ext_resource type="Texture2D" uid="uid://ct1j53dr50m8f" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_electric.png" id="1_j0ci1"]
+[ext_resource type="Texture2D" uid="uid://dd85y70csqph3" path="res://assets/weapons/magic_staff/magic_staff/icons1.png" id="1_r2h5a"]
+[ext_resource type="Texture2D" uid="uid://drkbtgasbma23" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_electric.png" id="2_tyku4"]
+[ext_resource type="Texture2D" uid="uid://dulyudcq0x0p1" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_fire.png" id="3_tqdkg"]
+[ext_resource type="Texture2D" uid="uid://jc2ql34d5pb5" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_fire.png" id="4_ef10q"]
+[ext_resource type="Texture2D" uid="uid://bmuwj6reo7b3v" path="res://assets/weapons/magic_staff/magic_staff/icons2.png" id="4_mtjei"]
+[ext_resource type="Texture2D" uid="uid://7u6v3ech2s2h" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_ice.png" id="5_dpk0e"]
+[ext_resource type="Texture2D" uid="uid://ckomvufrr75w" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_ice.png" id="6_26ova"]
 [ext_resource type="PackedScene" uid="uid://b4v2s3475dtce" path="res://entities/weapons/ranged/magic_staff.tscn" id="7_5aste"]
-[ext_resource type="Texture2D" uid="uid://bot85f6e087ax" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_nature.png" id="7_m6688"]
-[ext_resource type="Texture2D" uid="uid://bpug4yx7v668h" path="res://assets/weapons/magic_staff/magic_staff/icons3.png" id="7_o7m1c"]
-[ext_resource type="Texture2D" uid="uid://b0wcs4cs4j487" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_nature.png" id="8_8koww"]
+[ext_resource type="Texture2D" uid="uid://clq7xwvyf2alj" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_nature.png" id="7_m6688"]
+[ext_resource type="Texture2D" uid="uid://dbu0uulqo5wew" path="res://assets/weapons/magic_staff/magic_staff/icons3.png" id="7_o7m1c"]
+[ext_resource type="Texture2D" uid="uid://05mqmnd77ugl" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_nature.png" id="8_8koww"]
 [ext_resource type="Script" path="res://data/models/weapon.gd" id="8_ai23m"]
-[ext_resource type="Texture2D" uid="uid://dtr23ab3m40o2" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_neutral.png" id="9_6inxg"]
-[ext_resource type="Texture2D" uid="uid://bido8ccymkv64" path="res://assets/weapons/magic_staff/magic_staff/icons4.png" id="10_4h5ry"]
-[ext_resource type="Texture2D" uid="uid://5o3wyfu5rurt" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_neutral.png" id="10_g7kt2"]
-[ext_resource type="Texture2D" uid="uid://cpwdc57md05ga" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_poison.png" id="11_aik5m"]
-[ext_resource type="Texture2D" uid="uid://c1c7kg43xlywy" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_poison.png" id="12_o4j36"]
-[ext_resource type="Texture2D" uid="uid://dvu7mmu4bi7pp" path="res://assets/weapons/magic_staff/magic_staff/icons5.png" id="13_17nbx"]
-[ext_resource type="Texture2D" uid="uid://1jjh2rg1w34j" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_wind.png" id="15_lfvhr"]
-[ext_resource type="Texture2D" uid="uid://bxkuo7h6gsxb2" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_wind.png" id="16_iadns"]
-[ext_resource type="Texture2D" uid="uid://culv6ad22rs8e" path="res://assets/weapons/magic_staff/magic_staff/icons6.png" id="16_qjjnb"]
-[ext_resource type="Texture2D" uid="uid://blo7bk4k87eq" path="res://assets/weapons/magic_staff/magic_staff/icons7.png" id="21_j3iy8"]
+[ext_resource type="Texture2D" uid="uid://c3o6g1ioo4yng" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_neutral.png" id="9_6inxg"]
+[ext_resource type="Texture2D" uid="uid://dx0sv4ycg3rck" path="res://assets/weapons/magic_staff/magic_staff/icons4.png" id="10_4h5ry"]
+[ext_resource type="Texture2D" uid="uid://bnrieapo2j35c" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_neutral.png" id="10_g7kt2"]
+[ext_resource type="Texture2D" uid="uid://bqi4bpmyg0cmw" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_poison.png" id="11_aik5m"]
+[ext_resource type="Texture2D" uid="uid://cmvw2ytrrydlm" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_poison.png" id="12_o4j36"]
+[ext_resource type="Texture2D" uid="uid://dx1pffnjd4trq" path="res://assets/weapons/magic_staff/magic_staff/icons5.png" id="13_17nbx"]
+[ext_resource type="Texture2D" uid="uid://ccpkgrlqfjb13" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_wind.png" id="15_lfvhr"]
+[ext_resource type="Texture2D" uid="uid://bxh5rpo2g08d" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_wind.png" id="16_iadns"]
+[ext_resource type="Texture2D" uid="uid://cqgbk4dkkekux" path="res://assets/weapons/magic_staff/magic_staff/icons6.png" id="16_qjjnb"]
+[ext_resource type="Texture2D" uid="uid://jvpaqdyhpov6" path="res://assets/weapons/magic_staff/magic_staff/icons7.png" id="21_j3iy8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s2huf"]
 atlas = ExtResource("1_j0ci1")
@@ -515,8 +515,8 @@ price = 10000
 str_scaling = 0
 dex_scaling = 0
 mag_scaling = 30
-damage = 150
-combat_speed = 45
+damage = 0
+combat_speed = 20
 scene = ExtResource("7_5aste")
 neutral_spriteframes = SubResource("SpriteFrames_pss2i")
 electro_spriteframes = SubResource("SpriteFrames_ip37w")

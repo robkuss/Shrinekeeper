@@ -12,7 +12,7 @@ value = 0.15
 [sub_resource type="Resource" id="Resource_cb0w8"]
 script = ExtResource("2_eftot")
 stat_type = 3
-value = -0.05
+value = -0.1
 
 [resource]
 script = ExtResource("1_xh0e5")

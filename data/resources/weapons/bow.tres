@@ -1,35 +1,35 @@
 [gd_resource type="Resource" script_class="Weapon" load_steps=108 format=3 uid="uid://cxhnirxhkcpdh"]
 
-[ext_resource type="Texture2D" uid="uid://cp3oj8upj6lfh" path="res://assets/weapons/bow/bow_charge/bow_charge_electric.png" id="1_dxtsh"]
-[ext_resource type="Texture2D" uid="uid://dad64l28mwq4o" path="res://assets/weapons/bow/bow/icons1.png" id="1_eeu7i"]
-[ext_resource type="Texture2D" uid="uid://7w06jwy523wj" path="res://assets/weapons/bow/bow_hit/bow_hit_electric.png" id="1_piqep"]
-[ext_resource type="Texture2D" uid="uid://bf2ph8s6enwk1" path="res://assets/weapons/bow/bow_charge/bow_charge_neutral.png" id="1_uf218"]
-[ext_resource type="Texture2D" uid="uid://wfogmgh6onr5" path="res://assets/weapons/bow/bow_idle/bow_neutral.png" id="3_f64as"]
-[ext_resource type="Texture2D" uid="uid://ujs62pbasy6l" path="res://assets/weapons/bow/bow_idle/bow_electric.png" id="3_vvpna"]
-[ext_resource type="Texture2D" uid="uid://te6ulj7ijaov" path="res://assets/weapons/bow/bow_hit/bow_hit_fire.png" id="3_xbdxl"]
-[ext_resource type="Texture2D" uid="uid://cj0bwop2mhjdu" path="res://assets/weapons/bow/bow_charge/bow_charge_fire.png" id="4_dex6v"]
-[ext_resource type="Texture2D" uid="uid://dnuogc50chxv2" path="res://assets/weapons/bow/bow/icons2.png" id="5_2hqds"]
-[ext_resource type="Texture2D" uid="uid://byov8dlskvktv" path="res://assets/weapons/bow/bow_hit/bow_hit_ice.png" id="5_yysjj"]
-[ext_resource type="Texture2D" uid="uid://dunqaixkgimo3" path="res://assets/weapons/bow/bow_idle/bow_fire.png" id="6_l7q53"]
-[ext_resource type="Texture2D" uid="uid://4735cy54b6tx" path="res://assets/weapons/bow/bow_hit/bow_hit_nature.png" id="7_2fi0p"]
+[ext_resource type="Texture2D" uid="uid://bq3xux41jub73" path="res://assets/weapons/bow/bow_charge/bow_charge_electric.png" id="1_dxtsh"]
+[ext_resource type="Texture2D" uid="uid://eh248v8tpryg" path="res://assets/weapons/bow/bow/icons1.png" id="1_eeu7i"]
+[ext_resource type="Texture2D" uid="uid://ttihkr3xurqg" path="res://assets/weapons/bow/bow_hit/bow_hit_electric.png" id="1_piqep"]
+[ext_resource type="Texture2D" uid="uid://tcw8jrx8colh" path="res://assets/weapons/bow/bow_charge/bow_charge_neutral.png" id="1_uf218"]
+[ext_resource type="Texture2D" uid="uid://ds0lk152hiwpi" path="res://assets/weapons/bow/bow_idle/bow_neutral.png" id="3_f64as"]
+[ext_resource type="Texture2D" uid="uid://ds5gdlm5jmis" path="res://assets/weapons/bow/bow_idle/bow_electric.png" id="3_vvpna"]
+[ext_resource type="Texture2D" uid="uid://dqbmqiwfgvn1m" path="res://assets/weapons/bow/bow_hit/bow_hit_fire.png" id="3_xbdxl"]
+[ext_resource type="Texture2D" uid="uid://cjddqjp4xp0ki" path="res://assets/weapons/bow/bow_charge/bow_charge_fire.png" id="4_dex6v"]
+[ext_resource type="Texture2D" uid="uid://onilr3qdb7qd" path="res://assets/weapons/bow/bow/icons2.png" id="5_2hqds"]
+[ext_resource type="Texture2D" uid="uid://c2rydoepmrha4" path="res://assets/weapons/bow/bow_hit/bow_hit_ice.png" id="5_yysjj"]
+[ext_resource type="Texture2D" uid="uid://drtodgh7ff7u1" path="res://assets/weapons/bow/bow_idle/bow_fire.png" id="6_l7q53"]
+[ext_resource type="Texture2D" uid="uid://80hymst3mjsk" path="res://assets/weapons/bow/bow_hit/bow_hit_nature.png" id="7_2fi0p"]
 [ext_resource type="PackedScene" uid="uid://csw1i2d5r05vr" path="res://entities/weapons/ranged/bow.tscn" id="7_kdrfj"]
-[ext_resource type="Texture2D" uid="uid://bc3t3lyh506ju" path="res://assets/weapons/bow/bow_charge/bow_charge_ice.png" id="7_kgode"]
+[ext_resource type="Texture2D" uid="uid://ck7rrx2u7lvp5" path="res://assets/weapons/bow/bow_charge/bow_charge_ice.png" id="7_kgode"]
 [ext_resource type="Script" path="res://data/models/weapon.gd" id="8_yvwh5"]
-[ext_resource type="Texture2D" uid="uid://cryuigh33tx5d" path="res://assets/weapons/bow/bow_idle/bow_ice.png" id="9_gyepi"]
-[ext_resource type="Texture2D" uid="uid://bce6af36go3f3" path="res://assets/weapons/bow/bow/icons3.png" id="9_s6fer"]
-[ext_resource type="Texture2D" uid="uid://uklcynvickw6" path="res://assets/weapons/bow/bow_hit/bow_hit_neutral.png" id="9_yycio"]
-[ext_resource type="Texture2D" uid="uid://c4mglgt6ijloj" path="res://assets/weapons/bow/bow_charge/bow_charge_nature.png" id="10_nwr4t"]
-[ext_resource type="Texture2D" uid="uid://cxdody07nf0kt" path="res://assets/weapons/bow/bow_hit/bow_hit_poison.png" id="11_heidn"]
-[ext_resource type="Texture2D" uid="uid://b3t88e5wlwm2j" path="res://assets/weapons/bow/bow_idle/bow_nature.png" id="12_gdsce"]
-[ext_resource type="Texture2D" uid="uid://0apsrd8uqbfr" path="res://assets/weapons/bow/bow/icons4.png" id="13_2l2uy"]
-[ext_resource type="Texture2D" uid="uid://diiubnxoags7i" path="res://assets/weapons/bow/bow_hit/bow_hit_wind.png" id="15_wytln"]
-[ext_resource type="Texture2D" uid="uid://blm8dexonggt7" path="res://assets/weapons/bow/bow_charge/bow_charge_poison.png" id="16_8skrb"]
-[ext_resource type="Texture2D" uid="uid://1u8vr4ggn2hu" path="res://assets/weapons/bow/bow/icons5.png" id="17_q0ws7"]
-[ext_resource type="Texture2D" uid="uid://cflvbful6ftpd" path="res://assets/weapons/bow/bow_idle/bow_poison.png" id="18_5ehh3"]
-[ext_resource type="Texture2D" uid="uid://b7mmplpiy6f6a" path="res://assets/weapons/bow/bow/icons6.png" id="21_4rcbs"]
-[ext_resource type="Texture2D" uid="uid://ywcs4epoxl0e" path="res://assets/weapons/bow/bow_charge/bow_charge_wind.png" id="21_ikxxk"]
-[ext_resource type="Texture2D" uid="uid://bjqan3dk718yh" path="res://assets/weapons/bow/bow_idle/bow_wind.png" id="23_mxpco"]
-[ext_resource type="Texture2D" uid="uid://bvtbvrdtg8plo" path="res://assets/weapons/bow/bow/icons7.png" id="27_h0dv2"]
+[ext_resource type="Texture2D" uid="uid://cjd3tdixfe2fj" path="res://assets/weapons/bow/bow_idle/bow_ice.png" id="9_gyepi"]
+[ext_resource type="Texture2D" uid="uid://dvetjk0j7x45m" path="res://assets/weapons/bow/bow/icons3.png" id="9_s6fer"]
+[ext_resource type="Texture2D" uid="uid://e043g7av4v7t" path="res://assets/weapons/bow/bow_hit/bow_hit_neutral.png" id="9_yycio"]
+[ext_resource type="Texture2D" uid="uid://ccfijhrrbileh" path="res://assets/weapons/bow/bow_charge/bow_charge_nature.png" id="10_nwr4t"]
+[ext_resource type="Texture2D" uid="uid://dkd04nkqtbb20" path="res://assets/weapons/bow/bow_hit/bow_hit_poison.png" id="11_heidn"]
+[ext_resource type="Texture2D" uid="uid://b82fh2p11max1" path="res://assets/weapons/bow/bow_idle/bow_nature.png" id="12_gdsce"]
+[ext_resource type="Texture2D" uid="uid://b8iq1mtpr3bun" path="res://assets/weapons/bow/bow/icons4.png" id="13_2l2uy"]
+[ext_resource type="Texture2D" uid="uid://bx5jo5jasa5m0" path="res://assets/weapons/bow/bow_hit/bow_hit_wind.png" id="15_wytln"]
+[ext_resource type="Texture2D" uid="uid://culx00q4l8t23" path="res://assets/weapons/bow/bow_charge/bow_charge_poison.png" id="16_8skrb"]
+[ext_resource type="Texture2D" uid="uid://clwsfcbe3iraw" path="res://assets/weapons/bow/bow/icons5.png" id="17_q0ws7"]
+[ext_resource type="Texture2D" uid="uid://beaohgng2evk2" path="res://assets/weapons/bow/bow_idle/bow_poison.png" id="18_5ehh3"]
+[ext_resource type="Texture2D" uid="uid://bxwjy8ongwc7l" path="res://assets/weapons/bow/bow/icons6.png" id="21_4rcbs"]
+[ext_resource type="Texture2D" uid="uid://cmk16mbifo20g" path="res://assets/weapons/bow/bow_charge/bow_charge_wind.png" id="21_ikxxk"]
+[ext_resource type="Texture2D" uid="uid://dqraycatakmx" path="res://assets/weapons/bow/bow_idle/bow_wind.png" id="23_mxpco"]
+[ext_resource type="Texture2D" uid="uid://ccvk7sqk2mg75" path="res://assets/weapons/bow/bow/icons7.png" id="27_h0dv2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_87xrt"]
 atlas = ExtResource("1_dxtsh")
@@ -653,10 +653,10 @@ name = "Bow"
 type = 1
 price = 10000
 str_scaling = 0
-dex_scaling = 30
+dex_scaling = 25
 mag_scaling = 0
-damage = 120
-combat_speed = 80
+damage = 10
+combat_speed = 20
 scene = ExtResource("7_kdrfj")
 neutral_spriteframes = SubResource("SpriteFrames_73ulq")
 electro_spriteframes = SubResource("SpriteFrames_hfyai")

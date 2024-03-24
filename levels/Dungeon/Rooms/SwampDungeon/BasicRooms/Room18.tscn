@@ -1,8 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://dkpev568tqc8w"]
+[gd_scene load_steps=6 format=3 uid="uid://dkpev568tqc8w"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_akd7a"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_3nud7"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_5xhwd"]
+[ext_resource type="PackedScene" uid="uid://co4n4t1ehv5gp" path="res://entities/enemies/Gorilla/poison/gorilla_poison.tscn" id="4_nikmb"]
+[ext_resource type="PackedScene" uid="uid://d1nsica24mvce" path="res://entities/enemies/Gorilla/ice/gorilla_ice.tscn" id="5_tg1a2"]
 
 [node name="Room" type="Node2D"]
 script = ExtResource("1_akd7a")
@@ -40,3 +42,9 @@ layer_3/z_index = 2
 layer_3/tile_data = PackedInt32Array(196610, 196617, 1, 131074, 9, 0, 131075, 65545, 0, 131076, 65545, 0, 131077, 131081, 0, 196613, 9, 2, 196614, 65545, 0, 196615, 65545, 0, 196616, 131081, 2, 131080, 196617, 0, 393231, 196617, 0, 524297, 196617, 1, 458767, 131081, 2, 458766, 65545, 2, 458765, 65545, 2, 458764, 9, 2, 393228, 131081, 0, 393227, 65545, 0, 393226, 65545, 0, 393225, 9, 0, 458761, 9, 1)
 
 [node name="EnemyGoal" parent="." instance=ExtResource("3_5xhwd")]
+
+[node name="Gorilla" parent="EnemyGoal" instance=ExtResource("4_nikmb")]
+position = Vector2(507, 86)
+
+[node name="Gorilla2" parent="EnemyGoal" instance=ExtResource("5_tg1a2")]
+position = Vector2(105, 241)
