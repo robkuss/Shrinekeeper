@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_njhe3"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_dv2go"]
-[ext_resource type="PackedScene" uid="uid://7p34vif7eju7" path="res://levels/Dungeon/Goals/TimerGoal/TimerGoal.tscn" id="3_jijpf"]
+[ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_poxfe"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -40,5 +40,4 @@ layer_3/y_sort_origin = 0
 layer_3/z_index = 2
 layer_3/tile_data = PackedInt32Array()
 
-[node name="TimerGoal" parent="." instance=ExtResource("3_jijpf")]
-visible = false
+[node name="EnemyGoal" parent="." instance=ExtResource("3_poxfe")]
