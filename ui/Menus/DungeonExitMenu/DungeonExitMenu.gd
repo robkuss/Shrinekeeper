@@ -105,8 +105,18 @@ func _on_button_pressed():
 		item_handler.unequip_item(item.item)
 	item_handler.reset_bonus_stats()
 	player.reset_temp_stats()
+	var save_system : SaveSystem = get_tree().root.get_node("Main/SaveSystem") as SaveSystem
+	var save : Save = save_system.current_save
+	if dungeon.dungeon_settings.dungeon_name == "Volcano Dungeon" && !save.finished_finalboss :
+		var text_box = load("res://ui/DialogueBox/DialogueBox.tscn").instantiate()
+		text_box.file_name = "t_final_dungeon.txt"
+		hub_world.add_child(text_box)
 	dungeon.queue_free()
-	
+	if dungeon.dungeon_settings.dungeon_name == "FinalBoss":
+		var text_box = load("res://ui/DialogueBox/DialogueBox.tscn").instantiate()
+		text_box.file_name = "t_gz.txt"
+		hub_world.add_child(text_box)
+	dungeon.queue_free()
 func _on_animation_player_animation_finished(anim_name):
 	match anim_name:
 		"mats":

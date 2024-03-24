@@ -153,6 +153,7 @@ func exit_floor():
 		if dungeon_settings.dungeon_name == "FinalBoss":
 			var save_system: SaveSystem = get_tree().get_first_node_in_group("SaveSystem")
 			save_system.current_save.finished_finalboss = true
+			
 		elif dungeon_settings.dungeon_name == "Tutorial":
 			var save_system: SaveSystem = get_tree().get_first_node_in_group("SaveSystem")
 			save_system.current_save.finished_tutorial = true
