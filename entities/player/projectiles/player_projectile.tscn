@@ -1,13 +1,59 @@
-[gd_scene load_steps=5 format=3 uid="uid://cxmnlbsy04e4v"]
+[gd_scene load_steps=12 format=3 uid="uid://cxmnlbsy04e4v"]
 
 [ext_resource type="Script" path="res://entities/player/projectiles/player_projectile.gd" id="1_2dfkn"]
-[ext_resource type="Texture2D" uid="uid://d3jsovw4tvd2p" path="res://assets/projectiles/test_projectile/test_projectile.png" id="2_5fc33"]
+[ext_resource type="Texture2D" uid="uid://ctkf3r08qxceu" path="res://assets/objects/Elemental/ElementalOrb.png" id="2_vco8h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_topcs"]
+atlas = ExtResource("2_vco8h")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sx25u"]
+atlas = ExtResource("2_vco8h")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r52ga"]
+atlas = ExtResource("2_vco8h")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lgos"]
+atlas = ExtResource("2_vco8h")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fn0eg"]
+atlas = ExtResource("2_vco8h")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rhee"]
+atlas = ExtResource("2_vco8h")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh87u"]
+atlas = ExtResource("2_vco8h")
+region = Rect2(96, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h30to"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_5fc33")
+"texture": SubResource("AtlasTexture_topcs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sx25u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r52ga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lgos")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fn0eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rhee")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh87u")
 }],
 "loop": true,
 "name": &"default",
@@ -17,14 +63,14 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_57fmm"]
 
 [node name="player_projectile" type="Node2D"]
-z_index = 2
+z_index = 4
+y_sort_enabled = true
 script = ExtResource("1_2dfkn")
-base_damage = 35.0
 speed = 200.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_h30to")
+frame_progress = 0.293271
 
 [node name="HitBox" type="Area2D" parent="."]
 

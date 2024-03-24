@@ -102,6 +102,7 @@ func _physics_process(delta):
 	var SPEED = BASE_SPEED * stats_array[6]
 	
 	if Input.is_action_just_pressed("ui_accept") and not dash_blocked:
+		$ITimer.start(DASH_DURATION)
 		dashing = true
 		dash_blocked = true
 		velocity.x = direction_lr * SPEED * DASH_BOOST / (1.414 if direction_ud else 1)
@@ -182,20 +183,22 @@ func receive_healing(heal : float):
 	print("healed: ", heal, " health\n ", "Health: ", health)
 		
 func take_damage(dmg : float, temp_handler: ElementHandler):
-	var eff = temp_handler.calculate_effectiveness(armor_element)
-	var total_dmg: float = (eff * dmg) * (100/(100 + stats_array[7])) # armor calc like LoL
-	
-	taking_damage.emit(total_dmg)
-	health -= total_dmg
-	$AudioStreamPlayer.play()
-	%AnimationPlayer.play("hit_effect")
-	
-	health_updated.emit()
-	print("Health Left: ", health)
-	if health <= 0:
-		game_over()
-		print("I guess I died")
+	if $ITimer.is_stopped():
+		$ITimer.start()
+		var eff = temp_handler.calculate_effectiveness(armor_element)
+		var total_dmg: float = (eff * dmg) * (100/(100 + stats_array[7])) # armor calc like LoL
 		
+		taking_damage.emit(total_dmg)
+		health -= total_dmg
+		$AudioStreamPlayer.play()
+		%AnimationPlayer.play("hit_effect")
+		
+		health_updated.emit()
+		print("Health Left: ", health)
+		if health <= 0:
+			game_over()
+			print("I guess I died")
+			
 func update_stats(inv_item : ItemHandler.InventoryItem):
 	var item = inv_item.item
 	var item_stats : Array[Stat] = item.stats

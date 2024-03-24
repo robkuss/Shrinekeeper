@@ -9,7 +9,7 @@ class_name DungeonSettings extends Resource
 @export_category("Floor Settings")
 @export var total_floor_count = 5
 @export var start_room_count = 7
-@export var room_increase = 2
+@export var room_increase: float = 2
 @export var room_path : String
 
 @export_category("Item Chance Settings")

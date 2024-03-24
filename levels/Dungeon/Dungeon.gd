@@ -309,14 +309,34 @@ func get_possible_rooms():
 	
 func count_neighbours(i,j):
 	var neighbours = 0
-	if i < current_floor_width - 1 && (layout_array[i + 1][j] == Room.RoomTypes.BASIC || layout_array[i + 1][j] == Room.RoomTypes.START):
-		neighbours += 1
-	if i > 0 && (layout_array[i - 1][j] == Room.RoomTypes.BASIC || layout_array[i - 1][j] == Room.RoomTypes.START):
-		neighbours += 1
-	if j < current_floor_height - 1 && (layout_array[i][j + 1] == Room.RoomTypes.BASIC || layout_array[i][j + 1] == Room.RoomTypes.START):
-		neighbours += 1
-	if j > 0 && (layout_array[i][j - 1] == Room.RoomTypes.BASIC || layout_array[i][j - 1] == Room.RoomTypes.START):
-		neighbours += 1
+	var neighbour
+	if i < current_floor_width - 1:
+		neighbour = layout_array[i + 1][j]
+		if neighbour == Room.RoomTypes.BASIC || neighbour == Room.RoomTypes.START:
+			neighbours += 1
+		elif neighbour == Room.RoomTypes.BOSS:
+			neighbour += 2
+			
+	if i > 0:	
+		neighbour = layout_array[i - 1][j]
+		if neighbour == Room.RoomTypes.BASIC || neighbour == Room.RoomTypes.START:
+			neighbours += 1
+		elif neighbour == Room.RoomTypes.BOSS:
+			neighbour += 2
+			
+	if j < current_floor_height - 1:
+		neighbour = layout_array[i][j + 1]
+		if neighbour == Room.RoomTypes.BASIC || neighbour == Room.RoomTypes.START:
+			neighbours += 1
+		elif neighbour == Room.RoomTypes.BOSS:
+			neighbour += 2
+			
+	if j > 0:	
+		neighbour = layout_array[i][j - 1]
+		if neighbour == Room.RoomTypes.BASIC || neighbour == Room.RoomTypes.START:
+			neighbours += 1
+		elif neighbour == Room.RoomTypes.BOSS:
+			neighbour += 2
 	return neighbours
 
 func print_2D_array(array: Array):
@@ -350,7 +370,6 @@ func add_kill():
 	total_kills += 1
 	
 func add_damage_taken(dmg:float):
-	print("helphelp")
 	damage_taken += dmg
 
 func add_materials_collected(amount:int):
@@ -368,9 +387,9 @@ func get_random_item()-> String:
 		return  get_random_item_from_folder("res://items/uncommonItems/")
 	elif item_rng < common_count + uncommon_count + rare_count:
 		return  get_random_item_from_folder("res://items/rareItems/")
-	elif item_rng < common_count + uncommon_count + rare_count + legendary_count:
+	elif item_rng <+ common_count + uncommon_count + rare_count + legendary_count:
 		return  get_random_item_from_folder("res://items/legendaryItems/")
-	return ""
+	return get_random_item_from_folder("res://items/commonItems/")
 
 func get_random_item_from_folder(path: String):
 	var dir = DirAccess.open(path)

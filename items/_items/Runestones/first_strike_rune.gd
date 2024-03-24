@@ -20,11 +20,12 @@ func get_enemies():
 		enemy.damage_taken.connect(first_strike)
 		
 func first_strike(damage: float, enemy: Enemy,source):
+	print(source)
 	if !(source is BaseWeapon):
 		return
 	if !struck_enemies.has(enemy):
 		struck_enemies.append(enemy)
-		enemy.take_damage(damage * bonus_damage_mult, null, self)
+		enemy.take_damage((damage * bonus_damage_mult) * player.get_stat(ItemHandler.StatType.MAGIC), null, self)
 		enemy.spawn_status_text("FIRST", Color.DEEP_PINK)
 		
 	

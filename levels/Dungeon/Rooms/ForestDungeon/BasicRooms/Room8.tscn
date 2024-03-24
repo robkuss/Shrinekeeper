@@ -1,9 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://dnau1qgw6yrmf"]
+[gd_scene load_steps=9 format=3 uid="uid://dnau1qgw6yrmf"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_vxnnr"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_t51y7"]
+[ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_b2dvw"]
+[ext_resource type="PackedScene" uid="uid://rjf7t02ngxc5" path="res://levels/Dungeon/Goals/CombinationGoal/CombinationGoal.tscn" id="3_miapp"]
 [ext_resource type="PackedScene" uid="uid://cpyu4l50h07eb" path="res://levels/Dungeon/Goals/ButtonGoal/ButtonGoal.tscn" id="3_xxkat"]
 [ext_resource type="PackedScene" uid="uid://dchwkycpuxpch" path="res://levels/LevelObjects/Button/Button.tscn" id="4_i5fgo"]
+[ext_resource type="PackedScene" uid="uid://c852dbfm6fmel" path="res://entities/enemies/ShooterSlime/nature/shooter_slime_nature.tscn" id="7_aa2vs"]
+[ext_resource type="PackedScene" uid="uid://vb4t5wgic3qs" path="res://entities/enemies/BatWasp/poison/bat_wasp_poison.tscn" id="8_wh3l0"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -41,12 +45,25 @@ layer_3/y_sort_origin = 0
 layer_3/z_index = 2
 layer_3/tile_data = PackedInt32Array()
 
-[node name="ButtonGoal" parent="." instance=ExtResource("3_xxkat")]
+[node name="CombinationGoal" parent="." instance=ExtResource("3_miapp")]
 
-[node name="ButtonObject" parent="ButtonGoal" instance=ExtResource("4_i5fgo")]
+[node name="ButtonGoal" parent="CombinationGoal" instance=ExtResource("3_xxkat")]
+
+[node name="ButtonObject" parent="CombinationGoal/ButtonGoal" instance=ExtResource("4_i5fgo")]
 z_index = 1
 position = Vector2(442, 282)
 
-[node name="ButtonObject2" parent="ButtonGoal" instance=ExtResource("4_i5fgo")]
+[node name="ButtonObject2" parent="CombinationGoal/ButtonGoal" instance=ExtResource("4_i5fgo")]
 z_index = 1
-position = Vector2(296, 42)
+position = Vector2(312, 81)
+
+[node name="EnemyGoal" parent="CombinationGoal" instance=ExtResource("3_b2dvw")]
+
+[node name="Enemy" parent="CombinationGoal/EnemyGoal" instance=ExtResource("7_aa2vs")]
+position = Vector2(185, 153)
+
+[node name="Enemy2" parent="CombinationGoal/EnemyGoal" instance=ExtResource("7_aa2vs")]
+position = Vector2(390, 244)
+
+[node name="Enemy3" parent="CombinationGoal/EnemyGoal" instance=ExtResource("8_wh3l0")]
+position = Vector2(473, 101)

@@ -1,8 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://067owyjwm7c"]
+[gd_scene load_steps=7 format=3 uid="uid://067owyjwm7c"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_bpdjb"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_duv80"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_otava"]
+[ext_resource type="PackedScene" uid="uid://c8ur8po3241k8" path="res://entities/enemies/Bat/poison/bat_poison.tscn" id="4_72spc"]
+[ext_resource type="PackedScene" uid="uid://bmsg52weym1jq" path="res://entities/enemies/ShooterSlime/fire/shooter_slime_fire.tscn" id="5_8qjsw"]
+[ext_resource type="PackedScene" uid="uid://omi0tpj7c4dr" path="res://entities/enemies/slime/wind/slime_wind.tscn" id="6_mbn5j"]
 
 [node name="Room" type="Node2D"]
 script = ExtResource("1_bpdjb")
@@ -40,3 +43,12 @@ layer_3/z_index = 2
 layer_3/tile_data = PackedInt32Array(196618, 9, 1, 131082, 196617, 0, 262154, 196617, 1, 458762, 131081, 1, 524298, 196617, 1, 393226, 196617, 0, 327691, 327689, 3, 327697, 393225, 3, 327692, 327689, 4, 327693, 393225, 4, 327694, 327689, 4, 327695, 393225, 4, 327696, 393225, 4)
 
 [node name="EnemyGoal" parent="." instance=ExtResource("3_otava")]
+
+[node name="Bat" parent="EnemyGoal" instance=ExtResource("4_72spc")]
+position = Vector2(151, 43)
+
+[node name="Enemy" parent="EnemyGoal" instance=ExtResource("5_8qjsw")]
+position = Vector2(547, 236)
+
+[node name="Enemy2" parent="EnemyGoal" instance=ExtResource("6_mbn5j")]
+position = Vector2(99, 292)

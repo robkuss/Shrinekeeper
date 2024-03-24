@@ -43,6 +43,7 @@ func create_dictionary():
 		insert_key_in_dictionary(conf)
 
 func shoot_projectile(projectile_name : String, direction : Vector2, origin : Node2D = null) :
+	print("shoot")
 	if test_projectiles.has(projectile_name):
 		var projectile_conf : projectile_config = test_projectiles[projectile_name]
 		if timer.is_stopped():
