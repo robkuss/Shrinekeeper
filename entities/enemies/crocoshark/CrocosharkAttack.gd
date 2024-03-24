@@ -2,10 +2,12 @@ extends State
 
 
 func enter():
+	get_parent().get_parent().underwater = false
 	attack()
 	
 	
 func exit():
+	get_parent().get_parent().underwater = true
 	pass
 	
 func update():
