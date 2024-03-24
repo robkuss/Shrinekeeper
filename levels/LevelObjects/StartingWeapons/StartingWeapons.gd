@@ -11,5 +11,7 @@ func _on_area_2d_body_entered(body):
 	weapon_handler.add_weapon(weapon2)
 	weapon_handler._set_weapon_as_active(weapon1)
 	weapon_handler.quick_menu.load_images()
+	player.find_child("WeaponQuickMenu").find_child("CanvasLayer").visible = true
+	player.find_child("StatMenu").find_child("CanvasLayer").visible = true
 	is_killed.emit()
 	queue_free()
