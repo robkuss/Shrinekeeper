@@ -26,6 +26,7 @@ func open_perm_upgrade_menu():
 		dungeon_scene.set_rng("00000000")
 		player.get_parent().remove_child(player)
 		dungeon_scene.add_child(player)
+		player.set_camera_limits(35 * 32, 22 * 32)
 		get_tree().get_root().get_node("Main").add_child(dungeon_scene)
 		get_tree().paused = false
 		var hubworld = get_tree().get_root().get_node("Main/Hubworld")
