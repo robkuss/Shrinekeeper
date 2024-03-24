@@ -1,6 +1,9 @@
 extends CanvasLayer
 @onready var ui = get_parent().find_child("UI")
 
+var small_button_sound = load("res://sounds/ui/small_button.wav")
+var big_button_sound = load("res://sounds/ui/big_button.wav")
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -12,12 +15,16 @@ func _ready():
 
 
 func _on_continue_pressed():
+	$UIAudioPlayer.stream = big_button_sound
+	$UIAudioPlayer.play()
 	load_game()
 	get_tree().paused = false
 	queue_free()
 
 
 func _on_new_game_pressed():
+	$UIAudioPlayer.stream = big_button_sound
+	$UIAudioPlayer.play()
 	var sure: AreYouSureMenu = load("res://ui/AreYouSureWindow/are_you_sure.tscn").instantiate()
 	sure.accepted.connect(new_game)
 	sure.text = "If You proceed all of your progress will be deleted!"
@@ -26,10 +33,14 @@ func _on_new_game_pressed():
 
 
 func _on_credits_pressed():
+	$UIAudioPlayer.stream = big_button_sound
+	$UIAudioPlayer.play()
 	pass # Replace with function body.
 
 
 func _on_quit_pressed():
+	$UIAudioPlayer.stream = big_button_sound
+	$UIAudioPlayer.play()
 	get_tree().quit()
 
 func load_game():

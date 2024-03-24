@@ -1,11 +1,11 @@
 [gd_scene load_steps=10 format=3 uid="uid://rvucxa14u2vt"]
 
-[ext_resource type="Texture2D" uid="uid://0ly5vlg671aq" path="res://assets/ui/background.png" id="1_3fhv8"]
-[ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="1_h7o2w"]
+[ext_resource type="Texture2D" uid="uid://d35ar0gmb6f0i" path="res://assets/ui/background.png" id="1_3fhv8"]
+[ext_resource type="Texture2D" uid="uid://cpjrohshmwl7x" path="res://assets/ui/EmptyMenuBackGround.png" id="1_h7o2w"]
 [ext_resource type="Script" path="res://ui/Menus/MainMenu/MainMenu.gd" id="1_rc7kd"]
-[ext_resource type="Texture2D" uid="uid://cv4rf2bidq6bb" path="res://assets/ui/HeaderBackground.png" id="3_fbtaf"]
-[ext_resource type="Texture2D" uid="uid://c27obqug5d4gf" path="res://assets/ui/Chain.png" id="3_ruw0t"]
-[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="4_ujyws"]
+[ext_resource type="Texture2D" uid="uid://ck6mwucxly5su" path="res://assets/ui/HeaderBackground.png" id="3_fbtaf"]
+[ext_resource type="Texture2D" uid="uid://d2oelc0kvvj0q" path="res://assets/ui/Chain.png" id="3_ruw0t"]
+[ext_resource type="FontFile" uid="uid://caxhjgykcgr5h" path="res://assets/fonts/m5x7.ttf" id="4_ujyws"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="6_dttey"]
 
 [sub_resource type="Animation" id="Animation_qjsqr"]
@@ -250,6 +250,8 @@ autoplay = "menu_anim"
 libraries = {
 "": SubResource("AnimationLibrary_qhohp")
 }
+
+[node name="UIAudioPlayer" type="AudioStreamPlayer" parent="."]
 
 [connection signal="pressed" from="Background/MenuBackground/Buttons/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Background/MenuBackground/Buttons/NewGame" to="." method="_on_new_game_pressed"]
