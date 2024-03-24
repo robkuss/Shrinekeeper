@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://byu5wqbgung7q" path="res://entities/enemies/slime/poison/slime_poison.tscn" id="5_vx274"]
 [ext_resource type="PackedScene" uid="uid://b6k42ddu5hd34" path="res://entities/enemies/slime/fire/slime_fire.tscn" id="6_reddm"]
 [ext_resource type="PackedScene" uid="uid://sjjalkknbrmy" path="res://entities/enemies/slime/nature/slime_nature.tscn" id="7_1mi2t"]
-[ext_resource type="PackedScene" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_poison.tscn" id="8_ajfbk"]
+[ext_resource type="PackedScene" uid="uid://ce8ttlp5m08jp" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_poison.tscn" id="8_ajfbk"]
 [ext_resource type="PackedScene" uid="uid://b7wkpgacufmb2" path="res://entities/enemies/Bat/wind/bat_wind.tscn" id="9_qght6"]
 [ext_resource type="PackedScene" uid="uid://ci27ua0wvmamj" path="res://entities/enemies/slime/electro/slime_electro.tscn" id="10_mdijt"]
 [ext_resource type="PackedScene" uid="uid://ir0r2faypwl2" path="res://entities/enemies/BatWasp/nature/bat_wasp_nature.tscn" id="11_e0ntm"]
@@ -56,7 +56,6 @@ layer_3/tile_data = PackedInt32Array(589830, 327689, 5, 589829, 9, 0, 655365, 13
 [node name="SequenceGoal" parent="." instance=ExtResource("3_pb8os")]
 
 [node name="EnemyGoal" parent="SequenceGoal" instance=ExtResource("4_0dwqs")]
-visible = false
 
 [node name="Enemy" parent="SequenceGoal/EnemyGoal" instance=ExtResource("5_vx274")]
 position = Vector2(132, 183)
@@ -71,7 +70,6 @@ position = Vector2(271, 283)
 position = Vector2(246, 64)
 
 [node name="EnemyGoal2" parent="SequenceGoal" instance=ExtResource("4_0dwqs")]
-visible = false
 
 [node name="Enemy" parent="SequenceGoal/EnemyGoal2" instance=ExtResource("8_ajfbk")]
 position = Vector2(130, 181)
@@ -83,7 +81,6 @@ position = Vector2(436, 216)
 position = Vector2(252, 64)
 
 [node name="EnemyGoal3" parent="SequenceGoal" instance=ExtResource("4_0dwqs")]
-visible = false
 
 [node name="Enemy" parent="SequenceGoal/EnemyGoal3" instance=ExtResource("11_e0ntm")]
 position = Vector2(264, 182)
@@ -95,7 +92,6 @@ position = Vector2(429, 108)
 position = Vector2(110, 175)
 
 [node name="EnemyGoal4" parent="SequenceGoal" instance=ExtResource("4_0dwqs")]
-visible = false
 
 [node name="Enemy" parent="SequenceGoal/EnemyGoal4" instance=ExtResource("13_tek3w")]
 position = Vector2(160, 83)
