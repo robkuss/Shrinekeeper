@@ -8,11 +8,11 @@
 script = ExtResource("2_fmamm")
 projectile_scene = ExtResource("1_vxguh")
 fire_mode = 0
-fire_rate = 1.0
+fire_rate = 6.0
 projectile_count = 1
 angle = 10.0
 spawn_distance = 50.0
 name = "neutral"
-damage = 50.0
-speed = 50.0
+damage = 10.0
+speed = 150.0
 new_script = ExtResource("3_u0uon")
