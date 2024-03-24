@@ -7,10 +7,9 @@ var index_direction = 1;
 
 
 func enter():
-	marker_index = 0
 	get_parent().just_spawned = false
 	element = get_parent().get_element()
-	load_marker()
+	markers.append_array(find_child("markers").get_children())
 	if element == null:
 		var anim_name: String = "single_mode_enraged" if get_parent().rage_mode  else "single_mode"
 		%AnimatedSprite2D.play(anim_name)
@@ -26,15 +25,6 @@ func update():
 func exit():
 	pass
 
-func load_marker():
-	var node_name: String
-	if element != null:
-		node_name = Elements.get_element_string(element).to_lower() + "_marker"
-	else:
-		node_name = "neutral_marker"
-	var node = find_child(node_name)
-	markers.clear()
-	markers.append_array(node.get_children())
 	
 func get_next_index():
 	marker_index += index_direction

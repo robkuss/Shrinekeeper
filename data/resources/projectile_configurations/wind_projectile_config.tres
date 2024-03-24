@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://cptvk3fx64yd2"]
+[gd_resource type="Resource" script_class="projectile_config" load_steps=3 format=3 uid="uid://37ymyp3bu7cc"]
 
 [ext_resource type="PackedScene" uid="uid://dwvglb28si25x" path="res://entities/enemies/test_enemy_ranged/wind_projectile/wind_projectile.tscn" id="1_3svxu"]
 [ext_resource type="Script" path="res://data/models/projectile_config.gd" id="2_7fald"]
@@ -7,8 +7,10 @@
 script = ExtResource("2_7fald")
 projectile_scene = ExtResource("1_3svxu")
 fire_mode = 0
-fire_rate = 1.0
+fire_rate = 0.5
 projectile_count = 1
 angle = 0.0
 spawn_distance = 0.0
 name = "wind_projectile"
+damage = 0.0
+speed = 0.0

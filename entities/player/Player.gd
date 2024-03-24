@@ -183,6 +183,8 @@ func receive_healing(heal : float):
 	print("healed: ", heal, " health\n ", "Health: ", health)
 		
 func take_damage(dmg : float, temp_handler: ElementHandler):
+	if !temp_handler:
+		temp_handler = ElementHandler.new()
 	if $ITimer.is_stopped():
 		$ITimer.start()
 		var eff = temp_handler.calculate_effectiveness(armor_element)
@@ -263,6 +265,11 @@ func collect_element_orb(type: Elements.ElementType):
 func toggle_camera():
 	var camera = find_child("Camera2D")
 	camera.enabled = !camera.enabled
+	
+func set_camera_limits(x: int, y: int):
+	var camera = find_child("Camera2D")
+	camera.limit_right = x
+	camera.limit_bottom = y
 
 func get_current_sprite():
 	return current_sprite

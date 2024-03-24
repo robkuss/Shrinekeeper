@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://cl3uenay05y7o"]
+
+[ext_resource type="Script" path="res://levels/Dungeon/Rooms/Tutorial/intro.gd" id="1_1nply"]
+[ext_resource type="Resource" uid="uid://c86fnq5qnfls" path="res://data/resources/dungeonSettings/tutorial_dungeon.tres" id="2_krpco"]
+[ext_resource type="PackedScene" uid="uid://bmkm7gphrh12u" path="res://ui/DialogueBox/DialogueBox.tscn" id="3_keu7m"]
+
+[node name="intro" type="Node2D"]
+script = ExtResource("1_1nply")
+tutorial_setting = ExtResource("2_krpco")
+
+[node name="DialogueBox" parent="." instance=ExtResource("3_keu7m")]
+file_name = "t_start.txt"

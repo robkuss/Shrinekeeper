@@ -82,7 +82,7 @@ func infuse_with_elemental_energy(element: Elements.ElementType):
 	sprite.sprite_frames = spriteframes
 	set_framerates(sprite.sprite_frames)
 	sprite.play("idle")
-	element_countdown.start(3)
+	element_countdown.start(30)
 	enhanceable = false
 	current_enhancement = element
 	

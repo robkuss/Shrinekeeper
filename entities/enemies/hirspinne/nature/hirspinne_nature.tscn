@@ -6,9 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://cgpbhd1dtejs4" path="res://entities/enemies/test_enemy_ranged/electro_projectile/electro_projectile.tscn" id="4_dn5ys"]
 [ext_resource type="Script" path="res://data/models/projectile_config.gd" id="5_0nj7b"]
 [ext_resource type="PackedScene" uid="uid://dy4cu5b3osri6" path="res://entities/enemies/test_enemy_ranged/nature_projectile/nature_projectile.tscn" id="6_5mgkt"]
-[ext_resource type="Texture2D" uid="uid://cehobi0my0ufg" path="res://assets/enemies/hirspinne/hirspinne_attack/hirspinne_attack_nature.png" id="7_vwibg"]
+[ext_resource type="Texture2D" uid="uid://dykcax04swcp" path="res://assets/enemies/hirspinne/hirspinne_attack/hirspinne_attack_nature.png" id="7_vwibg"]
 [ext_resource type="Script" path="res://entities/enemies/hirspinne/HirspinneStateMachine.gd" id="8_vtbxv"]
-[ext_resource type="Texture2D" uid="uid://btlddqm1qfeyf" path="res://assets/enemies/hirspinne/hirspinne_walk/hirspinne_walk_nature.png" id="8_vvb47"]
+[ext_resource type="Texture2D" uid="uid://3ngrv7ofpb0q" path="res://assets/enemies/hirspinne/hirspinne_walk/hirspinne_walk_nature.png" id="8_vvb47"]
 [ext_resource type="Script" path="res://entities/enemies/hirspinne/HirspinneRangedAttack.gd" id="9_0c84a"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="10_eftx1"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/BackUp.gd" id="11_5kprn"]
@@ -311,7 +311,7 @@ collision_layer = 5
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("2_8s4jc")
-health = 2000.0
+health = 1000.0
 movement_speed = 80.0
 attack_power = 25.0
 attack_speed = 0.5

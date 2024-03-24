@@ -3,8 +3,8 @@
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_piyxs"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/bat.gd" id="2_vl2r4"]
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="3_dqiu3"]
-[ext_resource type="Resource" uid="uid://bus0udywkp61v" path="res://data/resources/projectile_configurations/nature_projectile_config.tres" id="4_xb0na"]
-[ext_resource type="Texture2D" uid="uid://bf6bi47l66iwx" path="res://assets/enemies/bat/bat_idle/bat_idle_nature.png" id="5_lj5gx"]
+[ext_resource type="Resource" path="res://data/resources/projectile_configurations/nature_projectile_config.tres" id="4_xb0na"]
+[ext_resource type="Texture2D" uid="uid://woqnogjpv2jh" path="res://assets/enemies/bat/bat_idle/bat_idle_nature.png" id="5_lj5gx"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/BatStateMachine.gd" id="5_sjlfq"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/RangeAttack.gd" id="6_43sed"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/BackUp.gd" id="7_cmf0b"]
@@ -152,7 +152,7 @@ material = SubResource("ShaderMaterial_cm4ki")
 motion_mode = 1
 script = ExtResource("2_vl2r4")
 min_distance = 150.0
-health = 100.0
+health = 60.0
 movement_speed = 40.0
 attack_speed = 0.75
 attack_range = 24.0

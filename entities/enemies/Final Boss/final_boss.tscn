@@ -66,10 +66,10 @@ shader_parameter/darkening = null
 shader_parameter/hit_opacity = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_clhal"]
-radius = 16.2788
+radius = 31.0644
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3128e"]
-radius = 146.492
+radius = 50.04
 
 [sub_resource type="Animation" id="Animation_byb7x"]
 length = 0.001
@@ -1347,6 +1347,7 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_cm4ki")
 motion_mode = 1
 script = ExtResource("2_l2yjx")
+health = 1500.0
 movement_speed = 80.0
 
 [node name="ProjectileEmiter" parent="." instance=ExtResource("3_rqbav")]
@@ -1365,6 +1366,7 @@ material = SubResource("ShaderMaterial_w1pmp")
 texture = ExtResource("3_ss0us")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 29)
 shape = SubResource("CircleShape2D_clhal")
 
 [node name="ElementHandler" parent="." instance=ExtResource("8_nqlo4")]
@@ -1377,99 +1379,54 @@ enemy = NodePath("..")
 [node name="Roaming" type="Node" parent="StateMachine"]
 script = ExtResource("5_idxki")
 
-[node name="neutral_marker" type="Node2D" parent="StateMachine/Roaming"]
-visible = false
+[node name="markers" type="Node2D" parent="StateMachine/Roaming"]
 
-[node name="Marker2D6" type="Marker2D" parent="StateMachine/Roaming/neutral_marker"]
+[node name="Marker2D6" type="Marker2D" parent="StateMachine/Roaming/markers"]
 position = Vector2(32, 180)
 
-[node name="Marker2D" type="Marker2D" parent="StateMachine/Roaming/neutral_marker"]
+[node name="Marker2D" type="Marker2D" parent="StateMachine/Roaming/markers"]
 position = Vector2(48, 96)
 
-[node name="Marker2D2" type="Marker2D" parent="StateMachine/Roaming/neutral_marker"]
+[node name="Marker2D2" type="Marker2D" parent="StateMachine/Roaming/markers"]
 position = Vector2(160, 32)
 
-[node name="Marker2D3" type="Marker2D" parent="StateMachine/Roaming/neutral_marker"]
+[node name="Marker2D3" type="Marker2D" parent="StateMachine/Roaming/markers"]
 position = Vector2(320, 16)
 
-[node name="Marker2D4" type="Marker2D" parent="StateMachine/Roaming/neutral_marker"]
+[node name="Marker2D4" type="Marker2D" parent="StateMachine/Roaming/markers"]
 position = Vector2(480, 32)
 
-[node name="Marker2D5" type="Marker2D" parent="StateMachine/Roaming/neutral_marker"]
+[node name="Marker2D5" type="Marker2D" parent="StateMachine/Roaming/markers"]
 position = Vector2(592, 96)
 
-[node name="Marker2D7" type="Marker2D" parent="StateMachine/Roaming/neutral_marker"]
+[node name="Marker2D7" type="Marker2D" parent="StateMachine/Roaming/markers"]
 position = Vector2(608, 180)
 
-[node name="electro_marker" type="Node2D" parent="StateMachine/Roaming"]
+[node name="Marker2D8" type="Marker2D" parent="StateMachine/Roaming/markers"]
+position = Vector2(608, 180)
 
-[node name="Marker2D" type="Marker2D" parent="StateMachine/Roaming/electro_marker"]
-position = Vector2(16, 128)
+[node name="Marker2D9" type="Marker2D" parent="StateMachine/Roaming/markers"]
+position = Vector2(608, 180)
 
-[node name="Marker2D2" type="Marker2D" parent="StateMachine/Roaming/electro_marker"]
-position = Vector2(144, 48)
+[node name="Marker2D10" type="Marker2D" parent="StateMachine/Roaming/markers"]
+position = Vector2(608, 180)
 
-[node name="Marker2D3" type="Marker2D" parent="StateMachine/Roaming/electro_marker"]
-position = Vector2(320, 128)
+[node name="Marker2D11" type="Marker2D" parent="StateMachine/Roaming/markers"]
+position = Vector2(608, 180)
 
-[node name="Marker2D4" type="Marker2D" parent="StateMachine/Roaming/electro_marker"]
-position = Vector2(496, 48)
+[node name="Marker2D12" type="Marker2D" parent="StateMachine/Roaming/markers"]
+position = Vector2(608, 180)
 
-[node name="Marker2D5" type="Marker2D" parent="StateMachine/Roaming/electro_marker"]
-position = Vector2(624, 128)
-
-[node name="ice_marker" type="Node2D" parent="StateMachine/Roaming"]
-visible = false
-
-[node name="Marker2D" type="Marker2D" parent="StateMachine/Roaming/ice_marker"]
-position = Vector2(100, 100)
-
-[node name="Marker2D2" type="Marker2D" parent="StateMachine/Roaming/ice_marker"]
-position = Vector2(540, 100)
-
-[node name="poison_marker" type="Node2D" parent="StateMachine/Roaming"]
-visible = false
-
-[node name="Marker2D" type="Marker2D" parent="StateMachine/Roaming/poison_marker"]
-position = Vector2(100, 100)
-
-[node name="Marker2D2" type="Marker2D" parent="StateMachine/Roaming/poison_marker"]
-position = Vector2(540, 100)
-
-[node name="fire_marker" type="Node2D" parent="StateMachine/Roaming"]
-visible = false
-
-[node name="Marker2D" type="Marker2D" parent="StateMachine/Roaming/fire_marker"]
-position = Vector2(100, 100)
-
-[node name="Marker2D2" type="Marker2D" parent="StateMachine/Roaming/fire_marker"]
-position = Vector2(540, 100)
-
-[node name="wind_marker" type="Node2D" parent="StateMachine/Roaming"]
-visible = false
-
-[node name="Marker2D" type="Marker2D" parent="StateMachine/Roaming/wind_marker"]
-position = Vector2(100, 100)
-
-[node name="Marker2D2" type="Marker2D" parent="StateMachine/Roaming/wind_marker"]
-position = Vector2(540, 100)
-
-[node name="nature_marker" type="Node2D" parent="StateMachine/Roaming"]
-visible = false
-
-[node name="Marker2D" type="Marker2D" parent="StateMachine/Roaming/nature_marker"]
-position = Vector2(100, 100)
-
-[node name="Marker2D2" type="Marker2D" parent="StateMachine/Roaming/nature_marker"]
-position = Vector2(540, 100)
+[node name="Marker2D13" type="Marker2D" parent="StateMachine/Roaming/markers"]
+position = Vector2(608, 180)
 
 [node name="ChangeElement" type="Node" parent="StateMachine"]
 script = ExtResource("6_kmprw")
 
 [node name="SpawnEnemy" type="Node" parent="StateMachine"]
 script = ExtResource("7_mgscv")
-enemy_paths = Array[String](["res://entities/enemies/BatWasp/fire/bat_wasp_fire.tscn", "res://entities/enemies/BatWasp/ice/bat_wasp_ice.tscn"])
-enemy_paths_enraged = Array[String](["res://entities/enemies/BatWasp/ice/bat_wasp_ice.tscn", "res://entities/enemies/BatWasp/fire/bat_wasp_fire.tscn"])
+enemy_paths = Array[String](["res://entities/enemies/Bat/electro/bat_electro.tscn", "res://entities/enemies/Bat/fire/bat_fire.tscn", "res://entities/enemies/Bat/ice/bat_ice.tscn", "res://entities/enemies/Bat/nature/bat_nature.tscn", "res://entities/enemies/Bat/poison/bat_poison.tscn", "res://entities/enemies/Bat/wind/bat_wind.tscn"])
+enemy_paths_enraged = Array[String](["res://entities/enemies/BatWasp/electro/bat_wasp_electro.tscn", "res://entities/enemies/BatWasp/fire/bat_wasp_fire.tscn", "res://entities/enemies/BatWasp/ice/bat_wasp_ice.tscn", "res://entities/enemies/BatWasp/nature/bat_wasp_nature.tscn", "res://entities/enemies/BatWasp/poison/bat_wasp_poison.tscn", "res://entities/enemies/BatWasp/wind/bat_wasp_wind.tscn"])
 
 [node name="ChangeRageMode" type="Node" parent="StateMachine"]
 script = ExtResource("8_omwq3")
@@ -1488,6 +1445,7 @@ script = ExtResource("10_u6ick")
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 15)
 shape = SubResource("CircleShape2D_3128e")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

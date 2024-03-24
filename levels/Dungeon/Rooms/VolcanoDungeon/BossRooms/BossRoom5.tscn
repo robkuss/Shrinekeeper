@@ -17,10 +17,11 @@
 [ext_resource type="PackedScene" uid="uid://dq0ppxt3omfdk" path="res://entities/enemies/BatWasp/fire/bat_wasp_fire.tscn" id="15_ijadj"]
 [ext_resource type="PackedScene" uid="uid://c852dbfm6fmel" path="res://entities/enemies/ShooterSlime/nature/shooter_slime_nature.tscn" id="16_qfd26"]
 [ext_resource type="PackedScene" uid="uid://c60vjfd3bdxxj" path="res://entities/enemies/Bat/electro/bat_electro.tscn" id="17_6uuwy"]
-[ext_resource type="PackedScene" uid="uid://ce8ttlp5m08jp" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_poison.tscn" id="18_t5bwb"]
+[ext_resource type="PackedScene" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_poison.tscn" id="18_t5bwb"]
 [ext_resource type="PackedScene" uid="uid://dxcfbxmecnv6g" path="res://entities/enemies/Bat/nature/bat_nature.tscn" id="19_tylmn"]
 [ext_resource type="PackedScene" uid="uid://co4n4t1ehv5gp" path="res://entities/enemies/Gorilla/poison/gorilla_poison.tscn" id="20_53kap"]
 [ext_resource type="PackedScene" uid="uid://blt61i2imthi0" path="res://entities/enemies/BatWasp/electro/bat_wasp_electro.tscn" id="21_prs66"]
+
 
 
 [node name="Room" type="Node2D"]

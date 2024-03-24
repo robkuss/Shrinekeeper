@@ -99,14 +99,28 @@ func _on_button_pressed():
 	get_tree().root.get_node("Main").add_child(hub_world)
 	get_tree().paused = false
 	player.toggle_camera()
+	player.set_camera_limits(1504, 320)
 	var item_handler : ItemHandler = player.find_child("ItemHandler")
 	var items = item_handler.items
 	for item in items:
 		item_handler.unequip_item(item.item)
 	item_handler.reset_bonus_stats()
 	player.reset_temp_stats()
+	var save_system : SaveSystem = get_tree().root.get_node("Main/SaveSystem") as SaveSystem
+	var save : Save = save_system.current_save
+	if dungeon.dungeon_settings.dungeon_name == "Volcano Dungeon" && !save.finished_finalboss :
+		var text_box = load("res://ui/DialogueBox/DialogueBox.tscn").instantiate()
+		text_box.file_name = "t_final_dungeon.txt"
+		hub_world.add_child(text_box)
+	elif dungeon.dungeon_settings.dungeon_name == "FinalBoss":
+		var text_box = load("res://ui/DialogueBox/DialogueBox.tscn").instantiate()
+		text_box.file_name = "t_gz.txt"
+		hub_world.add_child(text_box)
+	elif dungeon.dungeon_settings.dungeon_name == "Tutorial":
+		var text_box = load("res://ui/DialogueBox/DialogueBox.tscn").instantiate()
+		text_box.file_name = "t_first_hubworld.txt"
+		hub_world.add_child(text_box)
 	dungeon.queue_free()
-	
 func _on_animation_player_animation_finished(anim_name):
 	match anim_name:
 		"mats":

@@ -2,8 +2,8 @@
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_fsk0o"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/gorilla.gd" id="2_tesai"]
-[ext_resource type="Texture2D" uid="uid://cxrn1r4vu2m4l" path="res://assets/enemies/Gorilla/gorilla_attack/gorilla_attack_ice.png" id="3_yx4d8"]
-[ext_resource type="Texture2D" uid="uid://dl0pivk5hwy5f" path="res://assets/enemies/Gorilla/gorilla_side/gorilla_side_ice.png" id="4_kb5e3"]
+[ext_resource type="Texture2D" uid="uid://blkha8d5wv38e" path="res://assets/enemies/Gorilla/gorilla_attack/gorilla_attack_ice.png" id="3_yx4d8"]
+[ext_resource type="Texture2D" uid="uid://kfr6gli2f7o6" path="res://assets/enemies/Gorilla/gorilla_side/gorilla_side_ice.png" id="4_kb5e3"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/GorillaStateMachine.gd" id="5_1xpcd"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/GorillaAttack.gd" id="6_psc8l"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="7_jelhp"]
@@ -194,6 +194,7 @@ collision_layer = 5
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("2_tesai")
+health = 250.0
 movement_speed = 40.0
 attack_power = 35.0
 attack_speed = 0.5

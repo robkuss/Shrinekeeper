@@ -1,3 +1,12 @@
 Ooooh, a sword! And a bow!
 Some poor sap must've kicked the bucket around here.
-Shame for them, buuuuuuuuuuuut finders keepers!!!
+Shame for them, buuuuuuuuuuuuuuuuuuuuuuuuuuuuut finders keepers!!!
+(You've aquired some weapons, good for you! Pressing [Q] lets you switch between them.)
+(Also, also! Once you find elemental charges, you'll be able to enhance your weapons.)
+(You can use elemental charges in a menu using [K]. Or if you're feeling impatient...)
+([SCROLL] through them and just slap them onto you're weapon with [RIGHT MOUSE BUTTON]!)
+(An enhanced weapon deals elemental damage for 30 seconds before the charge runs out.)
+(Aim for enemies' elemental weaknesses to bring them down much faster, how exiting!)
+...and how do I get elemental charges?
+(You'll figure it out soon enough~)
+THANKS.

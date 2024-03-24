@@ -1,9 +1,9 @@
 [gd_scene load_steps=8 format=3 uid="uid://jslw38gk3d7w"]
 
 [ext_resource type="Script" path="res://ui/Menus/GameOverMenu/GameOverMenu.gd" id="1_sawnb"]
-[ext_resource type="Theme" uid="uid://b8cjo844nh3x4" path="res://ui/Menus/GameOverMenu/GameOver.tres" id="2_8x1dw"]
+[ext_resource type="Theme" path="res://ui/Menus/GameOverMenu/GameOver.tres" id="2_8x1dw"]
 [ext_resource type="Theme" uid="uid://d3h3e0fsfxbn6" path="res://ui/Menus/PermUpgradeMenu/UpgradeStats.tres" id="2_irk0g"]
-[ext_resource type="AudioStream" uid="uid://b8xbepvuaeb6d" path="res://sounds/thunderbot/death.wav" id="4_r4gu0"]
+[ext_resource type="AudioStream" uid="uid://dlvkh8moqauae" path="res://sounds/thunderbot/death.wav" id="4_r4gu0"]
 
 [sub_resource type="Animation" id="Animation_2orj1"]
 resource_name = "fade_in"
