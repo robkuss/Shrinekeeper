@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://cptsh7vklo6pq"]
+[gd_scene load_steps=7 format=3 uid="uid://cptsh7vklo6pq"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_070eg"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_dpvko"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_m3tw6"]
 [ext_resource type="PackedScene" uid="uid://blt61i2imthi0" path="res://entities/enemies/BatWasp/electro/bat_wasp_electro.tscn" id="4_kvngu"]
 [ext_resource type="PackedScene" uid="uid://c6g3bwr2jf3j3" path="res://entities/enemies/Bat/fire/bat_fire.tscn" id="5_m12bf"]
+[ext_resource type="PackedScene" uid="uid://de8523ewtvkpv" path="res://entities/enemies/Gorilla/nature/gorilla_nature.tscn" id="6_g7fvo"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -26,7 +27,7 @@ layer_1/modulate = Color(1, 1, 1, 1)
 layer_1/y_sort_enabled = true
 layer_1/y_sort_origin = 0
 layer_1/z_index = 2
-layer_1/tile_data = PackedInt32Array(393220, 6, 0, 524291, 6, 0, 589833, 6, 0, 589840, 6, 0, 327696, 6, 0, 196619, 6, 0, 131082, 6, 0, 196621, 6, 0, 131084, 6, 0, 131083, 6, 0, 65547, 6, 0, 131073, 14, 0, 393234, 14, 0, 458766, 14, 0, 393224, 14, 0, 458759, 14, 0, 327682, 65551, 0, 655378, 65551, 0, 131089, 65551, 0)
+layer_1/tile_data = PackedInt32Array(393220, 6, 0, 524291, 6, 0, 589833, 6, 0, 589840, 6, 0, 327696, 6, 0, 196619, 6, 0, 131082, 6, 0, 196621, 6, 0, 131084, 6, 0, 131083, 6, 0, 65547, 6, 0, 131073, 13, 0, 393234, 14, 0, 458766, 14, 0, 393224, 14, 0, 458759, 14, 0, 327682, 65551, 0, 655378, 65551, 0, 131089, 65551, 0, -65536, 13, 0, 1, 13, 0, -65534, 13, 0, 3, 13, 0, 65538, 13, 0, -65532, 13, 0, 65536, 13, 0, 65540, 13, 0, 131075, 13, 0, 196608, 13, 0, 131077, 13, 0, 65542, 13, 0, 5, 13, 0)
 layer_2/name = "Walls"
 layer_2/enabled = true
 layer_2/modulate = Color(1, 1, 1, 1)
@@ -45,7 +46,10 @@ layer_3/tile_data = PackedInt32Array(262146, 327689, 3, 262147, 327689, 4, 26214
 [node name="EnemyGoal" parent="." instance=ExtResource("3_m3tw6")]
 
 [node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_kvngu")]
-position = Vector2(395, 190)
+position = Vector2(477, 191)
 
 [node name="Bat" parent="EnemyGoal" instance=ExtResource("5_m12bf")]
 position = Vector2(123, 248)
+
+[node name="Gorilla" parent="EnemyGoal" instance=ExtResource("6_g7fvo")]
+position = Vector2(346, 183)
