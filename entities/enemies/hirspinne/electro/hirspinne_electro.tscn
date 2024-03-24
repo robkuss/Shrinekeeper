@@ -1,12 +1,12 @@
-[gd_scene load_steps=53 format=3 uid="uid://dtnlv7gmtafsb"]
+[gd_scene load_steps=54 format=3 uid="uid://dtnlv7gmtafsb"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_0o0cg"]
 [ext_resource type="Script" path="res://entities/enemies/hirspinne/hirspinne.gd" id="2_l5gmw"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/EmitProjectile.gd" id="3_usky4"]
 [ext_resource type="PackedScene" uid="uid://cgpbhd1dtejs4" path="res://entities/enemies/test_enemy_ranged/electro_projectile/electro_projectile.tscn" id="4_unjjf"]
 [ext_resource type="Script" path="res://data/models/projectile_config.gd" id="5_hbmt6"]
-[ext_resource type="Texture2D" uid="uid://biwtyffqf2017" path="res://assets/enemies/hirspinne/hirspinne_attack/hirspinne_attack_electric.png" id="6_o2alt"]
-[ext_resource type="Texture2D" uid="uid://uqv0pwidrc0x" path="res://assets/enemies/hirspinne/hirspinne_walk/hirspinne_walk_electric.png" id="7_0mweb"]
+[ext_resource type="Texture2D" uid="uid://deibd6su7x75j" path="res://assets/enemies/hirspinne/hirspinne_attack/hirspinne_attack_electric.png" id="6_o2alt"]
+[ext_resource type="Texture2D" uid="uid://c47fvtvb2xnpf" path="res://assets/enemies/hirspinne/hirspinne_walk/hirspinne_walk_electric.png" id="7_0mweb"]
 [ext_resource type="Script" path="res://entities/enemies/hirspinne/HirspinneStateMachine.gd" id="8_wyj28"]
 [ext_resource type="Script" path="res://entities/enemies/hirspinne/HirspinneRangedAttack.gd" id="9_3dpdp"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="10_dcupy"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://entities/enemies/hirspinne/HirspinneMeleeAttack.gd" id="13_qg7f6"]
 [ext_resource type="Script" path="res://entities/enemies/hirspinne/AoeAttack.gd" id="14_hbs63"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="15_dskwv"]
+[ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="16_fw16a"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_0o0cg")
@@ -32,6 +33,8 @@ projectile_count = 1
 angle = 0.0
 spawn_distance = 0.0
 name = "electro_projectile"
+damage = 0.0
+speed = 0.0
 
 [sub_resource type="Resource" id="Resource_3vwef"]
 script = ExtResource("5_hbmt6")
@@ -42,6 +45,8 @@ projectile_count = 5
 angle = 15.0
 spawn_distance = 0.0
 name = "basic_shot"
+damage = 0.0
+speed = 0.0
 
 [sub_resource type="Resource" id="Resource_ty6j7"]
 script = ExtResource("5_hbmt6")
@@ -52,6 +57,8 @@ projectile_count = 9
 angle = 0.0
 spawn_distance = 0.0
 name = "on_hit_shot"
+damage = 0.0
+speed = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rjfo4"]
 radius = 32.0
@@ -360,6 +367,7 @@ shape = SubResource("CircleShape2D_3128e")
 
 [node name="ElementHandler" parent="." instance=ExtResource("15_dskwv")]
 unique_name_in_owner = true
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("16_fw16a")])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
