@@ -5,7 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_qyw7i"]
 [ext_resource type="PackedScene" uid="uid://jo26eryc0jtk" path="res://entities/enemies/slime/ice/slime_ice.tscn" id="4_6khje"]
 [ext_resource type="PackedScene" uid="uid://omi0tpj7c4dr" path="res://entities/enemies/slime/wind/slime_wind.tscn" id="5_m84jv"]
-[ext_resource type="PackedScene" uid="uid://ce8ttlp5m08jp" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_posion.tscn" id="6_ciwad"]
+[ext_resource type="PackedScene" uid="uid://ce8ttlp5m08jp" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_poison.tscn" id="6_ciwad"]
+
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
