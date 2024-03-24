@@ -186,13 +186,7 @@ func _on_total_cost_btn_pressed():
 func _on_reset_btn_pressed():
 	ui_audio_player.stream = big_button_sound
 	ui_audio_player.play()
-	#Hacky Solution; I don't like it; might change later
-	new_upgrades.fill(0)
-	apply_upgrades()
-	var test = preload("res://ui/Menus/PermUpgradeMenu/PermUpgradeMenu.tscn")
-	var node = test.instantiate()
-	get_parent().add_child(node)
-	queue_free()
+	reset()
 	
 func apply_upgrades():
 	upgrade_handler.set_upgrades(new_upgrades)
@@ -220,3 +214,11 @@ func unlock_upgrades():
 func _input(event):
 	if event.is_action_pressed("heal"):
 		material_handler.add_material(100)
+
+func reset():
+	new_upgrades.fill(0)
+	apply_upgrades()
+	var test = preload("res://ui/Menus/PermUpgradeMenu/PermUpgradeMenu.tscn")
+	var node = test.instantiate()
+	get_parent().add_child(node)
+	queue_free()

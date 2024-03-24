@@ -141,8 +141,9 @@ func save_dungeon_settings():
 	var save : Save = save_system.current_save
 	var dungeon_index = ["River Dungeon", "Forest Dungeon", "Swamp Dungeon", "Cliff Dungeon", "Volcano Dungeon"]
 	var index = dungeon_index.find(dungeon.dungeon_settings.dungeon_name)
-	save.dungeons_cleared[index + 1] = true #dungeons_cleared has one member more currently
-	if index != 4:
-		save.dungeons_unlocked[index + 2] = true
+	if index != -1:
+		save.dungeons_cleared[index] = true #dungeons_cleared has one member more currently
+		if index != 4:
+			save.dungeons_unlocked[index + 1] = true
 	save.materials = player.find_child("material_handler").amount
 	save_system.save_game()

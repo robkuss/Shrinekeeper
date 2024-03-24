@@ -7,6 +7,7 @@ var big_button_sound = load("res://sounds/ui/big_button.wav")
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	get_tree().paused = true
 	if !load("user://save_file.tres"):
 		$Background/MenuBackground/Buttons/Continue.disabled = true

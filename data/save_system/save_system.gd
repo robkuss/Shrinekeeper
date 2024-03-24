@@ -27,14 +27,14 @@ func save_game():
 	
 
 func get_all_cleared_dungeons():
-	var dungeons_cleared : Array = ["test", "river","forest", "swamp", "cliff", "volcano"]
+	var dungeons_cleared : Array = ["river","forest", "swamp", "cliff", "volcano"]
 	for i in dungeons_cleared.size():
 		var setting : DungeonSettings = load("res://data/resources/dungeonSettings/"+ dungeons_cleared[i] +"_dungeon.tres")
 		dungeons_cleared[i] = setting.is_cleared
 	current_save.dungeons_cleared = dungeons_cleared
 	
 func get_unlocked_dungeons():
-	var dungeons_unlocked : Array = [true, true, false, false, false, false]
+	var dungeons_unlocked : Array = [true, false, false, false, false]
 	for i in current_save.dungeons_cleared.size() -1:
 		dungeons_unlocked[i + 1] = current_save.dungeons_cleared[i]
 	current_save.dungeons_unlocked = dungeons_unlocked
