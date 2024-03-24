@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://d2rm351ji6kfh"]
+[gd_scene load_steps=7 format=3 uid="uid://d2rm351ji6kfh"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_b7rd8"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_qgyqa"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_il1fn"]
 [ext_resource type="PackedScene" uid="uid://ir0r2faypwl2" path="res://entities/enemies/BatWasp/nature/bat_wasp_nature.tscn" id="4_wpvtw"]
 [ext_resource type="PackedScene" uid="uid://c60vjfd3bdxxj" path="res://entities/enemies/Bat/electro/bat_electro.tscn" id="5_eexrr"]
+[ext_resource type="PackedScene" uid="uid://b0rxclelsnal4" path="res://entities/enemies/ShooterSlime/electro/shooter_slime_electro.tscn" id="6_41o1r"]
 
 [node name="Room" type="Node2D"]
 script = ExtResource("1_b7rd8")
@@ -48,3 +49,6 @@ position = Vector2(101, 107)
 
 [node name="Bat" parent="EnemyGoal" instance=ExtResource("5_eexrr")]
 position = Vector2(508, 140)
+
+[node name="Enemy2" parent="EnemyGoal" instance=ExtResource("6_41o1r")]
+position = Vector2(300, 218)
