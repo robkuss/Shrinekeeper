@@ -39,14 +39,16 @@ func setup():
 			"burst_attack_ready" : $BurstShot,
 			"element_attack_ready" : $ElementShot,
 			"attack_count_reached" : $ChangeElement,
-			#"spawn_is_ready" : $SpawnEnemy,
+			"spawn_is_ready" : $SpawnEnemy,
 			"enemy_is_low" : $ChangeRageMode	
 		},
 		$BurstShot : {
-			"attack_is_not_ready" : $Roaming
+			"attack_is_not_ready" : $Roaming,
+			"enemy_is_low" : $ChangeRageMode
 		},
 		$ElementShot : {
-			"attack_is_not_ready" : $Roaming
+			"attack_is_not_ready" : $Roaming,
+			"enemy_is_low" : $ChangeRageMode
 		},
 		$ChangeElement : {
 			"element_got_changed" : $Roaming

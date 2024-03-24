@@ -7,7 +7,7 @@
 script = ExtResource("1_fil4f")
 projectile_scene = ExtResource("1_g58n4")
 fire_mode = 0
-fire_rate = 1.0
+fire_rate = 0.5
 projectile_count = 1
 angle = 0.0
 spawn_distance = 30.0

@@ -1,6 +1,6 @@
 class_name PermUpgradeHandler extends Node
 
-@export var health_upgrades : Array[float] = [100.0, 110.0 , 120.0 , 150.0, 160.0, 170.0, 200.0]
+@export var health_upgrades : Array[float] = [100.0, 120.0 , 140.0 , 180.0, 220.0, 270, 350]
 @export var str_upgrades : Array[float] = [1.0, 1.2, 1.5, 1.8, 2.2, 2, 2.6, 3]
 @export var dex_upgrades : Array[float] = [1.0, 1.2, 1.5, 1.8, 2.2, 2, 2.6, 3]
 @export var magic_upgrades : Array[float] = [1.0, 1.2, 1.5, 1.8, 2.2, 2, 2.6, 3]
@@ -8,7 +8,7 @@ class_name PermUpgradeHandler extends Node
 @export var dash_cd_upgrades : Array[float] = [0.025, 0.05, 0.075, 0.1, 0.15, 0.2, 0.25, 0.3]
 @export var atk_spd_upgrades : Array[float] = [1.0, 1.05, 1.1, 1.15, 1.2, 1.3, 1.4, 1.5]
 @export var armor_upgrades : Array[float] = [0.0, 10.0 , 20.0 , 50.0, 60.0, 70.0, 100.0]
-@export var flask_upgrades : Array[float] = [15.0, 25.0, 35.0, 45.0 ,55.0  ,65.0 ,75.0]
+@export var flask_upgrades : Array[float] = [30.0, 40.0, 50.0, 60.0 ,75.0  ,100.0 ,125.0]
 
 @export var health_idx : int = 0
 @export var str_idx : int = 0

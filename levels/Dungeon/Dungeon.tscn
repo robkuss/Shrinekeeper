@@ -73,7 +73,6 @@ libraries = {
 [node name="flasks" parent="." instance=ExtResource("6_xgwfd")]
 
 [node name="Minimap" parent="." instance=ExtResource("6_boy4a")]
-reveal_map = true
 
 [node name="QuickAction" parent="." instance=ExtResource("6_gk5fg")]
 position = Vector2(294, 144)

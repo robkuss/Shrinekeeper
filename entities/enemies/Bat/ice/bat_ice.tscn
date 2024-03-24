@@ -3,9 +3,9 @@
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_0jwsj"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/bat.gd" id="2_5hp4t"]
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="3_migmd"]
-[ext_resource type="Resource" uid="uid://cnsh08lxlytdx" path="res://data/resources/projectile_configurations/ice_projectile_config.tres" id="4_40u8u"]
+[ext_resource type="Resource" path="res://data/resources/projectile_configurations/ice_projectile_config.tres" id="4_40u8u"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/BatStateMachine.gd" id="5_6pehb"]
-[ext_resource type="Texture2D" uid="uid://h3p017auj1kv" path="res://assets/enemies/bat/bat_idle/bat_idle_ice.png" id="5_bqgx0"]
+[ext_resource type="Texture2D" uid="uid://dkqn6ae7oylc8" path="res://assets/enemies/bat/bat_idle/bat_idle_ice.png" id="5_bqgx0"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/RangeAttack.gd" id="6_vp7rb"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/BackUp.gd" id="7_6m4gl"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="8_4qc7d"]
@@ -152,7 +152,7 @@ material = SubResource("ShaderMaterial_cm4ki")
 motion_mode = 1
 script = ExtResource("2_5hp4t")
 min_distance = 150.0
-health = 100.0
+health = 60.0
 movement_speed = 40.0
 attack_speed = 0.75
 attack_range = 24.0

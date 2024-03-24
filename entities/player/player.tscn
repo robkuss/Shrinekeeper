@@ -1,4 +1,4 @@
-[gd_scene load_steps=108 format=3 uid="uid://dde7o0dvhsr0o"]
+[gd_scene load_steps=106 format=3 uid="uid://dde7o0dvhsr0o"]
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
 [ext_resource type="Texture2D" uid="uid://gq3tgs7ak22e" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
@@ -22,9 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://b68o1ub0kmdc0" path="res://assets/player/idle/player_idle_ice.png" id="13_ygkb4"]
 [ext_resource type="Texture2D" uid="uid://dismg120wbtdk" path="res://assets/player/idle/player_idle_nature.png" id="14_ew34a"]
 [ext_resource type="Texture2D" uid="uid://bb1gdvvr8kut6" path="res://assets/player/run/player_run_fire.png" id="14_pbqc2"]
-[ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="15_ael2x"]
 [ext_resource type="Texture2D" uid="uid://c8xm6w6norqio" path="res://assets/player/run/player_run_ice.png" id="16_fm3w1"]
-[ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="16_vdybe"]
 [ext_resource type="Texture2D" uid="uid://b2fuhp6b13gpt" path="res://assets/player/idle/player_idle_poison.png" id="17_iiidt"]
 [ext_resource type="PackedScene" uid="uid://bgrsc2c1evvc" path="res://ui/Menus/StatMenu/StatMenu.tscn" id="18_64xpu"]
 [ext_resource type="Texture2D" uid="uid://bd2mciwg8hkp0" path="res://assets/player/run/player_run_nature.png" id="18_ymbkg"]
@@ -656,7 +654,6 @@ position = Vector2(0, -28)
 [node name="ElementHandler" parent="." instance=ExtResource("9_866w0")]
 unique_name_in_owner = true
 limit = -1
-elements = Array[Resource("res://data/models/element.gd")]([ExtResource("15_ael2x"), ExtResource("16_vdybe"), ExtResource("15_ael2x")])
 
 [node name="ElevatorNode" type="Node" parent="."]
 script = ExtResource("9_ttmhv")

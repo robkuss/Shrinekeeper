@@ -42,7 +42,7 @@ func update():
 	player_direction = (player.position - enemy.position).normalized()
 	#projectiles = emiter.shoot_projectile("wind", player_direction, enemy)
 	#element_shot_patterns[element].call()
-	element_shot_patterns[3].call()
+	element_shot_patterns[element].call()
 	
 	if projectiles != null:
 		num_attacks -= 1
@@ -55,9 +55,11 @@ func exit():
 	
 func setup_projectile(projectiles, element):
 	for projectile in projectiles: 
-		projectile.element_handler = element_handler.duplicate()
+		print(element_handler.get_elements_string().front())
+		projectile.element_handler = element_handler
+		print(projectile.element_handler.get_elements_string().front())
 		#element_setup[element].call(projectile)
-		element_setup[3].call(projectile)
+		element_setup[element].call(projectile)
 		
 func fire_pattern():
 	projectiles = emiter.shoot_projectile("fire", Vector2.DOWN, enemy)

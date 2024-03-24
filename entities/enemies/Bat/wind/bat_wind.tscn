@@ -3,8 +3,8 @@
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_h2cvh"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/bat.gd" id="2_yqf8d"]
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="3_f3vte"]
-[ext_resource type="Resource" uid="uid://cptvk3fx64yd2" path="res://data/resources/projectile_configurations/wind_projectile_config.tres" id="4_7ury4"]
-[ext_resource type="Texture2D" uid="uid://deqf7nyf8r6rk" path="res://assets/enemies/bat/bat_idle/bat_idle_wind.png" id="5_eqldc"]
+[ext_resource type="Resource" uid="uid://37ymyp3bu7cc" path="res://data/resources/projectile_configurations/wind_projectile_config.tres" id="4_7ury4"]
+[ext_resource type="Texture2D" uid="uid://khtpqj6d4y2e" path="res://assets/enemies/bat/bat_idle/bat_idle_wind.png" id="5_eqldc"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/BatStateMachine.gd" id="5_k7qgk"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/RangeAttack.gd" id="6_5oshj"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/BackUp.gd" id="7_1608a"]
@@ -152,7 +152,7 @@ material = SubResource("ShaderMaterial_cm4ki")
 motion_mode = 1
 script = ExtResource("2_yqf8d")
 min_distance = 150.0
-health = 100.0
+health = 60.0
 movement_speed = 40.0
 attack_speed = 0.75
 attack_range = 24.0

@@ -228,6 +228,7 @@ collision_layer = 7
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("2_7agc4")
+health = 100.0
 movement_speed = 40.0
 attack_power = 5.0
 attack_speed = 1.5

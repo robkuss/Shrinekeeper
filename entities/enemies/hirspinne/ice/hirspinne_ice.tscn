@@ -6,8 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://cgpbhd1dtejs4" path="res://entities/enemies/test_enemy_ranged/electro_projectile/electro_projectile.tscn" id="4_1yl63"]
 [ext_resource type="Script" path="res://data/models/projectile_config.gd" id="5_ue2bq"]
 [ext_resource type="PackedScene" uid="uid://bpho5sseysfsh" path="res://entities/enemies/test_enemy_ranged/ice_projectile/ice_projectile.tscn" id="6_vhswa"]
-[ext_resource type="Texture2D" uid="uid://cjgxqkhfgpds5" path="res://assets/enemies/hirspinne/hirspinne_attack/hirspinne_attack_ice.png" id="7_0pncq"]
-[ext_resource type="Texture2D" uid="uid://5aafoljwq7dy" path="res://assets/enemies/hirspinne/hirspinne_walk/hirspinne_walk_ice.png" id="8_8kbtu"]
+[ext_resource type="Texture2D" uid="uid://cyisthyfrw61h" path="res://assets/enemies/hirspinne/hirspinne_attack/hirspinne_attack_ice.png" id="7_0pncq"]
+[ext_resource type="Texture2D" uid="uid://csnye12dureot" path="res://assets/enemies/hirspinne/hirspinne_walk/hirspinne_walk_ice.png" id="8_8kbtu"]
 [ext_resource type="Script" path="res://entities/enemies/hirspinne/HirspinneStateMachine.gd" id="8_j5agd"]
 [ext_resource type="Script" path="res://entities/enemies/hirspinne/HirspinneRangedAttack.gd" id="9_rh485"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="10_nhiyx"]
@@ -311,7 +311,7 @@ collision_layer = 5
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("2_txxu3")
-health = 2000.0
+health = 1000.0
 movement_speed = 80.0
 attack_power = 25.0
 attack_speed = 0.5

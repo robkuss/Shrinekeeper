@@ -2,8 +2,8 @@
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_2ah8m"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/gorilla.gd" id="2_qn6cr"]
-[ext_resource type="Texture2D" uid="uid://d1gs442ho6rib" path="res://assets/enemies/Gorilla/gorilla_attack/gorilla_attack_nature.png" id="3_o80k8"]
-[ext_resource type="Texture2D" uid="uid://diobww2sdcod2" path="res://assets/enemies/Gorilla/gorilla_side/gorilla_side_nature.png" id="4_na4h1"]
+[ext_resource type="Texture2D" uid="uid://ckhqrk2hg2k2o" path="res://assets/enemies/Gorilla/gorilla_attack/gorilla_attack_nature.png" id="3_o80k8"]
+[ext_resource type="Texture2D" uid="uid://b2471tk2lc5gs" path="res://assets/enemies/Gorilla/gorilla_side/gorilla_side_nature.png" id="4_na4h1"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/GorillaStateMachine.gd" id="5_kv85g"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/GorillaAttack.gd" id="6_fhg3s"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="7_nxw7d"]
@@ -194,6 +194,7 @@ collision_layer = 5
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("2_qn6cr")
+health = 250.0
 movement_speed = 40.0
 attack_power = 35.0
 attack_speed = 0.5
