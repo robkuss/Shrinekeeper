@@ -57,6 +57,14 @@ func load_game():
 
 func new_game():
 	SaveSystem.delete_save()
-	load_game()
-	get_tree().paused = false
+	var intro = load("res://levels/Dungeon/Rooms/Tutorial/intro.tscn").instantiate()
+	var player : Player = load("res://entities/player/player.tscn").instantiate()
+	var save_system: SaveSystem = load("res://util/save_system.tscn").instantiate()
+	player.add_to_group("Player")
+	save_system.add_to_group("SaveSystem")
+	intro.add_child(player)
+	get_parent().add_child(intro)
+	get_parent().add_child(save_system)
+	save_system.load_game()
+	ui.load()
 	queue_free()
