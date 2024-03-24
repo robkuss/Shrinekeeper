@@ -1,17 +1,18 @@
-[gd_scene load_steps=31 format=3 uid="uid://c60vjfd3bdxxj"]
+[gd_scene load_steps=32 format=3 uid="uid://c60vjfd3bdxxj"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_4evp3"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/bat.gd" id="2_xflcf"]
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="3_0mrsg"]
 [ext_resource type="Resource" uid="uid://bx1xmgy1d1jqw" path="res://data/resources/projectile_configurations/electro_projectile_config.tres" id="4_btn24"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/BatStateMachine.gd" id="5_6s2q1"]
-[ext_resource type="Texture2D" uid="uid://5iy6vqocikwv" path="res://assets/enemies/bat/bat_idle/bat_idle_electric.png" id="5_k1bwt"]
+[ext_resource type="Texture2D" uid="uid://b11o5nlhfl6b2" path="res://assets/enemies/bat/bat_idle/bat_idle_electric.png" id="5_k1bwt"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/RangeAttack.gd" id="6_0dbk3"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/BackUp.gd" id="7_g3ohg"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="8_qo5op"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/RunToPlayer.gd" id="9_ru4we"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/BatMeleeAttack.gd" id="10_u3mro"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="11_mg2aq"]
+[ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="13_ndw4n"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_4evp3")
@@ -206,6 +207,7 @@ shape = SubResource("CircleShape2D_qtwnl")
 
 [node name="ElementHandler" parent="." instance=ExtResource("11_mg2aq")]
 unique_name_in_owner = true
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("13_ndw4n")])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

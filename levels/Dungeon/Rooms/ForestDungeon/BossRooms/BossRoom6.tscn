@@ -1,8 +1,19 @@
-[gd_scene load_steps=4 format=3 uid="uid://dbnqc67xip7k7"]
+[gd_scene load_steps=15 format=3 uid="uid://dbnqc67xip7k7"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_hv14f"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_mldod"]
 [ext_resource type="PackedScene" uid="uid://br4i0x1dr522l" path="res://levels/Dungeon/Goals/SequenceGoal/SequenceGoal.tscn" id="3_jxpxj"]
+[ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="4_v82jr"]
+[ext_resource type="PackedScene" uid="uid://ci27ua0wvmamj" path="res://entities/enemies/slime/electro/slime_electro.tscn" id="5_a4aio"]
+[ext_resource type="PackedScene" uid="uid://jo26eryc0jtk" path="res://entities/enemies/slime/ice/slime_ice.tscn" id="6_8dkjn"]
+[ext_resource type="PackedScene" uid="uid://omi0tpj7c4dr" path="res://entities/enemies/slime/wind/slime_wind.tscn" id="7_t12bg"]
+[ext_resource type="PackedScene" uid="uid://b6k42ddu5hd34" path="res://entities/enemies/slime/fire/slime_fire.tscn" id="8_ab8wm"]
+[ext_resource type="PackedScene" uid="uid://blt61i2imthi0" path="res://entities/enemies/BatWasp/electro/bat_wasp_electro.tscn" id="9_4p845"]
+[ext_resource type="PackedScene" uid="uid://ir0r2faypwl2" path="res://entities/enemies/BatWasp/nature/bat_wasp_nature.tscn" id="10_6t0wd"]
+[ext_resource type="PackedScene" uid="uid://4krpmnpoqy4v" path="res://entities/enemies/Gorilla/gorilla.tscn" id="11_l8ec1"]
+[ext_resource type="PackedScene" uid="uid://c852dbfm6fmel" path="res://entities/enemies/ShooterSlime/nature/shooter_slime_nature.tscn" id="12_t2wvj"]
+[ext_resource type="PackedScene" uid="uid://vb4t5wgic3qs" path="res://entities/enemies/BatWasp/poison/bat_wasp_poison.tscn" id="13_luqcf"]
+[ext_resource type="PackedScene" uid="uid://l6utlu5chcwj" path="res://entities/enemies/ShooterSlime/ice/shooter_slime_ice.tscn" id="14_bc753"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -24,7 +35,7 @@ layer_1/modulate = Color(1, 1, 1, 1)
 layer_1/y_sort_enabled = true
 layer_1/y_sort_origin = 0
 layer_1/z_index = 2
-layer_1/tile_data = PackedInt32Array()
+layer_1/tile_data = PackedInt32Array(-131072, 8, 0, -131071, 13, 0, -131070, 8, 0, -131069, 8, 0, -131068, 8, 0, -131067, 13, 0, -131066, 13, 0, -131065, 13, 0, -131064, 13, 0, -131063, 8, 0, -131062, 8, 0, -131061, 13, 0, -131060, 13, 0, -131059, 13, 0, -131058, 8, 0, -131057, 13, 0, -131056, 13, 0, -131055, 13, 0, -131054, 13, 0, -131053, 13, 0, -131052, 13, 0, -65516, 8, 0, 20, 13, 0, 65556, 8, 0, 131092, 8, 0, 196628, 13, 0, 262164, 8, 0, 327700, 8, 0, 393236, 13, 0, 458772, 13, 0, 524308, 13, 0, 589844, 13, 0, 655380, 13, 0, 655379, 13, 0, 655378, 13, 0, 655377, 13, 0, 655376, 8, 0, 655375, 8, 0, 655374, 13, 0, 655373, 8, 0, 655372, 13, 0, 655371, 13, 0, 655370, 13, 0, 655369, 8, 0, 655368, 8, 0, 655367, 8, 0, 655366, 8, 0, 655365, 13, 0, 655364, 8, 0, 655363, 8, 0, 655362, 13, 0, 655361, 13, 0, 655360, 8, 0, 720895, 8, 0, 655359, 13, 0, 589823, 13, 0, 524287, 13, 0, 458751, 13, 0, 393215, 13, 0, 327679, 13, 0, 262143, 8, 0, 196607, 13, 0, 131071, 13, 0, 65535, 13, 0, -1, 8, 0, 458752, 8, 0, 524288, 8, 0, 524289, 8, 0, 524290, 8, 0, 589826, 13, 0, 589825, 8, 0, 589824, 13, 0, -65536, 13, 0, 0, 13, 0, 1, 8, 0, 2, 8, 0, -65535, 13, 0, -65534, 13, 0, -65533, 8, 0, -65518, 8, 0, -65517, 13, 0, 19, 13, 0, 65555, 13, 0, 65554, 8, 0, 18, 13, 0, 17, 8, 0, -65519, 13, 0, -65520, 8, 0, 458771, 8, 0, 524307, 13, 0, 524306, 8, 0, 524305, 13, 0, 589841, 8, 0, 589842, 13, 0, 589843, 13, 0, 589840, 8, 0, 196616, 13, 0, 196615, 8, 0, 262151, 8, 0, 262152, 13, 0, 262153, 13, 0, 262154, 13, 0, 196618, 13, 0, 196617, 13, 0, 131081, 8, 0, 327689, 8, 0, 262155, 8, 0, 327690, 8, 0, 262150, 13, 0, -196593, 13, 0, 131080, 13, 0, 393224, 14, 0, 196614, 14, 0, 65552, 65551, 0, 524291, 65551, 0, -65532, 13, 0, -65531, 8, 0, -65530, 8, 0, -65529, 13, 0, -65521, 13, 0, -65522, 13, 0, -65523, 8, 0, -65524, 13, 0)
 layer_2/name = "Walls"
 layer_2/enabled = true
 layer_2/modulate = Color(1, 1, 1, 1)
@@ -41,3 +52,47 @@ layer_3/z_index = 2
 layer_3/tile_data = PackedInt32Array()
 
 [node name="SequenceGoal" parent="." instance=ExtResource("3_jxpxj")]
+
+[node name="EnemyGoal" parent="SequenceGoal" instance=ExtResource("4_v82jr")]
+
+[node name="Enemy" parent="SequenceGoal/EnemyGoal" instance=ExtResource("5_a4aio")]
+position = Vector2(127, 88)
+
+[node name="Enemy2" parent="SequenceGoal/EnemyGoal" instance=ExtResource("6_8dkjn")]
+position = Vector2(482, 81)
+
+[node name="Enemy3" parent="SequenceGoal/EnemyGoal" instance=ExtResource("7_t12bg")]
+position = Vector2(132, 242)
+
+[node name="Enemy4" parent="SequenceGoal/EnemyGoal" instance=ExtResource("8_ab8wm")]
+position = Vector2(493, 227)
+
+[node name="EnemyGoal2" parent="SequenceGoal" instance=ExtResource("4_v82jr")]
+
+[node name="Enemy" parent="SequenceGoal/EnemyGoal2" instance=ExtResource("9_4p845")]
+position = Vector2(178, 128)
+
+[node name="Enemy2" parent="SequenceGoal/EnemyGoal2" instance=ExtResource("10_6t0wd")]
+position = Vector2(528, 261)
+
+[node name="Enemy3" parent="SequenceGoal/EnemyGoal2" instance=ExtResource("8_ab8wm")]
+position = Vector2(235, 213)
+
+[node name="EnemyGoal3" parent="SequenceGoal" instance=ExtResource("4_v82jr")]
+
+[node name="Gorilla" parent="SequenceGoal/EnemyGoal3" instance=ExtResource("11_l8ec1")]
+position = Vector2(442, 154)
+
+[node name="Enemy" parent="SequenceGoal/EnemyGoal3" instance=ExtResource("12_t2wvj")]
+position = Vector2(121, 155)
+
+[node name="EnemyGoal4" parent="SequenceGoal" instance=ExtResource("4_v82jr")]
+
+[node name="Enemy" parent="SequenceGoal/EnemyGoal4" instance=ExtResource("13_luqcf")]
+position = Vector2(140, 178)
+
+[node name="Enemy2" parent="SequenceGoal/EnemyGoal4" instance=ExtResource("12_t2wvj")]
+position = Vector2(376, 99)
+
+[node name="Enemy3" parent="SequenceGoal/EnemyGoal4" instance=ExtResource("14_bc753")]
+position = Vector2(248, 209)
