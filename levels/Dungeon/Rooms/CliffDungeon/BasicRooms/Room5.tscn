@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://px4lcgo8c7"]
+[gd_scene load_steps=7 format=3 uid="uid://px4lcgo8c7"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_paraw"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_mhuv4"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_0nhob"]
 [ext_resource type="PackedScene" uid="uid://dxcfbxmecnv6g" path="res://entities/enemies/Bat/nature/bat_nature.tscn" id="4_cgkl3"]
 [ext_resource type="PackedScene" uid="uid://b7wkpgacufmb2" path="res://entities/enemies/Bat/wind/bat_wind.tscn" id="5_56e6k"]
+[ext_resource type="PackedScene" uid="uid://bcesn88ancha5" path="res://entities/enemies/Gorilla/wind/gorilla_wind.tscn" id="6_tq48d"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -49,3 +50,6 @@ position = Vector2(173, 179)
 
 [node name="Bat2" parent="EnemyGoal" instance=ExtResource("5_56e6k")]
 position = Vector2(466, 124)
+
+[node name="Gorilla" parent="EnemyGoal" instance=ExtResource("6_tq48d")]
+position = Vector2(306, 178)

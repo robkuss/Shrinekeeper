@@ -14,7 +14,9 @@ var timer_duration : float = 0.01
 func _ready():
 	await get_tree().create_timer(0.01).timeout
 	display_dialogue(file_name)
-	get_tree().root.get_node("Main/Dungeon").room_changed.connect(fade_trigger)
+	var dungeon : Dungeon = get_tree().root.get_node("Main/Dungeon")
+	if dungeon != null:
+		dungeon.room_changed.connect(fade_trigger)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

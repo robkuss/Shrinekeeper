@@ -7,6 +7,7 @@ var index_direction = 1;
 
 
 func enter():
+	marker_index = 0
 	get_parent().just_spawned = false
 	element = get_parent().get_element()
 	markers.append_array(find_child("markers").get_children())

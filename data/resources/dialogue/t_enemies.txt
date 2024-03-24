@@ -1,8 +1,8 @@
 There, it's...!
 Some slimes? That's all? You were worried over SLIMES?
-(Do not underestimate the forest creatures.)
+(And yet, unlike you, those slimes can defend themselves.)
 Moving. On.
 (Use [SPACE] to dash. Dashing makes you invulnerable for a few moments.)
 (You can dash through projectiles to avoid damage!)
-(But enemies can still block your path and you'll need to catch your breath between dashes.)
+(But enemies can still block your path. And you'll need to catch your breath between dashes.)
 (Your stick-shaped little legs can only do so much, after all.)

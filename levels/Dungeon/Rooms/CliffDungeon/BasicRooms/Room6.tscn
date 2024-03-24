@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://px370a8ooqc"]
+[gd_scene load_steps=6 format=3 uid="uid://px370a8ooqc"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_4bo3i"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_s5qeu"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_m4m7e"]
 [ext_resource type="PackedScene" uid="uid://bvscfude2cwcr" path="res://entities/enemies/ShooterSlime/wind/shooter_slime_wind.tscn" id="4_arl2j"]
+[ext_resource type="PackedScene" uid="uid://sjjalkknbrmy" path="res://entities/enemies/slime/nature/slime_nature.tscn" id="5_q1nv3"]
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -48,3 +49,6 @@ position = Vector2(108, 296)
 
 [node name="Enemy2" parent="EnemyGoal" instance=ExtResource("4_arl2j")]
 position = Vector2(356, 184)
+
+[node name="Enemy3" parent="EnemyGoal" instance=ExtResource("5_q1nv3")]
+position = Vector2(570, 141)
