@@ -10,11 +10,14 @@ var num_attacks : int
 var player_direction : Vector2
 var projectiles
 var neutral_projectile_script : GDScript = load("res://entities/enemies/Final Boss/projectiles/fb_neutral_projectile.gd")
+var audio_player: AudioStreamPlayer2D
 
 func _ready():
 	timer.timeout.connect(_on_timeout)
 
 func enter():
+	audio_player = get_parent().get_parent().get_node("AudioStreamPlayer2D")
+	audio_player.stream = load("res://sounds/effects/neutral_cast.wav")
 	num_attacks = randi_range(3, max_attacks)
 	print("About to fire")
 	
@@ -22,6 +25,7 @@ func update():
 	if timer.is_stopped():
 		player_direction = (player.position - enemy.position).normalized()
 		projectiles = emiter.shoot_projectile("neutral", player_direction, enemy)
+		
 		if projectiles != null:
 			shot_counter += 1
 			if shot_counter >= burst:
@@ -36,6 +40,7 @@ func exit():
 	
 func setup_projectile(projectiles):
 	for projectile in projectiles: 
+		audio_player.play()
 		projectile.element_handler = element_handler.duplicate()
 		
 func _on_timeout():

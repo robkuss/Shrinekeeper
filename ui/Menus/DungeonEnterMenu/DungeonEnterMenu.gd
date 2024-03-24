@@ -66,7 +66,12 @@ func _on_start_button_pressed():
 	var hubworld = get_tree().get_root().get_node("Main/Hubworld")
 	if hubworld != null:
 		hubworld.queue_free()
-	player.toggle_camera()
+	
+	if (cur_setting.dungeon_name == "FinalBoss"):
+		player.set_camera_limits(35 * 32, 22 * 32)
+	else:
+		player.toggle_camera()
+		
 	queue_free()
 
 func load_dungeon(i: int):
