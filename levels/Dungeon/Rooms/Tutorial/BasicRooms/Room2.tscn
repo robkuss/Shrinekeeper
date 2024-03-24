@@ -1,10 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://cf40301ilkjjg"]
+[gd_scene load_steps=7 format=3 uid="uid://cf40301ilkjjg"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_g0rvk"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_unvgp"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_8c7gf"]
-[ext_resource type="PackedScene" uid="uid://jo26eryc0jtk" path="res://entities/enemies/slime/ice/slime_ice.tscn" id="4_enwsg"]
-[ext_resource type="PackedScene" uid="uid://omi0tpj7c4dr" path="res://entities/enemies/slime/wind/slime_wind.tscn" id="5_nmhkg"]
+[ext_resource type="PackedScene" uid="uid://c852dbfm6fmel" path="res://entities/enemies/ShooterSlime/nature/shooter_slime_nature.tscn" id="4_ponih"]
 [ext_resource type="PackedScene" uid="uid://ce8ttlp5m08jp" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_posion.tscn" id="6_bbsoc"]
 [ext_resource type="PackedScene" uid="uid://bmkm7gphrh12u" path="res://ui/DialogueBox/DialogueBox.tscn" id="7_ptj4u"]
 
@@ -46,13 +45,14 @@ layer_3/tile_data = PackedInt32Array(196612, 11, 0, 262148, 11, 1, 196613, 65547
 
 [node name="EnemyGoal" parent="." instance=ExtResource("3_8c7gf")]
 
-[node name="Enemy" parent="." instance=ExtResource("4_enwsg")]
-position = Vector2(166, 247)
+[node name="Enemy" parent="." instance=ExtResource("4_ponih")]
+position = Vector2(50, 196)
 
-[node name="Enemy2" parent="." instance=ExtResource("5_nmhkg")]
-position = Vector2(447, 85)
+[node name="Enemy2" parent="." instance=ExtResource("4_ponih")]
+position = Vector2(449, 87)
 
 [node name="Enemy3" parent="." instance=ExtResource("6_bbsoc")]
 position = Vector2(548, 293)
 
 [node name="DialogueBox" parent="." instance=ExtResource("7_ptj4u")]
+file_name = "t_enemies.txt"
