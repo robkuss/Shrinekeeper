@@ -1,14 +1,15 @@
 [gd_scene load_steps=4 format=3 uid="uid://bmkm7gphrh12u"]
 
 [ext_resource type="Script" path="res://ui/DialogueBox/DialogueBox.gd" id="1_oa3lr"]
-[ext_resource type="Texture2D" uid="uid://byjger64wec00" path="res://assets/ui/dialogue_box.png" id="2_drikc"]
-[ext_resource type="FontFile" uid="uid://bvhjyxwbrmwpe" path="res://assets/fonts/m5x7.ttf" id="3_s8jga"]
+[ext_resource type="Texture2D" uid="uid://q7k2bk1l2biv" path="res://assets/ui/dialogue_box.png" id="2_drikc"]
+[ext_resource type="FontFile" uid="uid://dr0x4q0tld2b4" path="res://assets/fonts/m5x7.ttf" id="3_s8jga"]
 
-[node name="DialogueLayer" type="CanvasLayer"]
+[node name="DialogueBox" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("1_oa3lr")
 
 [node name="TextureRect" type="TextureRect" parent="."]
+visible = false
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -23,6 +24,7 @@ scale = Vector2(1, 0.85)
 texture = ExtResource("2_drikc")
 
 [node name="Label" type="Label" parent="."]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

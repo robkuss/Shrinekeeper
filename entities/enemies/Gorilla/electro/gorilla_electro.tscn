@@ -1,0 +1,252 @@
+[gd_scene load_steps=35 format=3 uid="uid://ba7iy6wqme0cy"]
+
+[ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_ercfo"]
+[ext_resource type="Script" path="res://entities/enemies/Gorilla/gorilla.gd" id="2_28h6p"]
+[ext_resource type="Texture2D" uid="uid://diajo6yq3a3eg" path="res://assets/enemies/Gorilla/gorilla_attack/gorilla_attack_electric.png" id="3_we24d"]
+[ext_resource type="Texture2D" uid="uid://c0ltsnq00p63f" path="res://assets/enemies/Gorilla/gorilla_side/gorilla_side_electric.png" id="4_pe6bl"]
+[ext_resource type="Script" path="res://entities/enemies/Gorilla/GorillaStateMachine.gd" id="5_iwxn4"]
+[ext_resource type="Script" path="res://entities/enemies/Gorilla/GorillaAttack.gd" id="6_v25u4"]
+[ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="7_fbiwo"]
+[ext_resource type="Script" path="res://entities/enemies/Gorilla/RunToPlayer.gd" id="8_ycnlc"]
+[ext_resource type="Script" path="res://entities/enemies/Gorilla/BackUp.gd" id="9_3k6id"]
+[ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="10_qm4cu"]
+[ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="11_4uhr4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
+shader = ExtResource("1_ercfo")
+shader_parameter/redness = 1.0
+shader_parameter/green_blue = 0.192
+shader_parameter/darkening = 0.0
+shader_parameter/hit_opacity = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_811oa"]
+radius = 46.0109
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oyaca"]
+resource_local_to_scene = true
+shader = ExtResource("1_ercfo")
+shader_parameter/redness = 1.0
+shader_parameter/green_blue = 0.15
+shader_parameter/darkening = null
+shader_parameter/hit_opacity = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3yshm"]
+atlas = ExtResource("3_we24d")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcs5p"]
+atlas = ExtResource("3_we24d")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hils7"]
+atlas = ExtResource("3_we24d")
+region = Rect2(160, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_77olt"]
+atlas = ExtResource("3_we24d")
+region = Rect2(240, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdx6i"]
+atlas = ExtResource("3_we24d")
+region = Rect2(320, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggsa7"]
+atlas = ExtResource("3_we24d")
+region = Rect2(400, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_suo51"]
+atlas = ExtResource("3_we24d")
+region = Rect2(480, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kr1j1"]
+atlas = ExtResource("4_pe6bl")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbpm7"]
+atlas = ExtResource("4_pe6bl")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ausp"]
+atlas = ExtResource("4_pe6bl")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cj1o5"]
+atlas = ExtResource("4_pe6bl")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7mmj"]
+atlas = ExtResource("4_pe6bl")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0i3cj"]
+atlas = ExtResource("4_pe6bl")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_em3nr"]
+atlas = ExtResource("4_pe6bl")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cy01u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3yshm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcs5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hils7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_77olt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rdx6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggsa7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_suo51")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kr1j1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbpm7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ausp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cj1o5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7mmj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0i3cj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_em3nr")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p7e42"]
+radius = 14.0
+height = 36.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pxytf"]
+radius = 21.0
+height = 58.0
+
+[sub_resource type="Animation" id="Animation_byb7x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/hit_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_tan0n"]
+resource_name = "hit_effect"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/hit_opacity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d56jm"]
+_data = {
+"RESET": SubResource("Animation_byb7x"),
+"hit_effect": SubResource("Animation_tan0n")
+}
+
+[node name="Gorilla" type="CharacterBody2D" groups=["Enemy"]]
+z_index = 2
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_cm4ki")
+collision_layer = 5
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("2_28h6p")
+movement_speed = 40.0
+attack_power = 35.0
+attack_speed = 0.5
+attack_range = 48.0
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CircleShape2D_811oa")
+disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_oyaca")
+sprite_frames = SubResource("SpriteFrames_cy01u")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 2
+y_sort_enabled = true
+position = Vector2(0, 13)
+shape = SubResource("CapsuleShape2D_p7e42")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+script = ExtResource("5_iwxn4")
+enemy = NodePath("..")
+
+[node name="GorillaAttack" type="Node" parent="StateMachine"]
+script = ExtResource("6_v25u4")
+
+[node name="Strafe" type="Node" parent="StateMachine"]
+script = ExtResource("7_fbiwo")
+
+[node name="RunToPlayer" type="Node" parent="StateMachine"]
+script = ExtResource("8_ycnlc")
+
+[node name="BackUp" type="Node" parent="StateMachine"]
+script = ExtResource("9_3k6id")
+back_up_speed_mult = 5
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_pxytf")
+
+[node name="ElementHandler" parent="." instance=ExtResource("10_qm4cu")]
+unique_name_in_owner = true
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("11_4uhr4")])
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_d56jm")
+}
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered" flags=18]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited" flags=18]

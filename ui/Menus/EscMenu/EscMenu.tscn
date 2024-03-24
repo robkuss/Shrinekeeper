@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://78xeyvhj4rsu"]
 
 [ext_resource type="Script" path="res://ui/Menus/EscMenu/EscMenu.gd" id="1_yk2am"]
-[ext_resource type="Texture2D" uid="uid://csswy83sot5xx" path="res://assets/ui/MenuBackGround.png" id="2_f40fn"]
-[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="3_h8r7l"]
+[ext_resource type="Texture2D" uid="uid://gk4l1rjav6u5" path="res://assets/ui/MenuBackGround.png" id="2_f40fn"]
+[ext_resource type="FontFile" uid="uid://caxhjgykcgr5h" path="res://assets/fonts/m5x7.ttf" id="3_h8r7l"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="4_xln5e"]
 
 [node name="EscMenu" type="Control"]
@@ -73,6 +73,8 @@ text = "Save&Quit"
 modulate = Color(0.603922, 0.12549, 0.12549, 1)
 layout_mode = 2
 text = "Quit Game"
+
+[node name="UIAudioPlayer" type="AudioStreamPlayer" parent="."]
 
 [connection signal="pressed" from="TextureRect/MarginContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="TextureRect/MarginContainer/VBoxContainer/Save" to="." method="_on_save_pressed"]

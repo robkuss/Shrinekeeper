@@ -1,4 +1,4 @@
-(Keep running. You're almost there.)
-(This is your last hope. There's nowhere else left.)
+Keep going. You're almost there.
+This is your last hope. There's nowhere else left.
 (...)
-(You've made it into the forest.)
+You can see the forest up ahead.

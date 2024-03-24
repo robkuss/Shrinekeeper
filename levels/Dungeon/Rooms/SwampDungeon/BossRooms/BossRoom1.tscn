@@ -3,7 +3,7 @@
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="1_msmxj"]
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_pmdxa"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_c67f7"]
-[ext_resource type="PackedScene" uid="uid://bf6wca41s1fgq" path="res://entities/enemies/hirspinne/hirspinne.tscn" id="4_hem3a"]
+[ext_resource type="PackedScene" uid="uid://btppkgyifrk17" path="res://entities/enemies/hirspinne/poison/hirspinne_poison.tscn" id="4_7k52x"]
 
 [node name="Room" type="Node2D"]
 script = ExtResource("1_pmdxa")
@@ -43,6 +43,5 @@ layer_3/tile_data = PackedInt32Array()
 [node name="EnemyGoal" parent="." instance=ExtResource("3_c67f7")]
 position = Vector2(-74.4011, 101.118)
 
-[node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_hem3a")]
-position = Vector2(389.401, 76.882)
-health = 10.0
+[node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_7k52x")]
+position = Vector2(394.401, 78.882)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://c60vjfd3bdxxj"]
+[gd_scene load_steps=32 format=3 uid="uid://c60vjfd3bdxxj"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_4evp3"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/bat.gd" id="2_xflcf"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/RunToPlayer.gd" id="9_ru4we"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/BatMeleeAttack.gd" id="10_u3mro"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="11_mg2aq"]
+[ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="13_ndw4n"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_4evp3")
@@ -206,6 +207,7 @@ shape = SubResource("CircleShape2D_qtwnl")
 
 [node name="ElementHandler" parent="." instance=ExtResource("11_mg2aq")]
 unique_name_in_owner = true
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("13_ndw4n")])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

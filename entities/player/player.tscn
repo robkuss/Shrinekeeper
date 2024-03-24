@@ -2,19 +2,19 @@
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
 [ext_resource type="Texture2D" uid="uid://dq57jwoajlj27" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
+[ext_resource type="Texture2D" uid="uid://bnmbqd46aysk2" path="res://assets/player/player_armor/player_armor_neutral.png" id="2_6lnh1"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="2_qvwax"]
-[ext_resource type="Texture2D" uid="uid://6wbfnm6fhyqd" path="res://assets/InRunItems/Flasks/Flasks1.png" id="3_h5arc"]
+[ext_resource type="Texture2D" uid="uid://chrexkbbyphym" path="res://assets/player/player_armor/player_armor_electric.png" id="3_hfxjs"]
 [ext_resource type="Texture2D" uid="uid://bkr3oprgmjg7p" path="res://assets/player/run/player_run_neutral.png" id="3_r0feu"]
 [ext_resource type="PackedScene" uid="uid://bl16qq0ntuwen" path="res://util/UpgradeSystems/InRunUS/ItemHandler.tscn" id="4_kl8wl"]
-[ext_resource type="Texture2D" uid="uid://jsqv7sy5x7y3" path="res://assets/InRunItems/Flasks/Flasks2.png" id="4_yl2lj"]
+[ext_resource type="Texture2D" uid="uid://bevv3rgepyjdb" path="res://assets/player/player_armor/player_armor_ice.png" id="4_vbhrn"]
 [ext_resource type="PackedScene" uid="uid://dfd0keysud6tx" path="res://util/materialSystem/material_handler.tscn" id="5_6aydu"]
-[ext_resource type="Texture2D" uid="uid://c8ddw3nj7803g" path="res://assets/InRunItems/Flasks/Flasks4.png" id="5_qb2kh"]
-[ext_resource type="Texture2D" uid="uid://cohp7wkilae22" path="res://assets/InRunItems/Flasks/Flasks3.png" id="6_u7h3s"]
+[ext_resource type="Texture2D" uid="uid://cu38pd7pvtv6i" path="res://assets/player/player_armor/player_armor_fire.png" id="5_ya8tk"]
+[ext_resource type="Texture2D" uid="uid://do4sfdk4kcah4" path="res://assets/player/player_armor/player_armor_nature.png" id="6_ggm3d"]
 [ext_resource type="PackedScene" uid="uid://cr7frw6d5wpov" path="res://items/ItemGiver.tscn" id="6_uprof"]
-[ext_resource type="Texture2D" uid="uid://bkuktfkc0rxyy" path="res://assets/InRunItems/Flasks/Flasks5.png" id="7_w8tx5"]
-[ext_resource type="Texture2D" uid="uid://crdyio817pj7s" path="res://assets/InRunItems/Flasks/Flasks6.png" id="8_acjj1"]
+[ext_resource type="Texture2D" uid="uid://cqawh6blsl815" path="res://assets/player/player_armor/player_armor_wind.png" id="7_5gd1p"]
+[ext_resource type="Texture2D" uid="uid://dhle2vy8bj1jm" path="res://assets/player/player_armor/player_armor_poison.png" id="8_cj6n2"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="9_866w0"]
-[ext_resource type="Texture2D" uid="uid://crs5m18malqu5" path="res://assets/InRunItems/Flasks/Flasks7.png" id="9_qx65r"]
 [ext_resource type="Script" path="res://entities/player/ElevatorNode.gd" id="9_ttmhv"]
 [ext_resource type="Texture2D" uid="uid://dkb6wqv8rk4gk" path="res://assets/player/idle/player_idle_electric.png" id="11_v1ngm"]
 [ext_resource type="Texture2D" uid="uid://dj5n7sej0fq7i" path="res://assets/player/idle/player_idle_fire.png" id="12_4hhh3"]
@@ -604,13 +604,13 @@ position = Vector2(0, 4)
 collision_layer = 7
 collision_mask = 5
 script = ExtResource("1_0gyog")
-neutral_img = ExtResource("3_h5arc")
-electro_img = ExtResource("4_yl2lj")
-ice_img = ExtResource("5_qb2kh")
-fire_img = ExtResource("6_u7h3s")
-nature_img = ExtResource("7_w8tx5")
-wind_img = ExtResource("8_acjj1")
-poison_img = ExtResource("9_qx65r")
+neutral_img = ExtResource("2_6lnh1")
+electro_img = ExtResource("3_hfxjs")
+ice_img = ExtResource("4_vbhrn")
+fire_img = ExtResource("5_ya8tk")
+nature_img = ExtResource("6_ggm3d")
+wind_img = ExtResource("7_5gd1p")
+poison_img = ExtResource("8_cj6n2")
 
 [node name="WeaponQuickMenu" parent="." instance=ExtResource("19_es1ad")]
 
@@ -688,5 +688,9 @@ stream = ExtResource("35_nmdnm")
 [node name="WalkSoundPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("36_8abjn")
 volume_db = -5.0
+
+[node name="ITimer" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true
 
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

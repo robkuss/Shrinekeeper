@@ -67,7 +67,7 @@ func choose_element():
 	if type >= 0.5:
 		return own_element
 	else:
-		return (type as int * 10) if type != own_element else Elements.ElementType.POISON
+		return ((type * 10) as int) if type != own_element else Elements.ElementType.POISON
 
 func take_damage(damage : float, elements : ElementHandler = ElementHandler.new(), source = null):
 	if elements == null:

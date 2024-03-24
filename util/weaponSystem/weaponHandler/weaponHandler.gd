@@ -20,17 +20,17 @@ signal dialog_enhancement
 func _ready():
 	# Exception handling
 	assert(holder, "WeaponHandler must have a holder as parent node!")
+	# Connect signal
+	if holder.has_signal("attack"):
+		holder.attack.connect(_on_holder_attack)
+	if holder.has_signal("attack_release"):
+		holder.attack_release.connect(_on_holder_attack_release)
 	# Initialize all pre-defined weapons
 	if !weapons.is_empty():
 		for w in weapons:
 			_initialize_weapon(w)
 		# Set active weapon
 		_set_weapon_as_active(weapons.front())
-		# Connect signal
-		if holder.has_signal("attack"):
-			holder.attack.connect(_on_holder_attack)
-		if holder.has_signal("attack_release"):
-			holder.attack_release.connect(_on_holder_attack_release)
 		
 		quick_menu.load_images()
 

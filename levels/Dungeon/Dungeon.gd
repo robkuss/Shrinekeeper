@@ -246,7 +246,10 @@ func fill_random_rooms():
 			if layout_array[i][j] == Room.RoomTypes.BASIC:
 				dungeon_array[i].append(seeded_rng.randi_range(1,basic_room_count))
 			elif layout_array[i][j] == Room.RoomTypes.BOSS:
-				dungeon_array[i].append(seeded_rng.randi_range(1,boss_room_count))
+				if current_floor < dungeon_settings.total_floor_count-1:
+					dungeon_array[i].append(seeded_rng.randi_range(2,boss_room_count))
+				else:
+					dungeon_array[i].append(1)
 			elif layout_array[i][j] == Room.RoomTypes.ITEM:
 				dungeon_array[i].append(seeded_rng.randi_range(1,item_room_count))
 				
@@ -269,7 +272,9 @@ func generate_fixed_layout(dungeon_name):
 		current_pos = [2,0]
 		layout_array[2][0] = Room.RoomTypes.START
 		layout_array[1][0] = Room.RoomTypes.BASIC
-		layout_array[0][0] = Room.RoomTypes.BOSS
+		room_ids[1][0] = 2
+		layout_array[1][1] = Room.RoomTypes.BASIC
+		layout_array[0][1] = Room.RoomTypes.BOSS
 	fill_fixed_rooms(room_ids)
 
 #assigns a fixed room to each position in the dungeon
@@ -304,14 +309,34 @@ func get_possible_rooms():
 	
 func count_neighbours(i,j):
 	var neighbours = 0
-	if i < current_floor_width - 1 && (layout_array[i + 1][j] == Room.RoomTypes.BASIC || layout_array[i + 1][j] == Room.RoomTypes.START):
-		neighbours += 1
-	if i > 0 && (layout_array[i - 1][j] == Room.RoomTypes.BASIC || layout_array[i - 1][j] == Room.RoomTypes.START):
-		neighbours += 1
-	if j < current_floor_height - 1 && (layout_array[i][j + 1] == Room.RoomTypes.BASIC || layout_array[i][j + 1] == Room.RoomTypes.START):
-		neighbours += 1
-	if j > 0 && (layout_array[i][j - 1] == Room.RoomTypes.BASIC || layout_array[i][j - 1] == Room.RoomTypes.START):
-		neighbours += 1
+	var neighbour
+	if i < current_floor_width - 1:
+		neighbour = layout_array[i + 1][j]
+		if neighbour == Room.RoomTypes.BASIC || neighbour == Room.RoomTypes.START:
+			neighbours += 1
+		elif neighbour == Room.RoomTypes.BOSS:
+			neighbour += 2
+			
+	if i > 0:	
+		neighbour = layout_array[i - 1][j]
+		if neighbour == Room.RoomTypes.BASIC || neighbour == Room.RoomTypes.START:
+			neighbours += 1
+		elif neighbour == Room.RoomTypes.BOSS:
+			neighbour += 2
+			
+	if j < current_floor_height - 1:
+		neighbour = layout_array[i][j + 1]
+		if neighbour == Room.RoomTypes.BASIC || neighbour == Room.RoomTypes.START:
+			neighbours += 1
+		elif neighbour == Room.RoomTypes.BOSS:
+			neighbour += 2
+			
+	if j > 0:	
+		neighbour = layout_array[i][j - 1]
+		if neighbour == Room.RoomTypes.BASIC || neighbour == Room.RoomTypes.START:
+			neighbours += 1
+		elif neighbour == Room.RoomTypes.BOSS:
+			neighbour += 2
 	return neighbours
 
 func print_2D_array(array: Array):
@@ -345,7 +370,6 @@ func add_kill():
 	total_kills += 1
 	
 func add_damage_taken(dmg:float):
-	print("helphelp")
 	damage_taken += dmg
 
 func add_materials_collected(amount:int):
@@ -363,9 +387,9 @@ func get_random_item()-> String:
 		return  get_random_item_from_folder("res://items/uncommonItems/")
 	elif item_rng < common_count + uncommon_count + rare_count:
 		return  get_random_item_from_folder("res://items/rareItems/")
-	elif item_rng < common_count + uncommon_count + rare_count + legendary_count:
+	elif item_rng <+ common_count + uncommon_count + rare_count + legendary_count:
 		return  get_random_item_from_folder("res://items/legendaryItems/")
-	return ""
+	return get_random_item_from_folder("res://items/commonItems/")
 
 func get_random_item_from_folder(path: String):
 	var dir = DirAccess.open(path)

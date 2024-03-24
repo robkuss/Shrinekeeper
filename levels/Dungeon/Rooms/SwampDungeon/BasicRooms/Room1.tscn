@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://c88a46dqk3xyq"]
+[gd_scene load_steps=7 format=3 uid="uid://c88a46dqk3xyq"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_2hpuy"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="1_2ml0j"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="2_vq6sp"]
 [ext_resource type="PackedScene" uid="uid://vb4t5wgic3qs" path="res://entities/enemies/BatWasp/poison/bat_wasp_poison.tscn" id="3_tnuwc"]
+[ext_resource type="PackedScene" uid="uid://byu5wqbgung7q" path="res://entities/enemies/slime/poison/slime_poison.tscn" id="5_phyro"]
+[ext_resource type="PackedScene" uid="uid://sjjalkknbrmy" path="res://entities/enemies/slime/nature/slime_nature.tscn" id="6_ouh5l"]
 
 [node name="Room" type="Node2D"]
 script = ExtResource("1_2hpuy")
@@ -24,7 +26,7 @@ layer_1/modulate = Color(1, 1, 1, 1)
 layer_1/y_sort_enabled = true
 layer_1/y_sort_origin = 0
 layer_1/z_index = 2
-layer_1/tile_data = PackedInt32Array(458755, 196617, 2, 196615, 196617, 2, 589836, 196617, 2, 524306, 196617, 2, 65553, 196617, 2, 65537, 15, 1)
+layer_1/tile_data = PackedInt32Array(458755, 196617, 2, 196615, 196617, 2, 589836, 196617, 2, 524306, 196617, 2, 65553, 196617, 2, 65537, 15, 1, 589828, 19, 0, 65550, 19, 0, 589839, 19, 0, 131077, 19, 0)
 layer_2/name = "Walls"
 layer_2/enabled = true
 layer_2/modulate = Color(1, 1, 1, 1)
@@ -43,4 +45,10 @@ layer_3/tile_data = PackedInt32Array(196620, 327689, 3, 196621, 327689, 4, 19662
 [node name="EnemyGoal" parent="." instance=ExtResource("2_vq6sp")]
 
 [node name="Enemy" parent="EnemyGoal" instance=ExtResource("3_tnuwc")]
-position = Vector2(318, 166)
+position = Vector2(322, 177)
+
+[node name="Enemy2" parent="EnemyGoal" instance=ExtResource("5_phyro")]
+position = Vector2(535, 189)
+
+[node name="Enemy3" parent="EnemyGoal" instance=ExtResource("6_ouh5l")]
+position = Vector2(73, 301)

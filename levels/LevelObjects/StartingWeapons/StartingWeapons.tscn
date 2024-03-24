@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://nvii6w2sg3ri"]
+
+[ext_resource type="Script" path="res://levels/LevelObjects/StartingWeapons/StartingWeapons.gd" id="1_ctpeb"]
+[ext_resource type="Texture2D" uid="uid://cdauh6r6u8fjm" path="res://assets/weapons/bow/bow/icons5.png" id="2_7fwy0"]
+[ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="2_jfha3"]
+[ext_resource type="Resource" uid="uid://cxhnirxhkcpdh" path="res://data/resources/weapons/bow.tres" id="3_11723"]
+[ext_resource type="Texture2D" uid="uid://cwug7612j4m20" path="res://assets/weapons/sword1/sword/icons5.png" id="3_cv6nl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1be3"]
+size = Vector2(50, 50)
+
+[node name="StartingWeapons" type="Node2D"]
+script = ExtResource("1_ctpeb")
+weapon1 = ExtResource("2_jfha3")
+weapon2 = ExtResource("3_11723")
+
+[node name="BowSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(4.5, 2.5)
+texture = ExtResource("2_7fwy0")
+
+[node name="SwordSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-4.5, -3.5)
+texture = ExtResource("3_cv6nl")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_p1be3")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

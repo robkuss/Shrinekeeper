@@ -235,6 +235,7 @@ motion_mode = 1
 script = ExtResource("2_7k0me")
 min_distance = 200.0
 movement_speed = 50.0
+attack_power = 15.0
 attack_range = 0.0
 element_dc = 0.85
 heart_dc = 0.8

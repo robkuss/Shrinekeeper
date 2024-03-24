@@ -43,7 +43,7 @@ func update_element():
 
 func on_hitbox_entered(body):
 	if body is Enemy:
-		body.take_damage(damage, element_handler)
+		body.take_damage(damage, element_handler, origin)
 		queue_free()
 		
 func _on_timer_timeout():

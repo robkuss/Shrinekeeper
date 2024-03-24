@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="DungeonSettings" load_steps=4 format=3 uid="uid://heurv62uptvc"]
 
 [ext_resource type="Script" path="res://data/models/dungeonSettings.gd" id="1_43jss"]
-[ext_resource type="Texture2D" uid="uid://1jb6q2prubjg" path="res://assets/Tiles/Previews/RiverPreview.png" id="1_ju5rs"]
+[ext_resource type="Texture2D" uid="uid://buisa8r4i5jox" path="res://assets/Tiles/Previews/RiverPreview.png" id="1_ju5rs"]
 [ext_resource type="Resource" uid="uid://b637bgnpqtgpr" path="res://data/resources/dungeonSettings/forest_dungeon.tres" id="3_6277m"]
 
 [resource]
@@ -12,17 +12,17 @@ is_locked = false
 is_cleared = false
 unlocks = ExtResource("3_6277m")
 enemy_strength_mult = 1.0
-total_floor_count = 2
-start_room_count = 7
-room_increase = 2
+total_floor_count = 4
+start_room_count = 5
+room_increase = 1.0
 room_path = "res://levels/Dungeon/Rooms/RiverDungeon/"
-common_start_chance = 75
+common_start_chance = 85
 uncommon_start_chance = 15
-rare_start_chance = 10
+rare_start_chance = 0
 legendary_start_chance = 0
 common_chance_grow = 0
 uncommon_chance_grow = 15
 rare_chance_grow = 10
 legendary_chance_grow = 5
-basic_room_amount = 100
-boss_room_amount = 150
+basic_room_amount = 10
+boss_room_amount = 20

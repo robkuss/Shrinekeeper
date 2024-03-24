@@ -35,7 +35,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(1.05, 1.05), Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1), Vector2(1.05, 1.05)]
+"values": [Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -193,9 +193,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.00386, 1)
 theme_override_fonts/font = ExtResource("4_ujyws")
 theme_override_font_sizes/font_size = 32
-text = "Shrine of the Elements"
+text = "Shrinekeeper"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -213,7 +214,6 @@ offset_left = 47.6121
 offset_top = 61.0
 offset_right = 239.612
 offset_bottom = 101.0
-scale = Vector2(1.05, 1.05)
 pivot_offset = Vector2(96, 20)
 text = "Continue"
 
@@ -251,6 +251,8 @@ autoplay = "menu_anim"
 libraries = {
 "": SubResource("AnimationLibrary_qhohp")
 }
+
+[node name="UIAudioPlayer" type="AudioStreamPlayer" parent="."]
 
 [connection signal="pressed" from="Background/MenuBackground/Buttons/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Background/MenuBackground/Buttons/NewGame" to="." method="_on_new_game_pressed"]

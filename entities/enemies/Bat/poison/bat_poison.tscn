@@ -1,10 +1,10 @@
-[gd_scene load_steps=31 format=3 uid="uid://c8ur8po3241k8"]
+[gd_scene load_steps=32 format=3 uid="uid://c8ur8po3241k8"]
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_032hv"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/bat.gd" id="2_67ive"]
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="3_s7mqi"]
-[ext_resource type="Resource" path="res://data/resources/projectile_configurations/poison_projectile_config.tres" id="4_4i66p"]
-[ext_resource type="Texture2D" uid="uid://hub3532h2hka" path="res://assets/enemies/bat/bat_idle/bat_idle_poison.png" id="5_b0nvf"]
+[ext_resource type="Resource" uid="uid://bvq6m1vl1qrum" path="res://data/resources/projectile_configurations/poison_projectile_config.tres" id="4_4i66p"]
+[ext_resource type="Texture2D" uid="uid://doyagstp8yc4" path="res://assets/enemies/bat/bat_idle/bat_idle_poison.png" id="5_b0nvf"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/BatStateMachine.gd" id="5_tavy6"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/RangeAttack.gd" id="6_s4rg1"]
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/BackUp.gd" id="7_sgvy4"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://entities/enemies/Gorilla/RunToPlayer.gd" id="9_dcwne"]
 [ext_resource type="Script" path="res://entities/enemies/Bat/BatMeleeAttack.gd" id="10_6ytbe"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="11_8vwhx"]
+[ext_resource type="Resource" uid="uid://dgjts4c01m832" path="res://data/resources/elements/poison.tres" id="13_k5la1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_032hv")
@@ -206,6 +207,7 @@ shape = SubResource("CircleShape2D_qtwnl")
 
 [node name="ElementHandler" parent="." instance=ExtResource("11_8vwhx")]
 unique_name_in_owner = true
+elements = Array[Resource("res://data/models/element.gd")]([ExtResource("13_k5la1")])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
