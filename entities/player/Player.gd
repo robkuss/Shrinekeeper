@@ -183,6 +183,8 @@ func receive_healing(heal : float):
 	print("healed: ", heal, " health\n ", "Health: ", health)
 		
 func take_damage(dmg : float, temp_handler: ElementHandler):
+	if !temp_handler:
+		temp_handler = ElementHandler.new()
 	if $ITimer.is_stopped():
 		$ITimer.start()
 		var eff = temp_handler.calculate_effectiveness(armor_element)

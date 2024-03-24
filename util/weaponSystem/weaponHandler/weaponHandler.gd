@@ -198,4 +198,5 @@ func clear():
 	active_weapon = null
 	weapons.clear()
 	for child in get_children():
-		child.queue_free()
+		if child is BaseWeapon:
+			child.queue_free()

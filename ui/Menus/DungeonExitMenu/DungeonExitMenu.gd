@@ -111,10 +111,13 @@ func _on_button_pressed():
 		var text_box = load("res://ui/DialogueBox/DialogueBox.tscn").instantiate()
 		text_box.file_name = "t_final_dungeon.txt"
 		hub_world.add_child(text_box)
-	dungeon.queue_free()
-	if dungeon.dungeon_settings.dungeon_name == "FinalBoss":
+	elif dungeon.dungeon_settings.dungeon_name == "FinalBoss":
 		var text_box = load("res://ui/DialogueBox/DialogueBox.tscn").instantiate()
 		text_box.file_name = "t_gz.txt"
+		hub_world.add_child(text_box)
+	elif dungeon.dungeon_settings.dungeon_name == "Tutorial":
+		var text_box = load("res://ui/DialogueBox/DialogueBox.tscn").instantiate()
+		text_box.file_name = "t_first_hubworld.txt"
 		hub_world.add_child(text_box)
 	dungeon.queue_free()
 func _on_animation_player_animation_finished(anim_name):
