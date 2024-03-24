@@ -2,16 +2,16 @@
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_v8fku"]
 [ext_resource type="Script" path="res://entities/enemies/slime/electro/slime_electro.gd" id="2_afkx2"]
-[ext_resource type="Texture2D" uid="uid://b0ihpfbl0ldqm" path="res://icon.svg" id="3_86e3y"]
+[ext_resource type="Texture2D" uid="uid://bbk843e311f3t" path="res://icon.svg" id="3_86e3y"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/TestStateMachine.gd" id="4_ts5hc"]
 [ext_resource type="PackedScene" uid="uid://w8noisewxva" path="res://entities/enemies/movement_states/follow_player.tscn" id="5_t4kv7"]
 [ext_resource type="PackedScene" uid="uid://dbyeu1ubq757j" path="res://entities/enemies/movement_states/basic_movement.tscn" id="6_bpx8k"]
 [ext_resource type="Script" path="res://entities/enemies/test_enemy/Attack.gd" id="7_1qfk2"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_ktf44"]
-[ext_resource type="Texture2D" uid="uid://cypi60elyimoc" path="res://assets/enemies/slime/slime_move_electric.png" id="9_8is55"]
+[ext_resource type="Texture2D" uid="uid://cel8k44txtrkp" path="res://assets/enemies/slime/slime_move_electric.png" id="9_8is55"]
 [ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="9_dl7r4"]
-[ext_resource type="Texture2D" uid="uid://u65loxg7uuui" path="res://assets/enemies/slime/slime_attack/slime_attack_electric.png" id="10_0jnrj"]
-[ext_resource type="Texture2D" uid="uid://deh3ouba4p5ma" path="res://assets/objects/misc/dropshadow.png" id="10_qwxcy"]
+[ext_resource type="Texture2D" uid="uid://bead1v2is2wuy" path="res://assets/enemies/slime/slime_attack/slime_attack_electric.png" id="10_0jnrj"]
+[ext_resource type="Texture2D" uid="uid://r56fpb6efvmi" path="res://assets/objects/misc/dropshadow.png" id="10_qwxcy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm4ki"]
 shader = ExtResource("1_v8fku")
@@ -49,7 +49,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.0]
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_tan0n"]
@@ -79,7 +79,7 @@ shader = ExtResource("1_v8fku")
 shader_parameter/redness = 0.6
 shader_parameter/green_blue = 0.2
 shader_parameter/darkening = 0.0
-shader_parameter/hit_opacity = 1.0
+shader_parameter/hit_opacity = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0c1cv"]
 atlas = ExtResource("10_0jnrj")

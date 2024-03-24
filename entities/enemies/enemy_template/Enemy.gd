@@ -29,6 +29,10 @@ func _ready():
 	is_killed.connect(dungeon.add_kill)
 	attack_power *= dungeon.dungeon_settings.enemy_strength_mult
 	health *= dungeon.dungeon_settings.enemy_strength_mult
+	$AnimatedSprite2D.material = $AnimatedSprite2D.material.duplicate()
+	($AnimatedSprite2D.material as ShaderMaterial).set_shader_parameter("redness", 0.6)
+	($AnimatedSprite2D.material as ShaderMaterial).set_shader_parameter("blue_green", 0.2)
+	($AnimatedSprite2D.material as ShaderMaterial).set_shader_parameter("hit_oppacity", 0.0)
 	print(health)
 # also mit der funktion sollen gegner gemoved werden. fuer stuns undso
 func move(dir: Vector2, speed: float = movement_speed):
