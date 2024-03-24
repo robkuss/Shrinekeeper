@@ -1,9 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://dchwkycpuxpch"]
+[gd_scene load_steps=6 format=3 uid="uid://dchwkycpuxpch"]
 
 [ext_resource type="Script" path="res://levels/LevelObjects/Button/ButtonObject.gd" id="1_p4d1o"]
 [ext_resource type="Texture2D" uid="uid://o5q2j28hfiyr" path="res://levels/LevelObjects/Button/GroundButton.png" id="2_epllx"]
 [ext_resource type="Texture2D" uid="uid://cicx3xvmvpatm" path="res://levels/LevelObjects/Button/GroundButton2.png" id="2_yq8sb"]
-
+[ext_resource type="AudioStream" uid="uid://coseoxwbr8psd" path="res://sounds/ui/big_button.wav" id="4_jajr1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p1be3"]
 size = Vector2(16, 16)
@@ -20,5 +20,8 @@ texture = ExtResource("2_epllx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("RectangleShape2D_p1be3")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_jajr1")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

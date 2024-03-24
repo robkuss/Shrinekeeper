@@ -17,6 +17,7 @@ func _ready():
 
 func _on_area_2d_body_entered(body):
 	if !is_activated:
+		$AudioStreamPlayer.play()
 		activate()
 
 func activate():

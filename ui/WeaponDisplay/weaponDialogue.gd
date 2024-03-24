@@ -189,7 +189,8 @@ func _on_elementarmor_selected(instance: ElementSelect):
 	$UIAudioPlayer.stream = small_button_sound
 	$UIAudioPlayer.play()
 	selected_element = instance
-	var current_armor_element = player.armor_element.element_stacks.keys().front().value
+	
+	var current_armor_element = player.armor_element.get_elements_values().front()
 	if Elements.is_valid_element(current_armor_element):
 		print(Elements.get_element_string(current_armor_element))
 	else:

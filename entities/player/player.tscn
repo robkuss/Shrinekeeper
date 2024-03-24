@@ -1,44 +1,44 @@
 [gd_scene load_steps=108 format=3 uid="uid://dde7o0dvhsr0o"]
 
 [ext_resource type="Script" path="res://entities/player/Player.gd" id="1_0gyog"]
-[ext_resource type="Texture2D" uid="uid://dqakswnxqxf6r" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
+[ext_resource type="Texture2D" uid="uid://2hrofdxhyasb" path="res://assets/player/idle/player_idle_neutral.png" id="2_1armn"]
+[ext_resource type="Texture2D" uid="uid://rmj4w0nefmqp" path="res://assets/player/player_armor/player_armor_neutral.png" id="2_6lnh1"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="2_qvwax"]
-[ext_resource type="Texture2D" uid="uid://dx33mebiab5db" path="res://assets/InRunItems/Flasks/Flasks1.png" id="3_h5arc"]
-[ext_resource type="Texture2D" uid="uid://i4dhfepr22hh" path="res://assets/player/run/player_run_neutral.png" id="3_r0feu"]
+[ext_resource type="Texture2D" uid="uid://djktd48ojt62" path="res://assets/player/player_armor/player_armor_electric.png" id="3_hfxjs"]
+[ext_resource type="Texture2D" uid="uid://dn0f1v211l8pe" path="res://assets/player/run/player_run_neutral.png" id="3_r0feu"]
 [ext_resource type="PackedScene" uid="uid://bl16qq0ntuwen" path="res://util/UpgradeSystems/InRunUS/ItemHandler.tscn" id="4_kl8wl"]
-[ext_resource type="Texture2D" uid="uid://ckvlirvmrqure" path="res://assets/InRunItems/Flasks/Flasks2.png" id="4_yl2lj"]
+[ext_resource type="Texture2D" uid="uid://g20u4p1ojq7x" path="res://assets/player/player_armor/player_armor_ice.png" id="4_vbhrn"]
 [ext_resource type="PackedScene" uid="uid://dfd0keysud6tx" path="res://util/materialSystem/material_handler.tscn" id="5_6aydu"]
-[ext_resource type="Texture2D" uid="uid://dvv74ehc7dgcj" path="res://assets/InRunItems/Flasks/Flasks4.png" id="5_qb2kh"]
-[ext_resource type="Texture2D" uid="uid://b3gsesb712ge1" path="res://assets/InRunItems/Flasks/Flasks3.png" id="6_u7h3s"]
+[ext_resource type="Texture2D" uid="uid://dk2uo5n5krp8c" path="res://assets/player/player_armor/player_armor_fire.png" id="5_ya8tk"]
+[ext_resource type="Texture2D" uid="uid://kj2tkp3hl14s" path="res://assets/player/player_armor/player_armor_nature.png" id="6_ggm3d"]
 [ext_resource type="PackedScene" uid="uid://cr7frw6d5wpov" path="res://items/ItemGiver.tscn" id="6_uprof"]
-[ext_resource type="Texture2D" uid="uid://4skcppfsk6w" path="res://assets/InRunItems/Flasks/Flasks5.png" id="7_w8tx5"]
-[ext_resource type="Texture2D" uid="uid://pniao0yrbxor" path="res://assets/InRunItems/Flasks/Flasks6.png" id="8_acjj1"]
+[ext_resource type="Texture2D" uid="uid://ds24hncrxpg1m" path="res://assets/player/player_armor/player_armor_wind.png" id="7_5gd1p"]
+[ext_resource type="Texture2D" uid="uid://c04ad10m15xaq" path="res://assets/player/player_armor/player_armor_poison.png" id="8_cj6n2"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="9_866w0"]
-[ext_resource type="Texture2D" uid="uid://chpssi37ooxl6" path="res://assets/InRunItems/Flasks/Flasks7.png" id="9_qx65r"]
 [ext_resource type="Script" path="res://entities/player/ElevatorNode.gd" id="9_ttmhv"]
-[ext_resource type="Texture2D" uid="uid://dnwvqpr1imx82" path="res://assets/player/idle/player_idle_electric.png" id="11_v1ngm"]
-[ext_resource type="Texture2D" uid="uid://c6g1ege81gyeg" path="res://assets/player/idle/player_idle_fire.png" id="12_4hhh3"]
-[ext_resource type="Texture2D" uid="uid://bt8op1i0yists" path="res://assets/player/run/player_run_electric.png" id="12_ddu7n"]
-[ext_resource type="Texture2D" uid="uid://b65diqwiaa0dm" path="res://assets/player/idle/player_idle_ice.png" id="13_ygkb4"]
-[ext_resource type="Texture2D" uid="uid://d1opx8jvmtevd" path="res://assets/player/idle/player_idle_nature.png" id="14_ew34a"]
-[ext_resource type="Texture2D" uid="uid://qwdeby2m8kal" path="res://assets/player/run/player_run_fire.png" id="14_pbqc2"]
+[ext_resource type="Texture2D" uid="uid://c8thef2qeq5ls" path="res://assets/player/idle/player_idle_electric.png" id="11_v1ngm"]
+[ext_resource type="Texture2D" uid="uid://b1uin3hk2brgb" path="res://assets/player/idle/player_idle_fire.png" id="12_4hhh3"]
+[ext_resource type="Texture2D" uid="uid://naabtl5pbm3g" path="res://assets/player/run/player_run_electric.png" id="12_ddu7n"]
+[ext_resource type="Texture2D" uid="uid://m57684dqcd1k" path="res://assets/player/idle/player_idle_ice.png" id="13_ygkb4"]
+[ext_resource type="Texture2D" uid="uid://cleuw3aw8cs5j" path="res://assets/player/idle/player_idle_nature.png" id="14_ew34a"]
+[ext_resource type="Texture2D" uid="uid://br5wmo4uuw3js" path="res://assets/player/run/player_run_fire.png" id="14_pbqc2"]
 [ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="15_ael2x"]
-[ext_resource type="Texture2D" uid="uid://cfvb500rivcwg" path="res://assets/player/run/player_run_ice.png" id="16_fm3w1"]
+[ext_resource type="Texture2D" uid="uid://b4yoih2qb2ojd" path="res://assets/player/run/player_run_ice.png" id="16_fm3w1"]
 [ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="16_vdybe"]
-[ext_resource type="Texture2D" uid="uid://c327wo0jn46g" path="res://assets/player/idle/player_idle_poison.png" id="17_iiidt"]
+[ext_resource type="Texture2D" uid="uid://yoo68rexl322" path="res://assets/player/idle/player_idle_poison.png" id="17_iiidt"]
 [ext_resource type="PackedScene" uid="uid://bgrsc2c1evvc" path="res://ui/Menus/StatMenu/StatMenu.tscn" id="18_64xpu"]
-[ext_resource type="Texture2D" uid="uid://b8q3js7ywx1ib" path="res://assets/player/run/player_run_nature.png" id="18_ymbkg"]
+[ext_resource type="Texture2D" uid="uid://de7762u3gmrbe" path="res://assets/player/run/player_run_nature.png" id="18_ymbkg"]
 [ext_resource type="PackedScene" uid="uid://icxr385lyu0m" path="res://ui/WeaponQuickMenu/WeaponQuickMenu.tscn" id="19_es1ad"]
 [ext_resource type="Script" path="res://entities/player/UpgradeHandler.gd" id="19_vrp6f"]
 [ext_resource type="PackedScene" uid="uid://bd5md61w7maib" path="res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn" id="20_by5m7"]
-[ext_resource type="Texture2D" uid="uid://cp73gjvyknrw2" path="res://assets/player/run/player_run_poison.png" id="21_pp8t4"]
+[ext_resource type="Texture2D" uid="uid://bns5niwhum155" path="res://assets/player/run/player_run_poison.png" id="21_pp8t4"]
 [ext_resource type="Script" path="res://util/elementalSystem/elementHandler.gd" id="27_otbv3"]
 [ext_resource type="Resource" uid="uid://cohghjy661fxt" path="res://data/resources/projectile_configurations/test_projectile_config.tres" id="33_px7pt"]
 [ext_resource type="PackedScene" uid="uid://yvu6sau0q2wv" path="res://util/weaponSystem/weaponHandler/weaponHandler.tscn" id="34_q5n5e"]
 [ext_resource type="Resource" uid="uid://cstwd3x55e0rw" path="res://data/resources/projectile_configurations/player_projectiles/arrow.tres" id="34_t5wd1"]
 [ext_resource type="Resource" uid="uid://n07t6mgjy2eb" path="res://data/resources/projectile_configurations/player_projectiles/magic.tres" id="35_7e2h2"]
-[ext_resource type="AudioStream" uid="uid://dejp7u147tjy7" path="res://sounds/creatures/player_hurt.wav" id="35_nmdnm"]
-[ext_resource type="AudioStream" uid="uid://dtyql5oo4mkfb" path="res://sounds/minecraft/Grass_hit1.ogg" id="36_8abjn"]
+[ext_resource type="AudioStream" uid="uid://dqnusl0gu71o8" path="res://sounds/creatures/player_hurt.wav" id="35_nmdnm"]
+[ext_resource type="AudioStream" uid="uid://cusxs1jwjda2b" path="res://sounds/minecraft/Grass_hit1.ogg" id="36_8abjn"]
 [ext_resource type="Resource" uid="uid://crnfmygfm72is" path="res://data/resources/weapons/sword.tres" id="38_fvb3m"]
 [ext_resource type="Resource" uid="uid://cxhnirxhkcpdh" path="res://data/resources/weapons/bow.tres" id="39_7q3ck"]
 
@@ -604,13 +604,13 @@ position = Vector2(0, 4)
 collision_layer = 7
 collision_mask = 5
 script = ExtResource("1_0gyog")
-neutral_img = ExtResource("3_h5arc")
-electro_img = ExtResource("4_yl2lj")
-ice_img = ExtResource("5_qb2kh")
-fire_img = ExtResource("6_u7h3s")
-nature_img = ExtResource("7_w8tx5")
-wind_img = ExtResource("8_acjj1")
-poison_img = ExtResource("9_qx65r")
+neutral_img = ExtResource("2_6lnh1")
+electro_img = ExtResource("3_hfxjs")
+ice_img = ExtResource("4_vbhrn")
+fire_img = ExtResource("5_ya8tk")
+nature_img = ExtResource("6_ggm3d")
+wind_img = ExtResource("7_5gd1p")
+poison_img = ExtResource("8_cj6n2")
 
 [node name="WeaponQuickMenu" parent="." instance=ExtResource("19_es1ad")]
 
