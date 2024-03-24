@@ -1,6 +1,7 @@
 There, it's...!
 Some slimes? That's all? I was worried over SLIMES?
 (And yet, unlike you, those slimes can defend themselves.)
+(Use [H] to heal yourself once you get hurt.)
 Moving. On.
 (Use [SPACE] to dash. Dashing makes you invulnerable for a few moments.)
 (You can dash through projectiles to avoid damage!)
