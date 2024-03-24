@@ -1,12 +1,26 @@
-[gd_resource type="Resource" script_class="MeleeshotRune" load_steps=4 format=3 uid="uid://geen4u57tf2j"]
+[gd_resource type="Resource" script_class="MeleeshotRune" load_steps=6 format=3 uid="uid://geen4u57tf2j"]
 
-[ext_resource type="Resource" uid="uid://cgi8djqyqt0a6" path="res://data/resources/projectile_configurations/player_projectiles/player_projectile_config.tres" id="1_874sg"]
+[ext_resource type="PackedScene" uid="uid://cxmnlbsy04e4v" path="res://entities/player/projectiles/player_projectile.tscn" id="1_1lbev"]
 [ext_resource type="Script" path="res://items/_items/Runestones/meleeshot_rune.gd" id="2_mfq3n"]
+[ext_resource type="Script" path="res://data/models/projectile_config.gd" id="2_pdhxh"]
 [ext_resource type="Texture2D" uid="uid://c8mk6oek6ga7f" path="res://assets/InRunItems/RuneStones/RuneStones4.png" id="3_y0ad1"]
+
+[sub_resource type="Resource" id="Resource_c1swy"]
+script = ExtResource("2_pdhxh")
+projectile_scene = ExtResource("1_1lbev")
+fire_mode = 0
+fire_rate = 1.0
+projectile_count = 1
+angle = 0.0
+spawn_distance = 32.0
+name = "player_projectile"
+damage = 0.0
+speed = 0.0
 
 [resource]
 script = ExtResource("2_mfq3n")
-procetile = ExtResource("1_874sg")
+projectile = SubResource("Resource_c1swy")
+base_damage = 10
 item_name = "Meleeshot Rune"
 description = "A mystic rune. When equipped your melee Weapons spawn a projectile.."
 stats = Array[Resource("res://items/Stat.gd")]([])

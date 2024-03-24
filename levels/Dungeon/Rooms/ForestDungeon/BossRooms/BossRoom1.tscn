@@ -43,5 +43,5 @@ layer_3/tile_data = PackedInt32Array()
 
 [node name="EnemyGoal" parent="." instance=ExtResource("2_33aqi")]
 
-[node name="Enemy" parent="." instance=ExtResource("4_pdkgv")]
+[node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_pdkgv")]
 position = Vector2(320, 180)

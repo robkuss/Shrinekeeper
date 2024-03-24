@@ -19,7 +19,11 @@ func exit():
 func attack():
 	if is_in_state:
 		var dir = (player.position - enemy.position).normalized()
-		emiter.shoot_projectile("on_hit_shot", dir)
+		var projectiles
+		projectiles = emiter.shoot_projectile("on_hit_shot", dir)
+		if projectiles:
+			for projectile in projectiles:
+				projectile.set_damage(enemy.attack_power/2)
 	
 		
 
