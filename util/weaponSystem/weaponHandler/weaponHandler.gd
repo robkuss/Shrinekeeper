@@ -5,6 +5,7 @@ class_name WeaponHandler extends Node2D
 # Properties
 @export var weapons: Array[Weapon] = []
 var active_weapon: Weapon
+var bow_charging
 
 # Required scenes
 @export_category("Required Scenes")
@@ -104,7 +105,6 @@ func add_weapon(weapon: Weapon):
 	# Add new weapon
 	weapons.append(weapon)
 	_initialize_weapon(weapon)
-	
 
 
 # Remove an existing weapon from the handler.
@@ -118,7 +118,6 @@ func remove_weapon(weapon: Weapon):
 	if active_weapon == weapon:
 		_set_weapon_as_active(weapons.front())
 
-var bow_charging
 
 # Executed when the holder emits an attack.
 # Perform an attack by the active weapon.
@@ -192,4 +191,11 @@ func equip_weapon_2(weapon: Weapon):
 	remove_weapon(weapons[1])
 	add_weapon(weapon)
 	quick_menu.load_images()
-	
+
+
+# Delete all weapons.
+func clear():
+	active_weapon = null
+	weapons.clear()
+	for child in get_children():
+		child.queue_free()
