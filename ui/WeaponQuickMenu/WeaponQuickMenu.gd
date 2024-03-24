@@ -6,6 +6,7 @@ var weapon1 : TextureRect
 var weapon2 : TextureRect
 var swapped: bool = false
 var current_anim
+var anim_timer: SceneTreeTimer
 
 
 func load_images():
@@ -36,12 +37,15 @@ func swap_weapon():
 	swapped = !swapped
 	if current_anim == "fade_out":
 		$AnimationPlayer2.play("fade_in")
-
+	elif anim_timer:
+		anim_timer.time_left = 1
+	
 
 func _on_animation_player_2_animation_finished(anim_name):
-	var last_a
 	if anim_name == "fade_in":
-		await get_tree().create_timer(1).timeout
+		anim_timer = get_tree().create_timer(1)
+		await anim_timer.timeout
+		anim_timer = null
 		$AnimationPlayer2.play("fade_out")
 
 
