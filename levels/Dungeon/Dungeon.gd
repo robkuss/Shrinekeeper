@@ -37,8 +37,8 @@ signal floor_changed
 
 func _ready():
 	load_floor_settings()
-	if dungeon_settings.dungeon_name=="Tutorial":
-		generate_fixed_layout("Tutorial")
+	if dungeon_settings.dungeon_name=="Tutorial" || dungeon_settings.dungeon_name=="FinalBoss":
+		generate_fixed_layout(dungeon_settings.dungeon_name)
 	else:
 		current_pos = [int(current_floor_width/2),int(current_floor_height/2)] # start pos always in the middle of the array
 		generate_layout()
@@ -150,6 +150,13 @@ func exit_floor():
 		_ready()
 		floor_changed.emit()
 	else:
+		if dungeon_settings.dungeon_name == "FinalBoss":
+			var save_system: SaveSystem = get_tree().get_first_node_in_group("SaveSystem")
+			save_system.current_save.finished_finalboss = true
+			
+		elif dungeon_settings.dungeon_name == "Tutorial":
+			var save_system: SaveSystem = get_tree().get_first_node_in_group("SaveSystem")
+			save_system.current_save.finished_tutorial = true
 		var exit_menu = load("res://ui/Menus/DungeonExitMenu/DungeonExitMenu.tscn").instantiate()
 		add_child(exit_menu)
 		get_tree().paused = true
@@ -275,6 +282,10 @@ func generate_fixed_layout(dungeon_name):
 		room_ids[1][0] = 2
 		layout_array[1][1] = Room.RoomTypes.BASIC
 		layout_array[0][1] = Room.RoomTypes.BOSS
+	elif dungeon_name == "FinalBoss":
+		print("loaded")
+		current_pos = [0,0]
+		layout_array[0][0] = Room.RoomTypes.BOSS
 	fill_fixed_rooms(room_ids)
 
 #assigns a fixed room to each position in the dungeon

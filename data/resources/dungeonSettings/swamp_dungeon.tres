@@ -24,5 +24,5 @@ common_chance_grow = 0
 uncommon_chance_grow = 15
 rare_chance_grow = 10
 legendary_chance_grow = 5
-basic_room_amount = 100
-boss_room_amount = 150
+basic_room_amount = 70
+boss_room_amount = 100

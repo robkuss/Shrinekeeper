@@ -4,7 +4,7 @@
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_q7plg"]
 [ext_resource type="PackedScene" uid="uid://br4i0x1dr522l" path="res://levels/Dungeon/Goals/SequenceGoal/SequenceGoal.tscn" id="3_e42mm"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="4_l4y5t"]
-[ext_resource type="PackedScene" uid="uid://ce8ttlp5m08jp" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_posion.tscn" id="5_y74vn"]
+[ext_resource type="PackedScene" uid="uid://ce8ttlp5m08jp" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_poison.tscn" id="5_y74vn"]
 [ext_resource type="PackedScene" uid="uid://c852dbfm6fmel" path="res://entities/enemies/ShooterSlime/nature/shooter_slime_nature.tscn" id="6_y4ss0"]
 [ext_resource type="PackedScene" uid="uid://b6k42ddu5hd34" path="res://entities/enemies/slime/fire/slime_fire.tscn" id="7_b3ugn"]
 [ext_resource type="PackedScene" uid="uid://c8ur8po3241k8" path="res://entities/enemies/Bat/poison/bat_poison.tscn" id="8_4f8tu"]

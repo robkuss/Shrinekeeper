@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://bmkm7gphrh12u"]
 
 [ext_resource type="Script" path="res://ui/DialogueBox/DialogueBox.gd" id="1_oa3lr"]
-[ext_resource type="Texture2D" uid="uid://q7k2bk1l2biv" path="res://assets/ui/dialogue_box.png" id="2_drikc"]
-[ext_resource type="FontFile" uid="uid://dr0x4q0tld2b4" path="res://assets/fonts/m5x7.ttf" id="3_s8jga"]
+[ext_resource type="Texture2D" uid="uid://b4f86swmtrqjj" path="res://assets/ui/dialogue_box.png" id="2_drikc"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="3_s8jga"]
 
 [node name="DialogueBox" type="CanvasLayer"]
 process_mode = 3
