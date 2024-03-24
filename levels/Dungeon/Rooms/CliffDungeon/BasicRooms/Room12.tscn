@@ -3,8 +3,9 @@
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_de0a5"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_34igb"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_p2pkd"]
-[ext_resource type="PackedScene" uid="uid://ce8ttlp5m08jp" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_posion.tscn" id="4_q53d7"]
+[ext_resource type="PackedScene" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_poison.tscn" id="4_q53d7"]
 [ext_resource type="PackedScene" uid="uid://bcesn88ancha5" path="res://entities/enemies/Gorilla/wind/gorilla_wind.tscn" id="5_vaowu"]
+
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
