@@ -61,6 +61,7 @@ func new_game():
 	var player : Player = load("res://entities/player/player.tscn").instantiate()
 	var save_system: SaveSystem = load("res://util/save_system.tscn").instantiate()
 	player.add_to_group("Player")
+	player.find_child("WeaponHandler").clear()
 	save_system.add_to_group("SaveSystem")
 	intro.add_child(player)
 	get_parent().add_child(intro)
