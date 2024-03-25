@@ -20,11 +20,6 @@ func save_game():
 	save.materials = material_handler.amount
 	ResourceSaver.save(save, "user://save_file.tres")
 	
-	print("Saved Upgrades: ", save.perm_upgrade_idx)
-	print("Saved dUnlocked: ", save.dungeons_unlocked)
-	print("Saved dCleared: ", save.dungeons_cleared)
-	print("Saved Weapons: ", save.unlocked_weapons)
-	
 
 func get_all_cleared_dungeons():
 	var dungeons_cleared : Array = ["river","forest", "swamp", "cliff", "volcano"]
@@ -46,14 +41,11 @@ func set_unlocked_weapons():
 
 func load_game():
 	var save: Save = load("user://save_file.tres")
-	print("Loaded: ", save)
 	if save != null && "version" in save:
 		if save.version == 2:
 			current_save = save
 			get_tree().call_group("load_event", "_on_save_loaded", current_save)
 			get_unlocked_dungeons()
-			print("Dungeon Unlocked?:", current_save.dungeons_unlocked)
-			print("Weapon Unlocked?:", current_save.unlocked_weapons)
 		else:
 			DirAccess.remove_absolute("user://save_file.tres")
 			load_game()
@@ -75,7 +67,6 @@ func _on_stats_upgrade():
 	save_game()
 
 func unlock_weapon(weapon_name: String):
-	print(weapon_name)
 	match weapon_name:
 		"Sword":
 			current_save.unlocked_weapons[0] = true

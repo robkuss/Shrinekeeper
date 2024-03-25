@@ -20,7 +20,6 @@ func get_enemies():
 		enemy.damage_taken.connect(first_strike)
 		
 func first_strike(damage: float, enemy: Enemy,source):
-	print(source)
 	if !(source is BaseWeapon):
 		return
 	if !struck_enemies.has(enemy):

@@ -173,14 +173,11 @@ func use_flask():
 		receive_healing(stats_array[8])
 		current_flask_uses -= 1
 		flask_update.emit()
-	else:
-		print("flask is empty")
 
 func receive_healing(heal : float):
 	var max_health = stats_array[0]
 	health = min(health + heal, max_health)
 	health_updated.emit()
-	print("healed: ", heal, " health\n ", "Health: ", health)
 		
 func take_damage(dmg : float, temp_handler: ElementHandler):
 	if !temp_handler:
@@ -196,46 +193,31 @@ func take_damage(dmg : float, temp_handler: ElementHandler):
 		%AnimationPlayer.play("hit_effect")
 		
 		health_updated.emit()
-		print("Health Left: ", health)
 		if health <= 0:
 			game_over()
-			print("I guess I died")
 			
 func update_stats(inv_item : ItemHandler.InventoryItem):
 	var item = inv_item.item
 	var item_stats : Array[Stat] = item.stats
-	print("Collected: ", item.item_name,"With Stat: ",item.stats)
 	for stat in item_stats:
 		var index = stat_index_dict[stat.stat_type]
-		print("Old Value: ", stats_array[index])
 		stats_array[index] += stat.value
-		print("New Value: ", stats_array[index])
-		print("Enhanced ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
 		
 
 func _on_item_unequip(item : InRunItem):
-	print("Unequiped Item: ", item.item_name)
 	var item_stats : Array[Stat] = item.stats
 	for stat in item_stats:
 		var index = stat_index_dict[stat.stat_type]
-		print("Old Value: ", stats_array[index])
-		stats_array[index] -= stat.value
-		print("New Value: ", stats_array[index])
-		print("Changed ",ItemHandler.get_stat_name(stat.stat_type), " by ", stat.value, " Points")
+		stats_array[index] -= stat.Value
 
 func reset_temp_stats():
 	apply_perm_upgrades()
-	
-func reset_elements():
-	print("remove all elements")
 
 func apply_perm_upgrades():
 	var upgrade_stats : Array[float] = $PermUpgradeHandler.get_current_upgrades()
 	for i in upgrade_stats.size():
 		stats_array[i] = upgrade_stats[i]
 	health = stats_array[0]
-	print("I have ", health, " Health")
-	print("upgrade_stats: ", upgrade_stats)
 
 #Sorry Selina, dass hier wieder rumgepfuscht wird, aber ich brauch ne methode um den 
 # total value von einem Stat zu bekommen, sonnst werde ich noch kirre. Holt nur den aktuellen wert
@@ -251,7 +233,6 @@ func game_over():
 
 func _on_stat_upgrade(index: int, value : float):
 	stats_array[index] = value #would override temp upgrades but perm upgrades can only be done outside dungeons
-	print(stats_array[index])
 	
 func _on_stats_upgrade():
 	apply_perm_upgrades()
@@ -265,6 +246,14 @@ func collect_element_orb(type: Elements.ElementType):
 func toggle_camera():
 	var camera = find_child("Camera2D")
 	camera.enabled = !camera.enabled
+	
+func enable_camera():
+	var camera = find_child("Camera2D")
+	camera.enabled = true
+	
+func disable_camera():
+	var camera = find_child("Camera2D")
+	camera.enabled = false
 	
 func set_camera_limits(x: int, y: int):
 	var camera = find_child("Camera2D")

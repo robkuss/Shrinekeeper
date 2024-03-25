@@ -29,7 +29,6 @@ func _on_explode():
 	if !isSubNature:
 		add_child(emiter)
 		emiter.test_projectiles["sub_nature"] = sub_nature
-		print(emiter.test_projectiles.values())
 		var sub_projs = emiter.shoot_projectile("sub_nature", Vector2.RIGHT, origin)
 		if sub_projs != null:
 			for sub_proj in sub_projs:

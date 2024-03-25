@@ -6,7 +6,6 @@ func enter():
 	audio_player = get_parent().get_parent().get_node("AudioStreamPlayer2D")
 	var current_element = get_parent().get_element()
 	get_parent().current_attack_count = 0
-	print("Entered: ChangeElement")
 	# If neutral, add random element
 	if current_element == null:
 		var random_element = Elements.get_all_possible_elements().pick_random()

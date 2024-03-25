@@ -86,8 +86,6 @@ func update_weapon_cooldown_bar(atk_spd):
 		$ProgressBar.value = $ProgressBar.max_value - (weapon_node.get_node("WeaponUtils/CombatSpeed").time_left * 100 /
 		((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed * atk_spd) as float /
 		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC) as float)
-#		print((Weapons.StatBoundaries.MAX_COMBAT_SPEED - weapon.combat_speed) as float /
-#		Weapons.StatBoundaries.MAX_COMBAT_SPEED * Weapons.MAX_COOLDOWN_SEC)
 	else:
 		$ProgressBar.visible = false
 
@@ -164,7 +162,6 @@ func _set_weapon_as_active(weapon: Weapon):
 	_get_active_weapon_node().show()
 	
 	_get_active_weapon_node().get_child(1).find_child("Hitbox").process_mode = Node.PROCESS_MODE_INHERIT
-	#print(_get_active_weapon_node().find_child("Sword").name)
 	
 
 

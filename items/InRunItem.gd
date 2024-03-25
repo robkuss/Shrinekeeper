@@ -17,10 +17,9 @@ static var legendary_color = Color.PURPLE
 
 func _on_equip(pl: Player):
 	player = pl
-	print(item_name + " equipped")
 
 func _on_unequip():
-	print(item_name + " unequipped")
+	pass
 
 static func get_rarity_color(rare: Rarity) -> Color:
 	match rare:

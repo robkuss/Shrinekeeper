@@ -29,7 +29,6 @@ func _ready():
 	is_killed.connect(dungeon.add_kill)
 	attack_power *= dungeon.dungeon_settings.enemy_strength_mult
 	health *= dungeon.dungeon_settings.enemy_strength_mult
-	print(health)
 # also mit der funktion sollen gegner gemoved werden. fuer stuns undso
 func move(dir: Vector2, speed: float = movement_speed):
 	speed *= speed_factor
@@ -53,13 +52,11 @@ func drops():
 		element_orb.type = choose_element()#element_handler.get_elements_values().pick_random()
 		element_orb.global_position = global_position
 		dungeon.current_room.add_child(element_orb)
-		print("I dropped my Element")
 	if randf() <= heart_dc:
 		var heart_scene : PackedScene = load("res://entities/drops/heart/heart.tscn")
 		var heart_node : Node2D = heart_scene.instantiate()
 		heart_node.global_position = global_position
 		dungeon.current_room.add_child(heart_node)
-		print("I dropped a heart")
 
 func choose_element():
 	var own_element = element_handler.get_elements_values().front()
@@ -77,9 +74,7 @@ func take_damage(damage : float, elements : ElementHandler = ElementHandler.new(
 	damage_taken.emit(new_damage,self,source)
 	spawn_dmg_number(new_damage, eff)
 	health = max(0, health - new_damage)
-	print("Damage: ", new_damage, " - Factor: ", eff, " - Damage total: ", damage)
 	$AnimationPlayer.play("hit_effect")
-	print("New health: ", health)
 	if health == 0:
 		death()
 

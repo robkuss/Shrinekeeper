@@ -5,7 +5,7 @@ func enter():
 	if !get_parent().backup_is_finished:
 		enemy.movement_speed *= back_up_speed_mult
 		$"../../AnimatedSprite2D".speed_scale = back_up_speed_mult
-	pass#print("entered: ", name)
+	pass
 	
 func exit():
 	
@@ -13,7 +13,7 @@ func exit():
 		$"../../AnimatedSprite2D".speed_scale = 1
 		enemy.movement_speed /= back_up_speed_mult
 		get_parent().backup_is_finished = true
-	pass#print("exited: ", name)
+	pass
 	
 func update():
 	$"../../AnimatedSprite2D".play("idle")
