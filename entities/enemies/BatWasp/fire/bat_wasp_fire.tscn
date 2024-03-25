@@ -3,15 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://dyhf33w1lh1rk" path="res://entities/enemies/test_enemy_ranged/test_enemy_ranged.tscn" id="1_8x6mj"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/bat_wasp.gd" id="2_3n5sj"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="3_rbt5a"]
-[ext_resource type="Resource" path="res://data/resources/projectile_configurations/fire_projectile_config.tres" id="3_sfl6m"]
-[ext_resource type="Texture2D" uid="uid://cl7kr0y1y3465" path="res://assets/enemies/wasp/WaspAttack/WaspAttack_fire.png" id="4_1a3bs"]
-[ext_resource type="Texture2D" uid="uid://c3td4mw6whska" path="res://assets/enemies/wasp/WaspIdle/WaspIdle_fire.png" id="5_4o6cu"]
+[ext_resource type="Resource" uid="uid://betwds5c307vd" path="res://data/resources/projectile_configurations/fire_projectile_config.tres" id="3_sfl6m"]
+[ext_resource type="Texture2D" uid="uid://drqsb8npvwn5t" path="res://assets/enemies/wasp/WaspAttack/WaspAttack_fire.png" id="4_1a3bs"]
+[ext_resource type="Texture2D" uid="uid://cb1nk8h7a6xn8" path="res://assets/enemies/wasp/WaspIdle/WaspIdle_fire.png" id="5_4o6cu"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/BatWaspSM.gd" id="6_lm4yo"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="7_jq6bp"]
 [ext_resource type="Resource" uid="uid://c66q5qkuff5im" path="res://data/resources/elements/fire.tres" id="8_v0an3"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/electro/Dash.gd" id="9_i66em"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fvgqa"]
+radius = 22.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_345uj"]
 resource_local_to_scene = true
@@ -182,6 +183,7 @@ test_projectile = ExtResource("3_sfl6m")
 projectile_configs = Array[Resource("res://data/models/projectile_config.gd")]([ExtResource("3_sfl6m")])
 
 [node name="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2(0, 9)
 shape = SubResource("CircleShape2D_fvgqa")
 
 [node name="AnimatedSprite2D" parent="." index="2"]

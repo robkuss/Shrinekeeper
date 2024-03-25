@@ -4,14 +4,15 @@
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/bat_wasp.gd" id="2_y7sm3"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="3_br6eq"]
 [ext_resource type="Resource" uid="uid://bx1xmgy1d1jqw" path="res://data/resources/projectile_configurations/electro_projectile_config.tres" id="3_wkouq"]
-[ext_resource type="Texture2D" uid="uid://2vq5ukxx8a7e" path="res://assets/enemies/wasp/WaspAttack/WaspAttack_electric.png" id="4_2qnnt"]
-[ext_resource type="Texture2D" uid="uid://c4gf60jxbykn3" path="res://assets/enemies/wasp/WaspIdle/WaspIdle_electric.png" id="5_iwkmi"]
+[ext_resource type="Texture2D" uid="uid://1y8tufc2oqdr" path="res://assets/enemies/wasp/WaspAttack/WaspAttack_electric.png" id="4_2qnnt"]
+[ext_resource type="Texture2D" uid="uid://cwlag60ea76cl" path="res://assets/enemies/wasp/WaspIdle/WaspIdle_electric.png" id="5_iwkmi"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/BatWaspSM.gd" id="6_yqn01"]
 [ext_resource type="PackedScene" uid="uid://drxx8bh7xj30c" path="res://entities/enemies/movement_states/side_walk.tscn" id="8_0ller"]
 [ext_resource type="Resource" uid="uid://bkdqqcr1hkw8m" path="res://data/resources/elements/electro.tres" id="8_foydm"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/electro/Dash.gd" id="9_4xm0r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fvgqa"]
+radius = 22.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_345uj"]
 resource_local_to_scene = true
@@ -182,6 +183,7 @@ test_projectile = ExtResource("3_wkouq")
 projectile_configs = Array[Resource("res://data/models/projectile_config.gd")]([ExtResource("3_wkouq")])
 
 [node name="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2(0, 9)
 shape = SubResource("CircleShape2D_fvgqa")
 
 [node name="AnimatedSprite2D" parent="." index="2"]
