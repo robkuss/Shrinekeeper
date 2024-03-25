@@ -19,7 +19,6 @@ func perform_shot(base_dmg: float, charge: float, element_handler: ElementHandle
 	var mouse_direction = player.get_local_mouse_position().normalized()
 	if weapon.name == "Bow":
 		var arrows : Array[Node2D] = emiter.shoot_projectile("arrow", mouse_direction, self)
-		print("Arrows? : ",arrows)
 		if arrows != null:
 			for arrow in arrows:
 				arrow.set_speed(arrow.speed * charge)
@@ -28,7 +27,6 @@ func perform_shot(base_dmg: float, charge: float, element_handler: ElementHandle
 				arrow.update_element()
 	if weapon.name == "MagicStaff":
 		var magics : Array[Node2D] = emiter.shoot_projectile("magic", mouse_direction, self)
-		print("Arrow? : ",magics)
 		if magics != null:
 			for magic in magics:
 				magic.set_damage(base_dmg + weapon.damage)

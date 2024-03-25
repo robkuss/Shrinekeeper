@@ -15,9 +15,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta):
-	#print(test[$BasicMovement])
 	if enemy.health <= 0:
-		print("goto death state")
 		enemy.queue_free()
 		
 	for condition in state_to_state_table[current_state]:

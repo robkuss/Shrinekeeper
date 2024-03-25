@@ -115,7 +115,6 @@ func unlock_next_dungeon(i: int):
 	if (cur_setting.dungeon_name == "Volcano Dungeon"):
 		return
 	dungeon_settings[i+1].set_locked(false)
-	print(dungeon_settings[i+1].dungeon_name, " unlocked!")
 
 func _on_save_loaded():
 	pass
@@ -126,7 +125,6 @@ func load_save_data():
 	var index = 0
 	for unlock in save.dungeons_unlocked:
 		dungeon_settings[index].set_locked(!unlock)
-		#print(dungeon_settings[index].dungeon_name, "Unlocked: ", unlock)
 		index += 1
 	for i in dungeon_settings.size():
 		dungeon_settings[i].set_locked(!save.dungeons_unlocked[i])

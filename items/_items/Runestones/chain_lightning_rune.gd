@@ -18,14 +18,11 @@ func _on_unequip():
 func get_enemies():
 	enemies = dungeon.get_tree().get_nodes_in_group("Enemy")
 	for enemy in enemies:
-		print(enemy.name)
 		enemy.damage_taken.connect(lightning_effect)
 		
 func lightning_effect(damage: float, enemy: Enemy,source):
-	print("test1")
 	if !(source is BaseWeapon):
 		return
-	print("test2")
 	if enemy != null && randf() < lightning_chance:
 		var emitter: ProjectileEmiter = load("res://entities/enemies/test_enemy_ranged/ProjectileEmiter.tscn").instantiate()
 		enemy.add_child(emitter)

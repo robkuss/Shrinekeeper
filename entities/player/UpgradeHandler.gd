@@ -62,7 +62,6 @@ func get_max_upgrade_count(stat_idx) -> int:
 	
 func _on_save_loaded(save : Save):
 	if save != null && save.perm_upgrade_idx.size() == 9:
-		print("Loaded Data: ", save.perm_upgrade_idx)
 		upgrade_idxs = save.perm_upgrade_idx
 		if upgrades.size() == 0:
 			upgrades = [

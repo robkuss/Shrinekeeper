@@ -41,7 +41,6 @@ func _on_skip_button_button_up():
 func _on_option_1_option_pressed():
 	ui_audio_player.stream = small_button_sound
 	ui_audio_player.play()
-	print("option1")
 	item_handler.equip_item(option_1.item)
 	option_chosen.emit()
 	get_tree().paused = false
@@ -51,7 +50,6 @@ func _on_option_1_option_pressed():
 func _on_option_2_option_pressed():
 	ui_audio_player.stream = small_button_sound
 	ui_audio_player.play()
-	print("option2")
 	item_handler.equip_item(option_2.item)
 	option_chosen.emit()
 	get_tree().paused = false
@@ -61,7 +59,6 @@ func _on_option_2_option_pressed():
 func _on_option_3_option_pressed():
 	ui_audio_player.stream = small_button_sound
 	ui_audio_player.play()
-	print("option3")
 	item_handler.equip_item(option_3.item)
 	option_chosen.emit()
 	get_tree().paused = false

@@ -118,7 +118,6 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 		if (weapon.name == "Bow"):
 			var damage_scaler = (float) (frame + 1) / sprite.sprite_frames.get_frame_count("charge")
 			var damage = (base_dmg + weapon.damage) * damage_scaler
-			print("Bow Hit: ", damage)
 			perform_shot(damage, damage_scaler, element_handler)
 		if (weapon.name == "MagicStaff"):
 			perform_shot(base_dmg, 1.0, element_handler)
@@ -161,4 +160,3 @@ func _on_combat_speed_timer_timeout():
 func _on_element_countdown_timer_timeout():
 	element_countdown.stop()
 	remove_elemental_energy(current_enhancement)
-	print("Remove enhancement")

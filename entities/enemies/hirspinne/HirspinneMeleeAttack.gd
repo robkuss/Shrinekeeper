@@ -24,8 +24,6 @@ func enter():
 func exit():
 	get_parent().last_attack_ranged = false
 	is_in_state = false
-	pass
-	#print("exited: ", name)
 	
 func update():
 	if dashing:
@@ -35,7 +33,6 @@ func update():
 	
 	
 func attack():
-	print("attack")
 	if !enemy.is_stunned && (enemy.position - player.position).length() <= enemy.attack_range:
 		player.take_damage(enemy.attack_power,enemy.find_child("ElementHandler"))
 	

@@ -19,7 +19,6 @@ func enter():
 	audio_player = get_parent().get_parent().get_node("AudioStreamPlayer2D")
 	audio_player.stream = load("res://sounds/effects/neutral_cast.wav")
 	num_attacks = randi_range(3, max_attacks)
-	print("About to fire")
 	
 func update():
 	if timer.is_stopped():

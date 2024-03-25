@@ -86,7 +86,7 @@ func equip_item(item: InRunItem):
 func unequip_item(item: InRunItem):
 	var inv_item: InventoryItem = get_item_from_inventory(item)
 	if inv_item == null:
-		print("error")
+		pass
 	elif inv_item.amount > 1:
 		inv_item.amount -= 1
 		item._on_unequip()
