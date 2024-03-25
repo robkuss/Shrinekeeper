@@ -175,8 +175,7 @@ func _on_elementweapon_selected(instance: ElementSelect):
 	$UIAudioPlayer.stream = small_button_sound
 	$UIAudioPlayer.play()
 	selected_element = instance
-	
-	if _focused_weapon.get_element() != instance.get_element():
+	if _focused_weapon.get_element() != instance.get_element() && _weapon_handler._get_weapon_node(_focused_weapon.weapon).element_countdown.is_stopped():
 		accept_button.disabled = false
 		accept_button.text = "Use 1 " + instance._el_name
 	else:
