@@ -1,10 +1,11 @@
-[gd_scene load_steps=15 format=3 uid="uid://c7qxwqfab8qrl"]
+[gd_scene load_steps=16 format=3 uid="uid://c7qxwqfab8qrl"]
 
-[ext_resource type="Texture2D" uid="uid://cypbq8131g4si" path="res://assets/ui/UpgradeSelectionPaper.png" id="1_gisgn"]
+[ext_resource type="Texture2D" uid="uid://cta4hcit8yeyo" path="res://assets/ui/UpgradeSelectionPaper.png" id="1_gisgn"]
 [ext_resource type="Script" path="res://ui/Menus/PermUpgradeMenu/PermUpgrade.gd" id="1_mn4sw"]
 [ext_resource type="Theme" uid="uid://d3h3e0fsfxbn6" path="res://ui/Menus/PermUpgradeMenu/UpgradeStats.tres" id="3_qy361"]
 [ext_resource type="PackedScene" uid="uid://d0ux30a08vckb" path="res://ui/Menus/PermUpgradeMenu/HeaderRow.tscn" id="4_lgfkb"]
-[ext_resource type="FontFile" uid="uid://d0lfimtcihobq" path="res://assets/fonts/m5x7.ttf" id="5_l48vq"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="5_l48vq"]
+[ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="6_b8nek"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mayxn"]
 texture = ExtResource("1_gisgn")
@@ -148,3 +149,14 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_iuba8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_87jo8")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5ootd")
 text = "Reset"
+
+[node name="Button" parent="CanvasLayer" instance=ExtResource("6_b8nek")]
+modulate = Color(0.568627, 0, 0, 1)
+offset_left = 140.0
+offset_top = 370.0
+offset_right = 480.0
+offset_bottom = 434.0
+theme_override_font_sizes/font_size = 48
+text = "ENRAGE THE GODDESS"
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]

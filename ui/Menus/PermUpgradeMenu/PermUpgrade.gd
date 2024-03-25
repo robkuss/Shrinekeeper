@@ -222,3 +222,7 @@ func reset():
 	var node = test.instantiate()
 	get_parent().add_child(node)
 	queue_free()
+
+
+func _on_button_pressed():
+	pass # Replace with function body.
