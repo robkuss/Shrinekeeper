@@ -152,7 +152,7 @@ func update_row(row: HBoxContainer, index : int, reachedMax : bool = false):
 				label.set("theme_override_colors/font_color",font_color)
 		elif label is HBoxContainer:
 			label = label.get_child(0)
-			label.text = str(new_cost)
+			label.text = str(new_cost) if !reachedMax else str("/")
 			
 
 func calc_cost(index : int, offset = 1) -> int:
