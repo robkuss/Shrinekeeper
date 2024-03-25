@@ -1,8 +1,8 @@
 [gd_scene load_steps=11 format=3 uid="uid://csw1i2d5r05vr"]
 
-[ext_resource type="Texture2D" uid="uid://cjptecstjt7ed" path="res://assets/weapons/bow/bow_hit/bow_hit_neutral.png" id="1_tr4fe"]
-[ext_resource type="Texture2D" uid="uid://mlgq2fwphmt8" path="res://assets/weapons/bow/bow_idle/bow_neutral.png" id="2_pi43u"]
-[ext_resource type="AudioStream" uid="uid://cqkyjfkbajucd" path="res://sounds/weapons/bow_shot.wav" id="3_yxnsv"]
+[ext_resource type="Texture2D" uid="uid://c0wbwhda57c1o" path="res://assets/weapons/bow/bow_hit/bow_hit_neutral.png" id="1_tr4fe"]
+[ext_resource type="Texture2D" uid="uid://226404oolkns" path="res://assets/weapons/bow/bow_idle/bow_neutral.png" id="2_pi43u"]
+[ext_resource type="AudioStream" uid="uid://bqj63vnjcuca" path="res://sounds/weapons/bow_shot.wav" id="3_yxnsv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jbimx"]
 atlas = ExtResource("1_tr4fe")

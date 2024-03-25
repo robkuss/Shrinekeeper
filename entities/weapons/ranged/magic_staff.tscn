@@ -1,8 +1,8 @@
 [gd_scene load_steps=14 format=3 uid="uid://b4v2s3475dtce"]
 
-[ext_resource type="Texture2D" uid="uid://dsyuqdunbnki4" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_neutral.png" id="1_j7olp"]
-[ext_resource type="Texture2D" uid="uid://c4ndvw3ijgi4q" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_neutral.png" id="2_30q00"]
-[ext_resource type="AudioStream" uid="uid://c4swhs4vslkxc" path="res://sounds/weapons/magic_staff_hit.wav" id="3_6jik0"]
+[ext_resource type="Texture2D" uid="uid://dl8gdnv0tp8j" path="res://assets/weapons/magic_staff/magic_staff_hit/magic_staff_hit_neutral.png" id="1_j7olp"]
+[ext_resource type="Texture2D" uid="uid://bf1xye5xdv7g5" path="res://assets/weapons/magic_staff/magic_staff_idle/magic_staff_neutral.png" id="2_30q00"]
+[ext_resource type="AudioStream" uid="uid://coreowh6voyj1" path="res://sounds/weapons/magic_staff_hit.wav" id="3_6jik0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wosct"]
 atlas = ExtResource("1_j7olp")
