@@ -405,7 +405,7 @@ func get_random_item_from_folder(path: String):
 func play_background_sound():
 	var sound: AudioStream
 	match (dungeon_settings.dungeon_name):
-		"Test Dungeon", "River Dungeon":
+		"Test Dungeon", "River Dungeon", "Tutorial":
 			sound = preload("res://sounds/ambience/river_ambience.wav")
 		"Forest Dungeon":
 			sound = preload("res://sounds/ambience/forest_ambience.wav")
@@ -413,7 +413,7 @@ func play_background_sound():
 			sound = preload("res://sounds/ambience/swamp_ambience.wav")
 		"Cliff Dungeon":
 			sound = preload("res://sounds/ambience/cliff_ambience.wav")
-		"Volcano Dungeon":
+		"Volcano Dungeon", "FinalBoss":
 			sound = preload("res://sounds/ambience/volcano_ambience.wav")
 	$AudioStreamPlayer.stream = sound
 	$AudioStreamPlayer.volume_db = -10.0
