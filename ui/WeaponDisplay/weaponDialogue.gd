@@ -23,6 +23,9 @@ var _focused_weapon: WeaponSelect
 # Weapon Stats
 @onready var damage_value: Label = %DamageValue
 @onready var combat_speed_value: Label = %CombatSpeedValue
+@onready var strength_value: Label =  %StrengthValue
+@onready var dex_value: Label =  %DexterityValue
+@onready var magic_value: Label =  %MagicValue
 @onready var element_value: Label = %ElementValue
 # Element Selection
 @onready var select_elements_label = %SelectElementsLabel
@@ -122,6 +125,9 @@ func _update_focused_weapon():
 	# Display stats
 	damage_value.text = str(_focused_weapon.weapon.damage)
 	combat_speed_value.text = str(_focused_weapon.weapon.combat_speed)
+	strength_value.text = str(_focused_weapon.weapon.str_scaling)
+	dex_value.text = str(_focused_weapon.weapon.dex_scaling)
+	magic_value.text = str(_focused_weapon.weapon.mag_scaling)
 	element_value.text = str(_focused_weapon.weapon.get_elements().get_elements_string().front())
 
 

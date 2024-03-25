@@ -37,6 +37,11 @@ func _ready():
 	material_handler.process_mode = Node.PROCESS_MODE_ALWAYS
 	material_handler.show_amount()
 	load_stats()
+	var save_system : SaveSystem = get_tree().root.get_node("Main/SaveSystem") as SaveSystem
+	var save : Save = save_system.current_save
+	if save.dungeons_cleared.back():
+		$CanvasLayer/Bossfight.disabled = false
+		$CanvasLayer/Bossfight.visible = true
 	pass
 
 func load_stats():
@@ -215,5 +220,20 @@ func reset():
 	queue_free()
 
 
-func _on_button_pressed():
-	pass # Replace with function body.
+	
+
+
+func _on_bossfight_pressed():
+	var player : Player = get_tree().get_first_node_in_group("Player")
+	var dungeon = load("res://levels/Dungeon/Dungeon.tscn")
+	var dungeon_scene : Dungeon = dungeon.instantiate()
+	dungeon_scene.dungeon_settings = load("res://data/resources/dungeonSettings/final_boss.tres")
+	dungeon_scene.set_rng("00000000")
+	player.get_parent().remove_child(player)
+	dungeon_scene.add_child(player)
+	player.set_camera_limits(35 * 32, 22 * 32)
+	get_tree().get_root().get_node("Main").add_child(dungeon_scene)
+	get_tree().paused = false
+	var hubworld = get_tree().get_root().get_node("Main/Hubworld")
+	if hubworld != null:
+		hubworld.queue_free()
