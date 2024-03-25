@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://c867fb2x8pmk1"]
 
 [ext_resource type="Script" path="res://ui/WeaponDisplay/weaponSelect.gd" id="1_xh7pc"]
-[ext_resource type="FontFile" uid="uid://cgppl6gn36s7f" path="res://assets/fonts/m3x6.ttf" id="3_ftfpa"]
+[ext_resource type="FontFile" uid="uid://dmyp3fxjfolly" path="res://assets/fonts/m3x6.ttf" id="3_ftfpa"]
 
 [node name="WeaponSelect" type="CenterContainer"]
 offset_right = 40.0
