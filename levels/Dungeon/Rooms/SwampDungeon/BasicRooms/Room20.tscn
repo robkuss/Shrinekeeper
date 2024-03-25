@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_dkqkk"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_ot1ff"]
 [ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="3_gmtog"]
-[ext_resource type="PackedScene" uid="uid://ce8ttlp5m08jp" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_posion.tscn" id="4_crrga"]
+[ext_resource type="PackedScene" uid="uid://ce8ttlp5m08jp" path="res://entities/enemies/ShooterSlime/poison/shooter_slime_poison.tscn" id="4_crrga"]
 [ext_resource type="PackedScene" uid="uid://ir0r2faypwl2" path="res://entities/enemies/BatWasp/nature/bat_wasp_nature.tscn" id="5_acby7"]
 
 [node name="Room" type="Node2D"]
@@ -43,8 +43,8 @@ layer_3/tile_data = PackedInt32Array(327692, 327689, 3, 327683, 327689, 3, 32768
 
 [node name="EnemyGoal" parent="." instance=ExtResource("3_gmtog")]
 
-[node name="Enemy" parent="." instance=ExtResource("4_crrga")]
-position = Vector2(320, 169)
-
-[node name="Enemy3" parent="." instance=ExtResource("5_acby7")]
+[node name="Enemy3" parent="EnemyGoal" instance=ExtResource("5_acby7")]
 position = Vector2(457, 68)
+
+[node name="Enemy" parent="EnemyGoal" instance=ExtResource("4_crrga")]
+position = Vector2(320, 169)

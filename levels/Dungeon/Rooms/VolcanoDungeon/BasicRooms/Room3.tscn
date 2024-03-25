@@ -60,5 +60,5 @@ position = Vector2(412.401, 206.882)
 [node name="Enemy" parent="EnemyGoal" instance=ExtResource("5_i02w0")]
 position = Vector2(409.401, 63.882)
 
-[node name="Enemy" parent="." instance=ExtResource("6_yrpb5")]
-position = Vector2(79, 306)
+[node name="Enemy2" parent="EnemyGoal" instance=ExtResource("6_yrpb5")]
+position = Vector2(153.401, 204.882)
