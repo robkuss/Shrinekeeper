@@ -16,7 +16,6 @@ var small_button_sound = load("res://sounds/ui/small_button.wav")
 func _ready():
 	ui_audio_player = get_parent().get_parent().get_node("UIAudioPlayer")
 	load_save_data()
-	cur_index = 0
 	seed_input_field = $VBoxContainer/MarginContainer2/SeedInput
 	seed_input_field.set_text(Dungeon.generate_random_seed())
 	load_dungeon(cur_index)
@@ -123,12 +122,18 @@ func load_save_data():
 	var save_system : SaveSystem = get_tree().root.get_node("Main/SaveSystem") as SaveSystem
 	var save : Save = save_system.current_save
 	var index = 0
+	cur_index = 0
 	for unlock in save.dungeons_unlocked:
 		dungeon_settings[index].set_locked(!unlock)
 		index += 1
 	for i in dungeon_settings.size():
 		dungeon_settings[i].set_locked(!save.dungeons_unlocked[i])
 		dungeon_settings[i].is_cleared = save.dungeons_cleared[i]
+	for i in save.dungeons_cleared:
+		if i:
+			cur_index += 1
+	if cur_index > 4:
+		cur_index = 4
 	
 
 func _on_left_button_pressed():
