@@ -413,7 +413,7 @@ func play_background_sound():
 			sound = preload("res://sounds/ambience/swamp_ambience.wav")
 		"Cliff Dungeon":
 			sound = preload("res://sounds/ambience/cliff_ambience.wav")
-		"Volcano Dungeon":
+		"Volcano Dungeon", "FinalBoss":
 			sound = preload("res://sounds/ambience/volcano_ambience.wav")
 	$AudioStreamPlayer.stream = sound
 	$AudioStreamPlayer.volume_db = -10.0
