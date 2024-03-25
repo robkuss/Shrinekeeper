@@ -150,13 +150,15 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_87jo8")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5ootd")
 text = "Reset"
 
-[node name="Button" parent="CanvasLayer" instance=ExtResource("6_b8nek")]
+[node name="Bossfight" parent="CanvasLayer" instance=ExtResource("6_b8nek")]
+visible = false
 modulate = Color(0.568627, 0, 0, 1)
-offset_left = 140.0
-offset_top = 370.0
-offset_right = 480.0
-offset_bottom = 434.0
+offset_left = 499.0
+offset_top = 289.0
+offset_right = 636.0
+offset_bottom = 353.0
 theme_override_font_sizes/font_size = 48
-text = "ENRAGE THE GODDESS"
+disabled = true
+text = "ENRAGE"
 
-[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Bossfight" to="." method="_on_bossfight_pressed"]

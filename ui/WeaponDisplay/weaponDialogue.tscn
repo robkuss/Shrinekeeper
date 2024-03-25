@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" path="res://ui/WeaponDisplay/weaponDialogue.gd" id="1_lkhyt"]
 [ext_resource type="PackedScene" uid="uid://c867fb2x8pmk1" path="res://ui/WeaponDisplay/weaponSelect.tscn" id="2_nuyt2"]
-[ext_resource type="Texture2D" uid="uid://cpjrohshmwl7x" path="res://assets/ui/EmptyMenuBackGround.png" id="3_jf7q3"]
+[ext_resource type="Texture2D" uid="uid://dfc7vjxvpqon7" path="res://assets/ui/EmptyMenuBackGround.png" id="3_jf7q3"]
 [ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="4_2esbs"]
-[ext_resource type="FontFile" uid="uid://caxhjgykcgr5h" path="res://assets/fonts/m5x7.ttf" id="4_x6bpd"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="4_x6bpd"]
 [ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="7_2mhv6"]
 [ext_resource type="PackedScene" uid="uid://bmxi4u6ddhr5w" path="res://ui/WeaponDisplay/ElementSelect.tscn" id="7_p8prn"]
-[ext_resource type="Texture2D" uid="uid://cdn5d7l7n53f8" path="res://assets/Keyboard/Keyboard7.png" id="8_8uef0"]
-[ext_resource type="AudioStream" uid="uid://cra2qw458nvd8" path="res://sounds/ui/small_button.wav" id="10_j31jg"]
+[ext_resource type="Texture2D" uid="uid://xoecrkwbscko" path="res://assets/Keyboard/Keyboard7.png" id="8_8uef0"]
+[ext_resource type="AudioStream" uid="uid://c424acpxkqe1" path="res://sounds/ui/small_button.wav" id="10_j31jg"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0pepq"]
 texture = ExtResource("3_jf7q3")
@@ -191,11 +191,15 @@ theme_override_fonts/font = ExtResource("4_x6bpd")
 theme_override_font_sizes/font_size = 24
 text = "Damage:
 Combat Speed:
+Strength:
+Dexterity:
+Magic:
 Element:"
 
 [node name="StatValues" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1/WeaponStatArea"]
 custom_minimum_size = Vector2(78, 159)
 layout_mode = 2
+theme_override_constants/separation = -1
 alignment = 1
 
 [node name="DamageValue" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1/WeaponStatArea/StatValues"]
@@ -207,6 +211,30 @@ text = "100"
 horizontal_alignment = 2
 
 [node name="CombatSpeedValue" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1/WeaponStatArea/StatValues"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_x6bpd")
+theme_override_font_sizes/font_size = 24
+text = "70"
+horizontal_alignment = 2
+
+[node name="StrengthValue" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1/WeaponStatArea/StatValues"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_x6bpd")
+theme_override_font_sizes/font_size = 24
+text = "70"
+horizontal_alignment = 2
+
+[node name="DexterityValue" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1/WeaponStatArea/StatValues"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_x6bpd")
+theme_override_font_sizes/font_size = 24
+text = "70"
+horizontal_alignment = 2
+
+[node name="MagicValue" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedWeaponContent/DataArea1/WeaponStatArea/StatValues"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_x6bpd")
@@ -342,12 +370,6 @@ layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2"]
 layout_mode = 2
-
-[node name="ArmorCancelButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/HBoxContainer" instance=ExtResource("4_2esbs")]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Cancel"
 
 [node name="ArmorAcceptButton" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Content/FocusedWeaponArea/MarginContainer/FocusedArmorContent/DataArea2/HBoxContainer" instance=ExtResource("4_2esbs")]
 unique_name_in_owner = true
