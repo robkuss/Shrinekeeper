@@ -36,7 +36,7 @@ func _on_new_game_pressed():
 func _on_credits_pressed():
 	$UIAudioPlayer.stream = big_button_sound
 	$UIAudioPlayer.play()
-	pass # Replace with function body.
+	get_tree().change_scene_to_file("res://ui/Menus/CreditScene/creditScreen.tscn")
 
 
 func _on_quit_pressed():

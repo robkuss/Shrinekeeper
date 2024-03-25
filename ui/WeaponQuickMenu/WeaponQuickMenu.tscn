@@ -1,10 +1,10 @@
 [gd_scene load_steps=11 format=3 uid="uid://icxr385lyu0m"]
 
-[ext_resource type="Texture2D" uid="uid://beainm65tgf0o" path="res://assets/ui/InventorySlot.png" id="1_2ebxe"]
+[ext_resource type="Texture2D" uid="uid://bx6f2rgvds7sq" path="res://assets/ui/InventorySlot.png" id="1_2ebxe"]
 [ext_resource type="Script" path="res://ui/WeaponQuickMenu/WeaponQuickMenu.gd" id="1_vobc5"]
-[ext_resource type="Texture2D" uid="uid://doduc008crjap" path="res://assets/ui/swap_arrow.png" id="3_swapd"]
-[ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="4_y4cey"]
-[ext_resource type="Texture2D" uid="uid://dkdyqtxdcre4c" path="res://assets/Keyboard/Keyboard3.png" id="5_k2xfa"]
+[ext_resource type="Texture2D" uid="uid://nwu4ni0gft2r" path="res://assets/ui/swap_arrow.png" id="3_swapd"]
+[ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/interactionSymbol/interaction_symbol.tscn" id="4_y4cey"]
+[ext_resource type="Texture2D" uid="uid://qsni7d26nodx" path="res://assets/Keyboard/Keyboard3.png" id="5_k2xfa"]
 
 [sub_resource type="Animation" id="Animation_smk73"]
 resource_name = "swap"
@@ -113,7 +113,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0.196078), Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0.705882), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_st7yg"]
@@ -129,7 +129,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.196078)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.705882)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_chrrm"]
@@ -144,7 +144,7 @@ script = ExtResource("1_vobc5")
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Control" type="Control" parent="CanvasLayer"]
-modulate = Color(1, 1, 1, 0.196078)
+modulate = Color(1, 1, 1, 0.588235)
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
