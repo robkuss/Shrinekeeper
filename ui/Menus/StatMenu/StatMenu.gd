@@ -58,7 +58,7 @@ func _input(event):
 		trigger_menu()
 
 func trigger_menu():
-	if !get_tree().paused && !is_open: 
+	if !get_tree().paused && !is_open && $CanvasLayer.visible: 
 		is_open = true
 		$CanvasLayer/InteractionSymbol.visible = false
 		$CanvasLayer/Background/CloseButton.visible = true
