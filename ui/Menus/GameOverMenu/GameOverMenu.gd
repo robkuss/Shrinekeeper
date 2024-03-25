@@ -60,6 +60,7 @@ func _on_btn_pressed():
 	hub_world.add_child(player)
 	get_tree().root.get_node("Main").add_child(hub_world)
 	get_tree().paused = false
+	player.set_camera_limits(1504, 320)
 	player.enable_camera()
 	player.position = Vector2(500.0, 300.0)
 	var item_handler : ItemHandler = player.find_child("ItemHandler")
