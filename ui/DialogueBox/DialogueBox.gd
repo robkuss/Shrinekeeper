@@ -14,7 +14,7 @@ var timer_duration : float = 0.01
 func _ready():
 	await get_tree().create_timer(0.01).timeout
 	display_dialogue(file_name)
-	var dungeon : Dungeon = get_tree().root.get_node("Main/Dungeon")
+	var dungeon : Dungeon = get_tree().root.get_node_or_null("Main/Dungeon")
 	if dungeon != null:
 		dungeon.room_changed.connect(fade_trigger)
 
