@@ -49,3 +49,4 @@ vertical_alignment = 1
 [node name="InteractionSymbol" parent="." instance=ExtResource("3_e3ab3")]
 position = Vector2(133, 36)
 texture = ExtResource("4_lf80t")
+play_on_start = false
