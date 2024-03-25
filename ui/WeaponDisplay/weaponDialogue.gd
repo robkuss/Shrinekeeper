@@ -223,6 +223,7 @@ func _on_enhance_button_pressed():
 	data_area_1.hide()
 	data_area_2.show()
 	_delete_element_choices(element_selection)
+	_on_elementweapon_unselected()
 	# Element Selection Area
 	var available_elements = _element_handler.element_stacks
 	if !available_elements.is_empty():
