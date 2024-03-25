@@ -3,12 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://dyhf33w1lh1rk" path="res://entities/enemies/test_enemy_ranged/test_enemy_ranged.tscn" id="1_epsvm"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/bat_wasp.gd" id="2_7xyjj"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="2_hlhdp"]
-[ext_resource type="Texture2D" uid="uid://7x7gxq3ym0gx" path="res://assets/enemies/wasp/WaspAttack.png" id="3_cpauy"]
-[ext_resource type="Texture2D" uid="uid://bog6vtlla7bqu" path="res://assets/enemies/wasp/WaspIdle.png" id="4_07c2b"]
+[ext_resource type="Texture2D" uid="uid://bbk3tdn7kwwbk" path="res://assets/enemies/wasp/WaspAttack.png" id="3_cpauy"]
+[ext_resource type="Texture2D" uid="uid://cbfmse4u15huq" path="res://assets/enemies/wasp/WaspIdle.png" id="4_07c2b"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/BatWaspSM.gd" id="6_yyatd"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="7_frqxx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fvgqa"]
+radius = 22.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_345uj"]
 resource_local_to_scene = true
@@ -174,6 +175,7 @@ element_dc = 1.0
 heart_dc = 0.0
 
 [node name="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2(0, 9)
 shape = SubResource("CircleShape2D_fvgqa")
 
 [node name="AnimatedSprite2D" parent="." index="2"]

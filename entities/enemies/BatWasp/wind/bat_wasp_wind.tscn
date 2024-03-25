@@ -4,14 +4,15 @@
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/bat_wasp.gd" id="2_r6tb5"]
 [ext_resource type="Resource" uid="uid://37ymyp3bu7cc" path="res://data/resources/projectile_configurations/wind_projectile_config.tres" id="3_ovbpv"]
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="3_tcxb7"]
-[ext_resource type="Texture2D" uid="uid://d21ov713lseay" path="res://assets/enemies/wasp/WaspAttack/WaspAttack_wind.png" id="4_smu6w"]
-[ext_resource type="Texture2D" uid="uid://c0wki43eghwsl" path="res://assets/enemies/wasp/WaspIdle/WaspIdle_wind.png" id="5_fylf4"]
+[ext_resource type="Texture2D" uid="uid://b7e0tnthis1bg" path="res://assets/enemies/wasp/WaspAttack/WaspAttack_wind.png" id="4_smu6w"]
+[ext_resource type="Texture2D" uid="uid://d1wc000qdqpm8" path="res://assets/enemies/wasp/WaspIdle/WaspIdle_wind.png" id="5_fylf4"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/BatWaspSM.gd" id="6_e64oh"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/Idle.gd" id="7_ob2me"]
 [ext_resource type="Resource" uid="uid://mc67b6iyxbxq" path="res://data/resources/elements/wind.tres" id="8_wy3hb"]
 [ext_resource type="Script" path="res://entities/enemies/BatWasp/electro/Dash.gd" id="9_ei8iu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fvgqa"]
+radius = 22.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_345uj"]
 resource_local_to_scene = true
@@ -182,6 +183,7 @@ test_projectile = ExtResource("3_ovbpv")
 projectile_configs = Array[Resource("res://data/models/projectile_config.gd")]([ExtResource("3_ovbpv")])
 
 [node name="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2(0, 9)
 shape = SubResource("CircleShape2D_fvgqa")
 
 [node name="AnimatedSprite2D" parent="." index="2"]
