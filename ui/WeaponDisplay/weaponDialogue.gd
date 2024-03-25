@@ -39,7 +39,6 @@ var _focused_weapon: WeaponSelect
 @onready var enhance_button: Button = %EnhanceButton
 @onready var cancel_button: Button = %CancelButton
 @onready var accept_button: Button = %AcceptButton
-@onready var armor_cancel_button: Button = %ArmorCancelButton
 @onready var armor_accept_button: Button = %ArmorAcceptButton
 
 @onready var _armor_select : ArmorSelect

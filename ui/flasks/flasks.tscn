@@ -1,7 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://dt0vxv3j2vahe"]
+[gd_scene load_steps=6 format=3 uid="uid://dt0vxv3j2vahe"]
 
 [ext_resource type="FontFile" uid="uid://cgppl6gn36s7f" path="res://assets/fonts/m3x6.ttf" id="2_0ri21"]
 [ext_resource type="Script" path="res://ui/flasks/flasks.gd" id="3_caadh"]
+[ext_resource type="PackedScene" uid="uid://d0fc3twoxf4u5" path="res://ui/InteractionSymbol/interaction_symbol.tscn" id="3_e3ab3"]
+[ext_resource type="Texture2D" uid="uid://dv3hwucixod1u" path="res://assets/Keyboard/Keyboard11.png" id="4_lf80t"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hb4x3"]
 bg_color = Color(0.847059, 0.521569, 0, 1)
@@ -43,3 +45,8 @@ theme_override_fonts/font = ExtResource("2_0ri21")
 text = "2"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="InteractionSymbol" parent="CanvasLayer" instance=ExtResource("3_e3ab3")]
+position = Vector2(133, 39)
+texture = ExtResource("4_lf80t")
+play_on_start = false

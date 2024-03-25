@@ -1,9 +1,9 @@
 [gd_scene load_steps=10 format=3 uid="uid://dx4mok7ckdusj"]
 
-[ext_resource type="Texture2D" uid="uid://bbytlcv2jivf4" path="res://assets/ui/healthbar/PlayerHpBarFront.png" id="1_6fwew"]
-[ext_resource type="Texture2D" uid="uid://bdvismpv2jsak" path="res://assets/ui/healthbar/PlayerHpBar.png" id="2_wcs8o"]
+[ext_resource type="Texture2D" uid="uid://bfbsdqr0r3k7h" path="res://assets/ui/healthbar/PlayerHpBarFront.png" id="1_6fwew"]
+[ext_resource type="Texture2D" uid="uid://b3og2y70rb711" path="res://assets/ui/healthbar/PlayerHpBar.png" id="2_wcs8o"]
 [ext_resource type="Script" path="res://ui/healthbar/healthbar.gd" id="3_8b6hg"]
-[ext_resource type="Texture2D" uid="uid://cm8yjrhlpcac1" path="res://assets/ui/healthbar/PlayerHpBarBack.png" id="4_7g2or"]
+[ext_resource type="Texture2D" uid="uid://c5kam5hmfo63h" path="res://assets/ui/healthbar/PlayerHpBarBack.png" id="4_7g2or"]
 
 [sub_resource type="Animation" id="Animation_rsql6"]
 resource_name = "fade_in"

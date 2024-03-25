@@ -6,7 +6,9 @@ class_name HubWorld
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	player.find_child("ElevatorNode").current_room_tilemap = find_child("TileMap")
-	player.find_child("AnimationPlayer").play("RESET")
+	var anim_player : AnimationPlayer = player.find_child("AnimationPlayer")
+	if (anim_player as AnimationPlayer).has_animation("RESET"):
+		anim_player.play("RESET")
 
 func _process(delta):
 	if (!$AudioStreamPlayer.is_playing()):

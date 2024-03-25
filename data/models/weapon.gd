@@ -63,7 +63,7 @@ func set_current_spriteframes(spriteframes: SpriteFrames):
 	_current_spriteframes = spriteframes
 	
 func get_icon() -> Texture2D:
-	if _elements.element_stacks.keys().front() != null:
+	if !_elements.element_stacks.keys().is_empty():
 		return get(Elements.get_element_string(_elements.element_stacks.keys().front().value).to_lower() + "_icon")
 	else:
 		return neutral_icon
