@@ -1,8 +1,8 @@
 [gd_scene load_steps=11 format=3 uid="uid://dwvglb28si25x"]
 
 [ext_resource type="Script" path="res://entities/enemies/test_enemy_ranged/projectile.gd" id="1_jk64a"]
-[ext_resource type="Texture2D" uid="uid://cgbk7l5sjfk3p" path="res://assets/projectiles/wind.png" id="2_tpbum"]
-[ext_resource type="AudioStream" uid="uid://bda1hq0f7l1wk" path="res://sounds/effects/wind_cast.wav" id="3_jrg20"]
+[ext_resource type="Texture2D" uid="uid://b1honoivf77qn" path="res://assets/projectiles/wind.png" id="2_tpbum"]
+[ext_resource type="AudioStream" uid="uid://d4kfshroowbnj" path="res://sounds/effects/wind_cast.wav" id="3_jrg20"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nab62"]
 atlas = ExtResource("2_tpbum")

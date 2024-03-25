@@ -9,6 +9,10 @@ var origin : Node2D
 func _ready():
 	$AnimatedSprite2D.play("default")
 	$HitBox.body_entered.connect(on_hitbox_entered)
+	if (origin is Hirspinne):
+		$AudioStreamPlayer.volume_db = -10
+	else:
+		$AudioStreamPlayer.volume_db = 0
 	$AudioStreamPlayer.play()
 
 func _process(delta):
