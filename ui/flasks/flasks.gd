@@ -1,4 +1,4 @@
-extends TextureProgressBar
+extends ProgressBar
 
 @export var player : CharacterBody2D
 
@@ -10,3 +10,4 @@ func _ready():
 	
 func update():
 	value = player.current_flask_uses * 100 / player.total_flask_uses
+	$Label.text = str(player.current_flask_uses)
