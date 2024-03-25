@@ -35,4 +35,3 @@ func open_perm_upgrade_menu():
 	else:
 		var menu = perm_upgrade_menu.instantiate()
 		add_child(menu)
-		print("I will open the menu")

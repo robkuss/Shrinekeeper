@@ -10,11 +10,9 @@ func enter():
 	
 func exit():
 	pass
-	#print("exited: ", name)
 	
 func update():
 	attack()
-	#print(timer.time_left)
 	
 	
 	

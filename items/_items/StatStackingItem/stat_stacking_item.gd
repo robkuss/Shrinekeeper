@@ -28,7 +28,6 @@ func get_enemies():
 func stat_up():
 	item_handler.add_bonus_stat(stat_per_kill)
 	cur_bonus.value += stat_per_kill.value
-	print("gained " + str(stat_per_kill.value) + " " + str(stat_per_kill.stat_type) + " | total: " + str(cur_bonus.value))
 	spawn_number()
 	
 func reset_damage():

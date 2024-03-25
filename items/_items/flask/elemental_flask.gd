@@ -22,7 +22,6 @@ func _on_unequip():
 	
 func use_flask(damage:float):
 	if can_be_used:
-		print("flask used")
 		timer.start(cool_down)
 		can_be_used = false	
 		var puddle_obj: Puddle = puddle.instantiate()

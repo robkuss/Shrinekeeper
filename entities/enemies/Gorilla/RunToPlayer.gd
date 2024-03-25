@@ -3,12 +3,10 @@ extends State
 func enter():
 	$"../../AnimatedSprite2D".speed_scale = run_speed_mult
 	enemy.movement_speed *= run_speed_mult
-	pass#print("entered: ", name)
 	
 func exit():
 	$"../../AnimatedSprite2D".speed_scale = 1
 	enemy.movement_speed /= run_speed_mult
-	pass#print("exited: ", name)
 	
 func update():
 	$"../../AnimatedSprite2D".play("idle")

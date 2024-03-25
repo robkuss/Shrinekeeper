@@ -48,7 +48,6 @@ func slow_enemy(damage: float, enemy: Enemy,source):
 			var sprite: AnimatedSprite2D = slowed_enemy.find_child("AnimatedSprite2D")
 			if sprite !=  null:
 				sprite.speed_scale = 1
-			print("slow " + slowed_enemy.name)
 	
 func unslow_enemy():
 	if slowed_enemy != null:
@@ -57,8 +56,6 @@ func unslow_enemy():
 		var sprite: AnimatedSprite2D = slowed_enemy.find_child("AnimatedSprite2D")
 		if sprite !=  null:
 			sprite.speed_scale = slow_factor
-		print("unslow " + slowed_enemy.name)
 
 func ready():
-	print("slow ready")
 	is_ready = true

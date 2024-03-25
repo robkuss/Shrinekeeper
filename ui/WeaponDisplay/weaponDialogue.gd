@@ -151,7 +151,6 @@ func _on_armor_selected():
 	var available_elements = _element_handler.element_stacks
 	if !available_elements.is_empty():
 		for element in available_elements:
-			print(_element_handler.element_stacks[element])
 			var instance: ElementSelect = _element_select.instantiate()
 			instance.set_element(element.value)
 			instance.set_amount(_element_handler.element_stacks[element])
@@ -170,10 +169,6 @@ func _on_elementweapon_selected(instance: ElementSelect):
 	$UIAudioPlayer.stream = small_button_sound
 	$UIAudioPlayer.play()
 	selected_element = instance
-	if Elements.is_valid_element(_focused_weapon.get_element()):
-		print(Elements.get_element_string(_focused_weapon.get_element()))
-	else:
-		print("NEUTRAL")
 	
 	if _focused_weapon.get_element() != instance.get_element():
 		accept_button.disabled = false
@@ -191,10 +186,6 @@ func _on_elementarmor_selected(instance: ElementSelect):
 	selected_element = instance
 	
 	var current_armor_element = player.armor_element.get_elements_values().front()
-	if Elements.is_valid_element(current_armor_element):
-		print(Elements.get_element_string(current_armor_element))
-	else:
-		print("NEUTRAL")
 	
 	if current_armor_element != instance.get_element():
 		armor_accept_button.disabled = false
@@ -230,7 +221,6 @@ func _on_enhance_button_pressed():
 	var available_elements = _element_handler.element_stacks
 	if !available_elements.is_empty():
 		for element in available_elements:
-			print(_element_handler.element_stacks[element])
 			var instance: ElementSelect = _element_select.instantiate()
 			instance.set_element(element.value)
 			instance.set_amount(_element_handler.element_stacks[element])
