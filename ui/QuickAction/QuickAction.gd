@@ -53,6 +53,20 @@ func _input(event):
 					$AnimationPlayer.play("fade_in")
 					timer.start(1.5)
 				enhance_weapon()
+				
+	if event is InputEventKey:
+		if event.keycode > KEY_0 && event.keycode <= KEY_6:
+			var index = event.keycode - KEY_0 - 1
+			if event.is_released():
+				if elements_count[index] != 0:
+					current_element = index
+					counter = current_element * spacer
+					sprites.animation = elements[current_element]
+					$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
+				if outOfFocus:
+					outOfFocus = false
+					$AnimationPlayer.play("fade_in")
+					timer.start(1.5)
 			
 func set_next_element(next : int):
 	counter = (counter + next)
