@@ -7,4 +7,5 @@ func exit():
 	pass
 	
 func update():
-	$"../../AnimatedSprite2D".play("idle")
+	if $"../../AnimatedSprite2D".has_animation("idle"):
+		$"../../AnimatedSprite2D".play("idle")

@@ -2,10 +2,10 @@
 
 [ext_resource type="Shader" path="res://shader/hiteffect.gdshader" id="1_vb7jf"]
 [ext_resource type="Script" path="res://entities/enemies/crocoshark/crocoshark.gd" id="2_8lsf4"]
-[ext_resource type="Texture2D" uid="uid://bdsdliaqhqabo" path="res://assets/enemies/crocoshark/crocoshark_swamp_attack.png" id="3_bbmti"]
-[ext_resource type="Texture2D" uid="uid://e6s2kvpl8xvp" path="res://assets/enemies/crocoshark/crocoshark_swamp_idle.png" id="4_ic5fs"]
+[ext_resource type="Texture2D" uid="uid://bjqowe6w2k455" path="res://assets/enemies/crocoshark/crocoshark_swamp_attack.png" id="3_bbmti"]
+[ext_resource type="Texture2D" uid="uid://dc625do51ol7y" path="res://assets/enemies/crocoshark/crocoshark_swamp_idle.png" id="4_ic5fs"]
 [ext_resource type="Script" path="res://entities/enemies/crocoshark/CrocosharkStateMachine.gd" id="5_5a1ij"]
-[ext_resource type="PackedScene" path="res://entities/enemies/movement_states/stay_in_place.tscn" id="6_snfyc"]
+[ext_resource type="PackedScene" uid="uid://ctvclal62hec5" path="res://entities/enemies/movement_states/stay_in_place.tscn" id="6_snfyc"]
 [ext_resource type="Script" path="res://entities/enemies/crocoshark/CrocosharkAttack.gd" id="7_kf4mx"]
 [ext_resource type="PackedScene" uid="uid://c7m1tysx3fc6r" path="res://util/elementalSystem/elementHandler.tscn" id="8_yxswj"]
 

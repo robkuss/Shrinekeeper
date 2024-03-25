@@ -78,7 +78,8 @@ func take_damage(damage : float, elements : ElementHandler = ElementHandler.new(
 	damage_taken.emit(new_damage,self,source)
 	spawn_dmg_number(new_damage, eff)
 	health = max(0, health - new_damage)
-	$AnimationPlayer.play("hit_effect")
+	if $AnimationPlayer.has_animation("hit_effect"):
+		$AnimationPlayer.play("hit_effect")
 	if health == 0:
 		death()
 

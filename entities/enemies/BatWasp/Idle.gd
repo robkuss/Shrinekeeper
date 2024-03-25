@@ -6,7 +6,8 @@ func enter():
 	else:
 		mult = 1
 	pass
-	$"../../AnimatedSprite2D".play("idle")
+	if $"../../AnimatedSprite2D".has_aniamtion("idle"):
+		$"../../AnimatedSprite2D".play("idle")
 func exit():
 	pass
 	

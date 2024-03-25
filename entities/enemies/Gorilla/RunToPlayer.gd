@@ -9,7 +9,8 @@ func exit():
 	enemy.movement_speed /= run_speed_mult
 	
 func update():
-	$"../../AnimatedSprite2D".play("idle")
+	if $"../../AnimatedSprite2D".has_animation("idle"):
+		$"../../AnimatedSprite2D".play("idle")
 	var direction = enemy.global_position - player.global_position
 	if (direction.x > 0):
 		$"../../AnimatedSprite2D".flip_h = true

@@ -14,7 +14,8 @@ func exit():
 	get_node(timer.get_path()).queue_free()
 	
 func update():
-	$"../../AnimatedSprite2D".play("move")
+	if $"../../AnimatedSprite2D".has_animation("move"):
+		$"../../AnimatedSprite2D".play("move")
 	if timer.is_stopped():
 		timer.start(randf_range(0.5, 2.5))
 	enemy.move(direction)
