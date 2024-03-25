@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://bmkm7gphrh12u"]
 
 [ext_resource type="Script" path="res://ui/DialogueBox/DialogueBox.gd" id="1_oa3lr"]
-[ext_resource type="Texture2D" uid="uid://b4f86swmtrqjj" path="res://assets/ui/dialogue_box.png" id="2_drikc"]
-[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="3_s8jga"]
+[ext_resource type="Texture2D" uid="uid://5a52q4tpxjim" path="res://assets/ui/dialogue_box.png" id="2_drikc"]
+[ext_resource type="FontFile" uid="uid://3am0u5k3fbll" path="res://assets/fonts/m5x7.ttf" id="3_s8jga"]
 
 [node name="DialogueBox" type="CanvasLayer"]
 process_mode = 3
@@ -44,5 +44,7 @@ max_lines_visible = 4
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 0.1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

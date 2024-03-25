@@ -21,6 +21,8 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if waiting and Input.is_action_just_pressed("ui_accept"):
+		$AudioStreamPlayer.stream = load("res://sounds/ui/small_button.wav")
+		$AudioStreamPlayer.play()
 		$Label.text = ""
 		if index < dialogue_length:
 			waiting = false
