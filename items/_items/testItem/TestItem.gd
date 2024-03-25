@@ -12,5 +12,5 @@ func _on_unequip():
 	player.attack.disconnect(attack_func)
 
 func attack_func(BASE_ATK):
-	print(player.find_child("ItemHandler").get_total_item_stat(ItemHandler.StatType.HEALTH))
+	pass
 	

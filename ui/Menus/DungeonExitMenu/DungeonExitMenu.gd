@@ -98,7 +98,7 @@ func _on_button_pressed():
 	hub_world.add_child(player)
 	get_tree().root.get_node("Main").add_child(hub_world)
 	get_tree().paused = false
-	player.toggle_camera()
+	player.enable_camera()
 	player.set_camera_limits(1504, 320)
 	var item_handler : ItemHandler = player.find_child("ItemHandler")
 	var items = item_handler.items
@@ -141,8 +141,9 @@ func save_dungeon_settings():
 	var save : Save = save_system.current_save
 	var dungeon_index = ["River Dungeon", "Forest Dungeon", "Swamp Dungeon", "Cliff Dungeon", "Volcano Dungeon"]
 	var index = dungeon_index.find(dungeon.dungeon_settings.dungeon_name)
-	save.dungeons_cleared[index + 1] = true #dungeons_cleared has one member more currently
-	if index != 4:
-		save.dungeons_unlocked[index + 2] = true
+	if index != -1:
+		save.dungeons_cleared[index] = true #dungeons_cleared has one member more currently
+		if index != 4:
+			save.dungeons_unlocked[index + 1] = true
 	save.materials = player.find_child("material_handler").amount
 	save_system.save_game()

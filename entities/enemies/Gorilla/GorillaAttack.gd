@@ -13,8 +13,6 @@ func enter():
 	
 func exit():
 	animated_sprite.animation_finished.disconnect(_on_anim_finished)
-	pass
-	#print("exited: ", name)
 	
 func update():
 	if attack_ready:
@@ -22,7 +20,6 @@ func update():
 		get_parent().set_idle_time_over(false)
 		get_parent().backup_is_finished = false
 		get_parent().start_timer()
-	#print(timer.time_left)
 	
 	
 	

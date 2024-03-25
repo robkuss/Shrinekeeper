@@ -94,10 +94,6 @@ func load_floor_settings():
 	current_floor_height = dungeon_settings.get_current_floor_height(current_floor)
 	current_floor_width = dungeon_settings.get_current_floor_width(current_floor)
 	current_room_count = dungeon_settings.get_current_room_count(current_floor)
-	print("current_floor " + str(current_floor))
-	print("current_room_count " + str(current_room_count))
-	print("current_floor_width " + str(current_floor_width))
-	print("current_floor_height " + str(current_floor_height))
 	var dir = DirAccess.open(dungeon_settings.room_path + "/BasicRooms")
 	var files = dir.get_files()
 	basic_room_count = files.size()
@@ -242,7 +238,6 @@ func generate_layout():
 	print_2D_array(layout_array)
 	
 	fill_random_rooms()
-	print(dungeon_array)
 
 #assigns a random room to each position in the dungeons from the available pool for each room type
 func fill_random_rooms():
@@ -283,7 +278,6 @@ func generate_fixed_layout(dungeon_name):
 		layout_array[1][1] = Room.RoomTypes.BASIC
 		layout_array[0][1] = Room.RoomTypes.BOSS
 	elif dungeon_name == "FinalBoss":
-		print("loaded")
 		current_pos = [0,0]
 		layout_array[0][0] = Room.RoomTypes.BOSS
 	fill_fixed_rooms(room_ids)
@@ -364,7 +358,6 @@ func print_2D_array(array: Array):
 				stri += "S"
 			else:
 				stri += "O"
-		print(stri)
 
 func load_layout():
 	room_array = []
@@ -407,7 +400,6 @@ func get_random_item_from_folder(path: String):
 	var files = dir.get_files()
 	var item_count = files.size()
 	var rng = seeded_rng.randi_range(0,item_count - 1)
-	print(path+files[rng])
 	return path + files[rng]
 
 func play_background_sound():

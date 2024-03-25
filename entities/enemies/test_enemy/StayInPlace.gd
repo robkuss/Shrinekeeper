@@ -1,10 +1,10 @@
 extends State
 
 func enter():
-	pass#print("entered: ", name)
+	pass
 	
 func exit():
-	pass#print("exited: ", name)
+	pass
 	
 func update():
 	$"../../AnimatedSprite2D".play("idle")

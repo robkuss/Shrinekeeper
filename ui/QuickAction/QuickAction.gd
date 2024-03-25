@@ -52,7 +52,6 @@ func _input(event):
 					outOfFocus = false
 					$AnimationPlayer.play("fade_in")
 					timer.start(1.5)
-				print("Enhance with Element: ", elements[current_element])
 				enhance_weapon()
 			
 func set_next_element(next : int):
@@ -67,15 +66,12 @@ func set_next_element(next : int):
 		if current_element < 0:
 			current_element = 5
 			counter = 5 * spacer
-	print("Counter: ", counter)
-	print("Current Element: ", current_element)
 	sprites.animation = elements[current_element]
 	$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
 	
 func enhance_weapon():
 	#element_handler.remove_element(current_element)
 	
-	print("Current Element: ", current_element)
 	if weapon_handler.add_element_to_weapon(weapon_handler.active_weapon, current_element):
 		element_handler.remove_element(current_element)
 		elements_count[current_element] -= 1
@@ -90,8 +86,6 @@ func enhance_weapon():
 				#noElements = true
 				#$CanvasLayer.visible = false
 		$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
-	else:
-		print("Already enhanced")
 	
 func update_elements_count():
 	var el_types = element_handler.element_stacks.keys()
@@ -103,7 +97,6 @@ func update_elements_count():
 		$CanvasLayer/Panel/Label.text = str(elements_count[0]) + "x"
 	else:
 		handle_empty_slot()
-	print("I have: ", elements_count)
 
 func handle_empty_slot():
 	noElements = true
@@ -127,7 +120,6 @@ func _on_dialog_enhancement(element):
 		$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
 
 func _on_orb_collected(type : int):
-	print("Collected: ", elements[type], " ", elements_count[type])
 	if noElements:
 		sprites.visible = true
 		current_element = type

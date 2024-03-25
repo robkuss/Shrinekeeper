@@ -16,6 +16,7 @@ func update():
 func attack():
 	if $"../../AnimatedSprite2D".get_sprite_frames().has_animation("attack"):
 			$"../../AnimatedSprite2D".play("attack")
+	await get_tree().create_timer(0.25).timeout
 	if !enemy.is_stunned && (enemy.position - player.position).length() <= enemy.attack_range && get_y_dist() < 32:
 		player.take_damage(enemy.attack_power,enemy.find_child("ElementHandler"))
 		

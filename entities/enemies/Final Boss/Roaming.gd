@@ -28,8 +28,6 @@ func exit():
 	
 func get_next_index():
 	marker_index += index_direction
-	print(marker_index)
-	print(markers.size())
 	if index_direction == 1 && marker_index == markers.size() - 1 :
 		index_direction = -1
 	if index_direction == -1 && marker_index == 0 :

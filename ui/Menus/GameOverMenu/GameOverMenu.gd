@@ -22,7 +22,16 @@ var fade_done : bool = false
 
 func _ready():
 	get_tree().paused = true
-	$CanvasLayer/MarginContainer/VBoxContainer/Button.pressed.connect(_on_btn_pressed)
+	if dungeon.dungeon_settings.dungeon_name == "Tutorial":
+		$CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer.visible = false
+		$CanvasLayer/MarginContainer/VBoxContainer/Button.visible = false
+		var dialogue = preload("res://ui/DialogueBox/DialogueBox.tscn").instantiate()
+		dialogue.layer = 4
+		dialogue.file_name = "t_death.txt"
+		add_child(dialogue)
+		dialogue.tree_exited.connect(_tutorial_dialogue_finished)
+	else:
+		$CanvasLayer/MarginContainer/VBoxContainer/Button.pressed.connect(_on_btn_pressed)
 	cur_mats = dungeon.materials_collected
 	cur_kills = dungeon.total_kills
 	cur_dealt = dungeon.damage_dealt
@@ -35,7 +44,10 @@ func _ready():
 	$AnimationPlayer.play("fade_in")
 	$AudioStreamPlayer.play()
 	$AnimationPlayer.animation_finished.connect(test)
-	
+
+func _tutorial_dialogue_finished():
+	get_tree().quit()
+
 func _on_btn_pressed():
 	player.find_child("ElementHandler").clear()
 	player.find_child("ArmorElementHandler").clear()
@@ -48,7 +60,7 @@ func _on_btn_pressed():
 	hub_world.add_child(player)
 	get_tree().root.get_node("Main").add_child(hub_world)
 	get_tree().paused = false
-	player.toggle_camera()
+	player.enable_camera()
 	player.position = Vector2(500.0, 300.0)
 	var item_handler : ItemHandler = player.find_child("ItemHandler")
 	var items = item_handler.items

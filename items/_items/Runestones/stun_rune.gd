@@ -47,7 +47,6 @@ func stun_enemy(damage: float, enemy: Enemy, source):
 			if sprite !=  null:
 				cur_anim = sprite.animation
 				sprite.stop()
-			print("stun " + stunned_enemy.name)
 	
 func unstun_enemy():
 	if stunned_enemy != null:
@@ -56,8 +55,6 @@ func unstun_enemy():
 		var sprite: AnimatedSprite2D = stunned_enemy.find_child("AnimatedSprite2D")
 		if sprite !=  null:
 			sprite.play(cur_anim)
-		print("unstun " + stunned_enemy.name)
 
 func ready():
-	print("stun ready")
 	is_ready = true

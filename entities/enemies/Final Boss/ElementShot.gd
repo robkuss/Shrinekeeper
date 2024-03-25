@@ -16,12 +16,12 @@ var projectiles
 var can_attack : bool
 var projectile_count : int = 0
 var element
+var audio_player: AudioStreamPlayer2D
 
 func enter():
+	audio_player = get_parent().get_parent().get_node("AudioStreamPlayer2D")
 	can_attack = true
-	print("Entered: ElementShot")
 	element = element_handler.get_elements_values().front()
-	print("Have Element:", element)
 	if element == 0:
 		num_attacks = electro_attacks
 	else:
@@ -54,10 +54,10 @@ func exit():
 	get_parent().attack_timer.start(get_parent().time_till_attack)
 	
 func setup_projectile(projectiles, element):
+	audio_player.stream = load("res://sounds/effects/" + Elements.get_element_string(element).to_lower() + "_cast.wav")
 	for projectile in projectiles: 
-		print(element_handler.get_elements_string().front())
+		audio_player.play()
 		projectile.element_handler = element_handler
-		print(projectile.element_handler.get_elements_string().front())
 		#element_setup[element].call(projectile)
 		element_setup[element].call(projectile)
 		

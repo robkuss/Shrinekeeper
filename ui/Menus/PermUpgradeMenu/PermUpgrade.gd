@@ -45,7 +45,6 @@ func load_stats():
 	ui_audio_player.play()
 	index = 0
 	if current_upgrades.all(func(level): return level == 0):
-		print("No reset needed")
 		reset_btn.disabled = true
 	for c in $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Upgrades.get_children():
 		c.queue_free()
@@ -103,8 +102,6 @@ func set_ui(stat):
 func _on_plus_btn_pressed(btn, index):
 	ui_audio_player.stream = small_button_sound
 	ui_audio_player.play()
-	print("Plus Button Pressed: ", btn)
-	print("Increase Values for: ", item_handler.get_stat_name(index))
 	var content_row = btn.get_parent().get_parent().get_parent()
 	var minus_button : Button = btn.get_parent().get_child(3)
 	var reachedMax : bool = false
@@ -115,7 +112,6 @@ func _on_plus_btn_pressed(btn, index):
 	if new_upgrades[index] == upgrade_handler.get_max_upgrade_count(index):
 		btn.disabled = true
 		reachedMax = true
-	#print(new_upgrades, current_upgrades)
 	update_row(content_row, index, reachedMax)
 	update_total_cost(new_cost)
 	lock_too_expensive_upgrades()
@@ -124,8 +120,6 @@ func _on_plus_btn_pressed(btn, index):
 func _on_minus_btn_pressed(btn, index):
 	ui_audio_player.stream = small_button_sound
 	ui_audio_player.play()
-	print("Minus Button Pressed:", btn)
-	print("Decrease Values for: ", item_handler.get_stat_name(index))
 	var content_row = btn.get_parent().get_parent().get_parent()
 	var plus_button : Button = btn.get_parent().get_child(2)
 	var new_cost : int
@@ -134,9 +128,7 @@ func _on_minus_btn_pressed(btn, index):
 	new_cost = -calc_cost(index)
 	if new_upgrades[index] == current_upgrades[index]:
 		btn.disabled = true
-	print(new_upgrades, current_upgrades)
 	update_row(content_row, index)
-	#print("Cost: ",calc_cost(index, 0))
 #	update_total_cost(false, calc_cost(index))
 	update_total_cost(new_cost)
 	unlock_upgrades()
@@ -166,7 +158,6 @@ func update_total_cost(cost):
 #	total_cost = current_cost + cost * (1 if isIncreased else -1)
 #	total_cost = total_cost + cost * (1 if isIncreased else -1)
 	total_cost += cost
-	print("Total Cost: ",total_cost)
 	if total_cost > 0:
 		total_cost_btn.text = "Total: " + str(total_cost)
 	else:
@@ -186,13 +177,7 @@ func _on_total_cost_btn_pressed():
 func _on_reset_btn_pressed():
 	ui_audio_player.stream = big_button_sound
 	ui_audio_player.play()
-	#Hacky Solution; I don't like it; might change later
-	new_upgrades.fill(0)
-	apply_upgrades()
-	var test = preload("res://ui/Menus/PermUpgradeMenu/PermUpgradeMenu.tscn")
-	var node = test.instantiate()
-	get_parent().add_child(node)
-	queue_free()
+	reset()
 	
 func apply_upgrades():
 	upgrade_handler.set_upgrades(new_upgrades)
@@ -220,3 +205,15 @@ func unlock_upgrades():
 func _input(event):
 	if event.is_action_pressed("heal"):
 		material_handler.add_material(100)
+
+func reset():
+	new_upgrades.fill(0)
+	apply_upgrades()
+	var test = preload("res://ui/Menus/PermUpgradeMenu/PermUpgradeMenu.tscn")
+	var node = test.instantiate()
+	get_parent().add_child(node)
+	queue_free()
+
+
+func _on_button_pressed():
+	pass # Replace with function body.

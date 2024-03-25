@@ -7,6 +7,8 @@
 radius = 17.0
 
 [node name="magic_projectile" type="Node2D"]
+z_index = 2
+y_sort_enabled = true
 script = ExtResource("1_ednsx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

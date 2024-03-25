@@ -9,11 +9,9 @@ func enter():
 	add_child(timer)
 	timer.timeout.connect(choose_direction)
 	timer.start(1.0)
-	#print("entered: ", name)
 	
 func exit():
 	get_node(timer.get_path()).queue_free()
-	#print("exited: ", name)
 	
 func update():
 	$"../../AnimatedSprite2D".play("move")

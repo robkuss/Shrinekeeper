@@ -14,7 +14,6 @@ func _ready():
 
 func _process(delta):
 	global_position = global_position + direction * speed * delta
-	print(get_global_mouse_position())
 	check_in_bounds()
 	if max_bounces <= 0:
 		queue_free()

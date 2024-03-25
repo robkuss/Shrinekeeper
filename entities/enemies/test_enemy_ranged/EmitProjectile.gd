@@ -47,7 +47,6 @@ func shoot_projectile(projectile_name : String, direction : Vector2, origin : No
 		var projectile_conf : projectile_config = test_projectiles[projectile_name]
 		if timer.is_stopped():
 			shoot.emit()
-			print(projectile_conf.name)
 			timer.start(1 / projectile_conf.fire_rate)
 			if projectile_conf.fire_mode == projectile_config.FireModes.SINGLE:
 				return spawn_singular(projectile_conf, direction, origin)
@@ -142,8 +141,6 @@ func spawn_circle(projectile_conf : projectile_config, origin : Node2D = null):
 	
 func get_new_direction(old_direction : Vector2, count : int, angle : float,index : int) -> Vector2:
 	var new_direction : Vector2
-#	old_direction = old_direction.rotated(deg_to_rad((count / 2 + 1) * -angle)) # odd numbers
-#	old_direction = old_direction.rotated(deg_to_rad((count + 1) * -angle / 2)) # even numbers
 	if count % 2 == 0:
 		old_direction = old_direction.rotated(deg_to_rad((count + 1) * -angle / 2))
 	else:
