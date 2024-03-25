@@ -4,9 +4,9 @@
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="1_r227s"]
 [ext_resource type="PackedScene" uid="uid://dcgxecb2wtr8k" path="res://levels/LevelObjects/DungeonEntrance/DungeonEntrance.tscn" id="3_ejiik"]
 [ext_resource type="PackedScene" uid="uid://bd13nxnf4rffp" path="res://levels/LevelObjects/GoddessStatue/GoddessStatue.tscn" id="4_oju4p"]
-[ext_resource type="AudioStream" uid="uid://bbvl20kinqqvm" path="res://sounds/ambience/village_ambience.wav" id="5_lcfnj"]
-[ext_resource type="AudioStream" uid="uid://n1f8ui1olt7" path="res://sounds/ambience/river_ambience.wav" id="6_j32nm"]
-[ext_resource type="AudioStream" uid="uid://c424acpxkqe1" path="res://sounds/ui/small_button.wav" id="7_7oeyt"]
+[ext_resource type="AudioStream" uid="uid://dc00cush282ym" path="res://sounds/ambience/village_ambience.wav" id="5_lcfnj"]
+[ext_resource type="AudioStream" uid="uid://cl05yu8ob12b4" path="res://sounds/ambience/river_ambience.wav" id="6_j32nm"]
+[ext_resource type="AudioStream" uid="uid://b1kgvtxaoxbe2" path="res://sounds/ui/small_button.wav" id="7_7oeyt"]
 [ext_resource type="PackedScene" uid="uid://h7ydm5wa2eve" path="res://levels/LevelObjects/ShopKeeper/ShopKeeper.tscn" id="8_n2k5d"]
 
 [node name="Hubworld" type="Node2D"]
@@ -53,14 +53,17 @@ z_index = 1
 position = Vector2(1335, 111)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+process_mode = 3
 stream = ExtResource("5_lcfnj")
 
 [node name="RiverSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+process_mode = 3
 position = Vector2(1334, 184)
 stream = ExtResource("6_j32nm")
 max_distance = 640.0
 
 [node name="UIAudioPlayer" type="AudioStreamPlayer" parent="."]
+process_mode = 3
 stream = ExtResource("7_7oeyt")
 
 [node name="ShopKeeper" parent="." instance=ExtResource("8_n2k5d")]

@@ -11,6 +11,12 @@ func _process(delta):
 	pass
 
 func interact():
+	var dialogue = load("res://ui/DialogueBox/DialogueBox.tscn").instantiate()
+	dialogue.file_name = "shopkeeper.txt"
+	dialogue.tree_exited.connect(_open_shopkeeper_menu)
+	add_child(dialogue)
+
+func _open_shopkeeper_menu():
 	get_tree().root.add_child(load("res://ui/Menus/ShopkeeperMenu/ShopkeeperMenu.tscn").instantiate())
 
 func _on_area_2d_body_entered(body):

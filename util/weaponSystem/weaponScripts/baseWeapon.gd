@@ -105,13 +105,10 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 			var weapon_node = get_parent()._get_active_weapon_node()
 			if (abs(weapon_node.global_rotation) < PI / 2):
 				sprite.flip_v = false
-				sprite.play("hit")
 			else:
 				sprite.flip_v = true
-				sprite.play("hit")
 		elif (weapon.name == "Bow"):
 			audio_player.stream = shot_sound
-					
 		audio_player.play()
 		
 		# Perform an attack
@@ -122,8 +119,8 @@ func handle_attack(scaling: Array[float], attack_speed : float):
 		if (weapon.name == "MagicStaff"):
 			perform_shot(base_dmg, 1.0, element_handler)
 		else:
-			sprite.play("hit")
 			perform_attack(base_dmg)
+		sprite.play("hit")
 		
 		# Start cooldown timer
 		is_on_cooldown = true
