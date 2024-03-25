@@ -27,19 +27,31 @@ func _ready():
 
 func _input(event):
 	if event is InputEventMouseButton:
-		if outOfFocus:
-			outOfFocus = false
-			$AnimationPlayer.play("fade_in")
-		timer.start(1.5)
+#		if outOfFocus:
+#			outOfFocus = false
+#			$AnimationPlayer.play("fade_in")
+#		timer.start(1.5)
 		if !noElements:
 			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 				set_next_element(1)
+				if outOfFocus:
+					outOfFocus = false
+					$AnimationPlayer.play("fade_in")
+					timer.start(1.5)
 				#$CanvasLayer.visible = !noElements
 			if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 				set_next_element(-1)
+				if outOfFocus:
+					outOfFocus = false
+					$AnimationPlayer.play("fade_in")
+					timer.start(1.5)
 				#$CanvasLayer.visible = !noElements
 			if event.button_index == MOUSE_BUTTON_RIGHT && event.is_released():
 				#$CanvasLayer.visible = !noElements
+				if outOfFocus:
+					outOfFocus = false
+					$AnimationPlayer.play("fade_in")
+					timer.start(1.5)
 				enhance_weapon()
 			
 func set_next_element(next : int):
@@ -49,8 +61,11 @@ func set_next_element(next : int):
 		current_element = 5
 		counter = 5 * spacer
 	while elements_count[current_element] == 0:
-		counter = (counter + spacer * next) % (spacer * 6)
+		counter = (counter + spacer * next) % (spacer * 6) + 4
 		current_element = (current_element + next) % 6
+		if current_element < 0:
+			current_element = 5
+			counter = 5 * spacer
 	sprites.animation = elements[current_element]
 	$CanvasLayer/Panel/Label.text = str(elements_count[current_element]) + "x"
 	

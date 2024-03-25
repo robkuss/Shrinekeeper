@@ -1,8 +1,24 @@
-[gd_scene load_steps=4 format=3 uid="uid://cdvr413bcbxqf"]
+[gd_scene load_steps=20 format=3 uid="uid://cdvr413bcbxqf"]
 
 [ext_resource type="Script" path="res://levels/Dungeon/Rooms/Room.gd" id="1_wrn45"]
 [ext_resource type="TileSet" uid="uid://dm1it856r7ue3" path="res://data/tiles/tiles.tres" id="2_o6eje"]
 [ext_resource type="PackedScene" uid="uid://br4i0x1dr522l" path="res://levels/Dungeon/Goals/SequenceGoal/SequenceGoal.tscn" id="3_keylr"]
+[ext_resource type="PackedScene" uid="uid://dmvcxjnmcnqcx" path="res://levels/Dungeon/Goals/EnemyGoal/EnemyGoal.tscn" id="4_oyqvp"]
+[ext_resource type="Script" path="res://entities/enemies/slime/ice/slime_ice.gd" id="5_1jcgr"]
+[ext_resource type="PackedScene" uid="uid://jo26eryc0jtk" path="res://entities/enemies/slime/ice/slime_ice.tscn" id="6_ixcfp"]
+[ext_resource type="PackedScene" uid="uid://bmsg52weym1jq" path="res://entities/enemies/ShooterSlime/fire/shooter_slime_fire.tscn" id="7_mp4sa"]
+[ext_resource type="PackedScene" uid="uid://b0rxclelsnal4" path="res://entities/enemies/ShooterSlime/electro/shooter_slime_electro.tscn" id="8_w7fmh"]
+[ext_resource type="PackedScene" uid="uid://bvscfude2cwcr" path="res://entities/enemies/ShooterSlime/wind/shooter_slime_wind.tscn" id="9_oluh6"]
+[ext_resource type="PackedScene" uid="uid://c852dbfm6fmel" path="res://entities/enemies/ShooterSlime/nature/shooter_slime_nature.tscn" id="10_hg4qw"]
+[ext_resource type="PackedScene" uid="uid://l6utlu5chcwj" path="res://entities/enemies/ShooterSlime/ice/shooter_slime_ice.tscn" id="11_ipfe6"]
+[ext_resource type="PackedScene" uid="uid://dq0ppxt3omfdk" path="res://entities/enemies/BatWasp/fire/bat_wasp_fire.tscn" id="12_21c78"]
+[ext_resource type="PackedScene" uid="uid://cuhwiy7sm4yb5" path="res://entities/enemies/BatWasp/ice/bat_wasp_ice.tscn" id="13_e7aaq"]
+[ext_resource type="PackedScene" uid="uid://c60vjfd3bdxxj" path="res://entities/enemies/Bat/electro/bat_electro.tscn" id="14_qyocq"]
+[ext_resource type="PackedScene" uid="uid://b6k42ddu5hd34" path="res://entities/enemies/slime/fire/slime_fire.tscn" id="15_3fxen"]
+[ext_resource type="PackedScene" uid="uid://bcesn88ancha5" path="res://entities/enemies/Gorilla/wind/gorilla_wind.tscn" id="16_aoux1"]
+[ext_resource type="PackedScene" uid="uid://sjjalkknbrmy" path="res://entities/enemies/slime/nature/slime_nature.tscn" id="17_g2a6c"]
+[ext_resource type="PackedScene" uid="uid://byu5wqbgung7q" path="res://entities/enemies/slime/poison/slime_poison.tscn" id="18_jivwk"]
+[ext_resource type="PackedScene" uid="uid://ci27ua0wvmamj" path="res://entities/enemies/slime/electro/slime_electro.tscn" id="19_fcg1x"]
 
 [node name="Room" type="Node2D"]
 script = ExtResource("1_wrn45")
@@ -40,3 +56,82 @@ layer_3/z_index = 2
 layer_3/tile_data = PackedInt32Array(327683, 327689, 3, 327686, 393225, 3, 327684, 327689, 4, 327685, 393225, 4, 327694, 327689, 4, 327695, 393225, 4, 327693, 327689, 3, 327696, 393225, 3)
 
 [node name="SequenceGoal" parent="." instance=ExtResource("3_keylr")]
+
+[node name="EnemyGoal" parent="SequenceGoal" instance=ExtResource("4_oyqvp")]
+script = ExtResource("5_1jcgr")
+follow_distance = 250.0
+health = 200.0
+movement_speed = 10.0
+attack_power = 10.0
+attack_speed = 1.0
+attack_range = 200.0
+element_dc = 0.5
+heart_dc = 0.0
+
+[node name="Enemy" parent="SequenceGoal/EnemyGoal" instance=ExtResource("6_ixcfp")]
+position = Vector2(312, 181)
+
+[node name="Enemy2" parent="SequenceGoal/EnemyGoal" instance=ExtResource("7_mp4sa")]
+position = Vector2(64, 115)
+
+[node name="Enemy3" parent="SequenceGoal/EnemyGoal" instance=ExtResource("8_w7fmh")]
+position = Vector2(72, 253)
+
+[node name="EnemyGoal2" parent="SequenceGoal" instance=ExtResource("4_oyqvp")]
+
+[node name="Enemy" parent="SequenceGoal/EnemyGoal2" instance=ExtResource("9_oluh6")]
+position = Vector2(582, 252)
+
+[node name="Enemy2" parent="SequenceGoal/EnemyGoal2" instance=ExtResource("8_w7fmh")]
+position = Vector2(585, 96)
+
+[node name="Enemy3" parent="SequenceGoal/EnemyGoal2" instance=ExtResource("10_hg4qw")]
+position = Vector2(64, 253)
+
+[node name="Enemy4" parent="SequenceGoal/EnemyGoal2" instance=ExtResource("11_ipfe6")]
+position = Vector2(58, 88)
+
+[node name="EnemyGoal3" parent="SequenceGoal" instance=ExtResource("4_oyqvp")]
+
+[node name="Enemy" parent="SequenceGoal/EnemyGoal3" instance=ExtResource("12_21c78")]
+position = Vector2(268, 256)
+
+[node name="Enemy2" parent="SequenceGoal/EnemyGoal3" instance=ExtResource("13_e7aaq")]
+position = Vector2(390, 75)
+
+[node name="Bat" parent="SequenceGoal/EnemyGoal3" instance=ExtResource("14_qyocq")]
+position = Vector2(59, 174)
+
+[node name="Enemy3" parent="SequenceGoal/EnemyGoal3" instance=ExtResource("15_3fxen")]
+position = Vector2(589, 174)
+
+[node name="EnemyGoal4" parent="SequenceGoal" instance=ExtResource("4_oyqvp")]
+
+[node name="Gorilla" parent="SequenceGoal/EnemyGoal4" instance=ExtResource("16_aoux1")]
+position = Vector2(321, 180)
+
+[node name="Enemy" parent="SequenceGoal/EnemyGoal4" instance=ExtResource("11_ipfe6")]
+position = Vector2(65, 176)
+
+[node name="Enemy2" parent="SequenceGoal/EnemyGoal4" instance=ExtResource("17_g2a6c")]
+position = Vector2(264, 309)
+
+[node name="Enemy3" parent="SequenceGoal/EnemyGoal4" instance=ExtResource("18_jivwk")]
+position = Vector2(376, 50)
+
+[node name="EnemyGoal5" parent="SequenceGoal" instance=ExtResource("4_oyqvp")]
+
+[node name="Enemy4" parent="SequenceGoal/EnemyGoal5" instance=ExtResource("17_g2a6c")]
+position = Vector2(586, 185)
+
+[node name="Enemy" parent="SequenceGoal/EnemyGoal5" instance=ExtResource("12_21c78")]
+position = Vector2(268, 272)
+
+[node name="Enemy2" parent="SequenceGoal/EnemyGoal5" instance=ExtResource("7_mp4sa")]
+position = Vector2(401, 84)
+
+[node name="Enemy3" parent="SequenceGoal/EnemyGoal5" instance=ExtResource("15_3fxen")]
+position = Vector2(256, 80)
+
+[node name="Enemy5" parent="SequenceGoal/EnemyGoal5" instance=ExtResource("19_fcg1x")]
+position = Vector2(61, 184)

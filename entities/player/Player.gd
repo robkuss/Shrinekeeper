@@ -201,6 +201,8 @@ func update_stats(inv_item : ItemHandler.InventoryItem):
 	var item_stats : Array[Stat] = item.stats
 	for stat in item_stats:
 		var index = stat_index_dict[stat.stat_type]
+		if index == 0:
+			health += stat.value
 		stats_array[index] += stat.value
 		
 
@@ -208,7 +210,7 @@ func _on_item_unequip(item : InRunItem):
 	var item_stats : Array[Stat] = item.stats
 	for stat in item_stats:
 		var index = stat_index_dict[stat.stat_type]
-		stats_array[index] -= stat.Value
+		stats_array[index] -= stat.value
 
 func reset_temp_stats():
 	apply_perm_upgrades()
