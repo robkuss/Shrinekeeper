@@ -9,7 +9,7 @@ func _ready():
 	timer = Timer.new()
 	timer.timeout.connect(_on_timer_timeout)
 	add_child(timer)
-	timer.start(5.0)
+	timer.start(10.0)
 
 
 func _process(delta):
