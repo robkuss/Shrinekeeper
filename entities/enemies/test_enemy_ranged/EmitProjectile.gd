@@ -164,6 +164,14 @@ func modify_configs(projectile_name, speed, damage, angle, spawn_distance, count
 		projectile_conf.speed *= speed
 	pass
 	
+func modify_every_entry(speed, damage, angle, spawn_distance, count):
+	for prjtl in test_projectiles.values():
+		prjtl.projectile_count += count
+	pass
+	
+func get_projectile_count(projectile_name):
+	return test_projectiles[projectile_name].projectile_count
+	
 #func _process(delta):#debug code
 #	if Input.is_action_just_pressed("ui_accept"):
 #		shoot_projectile(projectile, get_local_mouse_position().normalized())
