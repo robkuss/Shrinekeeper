@@ -1,4 +1,4 @@
-extends Enemy
+class_name Hirspinne extends Enemy
 @export var min_distance = 250
 
 func _ready():
