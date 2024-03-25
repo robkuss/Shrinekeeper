@@ -34,6 +34,8 @@ func _on_explode():
 			for sub_proj in sub_projs:
 				sub_proj.isSubNature = true
 				sub_proj.set_signals()
+				if element_handler != null:
+					sub_proj.element_handler = element_handler
 	queue_free()
 	
 func set_signals():
