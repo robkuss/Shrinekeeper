@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://j0j4bhenmgrm"]
 
-[ext_resource type="FontFile" uid="uid://d0lfimtcihobq" path="res://assets/fonts/m5x7.ttf" id="1_8pauo"]
+[ext_resource type="FontFile" uid="uid://cik51wff8xea1" path="res://assets/fonts/m5x7.ttf" id="1_8pauo"]
 [ext_resource type="Script" path="res://ui/PopupText/PopupText.gd" id="2_hal1k"]
 
 [sub_resource type="Animation" id="Animation_t40vm"]

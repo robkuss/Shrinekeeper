@@ -1,6 +1,11 @@
-[gd_scene format=3 uid="uid://bhxjl7o8q0htl"]
+[gd_scene load_steps=3 format=3 uid="uid://bhxjl7o8q0htl"]
+
+[ext_resource type="Script" path="res://ui/Menus/CreditScene/creditScreen.gd" id="1_kml7b"]
+[ext_resource type="PackedScene" uid="uid://dgbrqott1f7h" path="res://ui/UserInput/button.tscn" id="2_i8evr"]
 
 [node name="creditScreen" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_kml7b")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 custom_minimum_size = Vector2(640, 360)
@@ -43,10 +48,6 @@ text = "Kilian Stock    Robert Kuss    Selina Kutz
 Can Sahin    Florian Ratusny-Hofmann"
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
 [node name="Credit2" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
 
@@ -64,31 +65,6 @@ theme_override_font_sizes/font_size = 40
 text = "Robert Kuss"
 horizontal_alignment = 1
 
-[node name="HSeparator2" type="HSeparator" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Credit3" type="HBoxContainer" parent="VBoxContainer"]
-layout_mode = 2
-
-[node name="Job" type="Label" parent="VBoxContainer/Credit3"]
-custom_minimum_size = Vector2(960, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Character Design"
-horizontal_alignment = 1
-
-[node name="Name" type="Label" parent="VBoxContainer/Credit3"]
-custom_minimum_size = Vector2(960, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Kilian Stock   Robert Kuss    Can Sahin"
-horizontal_alignment = 1
-
-[node name="HSeparator3" type="HSeparator" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
 [node name="Credit4" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
 
@@ -103,12 +79,9 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "Robert Kuss    Kilian Stock    Selina Kutz"
+text = "Robert Kuss  Kilian Stock    Selina Kutz
+ Florian Ratusny-Hofmann Can Sahin"
 horizontal_alignment = 1
-
-[node name="HSeparator4" type="HSeparator" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 10
 
 [node name="Credit5" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
@@ -124,12 +97,9 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "Kilian Stock"
+text = "Kilian Stock Selina Kutz Robert Kuss
+ Florian Ratusny-Hofmann Can Sahin"
 horizontal_alignment = 1
-
-[node name="HSeparator5" type="HSeparator" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 10
 
 [node name="Credit6" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
@@ -138,7 +108,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "Idea & Concept"
+text = "Story & Worldbuilding"
 horizontal_alignment = 1
 
 [node name="Name" type="Label" parent="VBoxContainer/Credit6"]
@@ -147,10 +117,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "Can Sahin"
 horizontal_alignment = 1
-
-[node name="HSeparator6" type="HSeparator" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 10
 
 [node name="Credit7" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
@@ -192,6 +158,72 @@ text = "\"Lightning\" by FencerDevLog
 by Steampunkdemon"
 horizontal_alignment = 1
 
+[node name="Credit9" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Job" type="Label" parent="VBoxContainer/Credit9"]
+custom_minimum_size = Vector2(960, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Sound Sources"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="VBoxContainer/Credit9"]
+custom_minimum_size = Vector2(960, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Minecraft, Artlist.io"
+horizontal_alignment = 1
+
+[node name="Credit10" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Job" type="Label" parent="VBoxContainer/Credit10"]
+custom_minimum_size = Vector2(960, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Art Director"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="VBoxContainer/Credit10"]
+custom_minimum_size = Vector2(960, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Robert Kuss Kilian Stock"
+horizontal_alignment = 1
+
+[node name="Credit11" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Job" type="Label" parent="VBoxContainer/Credit11"]
+custom_minimum_size = Vector2(960, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Head of Documentation"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="VBoxContainer/Credit11"]
+custom_minimum_size = Vector2(960, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Selina Kutz "
+horizontal_alignment = 1
+
 [node name="HSeparator9" type="HSeparator" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 10
+
+[node name="Button" parent="." instance=ExtResource("2_i8evr")]
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 329.0
+offset_right = 69.0
+offset_bottom = 355.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
