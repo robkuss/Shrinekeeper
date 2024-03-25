@@ -1,9 +1,9 @@
 [gd_scene load_steps=10 format=3 uid="uid://dx4mok7ckdusj"]
 
-[ext_resource type="Texture2D" uid="uid://bfbsdqr0r3k7h" path="res://assets/ui/healthbar/PlayerHpBarFront.png" id="1_6fwew"]
-[ext_resource type="Texture2D" uid="uid://b3og2y70rb711" path="res://assets/ui/healthbar/PlayerHpBar.png" id="2_wcs8o"]
+[ext_resource type="Texture2D" uid="uid://bbytlcv2jivf4" path="res://assets/ui/healthbar/PlayerHpBarFront.png" id="1_6fwew"]
+[ext_resource type="Texture2D" uid="uid://bdvismpv2jsak" path="res://assets/ui/healthbar/PlayerHpBar.png" id="2_wcs8o"]
 [ext_resource type="Script" path="res://ui/healthbar/healthbar.gd" id="3_8b6hg"]
-[ext_resource type="Texture2D" uid="uid://c5kam5hmfo63h" path="res://assets/ui/healthbar/PlayerHpBarBack.png" id="4_7g2or"]
+[ext_resource type="Texture2D" uid="uid://cm8yjrhlpcac1" path="res://assets/ui/healthbar/PlayerHpBarBack.png" id="4_7g2or"]
 
 [sub_resource type="Animation" id="Animation_rsql6"]
 resource_name = "fade_in"
@@ -19,7 +19,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0.196078), Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0.705882), Color(1, 1, 1, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -47,7 +47,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.196078)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.705882)]
 }
 
 [sub_resource type="Animation" id="Animation_5etbo"]
@@ -83,6 +83,7 @@ _data = {
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0.705882)
 texture_filter = 1
 offset_left = -28.0
 offset_top = -7.0
@@ -97,6 +98,7 @@ script = ExtResource("3_8b6hg")
 metadata/_edit_use_anchors_ = true
 
 [node name="SubBar" type="TextureProgressBar" parent="CanvasLayer/TextureProgressBar"]
+visible = false
 z_index = -1
 layout_mode = 0
 offset_right = 40.0
