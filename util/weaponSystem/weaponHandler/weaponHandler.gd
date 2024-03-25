@@ -63,10 +63,10 @@ func switch_to_weapon(weapon: Weapon):
 	assert(weapons.has(weapon), "Cannot switch to non-present weapon!")
 	
 	var cur_weapon_node = _get_active_weapon_node()
-	# If current weapons is charging bow, fire
+	# If current weapons is charging bow, cancel charge and reset sprite
 	if cur_weapon_node.name == "Bow" and bow_charging:
 		bow_charging = false
-		#TBA reset bow sprite
+		get_node("Bow").get_node("Bow").find_child("AnimatedSprite2D").play("idle")
 	# Hide current weapon
 	cur_weapon_node.hide()
 	# Set new active weapon
