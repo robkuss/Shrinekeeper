@@ -243,17 +243,20 @@ func collect_element_orb(type: Elements.ElementType):
 	element_handler.add_element(type)
 	orb_collected.emit(type)
 
-var camera = find_child("Camera2D")
 func toggle_camera():
+	var camera = find_child("Camera2D")
 	camera.enabled = !camera.enabled
 	
 func enable_camera():
+	var camera = find_child("Camera2D")
 	camera.enabled = true
 	
 func disable_camera():
+	var camera = find_child("Camera2D")
 	camera.enabled = false
 	
 func set_camera_limits(x: int, y: int):
+	var camera = find_child("Camera2D")
 	camera.limit_right = x
 	camera.limit_bottom = y
 
